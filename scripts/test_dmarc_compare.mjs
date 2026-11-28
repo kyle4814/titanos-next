@@ -41,7 +41,7 @@ if (fs.existsSync(`${out}/index.html`)) {
     ok(html.includes(`<link rel="canonical" href="https://titanos.tech${COMPARE_PATH}"`), "canonical is self");
     ok((html.match(/<h1[ >]/g) || []).length === 1, "one h1");
     ok(/Last reviewed/.test(html) && /Kyle Deligny/.test(html), "author and review date");
-    ok(!/[–—]/.test(html.replace(/<script[\s\S]*?<\/script>/g, "")), "no dashes in built text");
+    ok(!/[–—]/.test(html.replace(/<(script|style)[\s\S]*?<\/\1>/g, "")), "no dashes in built text");
   }
 } else console.log("SKIP built-page checks (no export at " + out + ")");
 process.exit(fail);
