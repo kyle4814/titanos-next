@@ -90,6 +90,17 @@ const GUIDE_BLOCKS: Record<string, { products: string[]; done: RelLink[] }> = {
   "essential-eight-small-business": { products: ["essential-eight-ml1-checklist", "vendor-risk-register-template", "dmarc-setup-guide"], done: [SCAN, PRICING, CONTACT] },
   "email-security-small-business-australia": { products: ["dmarc-setup-guide", "spoofguard-self-check-checklist", "course-email-security-for-owners"], done: [SCAN, PRICING, CONTACT] },
   "government-tenders-small-business-australia": { products: ["essential-eight-ml1-checklist", "customer-dossier-method-guide", "efficiency-proof-pack"], done: [CONTACT, PRICING, AUDIT] },
+  "stop-email-spoofing-my-domain": { products: ["dmarc-setup-guide", "spoofguard-self-check-checklist", "course-email-security-for-owners"], done: [SCAN, PRICING, CONTACT] },
+  "dmarc-for-microsoft-365": { products: ["dmarc-setup-guide", "spoofguard-self-check-checklist", "essential-eight-ml1-checklist"], done: [SCAN, PRICING, CONTACT] },
+  "what-is-a-dkim-record": { products: ["dmarc-setup-guide", "spoofguard-self-check-checklist", "course-email-security-for-owners"], done: [SCAN, PRICING, CONTACT] },
+  "what-is-an-spf-record": { products: ["dmarc-setup-guide", "spoofguard-self-check-checklist", "course-email-security-for-owners"], done: [SCAN, PRICING, CONTACT] },
+  "bimi-for-small-business": { products: ["dmarc-setup-guide", "course-email-security-for-owners", "spoofguard-self-check-checklist"], done: [SCAN, PRICING, CONTACT] },
+  "invoice-fraud-email-scams-australia": { products: ["spoofguard-self-check-checklist", "invoice-chasing-playbook", "breach-response-runbook"], done: [SCAN, PRICING, CONTACT] },
+  "servicem8-automation-tradies": { products: ["quote-follow-up-playbook", "invoice-chasing-playbook", "course-ai-for-tradies"], done: [AUDIT, PRICING, CONTACT] },
+  "tradify-vs-servicem8-automation": { products: ["quote-follow-up-playbook", "invoice-chasing-playbook", "course-ai-for-tradies"], done: [AUDIT, PRICING, CONTACT] },
+  "google-reviews-tradies-australia": { products: ["course-ai-for-tradies", "quote-follow-up-playbook", "efficiency-proof-pack"], done: [AUDIT, PRICING, CONTACT] },
+  "automated-appointment-reminders-australia": { products: ["course-ai-for-tradies", "efficiency-proof-pack", "quote-follow-up-playbook"], done: [AUDIT, PRICING, CONTACT] },
+  "job-quote-template-tradies-australia": { products: ["quote-follow-up-playbook", "invoice-chasing-playbook", "course-ai-for-tradies"], done: [AUDIT, PRICING, CONTACT] },
 };
 for (const [slug, g] of Object.entries(GUIDE_BLOCKS)) {
   RELATED_BLOCKS[`/guides/${slug}`] = [
