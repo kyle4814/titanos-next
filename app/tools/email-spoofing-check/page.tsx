@@ -112,7 +112,7 @@ export default function EmailSpoofingCheckPage() {
             Yes, unless your domain says otherwise. The From line of an email is just text the sender types, the same way anyone can write any return address on an envelope. Nothing in email stops a stranger writing your domain there.
           </p>
           <p>
-            What stops it is three public records on your domain, which receiving mail systems read before deciding what to do with a message. They cost nothing to publish, and most small business domains have them missing, half set up or left on monitor only. That is the gap this checker looks for. It matters because the usual fake is not a technical attack. It is an invoice with changed bank details, or a note to a customer that looks like it came from you. Our post <Link href="/blog/can-someone-send-email-pretending-to-be-my-business">Can someone send email pretending to be my business?</Link> walks through how that plays out, and <Link href="/blog/anz-smb-email-security-double-gap-measured">our measured study of Australian and New Zealand small business domains</Link> shows how common the gap is, with the method published.
+            What stops it is three public records on your domain, which receiving mail systems read before deciding what to do with a message. They cost nothing to publish, and most small business domains have them missing, half set up or left on monitor only. That is the gap this checker looks for. It matters because the usual fake is not a technical attack. It is an invoice with changed bank details, or a note to a customer that looks like it came from you. Our post <Link href="/blog/can-someone-send-email-pretending-to-be-my-business">Can someone send email pretending to be my business?</Link> walks through how that plays out, and <Link href="/blog/anz-smb-email-security-double-gap-measured">our measured study of Australian and New Zealand small business domains</Link> shows how common the gap is, with the method published. The data behind it is on our <Link href="/research/australian-email-domain-security-2026">Australian email domain security study</Link>.
           </p>
         </section>
 
@@ -121,7 +121,7 @@ export default function EmailSpoofingCheckPage() {
           <div className="dmc-terms">
             <div>
               <h3>SPF</h3>
-              <p>A public list of the servers allowed to send email for your domain. Defined in <a href="https://www.rfc-editor.org/rfc/rfc7208" rel="noopener">RFC 7208</a>. It must be a single record, and it may trigger at most 10 further DNS lookups. The checker counts them.</p>
+              <p>A public list of the servers allowed to send email for your domain. Defined in <a href="https://www.rfc-editor.org/rfc/rfc7208" rel="noopener">RFC 7208</a>. It must be a single record, and it may trigger at most 10 further DNS lookups. The checker counts them, and our <Link href="/tools/spf-builder">free SPF record builder</Link> builds a record and counts the lookups for you.</p>
             </div>
             <div>
               <h3>DKIM</h3>

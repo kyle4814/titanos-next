@@ -89,7 +89,7 @@ export default function Generator() {
       </form>
 
       <div className="dmc-gen-out" aria-live="polite">
-        <h3>Your DMARC record</h3>
+        <h2>Your DMARC record</h2>
         {out.valid ? (
           <>
             <dl className="dmc-gen-fields">
@@ -110,7 +110,7 @@ export default function Generator() {
 
         {out.valid ? (
           <>
-            <h4 className="dmc-gen-h4">What each part means</h4>
+            <h3 className="dmc-gen-h4">What each part means</h3>
             <ul className="dmc-gen-tags">
               {out.tags.map((t) => (
                 <li key={t.tag}><code>{t.tag}={t.value}</code> <span>{t.meaning}</span></li>
