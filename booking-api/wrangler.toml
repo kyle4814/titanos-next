@@ -8,7 +8,21 @@ binding = "BOOKINGS"
 id = "REPLACE_WITH_KV_NAMESPACE_ID"
 
 [vars]
-ALLOWED_ORIGINS = "https://titanos.tech,http://localhost:3000,http://localhost:8787"
+# Production allows only the real site. For local dev use: wrangler dev --var ALLOWED_ORIGINS:"https://titanos.tech,http://localhost:3000"
+ALLOWED_ORIGINS = "https://titanos.tech"
 PUBLIC_BASE_URL = "https://titanos-booking-api.workers.dev"
 
 # Secrets (never committed): wrangler secret put TELEGRAM_BOT_TOKEN ; wrangler secret put TELEGRAM_DM_ID
+# ADMIN_TOKEN (>= 16 random chars) enables /admin/*: wrangler secret put ADMIN_TOKEN. Unset = admin off.
+
+# Strict one-booking-per-slot (Durable Object compare-and-set).
+[[durable_objects.bindings]]
+name = "SLOTS"
+class_name = "SlotCoordinator"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SlotCoordinator"]
+
+[observability]
+enabled = false
