@@ -62,7 +62,7 @@ const entry: Seo2Entry = {
     "Use upload links with expiry instead of emailing identity documents where your platform allows it.",
     "Set automatic updates for the operating system, browser and PDF software and remove unsupported devices.",
     "Block macros in files from the internet and restrict which programs can run on work machines.",
-    "Use a separate administrator account for setup and keep it out of email and browsing.",
+    "Keep one administrator account for the CRM, aggregator and email tenant that is never used for browsing, and name who holds it when the principal is away.",
     "Back up the CRM and document store, keep one copy that your daily account cannot change and test a restore.",
     "Delete or archive loan documents on a schedule your licensee agrees to, and record the schedule.",
     "Agree with your licensee which controls each side covers, and record exceptions with a review date.",

@@ -17,7 +17,7 @@ const entry: Seo2Entry = {
       h2: "Which privacy law applies to you",
       body: [
         "Government schools are covered by their state or territory's privacy law and education department policies, not the Commonwealth Privacy Act. A non-government school, a private college or an RTO is generally an organisation under the Privacy Act, and the small business exemption in section 6D applies only to a business with annual turnover of AU$3 million or less that meets none of the listed exceptions. A school that also provides a health service, for example a counselling or nursing service, should check the health service exception.",
-        "Where the Act applies, APP 11 requires reasonable steps to protect personal information from misuse, interference, loss and unauthorised access, and to destroy or de-identify it when it is no longer needed unless a law requires you to keep it.",
+        "Where the Act applies, APP 11 expects student records to be protected against misuse and unauthorised access and to be destroyed or de-identified once no longer needed, subject to the record-keeping periods your registration and funding conditions set.",
       ],
     },
     {

@@ -10,7 +10,7 @@ const entry: Seo2Entry = {
   h1: "The Essential Eight for medical and general practices",
   intro: [
     "A medical practice should reach Essential Eight maturity level one on all eight strategies, then use the My Health Records Rules and its patient mix to decide whether to go further. The Essential Eight is the Australian Signals Directorate's (ASD) list of eight mitigation strategies. Level one covers the attacker who tries stolen passwords and unpatched software first.",
-    "Health practices cannot treat the Privacy Act as optional. A business that provides a health service and holds health information is not a small business operator under section 6D(4)(b), so the Australian Privacy Principles apply however low the turnover is. This page connects the eight strategies to the duties a clinic already carries.",
+    "A practice cannot treat the Privacy Act as optional, because a health service provider that holds health information is outside the small business exemption in section 6D(4)(b), whatever the turnover. This page connects the eight strategies to the duties a clinic already carries.",
   ],
   sections: [
     {

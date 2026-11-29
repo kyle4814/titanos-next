@@ -38,7 +38,7 @@ const entry: Seo2Entry = {
         "**Patch operating systems.** Office computers and any server are patched within one month, and internet-facing equipment such as the office router within 48 hours when a vulnerability is critical.",
         "**Application control.** On office workstations, only approved software can run, which stops a downloaded file from a fake drawing link.",
         "**Restrict Microsoft Office macros.** Block macros in files from the internet, which matters because tender and quote documents arrive from strangers all day.",
-        "**User application hardening.** Browsers do not run Java or web advertisements, and staff cannot change browser security settings.",
+        "**User application hardening.** Set office and site tablet browsers once so a supervisor cannot loosen them.",
         "**Restrict administrative privileges.** The owner or office manager keeps a separate administrator account and does not read email while logged in with it.",
         "**Regular backups.** Plans, contracts, photographic records and accounts are backed up, a restore is tested, and ordinary users cannot delete the backups.",
       ],

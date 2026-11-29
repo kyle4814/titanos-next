@@ -53,7 +53,7 @@ const entry: Seo2Entry = {
     "Keep ACT government information separate from your other records so you can show how you handled it.",
     "Give staff written surveillance notice 14 days ahead and describe the device, purpose and consultation right.",
     "Never use covert surveillance without a Magistrates Court authority, and keep surveillance away from private areas.",
-    "Announce recording at the start of calls, and record only with consent.",
+    "Before any call or meeting is recorded, check section 4 of the Listening Devices Act 1992 is satisfied, and turn off auto-recording in your phone and video tools by default.",
   ],
   faqs: [
     {
