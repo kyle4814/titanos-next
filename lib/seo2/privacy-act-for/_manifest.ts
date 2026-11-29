@@ -3,6 +3,11 @@ export { default as alliedHealthPractices } from "@/lib/seo2/privacy-act-for/all
 export { default as dentalPractices } from "@/lib/seo2/privacy-act-for/dental-practices";
 export { default as generalPractices } from "@/lib/seo2/privacy-act-for/general-practices";
 export { default as pharmacies } from "@/lib/seo2/privacy-act-for/pharmacies";
+export { default as accountants } from "@/lib/seo2/privacy-act-for/accountants";
+export { default as bookkeepers } from "@/lib/seo2/privacy-act-for/bookkeepers";
+export { default as financialAdvisers } from "@/lib/seo2/privacy-act-for/financial-advisers";
+export { default as insuranceBrokers } from "@/lib/seo2/privacy-act-for/insurance-brokers";
+export { default as mortgageBrokers } from "@/lib/seo2/privacy-act-for/mortgage-brokers";
 export { default as physiotherapyClinics } from "@/lib/seo2/privacy-act-for/physiotherapy-clinics";
 export { default as psychologistsAndCounsellors } from "@/lib/seo2/privacy-act-for/psychologists-and-counsellors";
 export { default as agedCareProviders } from "@/lib/seo2/privacy-act-for/aged-care-providers";
