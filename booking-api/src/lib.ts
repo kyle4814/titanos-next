@@ -43,7 +43,8 @@ export function generateSlots(from: string, days: number, now: Date, taken: Set<
   const n = Math.max(1, Math.min(MAX_DAYS, Math.floor(days) || 1));
   const earliest = now.getTime() + MIN_NOTICE_MIN * MS;
   const todayB = parseDate(brisbaneDate(now))!;
-  const horizonEnd = Date.UTC(todayB.y, todayB.m - 1, todayB.d) - OFFSET_MIN * MS + (MAX_DAYS + 1) * 86400000;
+  // Window = MAX_DAYS Brisbane calendar dates: today .. today+MAX_DAYS-1 (the page asks for from=today, days=21).
+  const horizonEnd = Date.UTC(todayB.y, todayB.m - 1, todayB.d) - OFFSET_MIN * MS + MAX_DAYS * 86400000;
   const out: Slot[] = [];
   for (let i = 0; i < n; i++) {
     const dt = new Date(Date.UTC(f.y, f.m - 1, f.d + i));
@@ -59,6 +60,8 @@ export function generateSlots(from: string, days: number, now: Date, taken: Set<
 // A start_iso must be exactly one of the generated slots (normalised to UTC Z form).
 export function normaliseStart(s: unknown): string | null {
   if (typeof s !== "string" || s.length > 40) return null;
+  // Strict ISO 8601 with an explicit Z or offset. Offset-less or free-form strings parse in the runtime's local zone, so refuse them.
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/.test(s)) return null;
   const t = Date.parse(s);
   if (Number.isNaN(t)) return null;
   return iso(t);
@@ -121,7 +124,7 @@ export function validateAudit(b: any): Result<AuditInput> {
 }
 
 // ---------- ICS (RFC 5545) ----------
-const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 const stamp = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 function bris(ms: number): string { return stamp(ms + OFFSET_MIN * MS).replace("Z", ""); }
 function fold(line: string): string {
@@ -148,6 +151,7 @@ export function buildIcs(o: { id: string; start_iso: string; name: string; topic
     `DTSTART;TZID=${TZ}:${bris(s)}`, `DTEND;TZID=${TZ}:${bris(e)}`,
     `SUMMARY:${esc("TITANOS call with " + o.name)}`,
     `DESCRIPTION:${esc("Topic: " + o.topic)}`,
+    `SEQUENCE:${o.cancelled ? 1 : 0}`,
     `STATUS:${o.cancelled ? "CANCELLED" : "CONFIRMED"}`,
     "END:VEVENT", "END:VCALENDAR",
   ];
