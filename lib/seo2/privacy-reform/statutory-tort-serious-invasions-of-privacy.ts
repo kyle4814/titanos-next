@@ -5,7 +5,7 @@ const POLA = "https://www.legislation.gov.au/C2024A00128/latest/text";
 const entry: Seo2Entry = {
   slug: "statutory-tort-serious-invasions-of-privacy",
   label: "The statutory tort for serious invasions of privacy",
-  title: "Statutory Tort for Serious Invasions of Privacy",
+  title: "Privacy Tort: What Small Business Owners Face",
   metaDescription: "Since 10 June 2025 a person can sue over a serious, intentional or reckless invasion of privacy. See the elements, defences, damages cap and business steps.",
   h1: "The statutory tort for serious invasions of privacy: what a business needs to know",
   intro: [
