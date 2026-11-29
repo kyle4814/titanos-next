@@ -49,7 +49,7 @@ const entry: Seo2Entry = {
   ],
   checklistHeading: "Western Australian business privacy checklist",
   checklist: [
-    "Test your turnover and the section 6D exceptions in writing, then record whether the federal Privacy Act applies.",
+    "Check whether any Western Australian public body contracts you to handle personal information, then record in writing whether the federal Privacy Act applies to you.",
     "If it applies, publish a privacy policy and name someone who handles access, correction and complaints.",
     "List every contract with a WA department, local government or other public entity and mark the ones that provide services on its behalf.",
     "In each of those contracts, find the clause that applies the PRIS Act and the IPPs, and note which records it covers.",

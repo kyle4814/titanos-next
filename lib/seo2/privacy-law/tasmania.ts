@@ -52,7 +52,7 @@ const entry: Seo2Entry = {
     "Set a destruction or de-identification rule for information you no longer need, checking any archive approval duty first.",
     "Handle amendment requests in writing and decide them within time, because complaints about refusals have a 20 working day limit.",
     "Work out whether the federal Privacy Act also applies, using the AU$3 million and section 6D tests.",
-    "Announce recording at the start of calls and record only with consent from every principal party.",
+    "Switch off automatic call recording unless every principal party agrees, so the section 5 offence under the Listening Devices Act 1991 is not triggered by a default setting.",
   ],
   faqs: [
     {

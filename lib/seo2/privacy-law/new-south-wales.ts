@@ -52,7 +52,7 @@ const entry: Seo2Entry = {
     "Name one person who handles access and correction requests, and write down how you verify identity.",
     "Before any camera, email, device or vehicle monitoring starts, give staff written notice at least 14 days ahead, using the content the Act lists.",
     "Put visible signs and cameras where cameras operate, and keep monitoring out of change rooms, toilets and showers.",
-    "Announce recording at the start of calls and meetings, and record only with consent from every principal party.",
+    "Separate the two NSW regimes in your procedures: written notice for staff surveillance under the Workplace Surveillance Act 2005, and consent from principal parties for recording a conversation under the Surveillance Devices Act 2007.",
     "Review all of this each year and when you sign a new government contract.",
   ],
   faqs: [

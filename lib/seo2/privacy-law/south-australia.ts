@@ -49,7 +49,7 @@ const entry: Seo2Entry = {
   ],
   checklistHeading: "South Australian business privacy checklist",
   checklist: [
-    "Check your turnover and the section 6D exceptions to find out whether the federal Privacy Act applies, and keep a dated note.",
+    "Check whether you handle records for a South Australian agency, because that is where the state Information Privacy Principles Instruction can reach you, and keep a dated note of the federal Privacy Act position.",
     "List your contracts with SA government agencies and read each for a clause that applies PC012 or the Information Privacy Principles.",
     "Where a contract includes that clause, map which personal information you hold for the agency and store it apart from your own records.",
     "Ask the agency for its breach contact and timeframe, and write the steps into your incident plan before you need them.",

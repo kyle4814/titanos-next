@@ -42,7 +42,7 @@ const entry: Seo2Entry = {
   ],
   checklistHeading: "Northern Territory business privacy checklist",
   checklist: [
-    "Check your turnover and the section 6D exceptions and record whether the federal Privacy Act applies.",
+    "Work out whether you are a Northern Territory public sector contractor, because that is the route into the Information Act 2002, and note separately whether the federal Act applies to you.",
     "If you hold any Territory government contract, read it for clauses about the Information Act, IPPs, codes of practice or authorisations.",
     "Identify which of your staff and subcontractors handle the agency's personal information, because section 5(7) can reach them as well.",
     "Keep the agency's records identifiable and separate, with access limited to the people who need them.",
