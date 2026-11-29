@@ -56,6 +56,9 @@ main:has(.pe-hero) a:focus-visible, .pe-nav a:focus-visible, .pe-drawer a:focus-
 .pe-nav__menu a span { display: block; font-weight: 600; font-size: 14.5px; }
 .pe-nav__menu a small { display: block; margin-top: 2px; color: var(--pe-faint); font-size: 12.5px; }
 .pe-nav__menu a:hover { background: rgba(212, 175, 55, 0.1); }
+.pe-btn--ghost { color: var(--pe-text); background: transparent; border: 1px solid var(--pe-line-gold); }
+.pe-btn--ghost:hover { border-color: var(--pe-gold-hi); color: var(--pe-gold-hi); }
+.pe-nav__login { min-height: 44px; padding: 0 18px; }
 .pe-nav__cta { min-height: 44px; padding: 0 22px; }
 .pe-nav__burger { display: none; margin-left: auto; width: 48px; height: 48px; align-items: center; justify-content: center; color: var(--pe-text); background: transparent; border: 1px solid var(--pe-line); border-radius: 8px; cursor: pointer; }
 .pe-drawer { font-family: var(--font-body), system-ui, sans-serif; color: var(--pe-text); position: fixed; inset: 72px 0 0 0; z-index: 59; overscroll-behavior: contain; overflow-y: auto; background: #070809; padding: 8px 24px 48px; border-top: 1px solid var(--pe-line); }
@@ -67,7 +70,8 @@ main:has(.pe-hero) a:focus-visible, .pe-nav a:focus-visible, .pe-drawer a:focus-
 .pe-drawer__cta { margin-top: 24px; width: 100%; }
 @media (max-width: 980px) {
   .pe-nav__main, .pe-nav__cta, .pe-nav__rule { display: none; }
-  .pe-nav__burger { display: inline-flex; }
+  .pe-nav__burger { display: inline-flex; margin-left: 0; }
+  .pe-nav__login { margin-left: auto; padding: 0 14px; }
 }
 
 /* ---------- hero ---------- */
