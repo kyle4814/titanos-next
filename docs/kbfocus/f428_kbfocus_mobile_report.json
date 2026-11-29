@@ -1,13 +1,13 @@
 {
  "probe": "keyboard_focus",
  "generated": "2026-11-13T03:00:38.577Z",
- "pages_enumerated": 275,
+ "pages_enumerated": 276,
  "pages_allowlisted": 0,
  "shard": null,
  "source": "manifest",
- "manifest_routes_count": 274,
- "pages_total": 274,
- "pages_swept": 274,
+ "manifest_routes_count": 275,
+ "pages_total": 275,
+ "pages_swept": 275,
  "not_swept": [],
  "allowlisted": [],
  "problems": [],
@@ -503,6 +503,14 @@
   },
   {
    "route": "/find",
+   "swept": true,
+   "viewports": [
+    "mobile"
+   ],
+   "defects": []
+  },
+  {
+   "route": "/free-audit",
    "swept": true,
    "viewports": [
     "mobile"
