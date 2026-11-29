@@ -157,7 +157,8 @@ export function dataset(d: { name: string; description: string; path: string; fi
     dateModified: d.dateModified,
     creator: { "@id": ORG_ID },
     isAccessibleForFree: true,
-    license: d.licenceNote,
+    // Google Dataset rich results: license must be a URL or a CreativeWork, never a bare string (Search Console 2026-11-29).
+    license: { "@type": "CreativeWork", name: d.licenceNote, url: `${SITE}${d.path}` },
     distribution: d.files.map((f) => ({ "@type": "DataDownload", encodingFormat: f.format, contentUrl: `${SITE}${f.url}` })),
   };
 }
