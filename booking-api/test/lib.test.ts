@@ -63,7 +63,7 @@ test("ICS is valid VEVENT in Brisbane", () => {
   assert.match(ics, /DTSTART;TZID=Australia\/Brisbane:20261207T160000\r\n/);
   assert.match(ics, /DTEND;TZID=Australia\/Brisbane:20261207T163000\r\n/);
   assert.match(ics, /SUMMARY:TITANOS call with Sam\\, Lee/);
-  assert.match(ics, /DESCRIPTION:Topic: A\;B\\nC/);
+  assert.match(ics, /DESCRIPTION:Topic: A\\;B\\nC/);
   assert.match(ics, /END:VCALENDAR\r\n$/);
   for (const l of ics.split("\r\n")) assert.ok(new TextEncoder().encode(l).length <= 75);
 });
