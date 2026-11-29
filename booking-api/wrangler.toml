@@ -5,12 +5,12 @@ compatibility_date = "2024-11-01"
 # Create with: wrangler kv namespace create BOOKINGS  (then paste the id below)
 [[kv_namespaces]]
 binding = "BOOKINGS"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "ec3b9f7f3765415dba65a40ec7032c74"
 
 [vars]
 # Production allows only the real site. For local dev use: wrangler dev --var ALLOWED_ORIGINS:"https://titanos.tech,http://localhost:3000"
 ALLOWED_ORIGINS = "https://titanos.tech"
-PUBLIC_BASE_URL = "https://titanos-booking-api.workers.dev"
+PUBLIC_BASE_URL = "https://book-api.titanos.tech"
 
 # Secrets (never committed): wrangler secret put TELEGRAM_BOT_TOKEN ; wrangler secret put TELEGRAM_DM_ID
 # ADMIN_TOKEN (>= 16 random chars) enables /admin/*: wrangler secret put ADMIN_TOKEN. Unset = admin off.
@@ -26,3 +26,8 @@ new_sqlite_classes = ["SlotCoordinator"]
 
 [observability]
 enabled = false
+
+# Custom domain (zone titanos.tech); the workers.dev URL stays enabled as a fallback.
+[[routes]]
+pattern = "book-api.titanos.tech"
+custom_domain = true
