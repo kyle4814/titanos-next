@@ -14,6 +14,7 @@ TITANOS lists 103 productised offers with published prices in AUD (no GST). 29 h
 - [/ai-delivery](https://titanos.tech/ai-delivery): what an AI implementation engagement involves
 - [/compliance](https://titanos.tech/compliance): fixed-price Privacy Act and Essential Eight pack for Australian small business
 - [/monitor](https://titanos.tech/monitor): recurring security and compliance monitoring subscription
+- [/privacy-care](https://titanos.tech/privacy-care): privacy policy and shopper data care for online stores: AU$490 one-off, or AU$149 a month for the bundle
 - [/leads](https://titanos.tech/leads): verified contact lists, with a 30-day replacement for bounced addresses
 - [/scan](https://titanos.tech/scan): external attack-surface check, run only on a domain the owner asks us to look at
 - [/methodology](https://titanos.tech/methodology): exactly what the scan checks and how to reproduce any finding
@@ -71,7 +72,7 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 
 ## Complete route index (every page in the sitemap)
 
-243 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
+244 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
 
 ### Home
 
@@ -409,6 +410,10 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 - https://titanos.tech/privacy-act/notifiable-data-breaches
 - https://titanos.tech/privacy-act/serious-invasion-of-privacy-tort
 - https://titanos.tech/privacy-act/small-business-exemption
+
+### /privacy-care
+
+- https://titanos.tech/privacy-care
 
 ### /products
 

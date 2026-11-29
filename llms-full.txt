@@ -253,7 +253,7 @@ Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/job-quote-tem
 
 ## Complete route index (every page in the sitemap)
 
-243 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
+244 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
 
 ### Home
 
@@ -591,6 +591,10 @@ Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/job-quote-tem
 - https://titanos.tech/privacy-act/notifiable-data-breaches
 - https://titanos.tech/privacy-act/serious-invasion-of-privacy-tort
 - https://titanos.tech/privacy-act/small-business-exemption
+
+### /privacy-care
+
+- https://titanos.tech/privacy-care
 
 ### /products
 
