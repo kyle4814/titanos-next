@@ -74,7 +74,7 @@ export const post: BlogPost = {
     link("Before you pitch head contractors, check your own email is not spoofable with the free ", "email spoofing check", "/tools/email-spoofing-check", "."),
     link("If quotes are slipping, the ", "Quote Follow-Up Playbook", "/products/quote-follow-up-playbook", " gives you the sequences."),
     link("We keep a page for trade businesses at ", "titanos.tech/tradies", "/tradies", ", covering the pieces of the pipeline we help with."),
-    cta("If you want a hand building a shortlist of head contractors for your trade and region, book a free call. We will show you how we would do it with public records.", "BOOK A FREE CALL →", "/audit"),
+    cta("If you want a hand building a shortlist of head contractors for your trade and region, book a free call. We will show you how we would do it with public records.", "BOOK A FREE CALL →", "/book"),
     h2("Sources"),
     ul(
       "AusTender, Australian Government: https://www.tenders.gov.au",

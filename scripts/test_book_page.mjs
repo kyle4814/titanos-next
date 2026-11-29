@@ -47,4 +47,8 @@ ok(/href="\/book"/.test(home) && /Book a free call with Kyle/.test(txt(home)), "
 ok(!/Message Kyle for a free consultation and report/.test(txt(home)), "homepage no longer leads with Message Kyle");
 const pages = JSON.parse(rd("scripts/export_pages.json")).pages;
 ok(pages.includes("book.html") && pages.includes("book/confirmed.html"), "export manifest lists /book and /book/confirmed");
+// ---- every "book a call" CTA points at /book (cta-rewire lane, 2026-11-29)
+ok(!/Book%20a%20call/.test(rd("app/engineering/page.tsx")) && /href="\/book"[^>]*>\s*Book a call/.test(rd("app/engineering/page.tsx")), "/engineering Book a call CTA goes to /book, not mailto");
+for (const f of ["lib/blog-seo/austender.ts", "lib/blog-seo/breach-email.ts"]) ok(/"BOOK A FREE CALL →", "\/book"\)/.test(rd(f)), `${f} BOOK A FREE CALL CTA goes to /book`);
+for (const f of ["app/page.tsx", "app/audit/page.tsx", "app/ai-delivery/page.tsx", "components/home/PricingGlance.tsx", "components/home-redesign/HomeFooter.tsx", "app/privacy-care/page.tsx"]) ok(/href=\{BOOK_HREF\}|href="\/book"/.test(rd(f)), `${f} book CTA goes to /book`);
 process.exit(fail);

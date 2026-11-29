@@ -82,7 +82,7 @@ export const post: BlogPost = {
     p("Most breaches among small businesses start with email: a compromised mailbox, a faked invoice, a stolen password. Two controls help most: multi-factor authentication on every email account, and a properly set up email domain so nobody can easily send messages that look like they came from you."),
     link("You can test the second one now with our free ", "email spoofing check", "/tools/email-spoofing-check", ". It reads public records only and does not touch your systems."),
     link("For the wider set of baseline controls, see our guide to ", "what Essential Eight costs a small business", "/blog/essential-eight-cost-small-business-australia", "."),
-    cta("If you have had an incident and are not sure what to do next, book a free call and we will talk through the options in plain English.", "BOOK A FREE CALL →", "/audit"),
+    cta("If you have had an incident and are not sure what to do next, book a free call and we will talk through the options in plain English.", "BOOK A FREE CALL →", "/book"),
     h2("Sources"),
     ul(
       "Privacy Act 1988 (Cth), Part IIIC, Federal Register of Legislation: https://www.legislation.gov.au/C2004A03712/latest/text",

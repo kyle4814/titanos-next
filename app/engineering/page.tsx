@@ -232,7 +232,7 @@ export default function EngineeringPage() {
             <AnimatedButton href="/scan" variant="primary">
               Get your free security scan
             </AnimatedButton>
-            <AnimatedButton href="mailto:kyle@titanos.tech?subject=Book%20a%20call" variant="secondary">
+            <AnimatedButton href="/book" variant="secondary">
               Book a call: kyle@titanos.tech
             </AnimatedButton>
           </div>
