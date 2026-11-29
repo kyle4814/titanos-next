@@ -121,7 +121,7 @@ export function validateAudit(b: any): Result<AuditInput> {
 }
 
 // ---------- ICS (RFC 5545) ----------
-const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 const stamp = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 function bris(ms: number): string { return stamp(ms + OFFSET_MIN * MS).replace("Z", ""); }
 function fold(line: string): string {

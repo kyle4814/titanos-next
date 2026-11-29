@@ -54,7 +54,15 @@ export async function handleAdmin(req: Request, env: AdminEnv): Promise<Response
   const url = new URL(req.url);
   if (!url.pathname.startsWith("/admin/")) return null;
   if (!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length < 16) return json({ error: "admin_disabled" }, 404);
-  if (!authorised(req, env)) return json({ error: "unauthorised" }, 401);
+  if (!authorised(req, env)) {
+    // throttle guessing: 20 failures per IP per hour
+    const ip = req.headers.get("cf-connecting-ip") || "unknown";
+    const key = `rl:adminfail:${ip}:${Math.floor(Date.now() / 3600000)}`;
+    const n = parseInt((await env.BOOKINGS.get(key)) || "0", 10);
+    if (n >= 20) return json({ error: "rate_limited" }, 429);
+    await env.BOOKINGS.put(key, String(n + 1), { expirationTtl: 3660 });
+    return json({ error: "unauthorised" }, 401);
+  }
 
   if (url.pathname === "/admin/bookings" && req.method === "GET") {
     const from = url.searchParams.get("from"), to = url.searchParams.get("to"), status = url.searchParams.get("status");
@@ -72,8 +80,9 @@ export async function handleAdmin(req: Request, env: AdminEnv): Promise<Response
         const d = brisbaneDateOf(b.start_iso);
         if (from && d < from) continue;
         if (to && d > to) continue;
-        if (status && (b.status || "booked") !== status) continue;
-        const { cancel_token: _omit, ...safe } = b; // never expose the customer's cancel token
+        const st = !b.status || b.status === "confirmed" ? "booked" : b.status; // core writes "confirmed"
+        if (status && st !== status) continue;
+        const { cancel_token: _a, token: _b, ...safe } = b; // never expose the customer's cancel token (core stores it as `token`)
         out.push(safe);
       }
       cursor = page.list_complete ? undefined : page.cursor;
