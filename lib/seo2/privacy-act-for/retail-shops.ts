@@ -53,7 +53,7 @@ const entry: Seo2Entry = {
     {
       h2: "Breaches and penalties",
       body: [
-        "A stolen point-of-sale tablet, a customer file emailed to the wrong person or a compromised loyalty database can be an eligible data breach under section 26WE where the information is held by an APP entity and serious harm is likely. Section 26WH requires an assessment within 30 days. For a serious interference with privacy, a body corporate faces a maximum of the greatest of AU$50 million, three times the benefit or 30 percent of adjusted turnover under section 13G.",
+        "A stolen point-of-sale tablet, a customer file emailed to the wrong person or a compromised loyalty database can be an eligible data breach under section 26WE where the information is held by an APP entity and serious harm is likely. Section 26WH requires an assessment within 30 days. For a serious interference with privacy, a body corporate faces a maximum of the greatest of AU$50 million, three times the benefit (if a court can work it out) or, if it cannot, 30 percent of adjusted turnover, under section 13G.",
       ],
     },
   ],

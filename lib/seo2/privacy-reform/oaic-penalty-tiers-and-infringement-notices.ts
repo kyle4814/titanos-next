@@ -43,7 +43,7 @@ const entry: Seo2Entry = {
         caption: "Enforcement tiers at a glance",
         head: ["Tier", "Provision", "Maximum", "Typical trigger"],
         rows: [
-          ["Serious", "13G", "AU$50m, 3x benefit or 30% adjusted turnover (company); AU$2.5m (other)", "Large, sensitive, repeated or careless failures"],
+          ["Serious", "13G", "AU$50m, 3x benefit, or 30% adjusted turnover if benefit cannot be determined (company); AU$2.5m (other)", "Large, sensitive, repeated or careless failures"],
           ["Any interference", "13H", "2,000 penalty units", "An interference that is not serious"],
           ["Listed breach", "13K", "200 penalty units", "No policy, ignored opt-out, ignored correction request"],
         ],
@@ -71,7 +71,7 @@ const entry: Seo2Entry = {
   faqs: [
     {
       q: "What is the top penalty available under the Privacy Act today?",
-      a: "For a serious interference by a company, the greatest of AU$50 million, three times the benefit obtained, or 30 percent of adjusted turnover in the breach turnover period. For other persons it is AU$2.5 million.",
+      a: "For a serious interference by a company, the greatest of AU$50 million, three times the benefit obtained where a court can determine it, or otherwise 30 percent of adjusted turnover in the breach turnover period. For other persons it is AU$2.5 million.",
     },
     {
       q: "Can the OAIC fine me directly?",
