@@ -203,6 +203,125 @@ Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/job-quote-tem
 - [MCP (Model Context Protocol)](https://titanos.tech/glossary/mcp)
 - [ACSC](https://titanos.tech/glossary/acsc)
 
+## The Privacy Act, industry by industry
+
+https://titanos.tech/privacy-act/for
+
+- [The Privacy Act for accountants and tax agents](https://titanos.tech/privacy-act/for/accountants) (last reviewed 2026-11-29): Even a small accounting practice can be bound by the Privacy Act through tax file numbers, AML/CTF duties or opt-in. See what applies and a checklist.
+- [The Privacy Act for aged care providers](https://titanos.tech/privacy-act/for/aged-care-providers) (last reviewed 2026-11-29): Aged care providers hold some of the most sensitive records in the country. How the Privacy Act and the Aged Care Act 2024 apply to residential and home care.
+- [The Privacy Act for allied health practices](https://titanos.tech/privacy-act/for/allied-health-practices) (last reviewed 2026-11-29): Occupational therapists, podiatrists, dietitians, speech pathologists and others hold health records. See which privacy rules apply and what NDIS work adds.
+- [The Privacy Act for bookkeepers and BAS agents](https://titanos.tech/privacy-act/for/bookkeepers) (last reviewed 2026-11-29): Bookkeepers hold bank feeds, payroll and TFN data for many clients. Learn when the Privacy Act applies, what BAS agents owe under the Code and what to do.
+- [The Privacy Act for builders and construction firms](https://titanos.tech/privacy-act/for/builders) (last reviewed 2026-11-29): Builders pass AU$3m turnover faster than most trades, and one year over the line ends the small business exemption. What it means for plans, finance and sites.
+- [The Privacy Act for charities and not-for-profits](https://titanos.tech/privacy-act/for/charities-and-not-for-profits) (last reviewed 2026-11-29): Charities and not-for-profits are not exempt from the Privacy Act. See when it applies, how donor and client data is treated, and what to put in place.
+- [The Privacy Act for childcare centres](https://titanos.tech/privacy-act/for/childcare-centres) (last reviewed 2026-11-29): Childcare centres collect health, family and image data about children. See when the Privacy Act applies, what the National Regulations require and what to do.
+- [The Privacy Act for conveyancers](https://titanos.tech/privacy-act/for/conveyancers) (last reviewed 2026-11-29): Conveyancers hold identity documents, bank details and finance records. How the Privacy Act, identity checks, settlement fraud and AML/CTF duties fit together.
+- [The Privacy Act for dental practices](https://titanos.tech/privacy-act/for/dental-practices) (last reviewed 2026-11-29): A dental practice is covered by the Privacy Act whatever its turnover. See what x-rays, photos, labs and recalls mean for consent, records and breaches.
+- [The Privacy Act for financial advisers](https://titanos.tech/privacy-act/for/financial-advisers) (last reviewed 2026-11-29): Financial advisers hold health, super, TFN and family data. See how the Privacy Act, Corporations Act duties, ASIC reporting and AUSTRAC fit.
+- [The Privacy Act for general practices](https://titanos.tech/privacy-act/for/general-practices) (last reviewed 2026-11-29): GP clinics hold the most sensitive records in the country. See how the Privacy Act, My Health Record, RACGP standards and AI scribes shape what you must do.
+- [The Privacy Act for gyms and fitness studios](https://titanos.tech/privacy-act/for/gyms-and-fitness-studios) (last reviewed 2026-11-29): Gyms hold injury histories, face or fingerprint access data and direct debits. Learn when the Privacy Act applies to a gym or studio and what to put in place.
+- [The Privacy Act for hospitality venues](https://titanos.tech/privacy-act/for/hospitality-venues) (last reviewed 2026-11-29): Booking lists, allergy notes, ID scanners and venue cameras mix personal and sensitive data. What the Privacy Act asks of cafes, restaurants, pubs and bars.
+- [The Privacy Act for insurance brokers](https://titanos.tech/privacy-act/for/insurance-brokers) (last reviewed 2026-11-29): Insurance brokers collect health, claims and criminal history details and often send them overseas. See how the Privacy Act, APP 8 and ASIC licensing apply.
+- [The Privacy Act for IT managed service providers](https://titanos.tech/privacy-act/for/it-managed-service-providers) (last reviewed 2026-11-29): An MSP holds the keys to its clients' data. See how the Privacy Act, breach notification and ASD guidance apply to your own business and to your customers.
+- [The Privacy Act for law firms](https://titanos.tech/privacy-act/for/law-firms) (last reviewed 2026-11-29): Whether the Privacy Act binds your law firm depends on turnover and what you do. Client confidentiality, breach duties and AML/CTF changes for firms, explained.
+- [The Privacy Act for marketing agencies](https://titanos.tech/privacy-act/for/marketing-agencies) (last reviewed 2026-11-29): Marketing agencies handle other people's customer lists. See how the Privacy Act, Spam Act and Do Not Call rules apply to list buying, email and tracking.
+- [The Privacy Act for mortgage brokers](https://titanos.tech/privacy-act/for/mortgage-brokers) (last reviewed 2026-11-29): A mortgage broker's files hold payslips, bank statements and credit reports. See how the Privacy Act, credit reporting rules and best interests duty fit.
+- [The Privacy Act for NDIS providers](https://titanos.tech/privacy-act/for/ndis-providers) (last reviewed 2026-11-29): NDIS providers hold health and disability records, so the Privacy Act applies whatever your turnover. Here is how it sits beside the NDIS Commission rules.
+- [The Privacy Act for Australian online stores](https://titanos.tech/privacy-act/for/online-stores) (last reviewed 2026-11-29): An online shop holds names, addresses, order history and tracking data. See when the Privacy Act applies, what pixels and email lists change, and what to fix.
+- [The Privacy Act for pharmacies](https://titanos.tech/privacy-act/for/pharmacies) (last reviewed 2026-11-29): Dispensing is named as a health service in the Privacy Act. See how scripts, e-prescriptions, loyalty marketing, vaccines and delivery are affected.
+- [The Privacy Act for physiotherapy clinics](https://titanos.tech/privacy-act/for/physiotherapy-clinics) (last reviewed 2026-11-29): Physiotherapists are covered by the Privacy Act whatever their turnover, because they hold health information. What that means for records, breaches and staff.
+- [The Privacy Act for property managers](https://titanos.tech/privacy-act/for/property-managers) (last reviewed 2026-11-29): Rental applications, tenancy databases and utility connection referrals carry privacy duties. What managers must handle, with Queensland as the example.
+- [The Privacy Act for psychologists and counsellors](https://titanos.tech/privacy-act/for/psychologists-and-counsellors) (last reviewed 2026-11-29): Session notes are among the most sensitive records there are. See how the Privacy Act, the Psychology Board code and state rules apply to private practice.
+- [The Privacy Act for real estate agencies](https://titanos.tech/privacy-act/for/real-estate-agencies) (last reviewed 2026-11-29): Sales agencies collect vendor, buyer and finance details and now carry AML/CTF duties. What the Privacy Act, marketing rules and settlement fraud mean for you.
+- [The Privacy Act for recruitment agencies](https://titanos.tech/privacy-act/for/recruitment-agencies) (last reviewed 2026-11-29): A recruitment agency often loses the small business exemption because it passes candidate details to clients. See what that means for CVs, checks and screening.
+- [The Privacy Act for retail shops](https://titanos.tech/privacy-act/for/retail-shops) (last reviewed 2026-11-29): Shop cameras, loyalty clubs, emailed receipts and store credit all raise privacy questions. A plain Australian guide for a bricks and mortar retailer.
+- [The Privacy Act for strata managers](https://titanos.tech/privacy-act/for/strata-managers) (last reviewed 2026-11-29): Strata managers hold owner rolls, levy arrears, complaints and CCTV. How the Privacy Act meets each state's record access rights, with a practical checklist.
+- [The Privacy Act for tradies and home service businesses](https://titanos.tech/privacy-act/for/tradies-home-services) (last reviewed 2026-11-29): Does the Privacy Act cover a plumber, electrician or other tradie? A plain guide to the AU$3m exemption, its exceptions, job photos, door codes and fraud.
+- [The Privacy Act for registered training organisations](https://titanos.tech/privacy-act/for/training-organisations-rtos) (last reviewed 2026-11-29): A registered training organisation holds student identifiers, health details and reporting data. See how the Privacy Act and the USI rules apply to small RTOs.
+- [The Privacy Act for veterinary clinics](https://titanos.tech/privacy-act/for/veterinary-clinics) (last reviewed 2026-11-29): Animal records are not personal information, but your clients' details are. See when a vet clinic is covered by the Privacy Act and what the boards expect.
+
+## The Essential Eight, industry by industry
+
+https://titanos.tech/essential-eight/for
+
+- [Essential Eight level two for accounting firms](https://titanos.tech/essential-eight/for/accounting-firms) (last reviewed 2026-11-29): When a growing accounting firm should move from Essential Eight level one to level two, what changes at each strategy, and the tax agent and Privacy Act duties.
+- [The Essential Eight for accounting and bookkeeping practices](https://titanos.tech/essential-eight/for/accounting-practices) (last reviewed 2026-11-29): What the ASD Essential Eight asks of an accounting or bookkeeping practice at maturity level one, with the real timeframes, a sector checklist and sources.
+- [The Essential Eight for aged care providers](https://titanos.tech/essential-eight/for/aged-care-providers) (last reviewed 2026-11-29): How aged care providers can use Essential Eight maturity level one to protect resident records under the Aged Care Act 2024 and the Privacy Act.
+- [The Essential Eight for builders and construction firms](https://titanos.tech/essential-eight/for/builders-and-construction) (last reviewed 2026-11-29): What ASD's Essential Eight maturity level one means for a builder: site devices, progress claim fraud, shared project tools, a checklist and sources.
+- [The Essential Eight for suppliers to the Commonwealth Government](https://titanos.tech/essential-eight/for/commonwealth-government-suppliers) (last reviewed 2026-11-29): What a supplier to the Australian Government should know about the Essential Eight, contract security terms, the Privacy Act and DISP, plus a checklist.
+- [The Essential Eight for dental practices](https://titanos.tech/essential-eight/for/dental-practices) (last reviewed 2026-11-29): A practical guide to the ASD Essential Eight for dental practices: imaging computers, practice software, patient records, Privacy Act duties and a checklist.
+- [The Essential Eight for financial advice firms](https://titanos.tech/essential-eight/for/financial-advice-firms) (last reviewed 2026-11-29): How the ASD Essential Eight supports an AFS licensee's duty to keep adequate risk management systems, with advice firm risks, breach reporting and a checklist.
+- [The Essential Eight for law firms and legal practices](https://titanos.tech/essential-eight/for/law-firms) (last reviewed 2026-11-29): How a law firm can reach ASD Essential Eight maturity level one, and how that supports solicitor confidentiality, trust money and the new AUSTRAC duties.
+- [The Essential Eight for logistics and transport businesses](https://titanos.tech/essential-eight/for/logistics-and-transport) (last reviewed 2026-11-29): ASD's Essential Eight maturity level one for freight, courier and transport operators: dispatch systems, drivers, customers, ransomware and sources.
+- [The Essential Eight for small and mid-sized manufacturers](https://titanos.tech/essential-eight/for/manufacturers) (last reviewed 2026-11-29): How ASD's Essential Eight maturity level one applies to a small manufacturer: office and plant systems, ransomware, old machine PCs, a checklist and sources.
+- [The Essential Eight for medical and general practices](https://titanos.tech/essential-eight/for/medical-practices) (last reviewed 2026-11-29): How the ASD Essential Eight applies to a medical or GP practice, tied to the Privacy Act, the My Health Records Rules 2026, a clinic checklist and sources.
+- [The Essential Eight for mortgage brokers](https://titanos.tech/essential-eight/for/mortgage-brokers) (last reviewed 2026-11-29): What the ASD Essential Eight means for a mortgage broker or credit representative, with credit licence duties, loan file risks, a checklist and primary sources.
+- [The Essential Eight for NDIS providers](https://titanos.tech/essential-eight/for/ndis-providers) (last reviewed 2026-11-29): What NDIS providers should do about the Essential Eight: participant information, the Practice Standards, shift notes on phones and a level one checklist.
+- [The Essential Eight for online retailers](https://titanos.tech/essential-eight/for/online-retailers) (last reviewed 2026-11-29): How ASD's Essential Eight maturity level one applies to an Australian online store: platform updates, plugins, staff roles, customer logins and backups.
+- [The Essential Eight for real estate agencies and property managers](https://titanos.tech/essential-eight/for/real-estate-agencies) (last reviewed 2026-11-29): A practical Essential Eight maturity level one plan for sales and property management agencies, covering tenant data, trust payments and AUSTRAC.
+- [The Essential Eight for schools and registered training organisations](https://titanos.tech/essential-eight/for/schools-and-rtos) (last reviewed 2026-11-29): Essential Eight maturity level one for independent schools and registered training organisations, with student identifier rules and VET data duties.
+
+## Privacy law by state and territory
+
+https://titanos.tech/privacy-law
+
+- [Privacy law in the ACT for small business](https://titanos.tech/privacy-law/australian-capital-territory) (last reviewed 2026-11-29): ACT privacy law for small business: health records principles with the force of law, Territory privacy principles for contractors, and workplace rules.
+- [Health records laws by state and territory](https://titanos.tech/privacy-law/health-records-laws-by-state) (last reviewed 2026-11-29): Which Australian states have a health records Act for private providers (NSW, Victoria, ACT), who is covered, who regulates it, and what the others rely on.
+- [Privacy law in New South Wales for small business](https://titanos.tech/privacy-law/new-south-wales) (last reviewed 2026-11-29): NSW privacy law for small business: health records rules that reach private clinics, workplace surveillance notice, and recording consent under state law.
+- [Privacy law in the Northern Territory for small business](https://titanos.tech/privacy-law/northern-territory) (last reviewed 2026-11-29): Which privacy laws bind a Northern Territory business: the federal Privacy Act, the Information Act 2002 for Territory contractors and the NT recording offence.
+- [Privacy law in Queensland for small business](https://titanos.tech/privacy-law/queensland) (last reviewed 2026-11-29): Which privacy laws apply to a small Queensland business: the federal Privacy Act, the Information Privacy Act 2009 for government work, and recording rules.
+- [Privacy law in South Australia for small business](https://titanos.tech/privacy-law/south-australia) (last reviewed 2026-11-29): South Australia has no state privacy Act. See how the federal Privacy Act, the PC012 instruction for contractors and the SA recording offence affect you.
+- [State vs federal privacy law in Australia: which one applies to you](https://titanos.tech/privacy-law/state-vs-federal-privacy-law) (last reviewed 2026-11-29): How federal and state privacy laws divide in Australia: who each covers, where a small business meets the state rules, and which one to check first.
+- [Privacy law in Tasmania for small business](https://titanos.tech/privacy-law/tasmania) (last reviewed 2026-11-29): Tasmanian privacy law for small business: how the Personal Information Protection Act 2004 reaches contractors, its principles, the Ombudsman, recording rules.
+- [Privacy law in Victoria for small business](https://titanos.tech/privacy-law/victoria) (last reviewed 2026-11-29): Victorian privacy law for small business: the Health Records Act 2001 and its 11 principles, the Privacy and Data Protection Act for government contractors.
+- [Privacy law in Western Australia for small business](https://titanos.tech/privacy-law/western-australia) (last reviewed 2026-11-29): Privacy law for a Western Australian business: the federal Privacy Act, the new state PRIS Act for government contractors, and the WA recording offence.
+
+## Privacy and security templates
+
+https://titanos.tech/templates
+
+- [A privacy collection notice template for Australian small business](https://titanos.tech/templates/collection-notice-template) (last reviewed 2026-11-29): A plain-language collection notice template built on the ten matters in Australian Privacy Principle 5, with sample wording, timing and common mistakes.
+- [A data breach response plan template for Australian small and mid-sized business](https://titanos.tech/templates/data-breach-response-plan-template) (last reviewed 2026-11-29): A fill-in data breach response plan template with roles, a first-hour runbook, an evidence log and a decision table, tied to Australian Privacy Act duties.
+- [An Essential Eight self-assessment checklist for Australian small business](https://titanos.tech/templates/essential-eight-self-assessment-checklist) (last reviewed 2026-11-29): A working checklist to self-assess your business against the ASD Essential Eight at Maturity Level One, with the test for each strategy and evidence to keep.
+- [A cyber incident response plan template for Australian small business](https://titanos.tech/templates/incident-response-plan-template) (last reviewed 2026-11-29): A cyber incident response plan template for Australian small business: roles, first-hour steps, the 30 day breach assessment, notices and contacts.
+- [A notifiable data breach checklist and statement template for Australian entities](https://titanos.tech/templates/ndb-notification-checklist) (last reviewed 2026-11-29): Work through the Notifiable Data Breaches test in Part IIIC of the Privacy Act: eligible breach, 30-day assessment, statement contents and who to tell.
+- [A privacy impact assessment template for Australian organisations](https://titanos.tech/templates/privacy-impact-assessment-template) (last reviewed 2026-11-29): A fill-in privacy impact assessment template for Australian organisations: threshold questions, data flow map, APP risk table and a recommendations log.
+- [A privacy policy checklist for Australian businesses, built on APP 1](https://titanos.tech/templates/privacy-policy-checklist) (last reviewed 2026-11-29): A line-by-line privacy policy checklist built on APP 1.3 to 1.6 and the new automated decision rules, with a pre-publish review you can run in an afternoon.
+- [A staff cyber security training checklist for Australian small business](https://titanos.tech/templates/staff-cyber-security-training-checklist) (last reviewed 2026-11-29): A practical staff cyber security training checklist for Australian small business: what to teach, when, how to prove it happened and the Privacy Act link.
+- [A supplier security questionnaire for Australian small business](https://titanos.tech/templates/supplier-security-questionnaire) (last reviewed 2026-11-29): A supplier security questionnaire for Australian small business: questions on data, access, breaches and overseas storage, with what a good answer looks like.
+
+## Compliance comparisons
+
+https://titanos.tech/compare
+
+- [DIY privacy policy or professional review: which fits your business?](https://titanos.tech/compare/diy-privacy-policy-vs-professional-review) (last reviewed 2026-11-29): A privacy policy you write yourself compared with one a specialist reviews: what APP 1 requires, where DIY drafts go wrong, and when a review pays off.
+- [Essential Eight self-assessment or independent assessment: which do you need?](https://titanos.tech/compare/essential-eight-self-assessment-vs-independent-assessment) (last reviewed 2026-11-29): ASD does not require independent certification of the Essential Eight, but contracts and regulators may. Compare self-assessment with an independent assessor.
+- [Managed IT provider or compliance specialist: who is responsible for what?](https://titanos.tech/compare/managed-service-provider-vs-compliance-specialist) (last reviewed 2026-11-29): A managed IT provider runs your systems, a compliance specialist checks what the law expects. See who owns which Privacy Act duty and what to ask each one.
+- [One-off audit or monthly monitoring: which does your business need?](https://titanos.tech/compare/one-off-audit-vs-monthly-monitoring) (last reviewed 2026-11-29): A one-off privacy and security audit gives you a dated baseline, monthly monitoring catches what changes after it. See what each covers, misses and costs.
+- [Privacy policy generator or tailored policy: what is the difference?](https://titanos.tech/compare/privacy-policy-generator-vs-tailored-policy) (last reviewed 2026-11-29): An online privacy policy generator compared with a policy built from your own data map: what each produces, the APP 1.4 gaps to check, and who should use which.
+- [Small business exemption or APP entity: which are you?](https://titanos.tech/compare/small-business-exemption-vs-app-entity) (last reviewed 2026-11-29): Side by side: what a Privacy Act exempt small business must do compared with an APP entity, the exceptions that remove the exemption, and the option to opt in.
+
+## Privacy and security questions, answered
+
+https://titanos.tech/questions
+
+- [Can I use customer email addresses for marketing under the Spam Act?](https://titanos.tech/questions/can-i-use-customer-emails-for-marketing) (last reviewed 2026-11-29): Yes if you have consent, which can be express or reasonably inferred from the relationship. The Spam Act rules on consent, sender details and unsubscribe.
+- [Do I need a privacy policy for my small business?](https://titanos.tech/questions/do-i-need-a-privacy-policy) (last reviewed 2026-11-29): Yes if the Privacy Act covers you, and often even if it does not. How to tell, what the policy must contain under APP 1.4, and where to publish it.
+- [Do I need consent to collect health information from clients?](https://titanos.tech/questions/do-i-need-consent-to-collect-health-information) (last reviewed 2026-11-29): Usually yes. Health information is sensitive, so APP 3.3 asks for consent and necessity, with a narrow permitted health situation. What a form should say.
+- [Does the Privacy Act apply to my business if turnover is under AU$3 million?](https://titanos.tech/questions/does-the-privacy-act-apply-under-3-million-turnover) (last reviewed 2026-11-29): Under AU$3 million turnover you are usually outside the Privacy Act, but five things can switch it back on. How turnover is counted and how to check yours.
+- [How long should I keep customer records in Australia?](https://titanos.tech/questions/how-long-to-keep-customer-records-australia) (last reviewed 2026-11-29): There is no single period. Tax and company records run 5 to 7 years, employee records 7, and privacy law says delete the rest once you no longer need it.
+- [What is a notifiable data breach, and when must I report it?](https://titanos.tech/questions/what-is-a-notifiable-data-breach) (last reviewed 2026-11-29): A notifiable data breach is unauthorised access, disclosure or loss of personal information likely to cause serious harm. The test, the 30 days and the steps.
+
+## Australian privacy reform: what changes and when
+
+https://titanos.tech/privacy-reform
+
+- [Automated decisions and your privacy policy: the 10 December 2026 rule](https://titanos.tech/privacy-reform/automated-decision-making-transparency) (last reviewed 2026-11-29): From 10 December 2026 an APP entity's privacy policy must describe certain computer-made decisions. Who is caught, what the clause requires and how to prepare.
+- [Building a register of automated decision tools before 10 December 2026](https://titanos.tech/privacy-reform/automated-decision-tool-register) (last reviewed 2026-11-29): Find and record the software that makes or drives decisions about people, ready for the 10 December 2026 privacy policy rule. Includes vendor questions.
+- [The Children's Online Privacy Code: who it binds and how to prepare](https://titanos.tech/privacy-reform/childrens-online-privacy-code) (last reviewed 2026-11-29): The Privacy Act requires an OAIC code on children's online privacy by 10 December 2026. See who it binds, the timeline and how an online business can prepare.
+- [OAIC penalty tiers and infringement notices: what each one means for a business](https://titanos.tech/privacy-reform/oaic-penalty-tiers-and-infringement-notices) (last reviewed 2026-11-29): Privacy Act penalties now have three tiers plus infringement and compliance notices. See what triggers each, the maximums in the Act and how to reduce exposure.
+- [The 2024 Privacy Act amendments: what changed, when it started and what to do](https://titanos.tech/privacy-reform/privacy-amendment-act-2024-overview) (last reviewed 2026-11-29): The 2024 amending Act changed Australian privacy law in stages. See each change, its start date and what a small business should do about it.
+- [The statutory tort for serious invasions of privacy: what a business needs to know](https://titanos.tech/privacy-reform/statutory-tort-serious-invasions-of-privacy) (last reviewed 2026-11-29): Since 10 June 2025 a person can sue over a serious, intentional or reckless invasion of privacy. See the elements, defences, damages cap and business steps.
+
 ## Articles by Kyle Deligny
 
 - [Is Missed Call Text Back Legal in Australia?](https://titanos.tech/blog/missed-call-text-back-spam-act-australia) (2026-11-28)
@@ -253,7 +372,7 @@ Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/job-quote-tem
 
 ## Complete route index (every page in the sitemap)
 
-244 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
+336 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
 
 ### Home
 
@@ -337,6 +456,16 @@ Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/job-quote-tem
 - https://titanos.tech/case-studies/titanos-engine
 - https://titanos.tech/case-studies/trading-app
 
+### /compare
+
+- https://titanos.tech/compare
+- https://titanos.tech/compare/diy-privacy-policy-vs-professional-review
+- https://titanos.tech/compare/essential-eight-self-assessment-vs-independent-assessment
+- https://titanos.tech/compare/managed-service-provider-vs-compliance-specialist
+- https://titanos.tech/compare/one-off-audit-vs-monthly-monitoring
+- https://titanos.tech/compare/privacy-policy-generator-vs-tailored-policy
+- https://titanos.tech/compare/small-business-exemption-vs-app-entity
+
 ### /compliance
 
 - https://titanos.tech/compliance
@@ -391,6 +520,26 @@ Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/job-quote-tem
 
 - https://titanos.tech/engineering
 
+### /essential-eight
+
+- https://titanos.tech/essential-eight/for
+- https://titanos.tech/essential-eight/for/accounting-firms
+- https://titanos.tech/essential-eight/for/accounting-practices
+- https://titanos.tech/essential-eight/for/aged-care-providers
+- https://titanos.tech/essential-eight/for/builders-and-construction
+- https://titanos.tech/essential-eight/for/commonwealth-government-suppliers
+- https://titanos.tech/essential-eight/for/dental-practices
+- https://titanos.tech/essential-eight/for/financial-advice-firms
+- https://titanos.tech/essential-eight/for/law-firms
+- https://titanos.tech/essential-eight/for/logistics-and-transport
+- https://titanos.tech/essential-eight/for/manufacturers
+- https://titanos.tech/essential-eight/for/medical-practices
+- https://titanos.tech/essential-eight/for/mortgage-brokers
+- https://titanos.tech/essential-eight/for/ndis-providers
+- https://titanos.tech/essential-eight/for/online-retailers
+- https://titanos.tech/essential-eight/for/real-estate-agencies
+- https://titanos.tech/essential-eight/for/schools-and-rtos
+
 ### /faq
 
 - https://titanos.tech/faq
@@ -398,6 +547,10 @@ Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/job-quote-tem
 ### /find
 
 - https://titanos.tech/find
+
+### /free-audit
+
+- https://titanos.tech/free-audit
 
 ### /glossary
 
@@ -588,6 +741,38 @@ Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/job-quote-tem
 - https://titanos.tech/privacy-act/app-1-automated-decisions
 - https://titanos.tech/privacy-act/app-5-notification-of-collection
 - https://titanos.tech/privacy-act/app-8-cross-border-disclosure
+- https://titanos.tech/privacy-act/for
+- https://titanos.tech/privacy-act/for/accountants
+- https://titanos.tech/privacy-act/for/aged-care-providers
+- https://titanos.tech/privacy-act/for/allied-health-practices
+- https://titanos.tech/privacy-act/for/bookkeepers
+- https://titanos.tech/privacy-act/for/builders
+- https://titanos.tech/privacy-act/for/charities-and-not-for-profits
+- https://titanos.tech/privacy-act/for/childcare-centres
+- https://titanos.tech/privacy-act/for/conveyancers
+- https://titanos.tech/privacy-act/for/dental-practices
+- https://titanos.tech/privacy-act/for/financial-advisers
+- https://titanos.tech/privacy-act/for/general-practices
+- https://titanos.tech/privacy-act/for/gyms-and-fitness-studios
+- https://titanos.tech/privacy-act/for/hospitality-venues
+- https://titanos.tech/privacy-act/for/insurance-brokers
+- https://titanos.tech/privacy-act/for/it-managed-service-providers
+- https://titanos.tech/privacy-act/for/law-firms
+- https://titanos.tech/privacy-act/for/marketing-agencies
+- https://titanos.tech/privacy-act/for/mortgage-brokers
+- https://titanos.tech/privacy-act/for/ndis-providers
+- https://titanos.tech/privacy-act/for/online-stores
+- https://titanos.tech/privacy-act/for/pharmacies
+- https://titanos.tech/privacy-act/for/physiotherapy-clinics
+- https://titanos.tech/privacy-act/for/property-managers
+- https://titanos.tech/privacy-act/for/psychologists-and-counsellors
+- https://titanos.tech/privacy-act/for/real-estate-agencies
+- https://titanos.tech/privacy-act/for/recruitment-agencies
+- https://titanos.tech/privacy-act/for/retail-shops
+- https://titanos.tech/privacy-act/for/strata-managers
+- https://titanos.tech/privacy-act/for/tradies-home-services
+- https://titanos.tech/privacy-act/for/training-organisations-rtos
+- https://titanos.tech/privacy-act/for/veterinary-clinics
 - https://titanos.tech/privacy-act/notifiable-data-breaches
 - https://titanos.tech/privacy-act/serious-invasion-of-privacy-tort
 - https://titanos.tech/privacy-act/small-business-exemption
@@ -595,6 +780,30 @@ Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/job-quote-tem
 ### /privacy-care
 
 - https://titanos.tech/privacy-care
+
+### /privacy-law
+
+- https://titanos.tech/privacy-law
+- https://titanos.tech/privacy-law/australian-capital-territory
+- https://titanos.tech/privacy-law/health-records-laws-by-state
+- https://titanos.tech/privacy-law/new-south-wales
+- https://titanos.tech/privacy-law/northern-territory
+- https://titanos.tech/privacy-law/queensland
+- https://titanos.tech/privacy-law/south-australia
+- https://titanos.tech/privacy-law/state-vs-federal-privacy-law
+- https://titanos.tech/privacy-law/tasmania
+- https://titanos.tech/privacy-law/victoria
+- https://titanos.tech/privacy-law/western-australia
+
+### /privacy-reform
+
+- https://titanos.tech/privacy-reform
+- https://titanos.tech/privacy-reform/automated-decision-making-transparency
+- https://titanos.tech/privacy-reform/automated-decision-tool-register
+- https://titanos.tech/privacy-reform/childrens-online-privacy-code
+- https://titanos.tech/privacy-reform/oaic-penalty-tiers-and-infringement-notices
+- https://titanos.tech/privacy-reform/privacy-amendment-act-2024-overview
+- https://titanos.tech/privacy-reform/statutory-tort-serious-invasions-of-privacy
 
 ### /products
 
@@ -617,6 +826,16 @@ Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/job-quote-tem
 ### /proof
 
 - https://titanos.tech/proof
+
+### /questions
+
+- https://titanos.tech/questions
+- https://titanos.tech/questions/can-i-use-customer-emails-for-marketing
+- https://titanos.tech/questions/do-i-need-a-privacy-policy
+- https://titanos.tech/questions/do-i-need-consent-to-collect-health-information
+- https://titanos.tech/questions/does-the-privacy-act-apply-under-3-million-turnover
+- https://titanos.tech/questions/how-long-to-keep-customer-records-australia
+- https://titanos.tech/questions/what-is-a-notifiable-data-breach
 
 ### /refer
 
@@ -645,6 +864,19 @@ Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/job-quote-tem
 ### /speed
 
 - https://titanos.tech/speed
+
+### /templates
+
+- https://titanos.tech/templates
+- https://titanos.tech/templates/collection-notice-template
+- https://titanos.tech/templates/data-breach-response-plan-template
+- https://titanos.tech/templates/essential-eight-self-assessment-checklist
+- https://titanos.tech/templates/incident-response-plan-template
+- https://titanos.tech/templates/ndb-notification-checklist
+- https://titanos.tech/templates/privacy-impact-assessment-template
+- https://titanos.tech/templates/privacy-policy-checklist
+- https://titanos.tech/templates/staff-cyber-security-training-checklist
+- https://titanos.tech/templates/supplier-security-questionnaire
 
 ### /terms
 

@@ -1,5 +1,5 @@
 :HL["/_next/static/chunks/3hpjslhra-nf8.css","style"]
-:HL["/_next/static/chunks/3ctymodwld_aj.css","style"]
+:HL["/_next/static/chunks/2c5k5tipr_ssf.css","style"]
 :HL["/_next/static/chunks/37vhp53rbmzcs.css","style"]
 :HL["/_next/static/media/fraunces_wght-s.p.1v4l5w6-86t-v.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/fraunces_wght_italic-s.p.0by3gh2t3oa9b.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -7,4 +7,4 @@
 :HL["/_next/static/chunks/3z2eegmeq222s.css","style"]
 :HL["/_next/static/chunks/3y25iuywqmdac.css","style"]
 :HL["/_next/static/chunks/0r2u8r696t1-d.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"guides","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"dmarc-for-microsoft-365","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"iODzN_DSQbE2aiwkC8P8W"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"guides","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"dmarc-for-microsoft-365","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"hyNiWrgQSI0xFnNmudUQj"}

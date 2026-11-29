@@ -72,7 +72,7 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 
 ## Complete route index (every page in the sitemap)
 
-244 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
+336 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
 
 ### Home
 
@@ -156,6 +156,16 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 - https://titanos.tech/case-studies/titanos-engine
 - https://titanos.tech/case-studies/trading-app
 
+### /compare
+
+- https://titanos.tech/compare
+- https://titanos.tech/compare/diy-privacy-policy-vs-professional-review
+- https://titanos.tech/compare/essential-eight-self-assessment-vs-independent-assessment
+- https://titanos.tech/compare/managed-service-provider-vs-compliance-specialist
+- https://titanos.tech/compare/one-off-audit-vs-monthly-monitoring
+- https://titanos.tech/compare/privacy-policy-generator-vs-tailored-policy
+- https://titanos.tech/compare/small-business-exemption-vs-app-entity
+
 ### /compliance
 
 - https://titanos.tech/compliance
@@ -210,6 +220,26 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 
 - https://titanos.tech/engineering
 
+### /essential-eight
+
+- https://titanos.tech/essential-eight/for
+- https://titanos.tech/essential-eight/for/accounting-firms
+- https://titanos.tech/essential-eight/for/accounting-practices
+- https://titanos.tech/essential-eight/for/aged-care-providers
+- https://titanos.tech/essential-eight/for/builders-and-construction
+- https://titanos.tech/essential-eight/for/commonwealth-government-suppliers
+- https://titanos.tech/essential-eight/for/dental-practices
+- https://titanos.tech/essential-eight/for/financial-advice-firms
+- https://titanos.tech/essential-eight/for/law-firms
+- https://titanos.tech/essential-eight/for/logistics-and-transport
+- https://titanos.tech/essential-eight/for/manufacturers
+- https://titanos.tech/essential-eight/for/medical-practices
+- https://titanos.tech/essential-eight/for/mortgage-brokers
+- https://titanos.tech/essential-eight/for/ndis-providers
+- https://titanos.tech/essential-eight/for/online-retailers
+- https://titanos.tech/essential-eight/for/real-estate-agencies
+- https://titanos.tech/essential-eight/for/schools-and-rtos
+
 ### /faq
 
 - https://titanos.tech/faq
@@ -217,6 +247,10 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 ### /find
 
 - https://titanos.tech/find
+
+### /free-audit
+
+- https://titanos.tech/free-audit
 
 ### /glossary
 
@@ -407,6 +441,38 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 - https://titanos.tech/privacy-act/app-1-automated-decisions
 - https://titanos.tech/privacy-act/app-5-notification-of-collection
 - https://titanos.tech/privacy-act/app-8-cross-border-disclosure
+- https://titanos.tech/privacy-act/for
+- https://titanos.tech/privacy-act/for/accountants
+- https://titanos.tech/privacy-act/for/aged-care-providers
+- https://titanos.tech/privacy-act/for/allied-health-practices
+- https://titanos.tech/privacy-act/for/bookkeepers
+- https://titanos.tech/privacy-act/for/builders
+- https://titanos.tech/privacy-act/for/charities-and-not-for-profits
+- https://titanos.tech/privacy-act/for/childcare-centres
+- https://titanos.tech/privacy-act/for/conveyancers
+- https://titanos.tech/privacy-act/for/dental-practices
+- https://titanos.tech/privacy-act/for/financial-advisers
+- https://titanos.tech/privacy-act/for/general-practices
+- https://titanos.tech/privacy-act/for/gyms-and-fitness-studios
+- https://titanos.tech/privacy-act/for/hospitality-venues
+- https://titanos.tech/privacy-act/for/insurance-brokers
+- https://titanos.tech/privacy-act/for/it-managed-service-providers
+- https://titanos.tech/privacy-act/for/law-firms
+- https://titanos.tech/privacy-act/for/marketing-agencies
+- https://titanos.tech/privacy-act/for/mortgage-brokers
+- https://titanos.tech/privacy-act/for/ndis-providers
+- https://titanos.tech/privacy-act/for/online-stores
+- https://titanos.tech/privacy-act/for/pharmacies
+- https://titanos.tech/privacy-act/for/physiotherapy-clinics
+- https://titanos.tech/privacy-act/for/property-managers
+- https://titanos.tech/privacy-act/for/psychologists-and-counsellors
+- https://titanos.tech/privacy-act/for/real-estate-agencies
+- https://titanos.tech/privacy-act/for/recruitment-agencies
+- https://titanos.tech/privacy-act/for/retail-shops
+- https://titanos.tech/privacy-act/for/strata-managers
+- https://titanos.tech/privacy-act/for/tradies-home-services
+- https://titanos.tech/privacy-act/for/training-organisations-rtos
+- https://titanos.tech/privacy-act/for/veterinary-clinics
 - https://titanos.tech/privacy-act/notifiable-data-breaches
 - https://titanos.tech/privacy-act/serious-invasion-of-privacy-tort
 - https://titanos.tech/privacy-act/small-business-exemption
@@ -414,6 +480,30 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 ### /privacy-care
 
 - https://titanos.tech/privacy-care
+
+### /privacy-law
+
+- https://titanos.tech/privacy-law
+- https://titanos.tech/privacy-law/australian-capital-territory
+- https://titanos.tech/privacy-law/health-records-laws-by-state
+- https://titanos.tech/privacy-law/new-south-wales
+- https://titanos.tech/privacy-law/northern-territory
+- https://titanos.tech/privacy-law/queensland
+- https://titanos.tech/privacy-law/south-australia
+- https://titanos.tech/privacy-law/state-vs-federal-privacy-law
+- https://titanos.tech/privacy-law/tasmania
+- https://titanos.tech/privacy-law/victoria
+- https://titanos.tech/privacy-law/western-australia
+
+### /privacy-reform
+
+- https://titanos.tech/privacy-reform
+- https://titanos.tech/privacy-reform/automated-decision-making-transparency
+- https://titanos.tech/privacy-reform/automated-decision-tool-register
+- https://titanos.tech/privacy-reform/childrens-online-privacy-code
+- https://titanos.tech/privacy-reform/oaic-penalty-tiers-and-infringement-notices
+- https://titanos.tech/privacy-reform/privacy-amendment-act-2024-overview
+- https://titanos.tech/privacy-reform/statutory-tort-serious-invasions-of-privacy
 
 ### /products
 
@@ -436,6 +526,16 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 ### /proof
 
 - https://titanos.tech/proof
+
+### /questions
+
+- https://titanos.tech/questions
+- https://titanos.tech/questions/can-i-use-customer-emails-for-marketing
+- https://titanos.tech/questions/do-i-need-a-privacy-policy
+- https://titanos.tech/questions/do-i-need-consent-to-collect-health-information
+- https://titanos.tech/questions/does-the-privacy-act-apply-under-3-million-turnover
+- https://titanos.tech/questions/how-long-to-keep-customer-records-australia
+- https://titanos.tech/questions/what-is-a-notifiable-data-breach
 
 ### /refer
 
@@ -464,6 +564,19 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 ### /speed
 
 - https://titanos.tech/speed
+
+### /templates
+
+- https://titanos.tech/templates
+- https://titanos.tech/templates/collection-notice-template
+- https://titanos.tech/templates/data-breach-response-plan-template
+- https://titanos.tech/templates/essential-eight-self-assessment-checklist
+- https://titanos.tech/templates/incident-response-plan-template
+- https://titanos.tech/templates/ndb-notification-checklist
+- https://titanos.tech/templates/privacy-impact-assessment-template
+- https://titanos.tech/templates/privacy-policy-checklist
+- https://titanos.tech/templates/staff-cyber-security-training-checklist
+- https://titanos.tech/templates/supplier-security-questionnaire
 
 ### /terms
 
