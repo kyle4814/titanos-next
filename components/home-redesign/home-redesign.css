@@ -363,12 +363,12 @@ body:has(.pe-hero) .finder-fab { z-index: 40; }
 
 /* What we do for you (homepage, directly under the hero) */
 .pe-wwd { padding-block: 40px 8px !important; }
-.pe-wwd__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.pe-wwd__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .pe-wwd__card { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
 .pe-wwd__card h3 { font: 600 18px/1.2 var(--font-body), system-ui, sans-serif; color: #fff; }
 .pe-wwd__out { font-size: 14.5px; line-height: 1.55; color: var(--pe-text); }
 .pe-wwd__price { font-size: 13.5px; line-height: 1.5; color: var(--pe-mute); margin-bottom: 4px !important; }
 .pe-wwd__card .pe-btn { margin-top: auto; align-self: flex-start; }
-@media (max-width: 1180px) { .pe-wwd__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1000px) { .pe-wwd__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) { .pe-wwd__grid { grid-template-columns: 1fr; gap: 12px; } .pe-wwd__card .pe-btn { align-self: stretch; } }
 .pe-company { overflow-x: clip; }
