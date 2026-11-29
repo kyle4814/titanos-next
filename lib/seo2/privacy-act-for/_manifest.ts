@@ -22,3 +22,9 @@ export { default as physiotherapyClinics } from "@/lib/seo2/privacy-act-for/phys
 export { default as propertyManagers } from "@/lib/seo2/privacy-act-for/property-managers";
 export { default as realEstateAgencies } from "@/lib/seo2/privacy-act-for/real-estate-agencies";
 export { default as strataManagers } from "@/lib/seo2/privacy-act-for/strata-managers";
+export { default as builders } from "@/lib/seo2/privacy-act-for/builders";
+export { default as hospitalityVenues } from "@/lib/seo2/privacy-act-for/hospitality-venues";
+export { default as onlineStores } from "@/lib/seo2/privacy-act-for/online-stores";
+export { default as physiotherapyClinics } from "@/lib/seo2/privacy-act-for/physiotherapy-clinics";
+export { default as retailShops } from "@/lib/seo2/privacy-act-for/retail-shops";
+export { default as tradiesHomeServices } from "@/lib/seo2/privacy-act-for/tradies-home-services";
