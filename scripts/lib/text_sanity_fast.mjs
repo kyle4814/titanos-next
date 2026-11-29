@@ -6,7 +6,7 @@ import { loadAllowlist, lintAllowlist, evaluate } from "../text_sanity_classify.
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SCRIPTS = path.join(here, "..");
 export const FAST_BUDGET_S = 60; // target on a quiet box; a slower run only warns
-export const FAST_HARD_S = 150; // a hang or runaway fails the gate (the box runs at load 20-45 on 8 cores, so wall time alone must not flake it)
+export const FAST_HARD_S = 300; // a hang or runaway fails the gate (the 4-core cloud runner measured 150 s and 220 s for 57 routes at load 17 when parallel workflows share it, 2026-11-29; the box runs at load 20-45 on 8 cores, so wall time alone must not flake it)
 export const loadSample = (p = path.join(SCRIPTS, "text_sanity_sample.json")) => JSON.parse(fs.readFileSync(p, "utf8")).routes;
 export const loadRatchet = (p = path.join(SCRIPTS, "text_sanity_cap_ratchet.json")) => JSON.parse(fs.readFileSync(p, "utf8")).caps;
 
