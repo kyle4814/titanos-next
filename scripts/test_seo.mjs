@@ -58,6 +58,14 @@ const want = new Set(indexable.map((r) => SITE + (r.route === "/" ? "" : r.route
 const missing = [...want].filter((u) => !urls.has(u));
 const extra = [...urls].filter((u) => !want.has(u));
 ok(missing.length === 0, `sitemap lists every indexable page${missing.length ? ": missing " + missing.slice(0, 5).join(", ") : ""}`);
+// public/ directory pages: the sitemap URL must equal the page's own canonical (trailing slash), else Google reports
+// "Page with redirect" (GitHub Pages 301s /labs/x to /labs/x/). Search Console 2026-11-30.
+{
+  const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const pub = locs.filter((u) => { const p = u.slice(SITE.length).replace(/\/$/, ""); return p && fs.existsSync(path.join("public", p, "index.html")); });
+  const bad = pub.filter((u) => { const p = u.slice(SITE.length).replace(/\/$/, ""); const c = (fs.readFileSync(path.join("public", p, "index.html"), "utf8").match(/<link rel="canonical" href="([^"]+)"/) || [])[1]; return c !== u; });
+  ok(pub.length >= 14 && bad.length === 0, `public/ pages in the sitemap use their canonical URL (${pub.length} checked)${bad.length ? ": " + bad.slice(0, 3).join(", ") : ""}`);
+}
 ok(extra.length === 0, `sitemap lists no noindex or unknown page${extra.length ? ": " + extra.slice(0, 5).join(", ") : ""}`);
 
 const robots = fs.readFileSync(path.join(OUT, "robots.txt"), "utf8");

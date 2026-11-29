@@ -109,7 +109,9 @@ export function indexableRoutes(): SiteRoute[] {
     ...extra,
   });
   const out: SiteRoute[] = staticRoutes().filter((r) => !r.noindex).map((r) => mk(r.route, r.file));
-  for (const sp of STATIC_PAGES) out.push(mk(sp.path, sp.file, { priority: sp.priority }));
+  // public/ pages are directories: GitHub Pages 301s /labs/x to /labs/x/ and their canonical carries the slash,
+  // so the sitemap lists the slash form (Search Console "Page with redirect", 2026-11-30).
+  for (const sp of STATIC_PAGES) out.push(mk(sp.path, sp.file, { priority: sp.priority, url: `${SITE}${sp.path}/` }));
   for (const o of ALL_OFFERS.filter(offerIndexable)) out.push(mk(`/offers/${o.slug}`, "lib/offers", { priority: 0.7 }));
   for (const p of POSTS) out.push(mk(`/blog/${p.slug}`, undefined, { priority: 0.6, lastModified: new Date(p.updated || p.date) }));
   for (const g of GUIDES) out.push(mk(`/guides/${g.slug}`, undefined, { priority: 0.8, lastModified: new Date(g.updated) }));
