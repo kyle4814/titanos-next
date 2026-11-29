@@ -43,3 +43,10 @@
 .g4 .g4-confirm .g4-big { font-size: var(--pe-fs-lead, 1.25rem); color: var(--pe-gold-hi); font-weight: 600; margin: 0 0 6px; }
 .g4 .g4-confirm .g4-mute { color: var(--pe-mute); }
 @media (prefers-reduced-motion: reduce) { .g4 .g4-chip { transition: none; } }
+
+.g4 .g4-chosen { margin: 0 0 14px; font-size: var(--pe-fs-sm, 0.9375rem); color: var(--pe-text); }
+.g4 .g4-err:focus { outline: none; }
+.g4 .g4-err:empty { display: none; }
+.g4 .g4-linkbtn { min-height: 44px; min-width: 44px; background: none; border: 0; padding: 0 6px; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+.g4 .g4-linkbtn:focus-visible { outline: 2px solid var(--pe-gold-hi); outline-offset: 2px; }
+.g4 .g4-linkbtn:disabled { opacity: 0.6; cursor: not-allowed; }

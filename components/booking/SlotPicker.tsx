@@ -19,7 +19,7 @@ export default function SlotPicker({ days, tz, day, slot, onDay, onSlot }: {
       </div>
       <div role="group" aria-label={`Times on ${active.label}`} className="g4-times">
         {active.slots.map((s) => (
-          <button key={s.iso} type="button" className="g4-chip" style={{ minHeight: 48 }} aria-pressed={slot === s.iso} onClick={() => onSlot(s.iso)}>
+          <button key={s.iso} type="button" className="g4-chip" style={{ minHeight: 48 }} aria-pressed={slot === s.iso} aria-label={differs ? `${s.local}, Brisbane ${s.brisbane}` : `${s.brisbane} Brisbane time`} onClick={() => onSlot(s.iso)}>
             {differs ? s.local : s.brisbane}
             {differs && <small>Brisbane {s.brisbane}</small>}
           </button>
