@@ -77,6 +77,8 @@ await run("good booking", "good", async (pg, posts, _calls, cancels) => {
   ok((await pg.getAttribute('a[download]', "href")) === `${API}/ics/${ID}`, "confirmation links the .ics download on the API host");
   ok(/Brisbane time/.test(await pg.textContent("body")), "confirmation shows Brisbane time beside the visitor's");
   await pg.click("text=Cancel this booking");
+  ok(await pg.locator("text=Keep it").count() === 1 && cancels.length === 0, "cancel asks to confirm first");
+  await pg.click("text=Yes, cancel it");
   await pg.waitForSelector("text=Pick a time");
   ok(cancels.length === 1 && cancels[0].booking_id === ID && cancels[0].cancel_token === "tok", "cancel posts the booking id and token");
 });
@@ -106,6 +108,24 @@ await run("honeypot is invisible", "good", async (pg) => {
   const focusedAfterManyTabs = [];
   for (let i = 0; i < 30; i++) { focusedAfterManyTabs.push(await pg.evaluate(() => document.activeElement && document.activeElement.id)); await pg.keyboard.press("Tab"); }
   ok(!focusedAfterManyTabs.includes("bk-website"), "keyboard never lands on the honeypot");
+});
+await run("ux: chosen time, focus, contrast", "good", async (pg) => {
+  await pg.goto(`${base}/book`, { waitUntil: "networkidle" });
+  ok((await pg.textContent("#bk-chosen")).includes("No time picked"), "form says no time is picked yet");
+  await pg.fill("#bk-name", "Test"); await pg.fill("#bk-email", "t@example.com"); await pg.fill("#bk-topic", "x"); await pg.check("#bk-consent");
+  await pg.click("button[type=submit]");
+  ok(await pg.evaluate(() => document.activeElement && document.activeElement.classList.contains("g4-err")), "error gets focus when no time is picked");
+  await pg.locator(".g4-times .g4-chip").first().click();
+  const chosen = await pg.textContent("#bk-chosen");
+  ok(/Your time:/.test(chosen) && /Brisbane time/.test(chosen), "chosen time is repeated above the form in both zones");
+  await pg.keyboard.press("Tab");
+  const ring = await pg.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
+  ok(ring !== "none", "time chip shows a focus ring");
+  const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const bad = await pg.evaluate(() => [...document.querySelectorAll(".g4-book p, .g4-book label, .g4-book small, .g4-book h2")].filter((e) => !e.closest("[aria-pressed=true]")).map((e) => { let bg = "", n = e; while (n && !(bg = getComputedStyle(n).backgroundColor).match(/rgb\(|rgba\(\d+, \d+, \d+, (0?\.[1-9]|1)/)) n = n.parentElement; return [getComputedStyle(e).color, bg || "rgb(0, 0, 0)", e.textContent.slice(0, 30), getComputedStyle(e).fontSize]; }));
+  const low = bad.filter(([fg, bg]) => { const a = lum(fg), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) < 4.5; });
+  ok(low.length === 0, "text contrast is at least 4.5:1 in the booking area" + (low.length ? " " + JSON.stringify(low.slice(0, 3)) : ""));
+  const outDir = process.env.SHOTS; if (outDir) await pg.screenshot({ path: `${outDir}/book-390.png`, fullPage: true });
 });
 await browser.close(); server.close();
 process.exit(fail);

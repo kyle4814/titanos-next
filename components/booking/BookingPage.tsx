@@ -29,6 +29,11 @@ export default function BookingPage() {
   useEffect(() => { setTz(visitorTimeZone()); void fetchSlots(); }, [fetchSlots]);
 
   const days = useMemo(() => (load.state === "ready" ? groupWire(load.wire, tz) : []), [load, tz]);
+  const slotLabel = useMemo(() => {
+    if (!slot) return undefined;
+    const f = (z: string) => new Intl.DateTimeFormat("en-AU", { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", hour12: true, timeZone: z }).format(new Date(slot));
+    return tz !== BRISBANE_TZ ? `${f(tz)} your time (${f(BRISBANE_TZ)} Brisbane time)` : `${f(BRISBANE_TZ)} Brisbane time`;
+  }, [slot, tz]);
   const phone = <a href={BOOKING_PHONE_TEL}>{BOOKING_PHONE}</a>;
   const email = <a href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a>;
 
@@ -56,7 +61,7 @@ export default function BookingPage() {
       <SlotPicker days={days} tz={tz} day={day} slot={slot} onDay={(k) => { setDay(k); setSlot(null); }} onSlot={setSlot} />
 
       <h2>2. Your details</h2>
-      <BookingForm slot={slot} disabled={load.state !== "ready" || days.length === 0} onBooked={setBooked} onSlotGone={() => { setSlot(null); void fetchSlots(); }} />
+      <BookingForm slot={slot} slotLabel={slotLabel} disabled={load.state !== "ready" || days.length === 0} onBooked={setBooked} onSlotGone={() => { setSlot(null); void fetchSlots(); }} />
     </div></div>
   );
 }
