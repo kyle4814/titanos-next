@@ -50,7 +50,7 @@ const entry: Seo2Entry = {
     {
       h2: "Consequences of getting it wrong",
       body: [
-        "Failing to comply with section 26WH(2), 26WK(2) or 26WL(3), or a Commissioner's direction under 26WR, is treated by section 13(4A) as an interference with the privacy of an individual. A serious interference attracts a civil penalty under section 13G, for a body corporate of up to the greatest of AU$50 million, three times the benefit obtained, or 30 percent of adjusted turnover. The amount in any case is for a court to decide.",
+        "Failing to comply with section 26WH(2), 26WK(2) or 26WL(3), or a Commissioner's direction under 26WR, is treated by section 13(4A) as an interference with the privacy of an individual. A serious interference attracts a civil penalty under section 13G, for a body corporate of up to the greatest of AU$50 million, three times the benefit obtained (if a court can work it out), or, if it cannot, 30 percent of adjusted turnover. The amount in any case is for a court to decide.",
       ],
     },
   ],

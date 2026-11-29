@@ -44,7 +44,7 @@ const entry: Seo2Entry = {
     {
       h2: "What a failure can cost",
       body: [
-        "Failing to assess, to prepare the statement or to notify counts as an interference with privacy under section 13(4A). A statement that omits required content is separately a civil penalty matter under section 13K(2). A serious interference with privacy can attract a penalty of up to AU$50 million for a body corporate, or the greater of three times the benefit obtained or 30 per cent of adjusted turnover, under section 13G. Those top-tier figures are for serious cases decided by a court, but they set the scale of the exposure.",
+        "Failing to assess, to prepare the statement or to notify counts as an interference with privacy under section 13(4A). A statement that omits required content is separately a civil penalty matter under section 13K(2). A serious interference with privacy can attract a penalty of up to the greatest of AU$50 million, three times the benefit obtained (if a court can work it out) or, if it cannot, 30 per cent of adjusted turnover, for a body corporate, under section 13G. Those top-tier figures are for serious cases decided by a court, but they set the scale of the exposure.",
       ],
     },
   ],

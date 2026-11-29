@@ -37,7 +37,7 @@ const entry: Seo2Entry = {
       body: [
         "Rule 9.1 of the Australian Solicitors' Conduct Rules stops a solicitor disclosing information confidential to a client, acquired during the engagement, beyond people inside the practice or engaged to deliver the service. Rule 9.2 lists the exceptions, such as client authority, disclosure compelled or permitted by law, and disclosure to the practice's insurer. The rules are adopted in each jurisdiction, so read your own version.",
         "Where the Act applies, APP 12 gives an individual access to information you hold about them. APP 12.3(d) lets an organisation refuse where the information relates to existing or anticipated legal proceedings between the entity and the individual and would not be accessible through discovery. That is narrower than client privilege, so do not treat it as a general shield.",
-        "Retention shows how the layers meet. Rule 14.2 allows destruction of client documents seven years after the engagement ends unless instructions or legal obligations say otherwise, while APP 11.2 requires reasonable steps to destroy or de-identify information you no longer need, unless a law requires you to keep it. A written retention schedule answers both.",
+        "Retention shows how the layers meet. Rule 14.2 allows destruction of client documents seven years after the engagement ends unless instructions or legal obligations say otherwise (it does not reach safe custody documents, which need written client instructions), while APP 11.2 requires reasonable steps to destroy or de-identify information you no longer need, unless a law requires you to keep it. A written retention schedule answers both.",
       ],
     },
     {

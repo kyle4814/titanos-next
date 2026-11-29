@@ -54,7 +54,7 @@ const entry: Seo2Entry = {
       h2: "If something goes wrong",
       body: [
         "Once you are an APP entity the notifiable data breaches scheme in Part IIIC applies to you. A stolen laptop holding signed contracts and licence scans, or a compromised mailbox used to redirect a progress payment, is the kind of event that needs assessing. Section 26WH requires a reasonable and expeditious assessment, with all reasonable steps taken to complete it within 30 days. If it is an eligible data breach, section 26WK requires a statement to the Commissioner and section 26WL requires notice to affected people.",
-        "The maximum penalty for a serious interference with privacy by a body corporate is the greatest of AU$50 million, three times the benefit obtained or 30 percent of adjusted turnover under section 13G. Less serious breaches of specific principles, such as having no privacy policy, can lead to an infringement notice under section 13K.",
+        "The maximum penalty for a serious interference with privacy by a body corporate is the greatest of AU$50 million, three times the benefit obtained (if a court can work it out) or, if it cannot, 30 percent of adjusted turnover, under section 13G. Less serious breaches of specific principles, such as having no privacy policy, can lead to an infringement notice under section 13K.",
       ],
     },
   ],

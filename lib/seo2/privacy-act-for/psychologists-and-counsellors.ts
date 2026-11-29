@@ -24,7 +24,7 @@ const entry: Seo2Entry = {
       h2: "The Psychology Board's code and the seven-year rule",
       body: [
         "The Psychology Board of Australia issued its first regulatory code of conduct, which took effect on 1 December 2025. It replaces the APS Code of Ethics, which had served as the regulatory code since 2010. Psychologists are not covered by the shared Code of conduct used by other professions.",
-        "Section 3.3 expects you to explain the limits of confidentiality at the start of a service, tell clients how information will be recorded, stored and used before you collect it, and get consent before disclosing information gained in one role for use in another. Section 8.5 requires secure records, prompt transfer or disposal when asked or when closing a practice, and retention of at least seven years after the last entry for adult clients, or until the client's 25th birthday where they were under 18 at the last entry. Victoria's Health Records Act uses a similar pattern, so for most psychologists the same schedule works. Counsellors should follow their state's rules and insurer's advice.",
+        "Section 3.3 expects you to explain the limits of confidentiality at the start of a service, tell clients how information will be recorded, stored and used before you collect it, and get consent before disclosing information gained in one role for use in another. Section 8.5 deals with client records, including security and handover. The seven-year and age-25 retention pattern comes from the earlier APS Code of Ethics (at least seven years after last client contact for adults, and until the client turns 25 for records made while they were under 18), so confirm the exact retention wording in the Board's final code before you fix your schedule. Victoria's Health Records Act uses a similar pattern, so for most psychologists the same schedule works. Counsellors should follow their state's rules and insurer's advice.",
       ],
     },
     {
@@ -73,7 +73,7 @@ const entry: Seo2Entry = {
     },
     {
       q: "How long must I keep records?",
-      a: "The Psychology Board's code sets a floor of seven years after the last entry for adults and until age 25 for clients under 18 at their last entry. Counsellors should follow their state's rule and professional body advice.",
+      a: "The long-standing professional standard, carried over from the APS Code of Ethics, is at least seven years after last contact for adults and until age 25 for records made while the client was under 18. Check the Psychology Board's final code for its exact wording. Counsellors should follow their state's rule and professional body advice.",
     },
   ],
   sources: [
