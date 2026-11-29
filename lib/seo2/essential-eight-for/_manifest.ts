@@ -5,3 +5,8 @@ export { default as dentalPractices } from "@/lib/seo2/essential-eight-for/denta
 export { default as financialAdviceFirms } from "@/lib/seo2/essential-eight-for/financial-advice-firms";
 export { default as medicalPractices } from "@/lib/seo2/essential-eight-for/medical-practices";
 export { default as mortgageBrokers } from "@/lib/seo2/essential-eight-for/mortgage-brokers";
+export { default as agedCareProviders } from "@/lib/seo2/essential-eight-for/aged-care-providers";
+export { default as lawFirms } from "@/lib/seo2/essential-eight-for/law-firms";
+export { default as ndisProviders } from "@/lib/seo2/essential-eight-for/ndis-providers";
+export { default as realEstateAgencies } from "@/lib/seo2/essential-eight-for/real-estate-agencies";
+export { default as schoolsAndRtos } from "@/lib/seo2/essential-eight-for/schools-and-rtos";
