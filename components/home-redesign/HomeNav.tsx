@@ -138,6 +138,7 @@ export default function HomeNav() {
             <Dropdown id="more" label="More" items={rest.map((l) => ({ label: l.label, href: l.href }))} open={menu === "more"} setOpen={(v) => setMenu(v ? "more" : null)} btnRef={(el) => { btns.current.more = el; }} wide />
           </ul>
         </nav>
+        <Link href="/app/login" className="pe-btn pe-btn--ghost pe-nav__login">Log in</Link>
         <Link href="/app" className="pe-btn pe-btn--gold pe-nav__cta">Enter TitanOS <ArrowRight size={16} strokeWidth={2} aria-hidden="true" /></Link>
         <button ref={burger} type="button" className="pe-nav__burger" aria-expanded={drawer} aria-controls={panelId} aria-label={drawer ? "Close menu" : "Open menu"} onClick={() => setDrawer((d) => !d)}>
           {drawer ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
