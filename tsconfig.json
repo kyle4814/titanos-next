@@ -32,5 +32,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "portal-api"]
+  "exclude": ["node_modules", "portal-api", "booking-api"]
 }
