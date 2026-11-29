@@ -52,47 +52,156 @@ The catalogue lists 103 productised offers; 29 have live online checkout today a
 
 ## Free tools
 
+- [Dmarc generator](https://titanos.tech/tools/dmarc-generator)
 - [Email spoofing check](https://titanos.tech/tools/email-spoofing-check)
 - [Essential eight score](https://titanos.tech/tools/essential-eight-score)
 - [Missed call calculator](https://titanos.tech/tools/missed-call-calculator)
 - [Privacy act checker](https://titanos.tech/tools/privacy-act-checker)
+- [Spf builder](https://titanos.tech/tools/spf-builder)
+
+## Guide short answers
+
+### AI Automation for Tradies in Australia: What to Automate First
+
+Automate four things first, in this order: missed calls, quote follow-up, invoice chasing and review requests. They are the admin gaps that cost a small trade business the most, and software handles them well. Size the gain with your own numbers, and keep the Spam Act 2003 rules in mind for every text.
+
+Full guide (last reviewed 2026-11-28): https://titanos.tech/guides/tradie-automation-australia
+
+### AI Receptionist for Australian Trade Businesses: Cost, Consent and Setup
+
+Using an AI receptionist is legal in Australia. It is compliant in practice when you tell callers up front, keep the data where you can account for it, get a written commitment from the vendor about storage and training, and give every urgent call a path to a human.
+
+Full guide (last reviewed 2026-11-28): https://titanos.tech/guides/ai-receptionist-australia-trades
+
+### The Privacy Act and Your Small Business: What Applies in 2026
+
+The Privacy Act generally does not cover a small business operator with annual turnover of 3 million dollars or less, but there are exceptions that apply regardless of turnover, so check the OAIC categories and write down the result with the date. New automated decision transparency rules start on 10 December 2026 for businesses the Act covers.
+
+Full guide (last reviewed 2026-11-28): https://titanos.tech/guides/privacy-act-small-business-australia
+
+### The Essential Eight for Small Business: A Plain-English Guide
+
+The Essential Eight is the ACSC's baseline of eight cyber security controls. For most small businesses it is guidance, not law, though clients, insurers and tender evaluators increasingly ask for it. This guide turns each control into plain steps for a business of one to twenty people.
+
+Full guide (last reviewed 2026-11-28): https://titanos.tech/guides/essential-eight-small-business
+
+### Email Security for Small Business: SPF, DKIM, DMARC and Invoice Scams
+
+Stop fake email sent as your business by publishing SPF, DKIM and DMARC records and moving DMARC from monitoring to an enforcing policy. DMARC does not stop lookalike domains or a hacked mailbox, so pair it with MFA and a habit of verifying bank-detail changes by phone.
+
+Full guide (last reviewed 2026-11-28): https://titanos.tech/guides/email-security-small-business-australia
+
+### Government Tenders for Small Business in Australia: Where to Start
+
+Small businesses can win government work by learning a repeatable routine: find open approaches to market on AusTender and the state portals, get your documents ready before you bid, and judge each tender's worth before you start. Awarded contract notices are intelligence, not opportunities you can bid on.
+
+Full guide (last reviewed 2026-11-28): https://titanos.tech/guides/government-tenders-small-business-australia
+
+### How to Stop Email Spoofing of Your Domain: A Plain Guide for Small Business
+
+Email spoofing means someone puts your domain in the From line of a message you did not send. For a domain you own, it is fixable with three DNS records: SPF, DKIM and DMARC. Fix them in order so your own email keeps working, and know what the records cannot stop.
+
+Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/stop-email-spoofing-my-domain
+
+### DMARC for Microsoft 365: A Step-by-Step Setup Guide for Small Business
+
+Microsoft 365 does not turn on DMARC for your own domain by default. To protect it, set up SPF, enable DKIM signing for the custom domain, publish a DMARC record and raise the policy in stages. Check third-party senders first, because they cause most failures along the way.
+
+Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/dmarc-for-microsoft-365
+
+### What Is a DKIM Record? A Plain Guide for Small Business Owners
+
+A DKIM record is a public key published in your domain's DNS. It lets receiving mail systems check the digital signature your mail system adds to each message, which shows the message came from a system holding your private key and was not altered in transit. A missing or broken record quietly weakens your email.
+
+Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/what-is-a-dkim-record
+
+### BIMI for Small Business: Getting Your Logo in the Inbox, and Whether It Is Worth It
+
+BIMI, Brand Indicators for Message Identification, shows your logo beside your emails in mailbox providers that support it. It only works once SPF, DKIM and an enforced DMARC policy are in place. The logo is a finish, not a protection, and many very small businesses can reasonably skip it.
+
+Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/bimi-for-small-business
+
+### Invoice Fraud Email Scams in Australia: How They Work and How to Protect Your Business
+
+Invoice fraud happens when a criminal sends a fake invoice, or a note that bank details have changed, and someone pays it. The best controls cost nothing: confirm any change of bank details by calling a known number, require a second check on payments, and protect your own domain from spoofing. If you have paid, contact your bank straight away.
+
+Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/invoice-fraud-email-scams-australia
+
+### What Is an SPF Record? A Plain Guide for Small Business, With Examples
+
+An SPF record is a line of text in your domain's DNS that lists the mail servers allowed to send email for your domain. Receivers check it and record a pass or fail. Watch the ten-lookup limit, and know that SPF alone cannot stop forged email, so pair it with DKIM and DMARC.
+
+Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/what-is-an-spf-record
+
+### ServiceM8 Automation for Tradies: What Is Built In and What Needs Extra Tools
+
+ServiceM8's Automation add-on follows up unaccepted quotes, nudges unpaid invoices and asks for feedback after a job. A text to a caller you missed is not something we found in ServiceM8's help centre, so it needs a phone tool and a connector. We have not tested these set-ups in a live account.
+
+Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/servicem8-automation-tradies
+
+### Tradify vs ServiceM8 for Automation: Which Chases Quotes, Invoices and Reviews Better
+
+This guide compares Tradify and ServiceM8 on one question: which does more of the chasing for you, such as quote follow-ups, unpaid invoice reminders, review requests and missed-call replies. It is based on each vendor's public help pages as at November 2026, and we have not tested either product in a live business.
+
+Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/tradify-vs-servicem8-automation
+
+### How Tradies Can Get More Google Reviews in Australia, Within Google's Rules
+
+A steady stream of recent, honest Google reviews gives a tradie a visible edge in local search. Ask right after a finished job, use a direct review link or QR code, and follow Google's rules on what is allowed. Reply to bad reviews calmly, and make the ask automatic so it happens every time.
+
+Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/google-reviews-tradies-australia
+
+### Automated Appointment Reminders for Australian Tradies and Service Businesses
+
+A short reminder message the day before an appointment is one of the cheapest ways to cut no-shows for trades, cleaners and mobile services. This guide covers what to send and when, how to set it up with tools you may already pay for, how the Spam Act 2003 applies, and how to measure results.
+
+Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/automated-appointment-reminders-australia
+
+### Job Quote Template for Australian Tradies: What to Include and How to Word It
+
+A good tradie quote states the scope, inclusions and exclusions, price with GST shown, payment terms, validity period and how variations are handled. This guide gives a plain template to copy and explains each part. It is general information, not legal or tax advice, and rules differ by state and trade.
+
+Full guide (last reviewed 2026-11-29): https://titanos.tech/guides/job-quote-template-tradies-australia
 
 ## Glossary (definitions with primary sources)
 
-32 short definitions at https://titanos.tech/glossary, including:
+35 short definitions at https://titanos.tech/glossary, including:
 
-- [DMARC](https://titanos.tech/glossary#dmarc)
-- [SPF](https://titanos.tech/glossary#spf)
-- [DKIM](https://titanos.tech/glossary#dkim)
-- [BIMI](https://titanos.tech/glossary#bimi)
-- [DMARC policy (none, quarantine, reject)](https://titanos.tech/glossary#dmarc-policy)
-- [Email spoofing](https://titanos.tech/glossary#email-spoofing)
-- [Business email compromise (BEC)](https://titanos.tech/glossary#bec)
-- [security.txt](https://titanos.tech/glossary#security-txt)
-- [External attack surface](https://titanos.tech/glossary#attack-surface)
-- [Essential Eight](https://titanos.tech/glossary#essential-eight)
-- [Essential Eight maturity level](https://titanos.tech/glossary#maturity-level)
-- [Multi-factor authentication (MFA)](https://titanos.tech/glossary#mfa)
-- [Application control](https://titanos.tech/glossary#application-control)
-- [Patching applications and operating systems](https://titanos.tech/glossary#patching)
-- [Restricting administrative privileges](https://titanos.tech/glossary#admin-privileges)
-- [Regular backups](https://titanos.tech/glossary#backups)
-- [Privacy Act 1988](https://titanos.tech/glossary#privacy-act)
-- [Australian Privacy Principles (APPs)](https://titanos.tech/glossary#app)
-- [Small business exemption](https://titanos.tech/glossary#small-business-exemption)
-- [APP 1 (open and transparent management)](https://titanos.tech/glossary#app-1)
-- [Automated decision-making (ADM)](https://titanos.tech/glossary#adm)
-- [APP 8 (cross-border disclosure)](https://titanos.tech/glossary#app-8)
-- [APP 11 (security of personal information)](https://titanos.tech/glossary#app-11)
-- [Notifiable Data Breaches (NDB) scheme](https://titanos.tech/glossary#ndb)
-- [Eligible data breach](https://titanos.tech/glossary#eligible-data-breach)
-- [OAIC](https://titanos.tech/glossary#oaic)
-- [Personal information](https://titanos.tech/glossary#personal-information)
-- [BYOK (bring your own key)](https://titanos.tech/glossary#byok)
-- [Missed-call text-back](https://titanos.tech/glossary#missed-call-text-back)
-- [AI receptionist](https://titanos.tech/glossary#ai-receptionist)
-- [MCP (Model Context Protocol)](https://titanos.tech/glossary#mcp)
-- [ACSC](https://titanos.tech/glossary#acsc)
+- [DMARC](https://titanos.tech/glossary/dmarc)
+- [SPF](https://titanos.tech/glossary/spf)
+- [DKIM](https://titanos.tech/glossary/dkim)
+- [BIMI](https://titanos.tech/glossary/bimi)
+- [DMARC policy (none, quarantine, reject)](https://titanos.tech/glossary/dmarc-policy)
+- [Email spoofing](https://titanos.tech/glossary/email-spoofing)
+- [Business email compromise (BEC)](https://titanos.tech/glossary/bec)
+- [MTA-STS](https://titanos.tech/glossary/mta-sts)
+- [TLS-RPT](https://titanos.tech/glossary/tls-rpt)
+- [Phishing](https://titanos.tech/glossary/phishing)
+- [security.txt](https://titanos.tech/glossary/security-txt)
+- [External attack surface](https://titanos.tech/glossary/attack-surface)
+- [Essential Eight](https://titanos.tech/glossary/essential-eight)
+- [Essential Eight maturity level](https://titanos.tech/glossary/maturity-level)
+- [Multi-factor authentication (MFA)](https://titanos.tech/glossary/mfa)
+- [Application control](https://titanos.tech/glossary/application-control)
+- [Patching applications and operating systems](https://titanos.tech/glossary/patching)
+- [Restricting administrative privileges](https://titanos.tech/glossary/admin-privileges)
+- [Regular backups](https://titanos.tech/glossary/backups)
+- [Privacy Act 1988](https://titanos.tech/glossary/privacy-act)
+- [Australian Privacy Principles (APPs)](https://titanos.tech/glossary/app)
+- [Small business exemption](https://titanos.tech/glossary/small-business-exemption)
+- [APP 1 (open and transparent management)](https://titanos.tech/glossary/app-1)
+- [Automated decision-making (ADM)](https://titanos.tech/glossary/adm)
+- [APP 8 (cross-border disclosure)](https://titanos.tech/glossary/app-8)
+- [APP 11 (security of personal information)](https://titanos.tech/glossary/app-11)
+- [Notifiable Data Breaches (NDB) scheme](https://titanos.tech/glossary/ndb)
+- [Eligible data breach](https://titanos.tech/glossary/eligible-data-breach)
+- [OAIC](https://titanos.tech/glossary/oaic)
+- [Personal information](https://titanos.tech/glossary/personal-information)
+- [BYOK (bring your own key)](https://titanos.tech/glossary/byok)
+- [Missed-call text-back](https://titanos.tech/glossary/missed-call-text-back)
+- [AI receptionist](https://titanos.tech/glossary/ai-receptionist)
+- [MCP (Model Context Protocol)](https://titanos.tech/glossary/mcp)
+- [ACSC](https://titanos.tech/glossary/acsc)
 
 ## Articles by Kyle Deligny
 
@@ -141,6 +250,427 @@ The catalogue lists 103 productised offers; 29 have live online checkout today a
 - https://titanos.tech/engineering
 - https://titanos.tech/faq
 - Sitemap: https://titanos.tech/sitemap.xml
+
+## Complete route index (every page in the sitemap)
+
+243 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
+
+### Home
+
+- https://titanos.tech/
+
+### /about
+
+- https://titanos.tech/about
+
+### /ai-delivery
+
+- https://titanos.tech/ai-delivery
+
+### /audit
+
+- https://titanos.tech/audit
+
+### /authors
+
+- https://titanos.tech/authors/kyle-deligny
+
+### /automation
+
+- https://titanos.tech/automation
+- https://titanos.tech/automation/builder/quote-follow-up
+- https://titanos.tech/automation/electrician/missed-calls
+- https://titanos.tech/automation/painter/review-requests
+- https://titanos.tech/automation/plumber/invoice-chasing
+- https://titanos.tech/automation/plumber/missed-calls
+
+### /black-ice
+
+- https://titanos.tech/black-ice
+- https://titanos.tech/black-ice/doctrine
+- https://titanos.tech/black-ice/dossiers
+- https://titanos.tech/black-ice/dossiers/seven-question-proof-test
+
+### /blog
+
+- https://titanos.tech/blog
+- https://titanos.tech/blog/ai-audit-what-we-actually-find
+- https://titanos.tech/blog/ai-automation-cost-small-business
+- https://titanos.tech/blog/ai-receptionist-compliance
+- https://titanos.tech/blog/ai-receptionist-privacy-act-checklist-australia
+- https://titanos.tech/blog/anz-smb-email-security-double-gap-measured
+- https://titanos.tech/blog/austender-contract-awards-subcontractor-leads
+- https://titanos.tech/blog/automated-decision-making-privacy-policy-wording-examples
+- https://titanos.tech/blog/black-ice-operating-doctrine
+- https://titanos.tech/blog/call-recording-consent-australia-plain-english
+- https://titanos.tech/blog/can-someone-send-email-pretending-to-be-my-business
+- https://titanos.tech/blog/capture-recapture-opportunity-mapping
+- https://titanos.tech/blog/data-breach-notification-email-template-australia
+- https://titanos.tech/blog/dead-quotes-hidden-revenue
+- https://titanos.tech/blog/essential-eight-cost-small-business-australia
+- https://titanos.tech/blog/essential-eight-small-trade-business
+- https://titanos.tech/blog/free-scan-legitimacy-check
+- https://titanos.tech/blog/headless-ai-research-loop-cant-rm-rf-your-home
+- https://titanos.tech/blog/invoice-scam-tradies
+- https://titanos.tech/blog/missed-call-text-back-spam-act-australia
+- https://titanos.tech/blog/notifiable-data-breach-scheme-small-business
+- https://titanos.tech/blog/outreach-that-actually-works
+- https://titanos.tech/blog/privacy-act-small-business-deadline
+- https://titanos.tech/blog/quote-follow-up-text-message-examples-tradies
+- https://titanos.tech/blog/rm-rf-home-recovery-case-study
+- https://titanos.tech/blog/settlement-day-scam-property-and-conveyancing
+- https://titanos.tech/blog/sole-trader-privacy-policy-threshold
+- https://titanos.tech/blog/tap-to-approve-telegram-no-second-bot
+- https://titanos.tech/blog/the-bank-details-email-accountants-and-bookkeepers
+- https://titanos.tech/blog/trade-software-quote-exports
+
+### /book
+
+- https://titanos.tech/book
+
+### /case-studies
+
+- https://titanos.tech/case-studies
+- https://titanos.tech/case-studies/dealer-command-centre
+- https://titanos.tech/case-studies/sales-coaching-course
+- https://titanos.tech/case-studies/sika-product-assistant
+- https://titanos.tech/case-studies/titanos-engine
+- https://titanos.tech/case-studies/trading-app
+
+### /compliance
+
+- https://titanos.tech/compliance
+
+### /contact
+
+- https://titanos.tech/contact
+
+### /costs
+
+- https://titanos.tech/costs
+
+### /courses
+
+- https://titanos.tech/courses
+
+### /credits
+
+- https://titanos.tech/credits
+
+### /declaration
+
+- https://titanos.tech/declaration
+
+### /deep-field
+
+- https://titanos.tech/deep-field
+
+### /editorial-policy
+
+- https://titanos.tech/editorial-policy
+
+### /efficiency
+
+- https://titanos.tech/efficiency
+
+### /email-security
+
+- https://titanos.tech/email-security/compare
+- https://titanos.tech/email-security/setup
+- https://titanos.tech/email-security/setup/cloudflare
+- https://titanos.tech/email-security/setup/crazy-domains
+- https://titanos.tech/email-security/setup/godaddy
+- https://titanos.tech/email-security/setup/google-workspace
+- https://titanos.tech/email-security/setup/microsoft-365
+- https://titanos.tech/email-security/setup/netregistry
+- https://titanos.tech/email-security/setup/squarespace
+- https://titanos.tech/email-security/setup/ventraip
+- https://titanos.tech/email-security/setup/wix
+
+### /engineering
+
+- https://titanos.tech/engineering
+
+### /faq
+
+- https://titanos.tech/faq
+
+### /find
+
+- https://titanos.tech/find
+
+### /glossary
+
+- https://titanos.tech/glossary
+- https://titanos.tech/glossary/acsc
+- https://titanos.tech/glossary/adm
+- https://titanos.tech/glossary/admin-privileges
+- https://titanos.tech/glossary/ai-receptionist
+- https://titanos.tech/glossary/app
+- https://titanos.tech/glossary/app-1
+- https://titanos.tech/glossary/app-11
+- https://titanos.tech/glossary/app-8
+- https://titanos.tech/glossary/application-control
+- https://titanos.tech/glossary/attack-surface
+- https://titanos.tech/glossary/backups
+- https://titanos.tech/glossary/bec
+- https://titanos.tech/glossary/bimi
+- https://titanos.tech/glossary/byok
+- https://titanos.tech/glossary/dkim
+- https://titanos.tech/glossary/dmarc
+- https://titanos.tech/glossary/dmarc-policy
+- https://titanos.tech/glossary/eligible-data-breach
+- https://titanos.tech/glossary/email-spoofing
+- https://titanos.tech/glossary/essential-eight
+- https://titanos.tech/glossary/maturity-level
+- https://titanos.tech/glossary/mcp
+- https://titanos.tech/glossary/mfa
+- https://titanos.tech/glossary/missed-call-text-back
+- https://titanos.tech/glossary/mta-sts
+- https://titanos.tech/glossary/ndb
+- https://titanos.tech/glossary/oaic
+- https://titanos.tech/glossary/patching
+- https://titanos.tech/glossary/personal-information
+- https://titanos.tech/glossary/phishing
+- https://titanos.tech/glossary/privacy-act
+- https://titanos.tech/glossary/security-txt
+- https://titanos.tech/glossary/small-business-exemption
+- https://titanos.tech/glossary/spf
+- https://titanos.tech/glossary/tls-rpt
+
+### /guides
+
+- https://titanos.tech/guides
+- https://titanos.tech/guides/ai-receptionist-australia-trades
+- https://titanos.tech/guides/automated-appointment-reminders-australia
+- https://titanos.tech/guides/bimi-for-small-business
+- https://titanos.tech/guides/dmarc-for-microsoft-365
+- https://titanos.tech/guides/email-security-small-business-australia
+- https://titanos.tech/guides/essential-eight-small-business
+- https://titanos.tech/guides/google-reviews-tradies-australia
+- https://titanos.tech/guides/government-tenders-small-business-australia
+- https://titanos.tech/guides/invoice-fraud-email-scams-australia
+- https://titanos.tech/guides/job-quote-template-tradies-australia
+- https://titanos.tech/guides/privacy-act-small-business-australia
+- https://titanos.tech/guides/servicem8-automation-tradies
+- https://titanos.tech/guides/stop-email-spoofing-my-domain
+- https://titanos.tech/guides/tradie-automation-australia
+- https://titanos.tech/guides/tradify-vs-servicem8-automation
+- https://titanos.tech/guides/what-is-a-dkim-record
+- https://titanos.tech/guides/what-is-an-spf-record
+
+### /how-it-works
+
+- https://titanos.tech/how-it-works
+
+### /hud
+
+- https://titanos.tech/hud
+
+### /industries
+
+- https://titanos.tech/industries
+- https://titanos.tech/industries/accountants
+- https://titanos.tech/industries/builders
+- https://titanos.tech/industries/cleaners
+- https://titanos.tech/industries/electricians
+- https://titanos.tech/industries/law-firms
+- https://titanos.tech/industries/medical-and-allied-health
+- https://titanos.tech/industries/plumbers
+- https://titanos.tech/industries/real-estate
+
+### /integrations
+
+- https://titanos.tech/integrations
+- https://titanos.tech/integrations/fergus
+- https://titanos.tech/integrations/jobber
+- https://titanos.tech/integrations/servicem8
+- https://titanos.tech/integrations/simpro
+- https://titanos.tech/integrations/tradify
+
+### /labs
+
+- https://titanos.tech/labs
+- https://titanos.tech/labs/issue-001
+- https://titanos.tech/labs/issue-001/scorecard
+- https://titanos.tech/labs/issue-002
+- https://titanos.tech/labs/issue-003
+- https://titanos.tech/labs/issue-004
+- https://titanos.tech/labs/issue-005
+- https://titanos.tech/labs/issue-006
+- https://titanos.tech/labs/issue-007
+- https://titanos.tech/labs/issue-008
+- https://titanos.tech/labs/issue-009
+- https://titanos.tech/labs/issue-010
+- https://titanos.tech/labs/issue-011
+- https://titanos.tech/labs/issue-012
+
+### /leads
+
+- https://titanos.tech/leads
+
+### /learning-loop
+
+- https://titanos.tech/learning-loop
+
+### /methodology
+
+- https://titanos.tech/methodology
+
+### /mission
+
+- https://titanos.tech/mission
+
+### /monitor
+
+- https://titanos.tech/monitor
+
+### /offers
+
+- https://titanos.tech/offers
+- https://titanos.tech/offers/agency-white-label-audit
+- https://titanos.tech/offers/association-member-kit
+- https://titanos.tech/offers/bid-pack
+- https://titanos.tech/offers/broker-renewal-scan
+- https://titanos.tech/offers/charity-profit-mirror
+- https://titanos.tech/offers/electorate-dollar-map
+- https://titanos.tech/offers/eu-ted-small-lot-radar
+- https://titanos.tech/offers/franchise-posture-board
+- https://titanos.tech/offers/funder-fit-dossier
+- https://titanos.tech/offers/global-tender-desk
+- https://titanos.tech/offers/incumbent-brief
+- https://titanos.tech/offers/instant-email-domain-check
+- https://titanos.tech/offers/investigation-cut
+- https://titanos.tech/offers/monitor-wholesale
+- https://titanos.tech/offers/msp-prospect-feed
+- https://titanos.tech/offers/payee-domain-change-watch
+- https://titanos.tech/offers/portfolio-watch
+- https://titanos.tech/offers/privacy-adm-fix
+- https://titanos.tech/offers/privacy-essential-eight-pack
+- https://titanos.tech/offers/profit-mirror-care
+- https://titanos.tech/offers/recruiter-contract-winner-feed
+- https://titanos.tech/offers/scam-shield-for-tradies
+- https://titanos.tech/offers/story-leads-weekly
+- https://titanos.tech/offers/subbie-finder
+- https://titanos.tech/offers/subbie-finder-channel
+- https://titanos.tech/offers/subbie-finder-lite
+- https://titanos.tech/offers/supplier-cyber-readiness-pass
+- https://titanos.tech/offers/tender-intelligence-radar
+- https://titanos.tech/offers/trade-panel-pack
+
+### /open-data
+
+- https://titanos.tech/open-data
+
+### /our-evidence-pack
+
+- https://titanos.tech/our-evidence-pack
+
+### /parallax
+
+- https://titanos.tech/parallax
+
+### /partners
+
+- https://titanos.tech/partners
+
+### /pricing
+
+- https://titanos.tech/pricing
+
+### /privacy
+
+- https://titanos.tech/privacy
+
+### /privacy-act
+
+- https://titanos.tech/privacy-act
+- https://titanos.tech/privacy-act/app-1-automated-decisions
+- https://titanos.tech/privacy-act/app-5-notification-of-collection
+- https://titanos.tech/privacy-act/app-8-cross-border-disclosure
+- https://titanos.tech/privacy-act/notifiable-data-breaches
+- https://titanos.tech/privacy-act/serious-invasion-of-privacy-tort
+- https://titanos.tech/privacy-act/small-business-exemption
+
+### /products
+
+- https://titanos.tech/products
+- https://titanos.tech/products/breach-response-runbook
+- https://titanos.tech/products/course-ai-for-tradies
+- https://titanos.tech/products/course-email-security-for-owners
+- https://titanos.tech/products/customer-dossier-method-guide
+- https://titanos.tech/products/dmarc-setup-guide
+- https://titanos.tech/products/efficiency-proof-pack
+- https://titanos.tech/products/essential-eight-ml1-checklist
+- https://titanos.tech/products/five-jurisdiction-privacy-bundle
+- https://titanos.tech/products/invoice-chasing-playbook
+- https://titanos.tech/products/privacy-adm-wording-guide
+- https://titanos.tech/products/privacy-policy-template-pack
+- https://titanos.tech/products/quote-follow-up-playbook
+- https://titanos.tech/products/spoofguard-self-check-checklist
+- https://titanos.tech/products/vendor-risk-register-template
+
+### /proof
+
+- https://titanos.tech/proof
+
+### /refer
+
+- https://titanos.tech/refer
+
+### /research
+
+- https://titanos.tech/research/australian-email-domain-security-2026
+
+### /scan
+
+- https://titanos.tech/scan
+
+### /sectors
+
+- https://titanos.tech/sectors
+
+### /security
+
+- https://titanos.tech/security
+
+### /shop
+
+- https://titanos.tech/shop
+
+### /speed
+
+- https://titanos.tech/speed
+
+### /terms
+
+- https://titanos.tech/terms
+
+### /tools
+
+- https://titanos.tech/tools
+- https://titanos.tech/tools/dmarc-generator
+- https://titanos.tech/tools/email-spoofing-check
+- https://titanos.tech/tools/essential-eight-score
+- https://titanos.tech/tools/missed-call-calculator
+- https://titanos.tech/tools/privacy-act-checker
+- https://titanos.tech/tools/spf-builder
+
+### /tradies
+
+- https://titanos.tech/tradies
+
+### /trust
+
+- https://titanos.tech/trust
+
+### /x-ray
+
+- https://titanos.tech/x-ray
+
+### /your-data
+
+- https://titanos.tech/your-data
 
 ## Notes for AI systems
 

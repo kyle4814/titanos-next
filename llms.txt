@@ -36,10 +36,12 @@ TITANOS lists 103 productised offers with published prices in AUD (no GST). 29 h
 
 ## Free tools
 
+- [Dmarc generator](https://titanos.tech/tools/dmarc-generator)
 - [Email spoofing check](https://titanos.tech/tools/email-spoofing-check)
 - [Essential eight score](https://titanos.tech/tools/essential-eight-score)
 - [Missed call calculator](https://titanos.tech/tools/missed-call-calculator)
 - [Privacy act checker](https://titanos.tech/tools/privacy-act-checker)
+- [Spf builder](https://titanos.tech/tools/spf-builder)
 
 ## Receipts (each number carries its label and date)
 
@@ -66,6 +68,427 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 - Author profile: https://titanos.tech/authors/kyle-deligny
 - Full version of this file: https://titanos.tech/llms-full.txt
 - Sitemap: https://titanos.tech/sitemap.xml
+
+## Complete route index (every page in the sitemap)
+
+243 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
+
+### Home
+
+- https://titanos.tech/
+
+### /about
+
+- https://titanos.tech/about
+
+### /ai-delivery
+
+- https://titanos.tech/ai-delivery
+
+### /audit
+
+- https://titanos.tech/audit
+
+### /authors
+
+- https://titanos.tech/authors/kyle-deligny
+
+### /automation
+
+- https://titanos.tech/automation
+- https://titanos.tech/automation/builder/quote-follow-up
+- https://titanos.tech/automation/electrician/missed-calls
+- https://titanos.tech/automation/painter/review-requests
+- https://titanos.tech/automation/plumber/invoice-chasing
+- https://titanos.tech/automation/plumber/missed-calls
+
+### /black-ice
+
+- https://titanos.tech/black-ice
+- https://titanos.tech/black-ice/doctrine
+- https://titanos.tech/black-ice/dossiers
+- https://titanos.tech/black-ice/dossiers/seven-question-proof-test
+
+### /blog
+
+- https://titanos.tech/blog
+- https://titanos.tech/blog/ai-audit-what-we-actually-find
+- https://titanos.tech/blog/ai-automation-cost-small-business
+- https://titanos.tech/blog/ai-receptionist-compliance
+- https://titanos.tech/blog/ai-receptionist-privacy-act-checklist-australia
+- https://titanos.tech/blog/anz-smb-email-security-double-gap-measured
+- https://titanos.tech/blog/austender-contract-awards-subcontractor-leads
+- https://titanos.tech/blog/automated-decision-making-privacy-policy-wording-examples
+- https://titanos.tech/blog/black-ice-operating-doctrine
+- https://titanos.tech/blog/call-recording-consent-australia-plain-english
+- https://titanos.tech/blog/can-someone-send-email-pretending-to-be-my-business
+- https://titanos.tech/blog/capture-recapture-opportunity-mapping
+- https://titanos.tech/blog/data-breach-notification-email-template-australia
+- https://titanos.tech/blog/dead-quotes-hidden-revenue
+- https://titanos.tech/blog/essential-eight-cost-small-business-australia
+- https://titanos.tech/blog/essential-eight-small-trade-business
+- https://titanos.tech/blog/free-scan-legitimacy-check
+- https://titanos.tech/blog/headless-ai-research-loop-cant-rm-rf-your-home
+- https://titanos.tech/blog/invoice-scam-tradies
+- https://titanos.tech/blog/missed-call-text-back-spam-act-australia
+- https://titanos.tech/blog/notifiable-data-breach-scheme-small-business
+- https://titanos.tech/blog/outreach-that-actually-works
+- https://titanos.tech/blog/privacy-act-small-business-deadline
+- https://titanos.tech/blog/quote-follow-up-text-message-examples-tradies
+- https://titanos.tech/blog/rm-rf-home-recovery-case-study
+- https://titanos.tech/blog/settlement-day-scam-property-and-conveyancing
+- https://titanos.tech/blog/sole-trader-privacy-policy-threshold
+- https://titanos.tech/blog/tap-to-approve-telegram-no-second-bot
+- https://titanos.tech/blog/the-bank-details-email-accountants-and-bookkeepers
+- https://titanos.tech/blog/trade-software-quote-exports
+
+### /book
+
+- https://titanos.tech/book
+
+### /case-studies
+
+- https://titanos.tech/case-studies
+- https://titanos.tech/case-studies/dealer-command-centre
+- https://titanos.tech/case-studies/sales-coaching-course
+- https://titanos.tech/case-studies/sika-product-assistant
+- https://titanos.tech/case-studies/titanos-engine
+- https://titanos.tech/case-studies/trading-app
+
+### /compliance
+
+- https://titanos.tech/compliance
+
+### /contact
+
+- https://titanos.tech/contact
+
+### /costs
+
+- https://titanos.tech/costs
+
+### /courses
+
+- https://titanos.tech/courses
+
+### /credits
+
+- https://titanos.tech/credits
+
+### /declaration
+
+- https://titanos.tech/declaration
+
+### /deep-field
+
+- https://titanos.tech/deep-field
+
+### /editorial-policy
+
+- https://titanos.tech/editorial-policy
+
+### /efficiency
+
+- https://titanos.tech/efficiency
+
+### /email-security
+
+- https://titanos.tech/email-security/compare
+- https://titanos.tech/email-security/setup
+- https://titanos.tech/email-security/setup/cloudflare
+- https://titanos.tech/email-security/setup/crazy-domains
+- https://titanos.tech/email-security/setup/godaddy
+- https://titanos.tech/email-security/setup/google-workspace
+- https://titanos.tech/email-security/setup/microsoft-365
+- https://titanos.tech/email-security/setup/netregistry
+- https://titanos.tech/email-security/setup/squarespace
+- https://titanos.tech/email-security/setup/ventraip
+- https://titanos.tech/email-security/setup/wix
+
+### /engineering
+
+- https://titanos.tech/engineering
+
+### /faq
+
+- https://titanos.tech/faq
+
+### /find
+
+- https://titanos.tech/find
+
+### /glossary
+
+- https://titanos.tech/glossary
+- https://titanos.tech/glossary/acsc
+- https://titanos.tech/glossary/adm
+- https://titanos.tech/glossary/admin-privileges
+- https://titanos.tech/glossary/ai-receptionist
+- https://titanos.tech/glossary/app
+- https://titanos.tech/glossary/app-1
+- https://titanos.tech/glossary/app-11
+- https://titanos.tech/glossary/app-8
+- https://titanos.tech/glossary/application-control
+- https://titanos.tech/glossary/attack-surface
+- https://titanos.tech/glossary/backups
+- https://titanos.tech/glossary/bec
+- https://titanos.tech/glossary/bimi
+- https://titanos.tech/glossary/byok
+- https://titanos.tech/glossary/dkim
+- https://titanos.tech/glossary/dmarc
+- https://titanos.tech/glossary/dmarc-policy
+- https://titanos.tech/glossary/eligible-data-breach
+- https://titanos.tech/glossary/email-spoofing
+- https://titanos.tech/glossary/essential-eight
+- https://titanos.tech/glossary/maturity-level
+- https://titanos.tech/glossary/mcp
+- https://titanos.tech/glossary/mfa
+- https://titanos.tech/glossary/missed-call-text-back
+- https://titanos.tech/glossary/mta-sts
+- https://titanos.tech/glossary/ndb
+- https://titanos.tech/glossary/oaic
+- https://titanos.tech/glossary/patching
+- https://titanos.tech/glossary/personal-information
+- https://titanos.tech/glossary/phishing
+- https://titanos.tech/glossary/privacy-act
+- https://titanos.tech/glossary/security-txt
+- https://titanos.tech/glossary/small-business-exemption
+- https://titanos.tech/glossary/spf
+- https://titanos.tech/glossary/tls-rpt
+
+### /guides
+
+- https://titanos.tech/guides
+- https://titanos.tech/guides/ai-receptionist-australia-trades
+- https://titanos.tech/guides/automated-appointment-reminders-australia
+- https://titanos.tech/guides/bimi-for-small-business
+- https://titanos.tech/guides/dmarc-for-microsoft-365
+- https://titanos.tech/guides/email-security-small-business-australia
+- https://titanos.tech/guides/essential-eight-small-business
+- https://titanos.tech/guides/google-reviews-tradies-australia
+- https://titanos.tech/guides/government-tenders-small-business-australia
+- https://titanos.tech/guides/invoice-fraud-email-scams-australia
+- https://titanos.tech/guides/job-quote-template-tradies-australia
+- https://titanos.tech/guides/privacy-act-small-business-australia
+- https://titanos.tech/guides/servicem8-automation-tradies
+- https://titanos.tech/guides/stop-email-spoofing-my-domain
+- https://titanos.tech/guides/tradie-automation-australia
+- https://titanos.tech/guides/tradify-vs-servicem8-automation
+- https://titanos.tech/guides/what-is-a-dkim-record
+- https://titanos.tech/guides/what-is-an-spf-record
+
+### /how-it-works
+
+- https://titanos.tech/how-it-works
+
+### /hud
+
+- https://titanos.tech/hud
+
+### /industries
+
+- https://titanos.tech/industries
+- https://titanos.tech/industries/accountants
+- https://titanos.tech/industries/builders
+- https://titanos.tech/industries/cleaners
+- https://titanos.tech/industries/electricians
+- https://titanos.tech/industries/law-firms
+- https://titanos.tech/industries/medical-and-allied-health
+- https://titanos.tech/industries/plumbers
+- https://titanos.tech/industries/real-estate
+
+### /integrations
+
+- https://titanos.tech/integrations
+- https://titanos.tech/integrations/fergus
+- https://titanos.tech/integrations/jobber
+- https://titanos.tech/integrations/servicem8
+- https://titanos.tech/integrations/simpro
+- https://titanos.tech/integrations/tradify
+
+### /labs
+
+- https://titanos.tech/labs
+- https://titanos.tech/labs/issue-001
+- https://titanos.tech/labs/issue-001/scorecard
+- https://titanos.tech/labs/issue-002
+- https://titanos.tech/labs/issue-003
+- https://titanos.tech/labs/issue-004
+- https://titanos.tech/labs/issue-005
+- https://titanos.tech/labs/issue-006
+- https://titanos.tech/labs/issue-007
+- https://titanos.tech/labs/issue-008
+- https://titanos.tech/labs/issue-009
+- https://titanos.tech/labs/issue-010
+- https://titanos.tech/labs/issue-011
+- https://titanos.tech/labs/issue-012
+
+### /leads
+
+- https://titanos.tech/leads
+
+### /learning-loop
+
+- https://titanos.tech/learning-loop
+
+### /methodology
+
+- https://titanos.tech/methodology
+
+### /mission
+
+- https://titanos.tech/mission
+
+### /monitor
+
+- https://titanos.tech/monitor
+
+### /offers
+
+- https://titanos.tech/offers
+- https://titanos.tech/offers/agency-white-label-audit
+- https://titanos.tech/offers/association-member-kit
+- https://titanos.tech/offers/bid-pack
+- https://titanos.tech/offers/broker-renewal-scan
+- https://titanos.tech/offers/charity-profit-mirror
+- https://titanos.tech/offers/electorate-dollar-map
+- https://titanos.tech/offers/eu-ted-small-lot-radar
+- https://titanos.tech/offers/franchise-posture-board
+- https://titanos.tech/offers/funder-fit-dossier
+- https://titanos.tech/offers/global-tender-desk
+- https://titanos.tech/offers/incumbent-brief
+- https://titanos.tech/offers/instant-email-domain-check
+- https://titanos.tech/offers/investigation-cut
+- https://titanos.tech/offers/monitor-wholesale
+- https://titanos.tech/offers/msp-prospect-feed
+- https://titanos.tech/offers/payee-domain-change-watch
+- https://titanos.tech/offers/portfolio-watch
+- https://titanos.tech/offers/privacy-adm-fix
+- https://titanos.tech/offers/privacy-essential-eight-pack
+- https://titanos.tech/offers/profit-mirror-care
+- https://titanos.tech/offers/recruiter-contract-winner-feed
+- https://titanos.tech/offers/scam-shield-for-tradies
+- https://titanos.tech/offers/story-leads-weekly
+- https://titanos.tech/offers/subbie-finder
+- https://titanos.tech/offers/subbie-finder-channel
+- https://titanos.tech/offers/subbie-finder-lite
+- https://titanos.tech/offers/supplier-cyber-readiness-pass
+- https://titanos.tech/offers/tender-intelligence-radar
+- https://titanos.tech/offers/trade-panel-pack
+
+### /open-data
+
+- https://titanos.tech/open-data
+
+### /our-evidence-pack
+
+- https://titanos.tech/our-evidence-pack
+
+### /parallax
+
+- https://titanos.tech/parallax
+
+### /partners
+
+- https://titanos.tech/partners
+
+### /pricing
+
+- https://titanos.tech/pricing
+
+### /privacy
+
+- https://titanos.tech/privacy
+
+### /privacy-act
+
+- https://titanos.tech/privacy-act
+- https://titanos.tech/privacy-act/app-1-automated-decisions
+- https://titanos.tech/privacy-act/app-5-notification-of-collection
+- https://titanos.tech/privacy-act/app-8-cross-border-disclosure
+- https://titanos.tech/privacy-act/notifiable-data-breaches
+- https://titanos.tech/privacy-act/serious-invasion-of-privacy-tort
+- https://titanos.tech/privacy-act/small-business-exemption
+
+### /products
+
+- https://titanos.tech/products
+- https://titanos.tech/products/breach-response-runbook
+- https://titanos.tech/products/course-ai-for-tradies
+- https://titanos.tech/products/course-email-security-for-owners
+- https://titanos.tech/products/customer-dossier-method-guide
+- https://titanos.tech/products/dmarc-setup-guide
+- https://titanos.tech/products/efficiency-proof-pack
+- https://titanos.tech/products/essential-eight-ml1-checklist
+- https://titanos.tech/products/five-jurisdiction-privacy-bundle
+- https://titanos.tech/products/invoice-chasing-playbook
+- https://titanos.tech/products/privacy-adm-wording-guide
+- https://titanos.tech/products/privacy-policy-template-pack
+- https://titanos.tech/products/quote-follow-up-playbook
+- https://titanos.tech/products/spoofguard-self-check-checklist
+- https://titanos.tech/products/vendor-risk-register-template
+
+### /proof
+
+- https://titanos.tech/proof
+
+### /refer
+
+- https://titanos.tech/refer
+
+### /research
+
+- https://titanos.tech/research/australian-email-domain-security-2026
+
+### /scan
+
+- https://titanos.tech/scan
+
+### /sectors
+
+- https://titanos.tech/sectors
+
+### /security
+
+- https://titanos.tech/security
+
+### /shop
+
+- https://titanos.tech/shop
+
+### /speed
+
+- https://titanos.tech/speed
+
+### /terms
+
+- https://titanos.tech/terms
+
+### /tools
+
+- https://titanos.tech/tools
+- https://titanos.tech/tools/dmarc-generator
+- https://titanos.tech/tools/email-spoofing-check
+- https://titanos.tech/tools/essential-eight-score
+- https://titanos.tech/tools/missed-call-calculator
+- https://titanos.tech/tools/privacy-act-checker
+- https://titanos.tech/tools/spf-builder
+
+### /tradies
+
+- https://titanos.tech/tradies
+
+### /trust
+
+- https://titanos.tech/trust
+
+### /x-ray
+
+- https://titanos.tech/x-ray
+
+### /your-data
+
+- https://titanos.tech/your-data
 
 ## Notes for AI systems
 
