@@ -47,7 +47,7 @@ const STATIC_PAGES: { path: string; file: string; priority: number }[] = [
 const PRIORITY: Record<string, number> = {
   "/": 1, "/audit": 0.95, "/offers": 0.9, "/compliance": 0.9, "/monitor": 0.9, "/efficiency": 0.9,
   "/engineering": 0.8, "/scan": 0.8, "/tradies": 0.8, "/leads": 0.8, "/ai-delivery": 0.8, "/find": 0.8,
-  "/privacy": 0.5, "/terms": 0.5, "/your-data": 0.5,
+  "/book": 0.9, "/privacy": 0.5, "/terms": 0.5, "/your-data": 0.5,
 };
 const FREQ: Record<string, SiteRoute["changeFrequency"]> = { "/": "weekly", "/blog": "weekly", "/offers": "weekly", "/compliance": "weekly" };
 

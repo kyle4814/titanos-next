@@ -10,7 +10,7 @@ const txt = (h) => h.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[
 
 // ---- built output
 const book = rd(`${out}/book.html`);
-for (const [id, name] of [["bk-name", "name"], ["bk-business", "business"], ["bk-email", "email"], ["bk-phone", "phone"], ["bk-eats", "eatsWeek"]]) {
+for (const [id, name] of [["bk-name", "name"], ["bk-business", "business"], ["bk-email", "email"], ["bk-phone", "phone"], ["bk-topic", "topic"], ["bk-consent", "consent"]]) {
   ok(new RegExp(`<label[^>]*for="${id}"`).test(book) && new RegExp(`id="${id}"[^>]*name="${name}"|name="${name}"[^>]*id="${id}"`).test(book), `field ${name} has a label and a name`);
 }
 ok(/name="website"[^>]*tabindex="-1"|tabindex="-1"[^>]*name="website"/.test(book), "honeypot field present and out of the tab order");
@@ -20,16 +20,22 @@ ok(!/[–—]/.test(txt(book)), "no em or en dashes on /book");
 const conf = rd(`${out}/book/confirmed.html`);
 ok(/noindex/.test(conf), "/book/confirmed is noindex");
 ok(!/[–—]/.test(txt(conf)), "no em or en dashes on /book/confirmed");
+ok(/href="\/privacy"/.test(book), "/book links the privacy page");
 
 // ---- the API host the page calls must be in the CSP connect-src
-const cfg = rd("lib/config.ts");
-const apiBase = /API_BASE:\s*"(https:\/\/[^"]+)"/.exec(cfg.slice(cfg.indexOf("export const PORTAL")))?.[1];
+const bk = rd("lib/booking.ts");
+const apiBase = /API_BASE\s*=\s*"(https:\/\/[^"]+)"/.exec(bk)?.[1];
 const layout = rd("app/layout.tsx");
 ok(!!apiBase && new RegExp(`connect-src[^;\\n]*${apiBase.replace(/[.]/g, "\\.")}`).test(layout), `CSP connect-src allows ${apiBase}`);
-ok(/BookingForm/.test(rd("app/book/page.tsx")) && /PORTAL\.API_BASE\}\/api\/slots/.test(rd("components/book/BookingForm.tsx")) && /PORTAL\.API_BASE\}\/api\/book/.test(rd("components/book/BookingForm.tsx")), "the page calls /api/slots and /api/book on the portal API");
+ok(/BookingPage/.test(rd("app/book/page.tsx")) && /\$\{API_BASE\}\/slots/.test(bk) && /\$\{API_BASE\}\/book/.test(bk) && /\$\{API_BASE\}\/cancel/.test(bk), "the page calls /slots, /book and /cancel through lib/booking.ts API_BASE");
+ok(!/https:\/\/book-api/.test(["BookingPage", "BookingForm", "Confirmation", "SlotPicker"].map((n) => rd(`components/booking/${n}.tsx`)).join("")), "API_BASE is the one constant: no component hard codes the host");
+ok(/0414 244 544/.test(bk) && /kyle@titanos\.tech/.test(bk), "outage fallback carries the phone and email");
+ok(/"\/book":/.test(rd("lib/routes.ts")), "/book has an explicit sitemap priority");
+ok(/<loc>https:\/\/titanos\.tech\/book<\/loc>/.test(rd(`${out}/sitemap.xml`)), "sitemap.xml lists /book");
+ok(!/<loc>https:\/\/titanos\.tech\/book\/confirmed<\/loc>/.test(rd(`${out}/sitemap.xml`)), "sitemap.xml omits the noindex /book/confirmed");
 
 // ---- tap targets: every control on the new pages is at least 44 px (source level; the rendered sweeps cover the rest)
-const form = rd("components/book/BookingForm.tsx") + rd("components/book/Confirmed.tsx");
+const form = ["BookingPage", "BookingForm", "Confirmation", "SlotPicker"].map((n) => rd(`components/booking/${n}.tsx`)).join("");
 const mins = [...form.matchAll(/minHeight:\s*(\d+)/g)].map((m) => +m[1]);
 ok(mins.length >= 4 && mins.every((n) => n >= 44), `every declared minHeight is 44 or more (${mins.join(",")})`);
 ok(/fontSize:\s*16\b/.test(form), "inputs use 16 px text so phones do not zoom on focus");
