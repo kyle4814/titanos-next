@@ -47,6 +47,7 @@ if (fs.existsSync(`${out}/index.html`)) {
     ok((html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] === `https://titanos.tech${STUDY_PATH}`, "canonical is self");
     ok((html.match(/<h1/g) || []).length === 1, "one h1");
     ok(/application\/ld\+json/.test(html) && /"@type":"Dataset"/.test(html), "Dataset JSON-LD present");
+  ok(/"license":\{"@type":"CreativeWork"/.test(html) && !/"license":"/.test(html), "Dataset license is a CreativeWork, not a bare string (Google Search Console 2026-11-29)");
     ok(html.includes("48.1%") && html.includes("318"), "built page carries the headline numbers");
   }
   ok(fs.existsSync(`${out}${STUDY_CSV}`), "CSV in export");

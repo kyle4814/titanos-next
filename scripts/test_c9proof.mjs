@@ -93,6 +93,7 @@ if (bi > 0) {
   ok(!/investors/.test(readFileSync(join(out, "sitemap.xml"), "utf8")), "sitemap.xml does not list /investors");
   ok(/\/trust/.test(readFileSync(join(out, "sitemap.xml"), "utf8")) && /\/open-data/.test(readFileSync(join(out, "sitemap.xml"), "utf8")), "sitemap lists /trust and /open-data");
   ok(/application\/ld\+json/.test(read("/open-data")) && /"@type":"Dataset"/.test(read("/open-data")), "open-data page emits Dataset JSON-LD");
+  ok(/"license":\{"@type":"CreativeWork"/.test(read("/open-data")) && !/"license":"/.test(read("/open-data")), "Dataset license is a CreativeWork, not a bare string (Google Search Console 2026-11-29)");
   // every number on /trust and /open-data is in its data file or in the page chrome
   const known = (JSON.stringify(trust) + JSON.stringify(J("lib/site-data/opendata.json")) + JSON.stringify(prov)).replace(/[,\s]/g, "");
   for (const r of ["/trust", "/open-data"]) {
