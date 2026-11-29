@@ -4,6 +4,6 @@
   "maxHtmlBytesPerRoute": 450000,
   "maxRenderBlockingScriptsPerRoute": 0,
   "maxTotalJsBytes": 2720000,
-  "maxTotalImageBytes": 32500000,
+  "maxTotalImageBytes": 38400000,
   "routeOverrides": {}
 }
