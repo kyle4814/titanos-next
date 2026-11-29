@@ -3,6 +3,8 @@ import { withSeo } from "@/lib/seo";
 import SectionReveal from "@/components/SectionReveal";
 import PageHero from "@/components/PageHero";
 import AnimatedButton from "@/components/AnimatedButton";
+import BuyButton from "@/components/BuyButton";
+import FreeAuditForm from "@/components/FreeAuditForm";
 import FaqItem from "@/components/FaqItem";
 import { PRIVACY_CARE, PRIVACY_CARE_PARTS } from "@/lib/privacyCare";
 import { BOOK_HREF } from "@/lib/config";
@@ -79,16 +81,24 @@ export default function PrivacyCarePage() {
         tagline="Privacy Care maps what your store collects from shoppers, rewrites your policy to match, and keeps it current as you add apps and change how you sell. The bundle is AU$149 a month, about $5 a day, with no GST."
         sub="General information, not legal advice. It reads public information about your store and never needs your passwords. Would it be okay if we started with a free scan of your domain? A no is welcome."
       >
-        <AnimatedButton href={PRIVACY_CARE.links.bundle} variant="primary" external ariaLabel="Buy the Privacy Care bundle for AU$149 a month">
+        <BuyButton href={PRIVACY_CARE.links.bundle} variant="primary" item="privacy-care-bundle" value={PRIVACY_CARE.bundle} ariaLabel="Buy the Privacy Care bundle for AU$149 a month">
           GET THE BUNDLE · AU$149 A MONTH
-        </AnimatedButton>
-        <AnimatedButton href={PRIVACY_CARE.links.mapRewrite} variant="secondary" external ariaLabel="Buy the checkout and shopper data map with policy rewrite for AU$490">
+        </BuyButton>
+        <BuyButton href={PRIVACY_CARE.links.mapRewrite} variant="secondary" item="privacy-care-map-rewrite" value={PRIVACY_CARE.oneOff} ariaLabel="Buy the checkout and shopper data map with policy rewrite for AU$490">
           MAP AND REWRITE ONLY · AU$490
-        </AnimatedButton>
+        </BuyButton>
         <AnimatedButton href="/scan" variant="secondary">
           OR RUN THE FREE SCAN →
         </AnimatedButton>
       </PageHero>
+
+      <div className="pe-page pe-page--narrow">
+        <SectionReveal className="pe-section" id="free-audit">
+          <p className="pe-eyebrow-line">Free privacy audit</p>
+          <h2>Want it checked first? Ask for a free audit</h2>
+          <FreeAuditForm source="privacy-care-top" idPrefix="fa-top" />
+        </SectionReveal>
+      </div>
 
       <div className="pe-page pe-page--narrow">
         <SectionReveal className="pe-section">
@@ -118,12 +128,12 @@ export default function PrivacyCarePage() {
             </p>
           </div>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 20 }}>
-            <AnimatedButton href={PRIVACY_CARE.links.bundle} variant="primary" external ariaLabel="Buy the Privacy Care bundle for AU$149 a month">
-              GET THE BUNDLE · AU$149 A MONTH
-            </AnimatedButton>
-            <AnimatedButton href={PRIVACY_CARE.links.mapRewrite} variant="secondary" external ariaLabel="Buy the map and rewrite for AU$490">
-              JUST THE MAP AND REWRITE · AU$490
-            </AnimatedButton>
+            <BuyButton href={PRIVACY_CARE.links.bundle} variant="primary" item="privacy-care-bundle" value={PRIVACY_CARE.bundle} ariaLabel="Buy the Privacy Care bundle for AU$149 a month">
+          GET THE BUNDLE · AU$149 A MONTH
+        </BuyButton>
+            <BuyButton href={PRIVACY_CARE.links.mapRewrite} variant="secondary" item="privacy-care-map-rewrite" value={PRIVACY_CARE.oneOff} ariaLabel="Buy the map and rewrite for AU$490">
+          JUST THE MAP AND REWRITE · AU$490
+        </BuyButton>
           </div>
         </SectionReveal>
 
@@ -147,6 +157,12 @@ export default function PrivacyCarePage() {
           {FAQ.map((f) => (
             <FaqItem key={f.q} question={f.q}>{f.a}</FaqItem>
           ))}
+        </SectionReveal>
+
+        <SectionReveal className="pe-section" id="free-audit-bottom">
+          <p className="pe-eyebrow-line">Free privacy audit</p>
+          <h2>Send us your address and we will take a look</h2>
+          <FreeAuditForm source="privacy-care-bottom" idPrefix="fa-bottom" />
         </SectionReveal>
 
         <SectionReveal className="pe-section" style={{ textAlign: "center" }}>
