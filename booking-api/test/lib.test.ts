@@ -23,8 +23,9 @@ test("generateSlots honours 2h notice and 21 day horizon", () => {
   assert.equal(s[0].start_iso, "2026-11-30T08:30:00Z"); // 18:30 earliest (>= 18:30)
   const far = L.generateSlots("2026-12-30", 3, NOW);
   assert.equal(far.length, 0);
-  const edge = L.generateSlots("2026-12-21", 1, NOW); // day 21 ahead, bookable
+  const edge = L.generateSlots("2026-12-20", 1, NOW); // 21st Brisbane date (today + 20), bookable
   assert.ok(edge.length > 0);
+  assert.equal(L.generateSlots("2026-12-21", 1, NOW).length, 0); // today + 21 is outside the 21-day window
 });
 
 test("taken slots flagged unavailable", () => {
