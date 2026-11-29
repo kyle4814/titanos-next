@@ -1,0 +1,13 @@
+/* seo2 pages reuse the .tp look from app/automation/automation.css. Only what that file lacks lives here. */
+.s2-toc { max-width: 78ch; margin-top: 32px; padding: 16px 20px; border: 1px solid var(--pe-line, rgba(255,255,255,.1)); border-radius: 12px; background: var(--pe-card, #0e1013); }
+.s2-toc h2 { font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pe-gold, #d4af37); margin: 0 0 8px; }
+.s2-toc ol { margin: 0; padding-left: 20px; list-style: decimal; }
+.s2-toc li { margin-top: 6px; }
+.s2-table { margin-top: 16px; overflow-x: auto; }
+.s2-table table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+.s2-table caption { text-align: left; color: var(--pe-faint, #8f8d88); font-size: 13px; padding-bottom: 8px; }
+.s2-table th, .s2-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--pe-line, rgba(255,255,255,.1)); color: var(--pe-mute, #b4b2ad); }
+.s2-table th { color: var(--pe-text, #f4f2ec); font-weight: 600; }
+.s2-legal { margin-top: 18px; font-size: 13px; color: var(--pe-faint, #8f8d88); }
+.s2-sources li { overflow-wrap: anywhere; }
+.s2-cards a span.s2-date { display: block; margin-top: 10px; font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--pe-faint, #8f8d88); }
