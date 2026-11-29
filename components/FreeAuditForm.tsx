@@ -1,6 +1,6 @@
 "use client";
 
-// Free privacy audit request form. Backend is chosen in lib/forms.ts (mailto fallback by default, so it works with no setup).
+// Free privacy audit request form. Backend is chosen in lib/forms.ts (Worker API /audit, mailto link if the API is down).
 import { useState, type FormEvent } from "react";
 import {
   BUSINESS_TYPES, FORM_CONFIG, buildMailto, buildPayload, endpointFor, pushEvent, validateAudit, type AuditInput,
@@ -43,11 +43,15 @@ export default function FreeAuditForm({ source, idPrefix = "fa" }: { source: str
     }
     setStatus("submitting");
     try {
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), 10000);
       const res = await fetch(endpoint, {
+        signal: ctl.signal,
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(buildPayload(v)),
       });
+      clearTimeout(t);
       if (!res.ok) throw new Error(String(res.status));
       pushEvent("free_audit_submit", { form_source: source, business_type: v.businessType, method: FORM_CONFIG.provider });
       setStatus("done");

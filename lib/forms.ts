@@ -4,15 +4,19 @@
 //   provider: "web3forms", accessKey: "<key emailed to kyle@titanos.tech by web3forms.com>"
 // Steps and the other options: docs/FREE_AUDIT_FORM.md
 
-export type FormProvider = "mailto" | "web3forms" | "formsubmit";
+export type FormProvider = "api" | "mailto" | "web3forms" | "formsubmit";
 
 export const FORM_CONFIG: { provider: FormProvider; accessKey: string; to: string } = {
-  provider: "mailto",
+  provider: "api",
   // web3forms: the public access key (safe in client code; it can only send to the address it was issued for).
   // formsubmit: leave empty, the recipient address in `to` is used.
   accessKey: "",
   to: "kyle@titanos.tech",
 };
+
+// TITANOS booking Worker. Keep equal to the one constant in lib/booking.ts (the book-page lane owns it); the CSP in app/layout.tsx must allow it.
+export const API_BASE = "https://book-api.titanos.tech";
+export const API_AUDIT_URL = API_BASE + "/audit";
 
 export const WEB3FORMS_URL = "https://api.web3forms.com/submit";
 export const FORMSUBMIT_URL = "https://formsubmit.co/ajax/";
@@ -72,6 +76,10 @@ export function buildMailto(v: AuditInput, to: string = FORM_CONFIG.to): string 
 }
 
 export function buildPayload(v: AuditInput, cfg = FORM_CONFIG): Record<string, string> {
+  if (cfg.provider === "api") {
+    // POST /audit contract: url, name, email, business_type, message, honeypot (sent empty: a filled honeypot never submits).
+    return { url: normaliseUrl(v.url), name: v.name.trim(), email: v.email.trim(), business_type: v.businessType, message: v.message.trim(), honeypot: v.honeypot, website: v.honeypot };
+  }
   const base = {
     subject: "Free privacy audit request",
     website: normaliseUrl(v.url),
@@ -87,6 +95,7 @@ export function buildPayload(v: AuditInput, cfg = FORM_CONFIG): Record<string, s
 }
 
 export function endpointFor(cfg = FORM_CONFIG): string | null {
+  if (cfg.provider === "api") return API_AUDIT_URL;
   if (cfg.provider === "web3forms" && cfg.accessKey) return WEB3FORMS_URL;
   if (cfg.provider === "formsubmit") return FORMSUBMIT_URL + cfg.to;
   return null;

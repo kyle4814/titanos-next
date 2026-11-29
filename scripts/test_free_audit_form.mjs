@@ -8,9 +8,12 @@ const ok = (c, m) => { console.log(`${c ? "PASS" : "FAIL"} ${m}`); if (!c) fail 
 const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
 const good = { url: "https://www.Shop.example.com.au/products?x=1", name: "Sam", email: "sam@example.com", businessType: "online-store", message: "", honeypot: "", source: "t" };
-ok(F.FORM_CONFIG.provider === "mailto", "default provider is the mailto fallback (works with zero setup)");
+ok(F.FORM_CONFIG.provider === "api", "default provider is the booking Worker API");
 ok(F.FORM_CONFIG.to === "kyle@titanos.tech", "mailto goes to kyle@titanos.tech");
-ok(F.endpointFor() === null, "mailto provider has no network endpoint");
+ok(F.endpointFor() === "https://book-api.titanos.tech/audit", "api provider posts to API_BASE/audit");
+ok(F.endpointFor({ provider: "mailto", accessKey: "", to: "a@b.co" }) === null, "mailto provider has no network endpoint");
+const ap = F.buildPayload(good);
+ok(ap.url === "shop.example.com.au" && ap.name === "Sam" && ap.business_type === "online-store" && ap.honeypot === "" && !("access_key" in ap), "api payload matches the /audit contract");
 ok(F.endpointFor({ provider: "web3forms", accessKey: "k", to: "a@b.co" }) === F.WEB3FORMS_URL, "web3forms with a key uses the web3forms endpoint");
 ok(F.endpointFor({ provider: "web3forms", accessKey: "", to: "a@b.co" }) === null, "web3forms without a key falls back to mailto");
 ok(F.endpointFor({ provider: "formsubmit", accessKey: "", to: "a@b.co" }) === F.FORMSUBMIT_URL + "a@b.co", "formsubmit endpoint");
@@ -45,6 +48,8 @@ ok(!/<AnimatedButton[^>]*buy\.stripe|<AnimatedButton href=\{PRIVACY_CARE\.links/
 ok(/free_audit_submit|FreeAuditForm/.test(read("app/free-audit/page.tsx")), "/free-audit page renders the form");
 ok(read("app/privacy-care/page.tsx").includes("href=\"/free-audit\""), "/privacy-care links to /free-audit (no orphan page)");
 ok(/connect-src[^;]*api\.web3forms\.com/.test(read("app/layout.tsx")), "CSP connect-src allows web3forms");
+ok(/connect-src[^;]*book-api\.titanos\.tech/.test(read("app/layout.tsx")), "CSP connect-src allows the booking API");
+ok(/buildMailto\(v\)\);\s*setStatus\("error"\)/.test(form), "API failure falls back to the mailto link");
 ok(fs.existsSync(new URL("../docs/FREE_AUDIT_FORM.md", import.meta.url)), "docs/FREE_AUDIT_FORM.md exists");
 for (const f of ["lib/forms.ts", "components/FreeAuditForm.tsx", "components/BuyButton.tsx", "app/free-audit/page.tsx", "docs/FREE_AUDIT_FORM.md"]) ok(!/[–—]/.test(read(f)), `no em or en dash in ${f}`);
 ok(!/\b(delve|leverage|robust|holistic|seamless|cutting-edge|streamline)\b/i.test(read("app/free-audit/page.tsx") + form), "no AI-tell words in the copy");

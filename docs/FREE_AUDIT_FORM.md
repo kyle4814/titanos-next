@@ -2,7 +2,11 @@
 
 Where: `/free-audit` (own page) and `/privacy-care` (top and bottom). Component: `components/FreeAuditForm.tsx`. Backend choice: `lib/forms.ts` (`FORM_CONFIG`), one file.
 
-## Today (no setup)
+## Now: booking Worker API
+
+`provider: "api"` (default). Submit POSTs JSON to `API_BASE/audit` (`lib/forms.ts`; the Worker sends Kyle a Telegram alert). If the request fails or times out (10 s) the visitor sees a mailto link, so nothing is lost. The CSP allows `book-api.titanos.tech`. Keep `API_BASE` equal to the constant in `lib/booking.ts` and the real Worker route. No new libraries.
+
+## Previous default (no setup)
 
 `provider: "mailto"`. On submit the visitor's email app opens, pre-filled to kyle@titanos.tech with the website, name, email, business type and message. They press send. The thank-you state tells them so. Works with no account and no key. The weakness: the visitor has to finish by pressing send, and someone with no email app configured can be lost.
 
