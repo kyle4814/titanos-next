@@ -8,6 +8,8 @@ import { staticRoutes, indexableRoutes } from "@/lib/routes";
 import { GUIDES } from "@/lib/guides";
 import { SITE } from "@/lib/seo";
 import { KYLE_PATH } from "@/lib/entityJsonld";
+import { FAMILIES } from "@/lib/seo2/families";
+import { entriesOf, entryPath } from "@/lib/seo2/registry";
 
 const have = () => new Set(staticRoutes().map((r) => r.route));
 const humanise = (slug: string) => slug.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
@@ -64,6 +66,17 @@ export function guideAnswerLines(): string[] {
   ];
 }
 
+/** Privacy and security reference pages (seo2 families): one line per page with its meta description, grouped by family. */
+export function seo2Lines(): string[] {
+  const out: string[] = [];
+  for (const f of FAMILIES) {
+    const list = entriesOf(f.key);
+    if (!list.length) continue;
+    out.push(`## ${f.hub.h1}`, "", `${SITE}${f.base}`, "", ...list.map((e) => `- [${e.h1}](${SITE}${entryPath(f.key, e.slug)}) (last reviewed ${e.updated}): ${e.metaDescription}`), "");
+  }
+  return out;
+}
+
 export function fullLines(): string[] {
   const routes = have();
   const buyable = ALL_OFFERS.filter((o) => availability(o) === "BUYABLE");
@@ -96,6 +109,7 @@ export function fullLines(): string[] {
     "",
     ...GLOSSARY.map((e) => `- [${e.term}](${SITE}/glossary/${e.id})`),
     "",
+    ...seo2Lines(),
     "## Articles by Kyle Deligny",
     "",
     ...posts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}) (${p.date})`),

@@ -223,3 +223,5 @@ node --experimental-strip-types --no-warnings scripts/test_industry_pages.mjs
 node --experimental-strip-types --no-warnings scripts/test_dmarc_compare.mjs out
 node --no-warnings scripts/test_eeat.mjs
 node --no-warnings --import ./scripts/llms_loader.mjs --experimental-strip-types scripts/test_llms_visibility.mjs
+node --no-warnings --import ./scripts/llms_loader.mjs --experimental-strip-types scripts/test_seo2.mjs
+node --no-warnings --import ./scripts/llms_loader.mjs --experimental-strip-types scripts/test_seo2.mjs --built out
