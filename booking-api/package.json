@@ -1,0 +1,1 @@
+{ "name": "titanos-booking-api", "private": true, "type": "module", "scripts": { "test": "node --test --experimental-strip-types test/*.test.ts" } }
