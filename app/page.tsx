@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo";
-import { ARIANCE, arianceVisible, ariancePath } from "@/lib/case-studies/ariance";
-import { CASES } from "@/lib/caseStudies";
 import SectionReveal from "@/components/SectionReveal";
 import SectionHeading from "@/components/SectionHeading";
-import NumberCounter from "@/components/NumberCounter";
 import AnimatedButton from "@/components/AnimatedButton";
-import { STATS, SCANS_PHRASE } from "@/lib/stats";
-import StatsTicker from "@/components/StatsTicker";
 import HoursCounter from "@/components/HoursCounter";
 import ContactButtons from "@/components/ContactButtons";
 import { BOOK_HREF } from "@/lib/config";
-import { Inscription } from "@/components/Myth";
 import { OpenLoop } from "@/components/FlexBlock";
 import { Analogy, FrontLoad, FreeStart } from "@/components/SalesKit";
 import PhoneFold from "@/components/PhoneFold";
 import PricingGlance from "@/components/home/PricingGlance";
-import { Hero, Film, Metrics, LedgerLine, Receipts, Systems, CaseStudy, Model, Trust, FindOffer } from "@/components/home-redesign/Sections";
+import { Hero, Film, FindOffer } from "@/components/home-redesign/Sections";
+import { WhatWeDo } from "@/components/home-redesign/WhatWeDo";
 
 const baseMetadata: Metadata = {
   title: "Titanos | AI automation and Privacy Act compliance, Brisbane",
@@ -45,12 +40,10 @@ const AUDIT_STEPS: ThreadStep[] = [
 
 // The homepage stays short: each long section lives on the page that owns its topic (components/home/moved/).
 const GO_DEEPER = [
-  { href: "/proof", title: "The proof", body: "The cost curve, the measured cards and the replayed build, each with its source." },
   { href: "/pricing", title: "Partnerships and prices", body: "Pick a partnership, see every door from free to enterprise, and test the cost of manual work with your own figures." },
   { href: "/how-it-works", title: "How it works", body: "Where the manual work quietly costs you, and the one path from first message to a running system." },
   { href: "/ai-delivery", title: "What we automate", body: "Leads, support, bookings, content, follow-up, reporting and admin." },
-  { href: "/about", title: "Who builds it", body: "Privacy by Design, and the doctrine behind every delivery." },
-  { href: "/learning-loop", title: "The learning loop", body: "Every turn of the loop leaves a receipt." },
+  { href: "/leads", title: "Verified leads", body: "Public business information only, in one-off programmes." },
 ];
 
 
@@ -58,34 +51,10 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <WhatWeDo />
       <Film />
-      <Metrics />
-      <LedgerLine />
-      <Receipts />
-      <Systems />
-      <CaseStudy />
-      <Model />
-      <Trust />
       <FindOffer />
-
-      {/* THE OPENING: the threshold. Inscription primitive, the
-          claim is set INTO the page (lintel rules + stone recess), not
-          printed on it. See components/Myth.tsx for the vocabulary. */}
-      <section
-        aria-label="What TITANOS is"
-        style={{ padding: "var(--space-6) 20px var(--space-12)", position: "relative", zIndex: 2 }}
-      >
-        <Inscription
-          label="US$0.97 to US$0.12 per job · recorded 8 October 2026"
-          sub="We did not buy a bigger machine. We found the waste, turned each lesson into code, and ran it again. The proof is one tap away, with the source of every number."
-        >
-          The machine carries the complexity.
-          <br />
-          <span style={{ color: "var(--gold)" }}>You keep the judgement.</span>
-        </Inscription>
-      </section>
-
-      <StatsTicker />
+      <HoursCounter />
 
       <section style={{ padding: "0 20px 28px", position: "relative", zIndex: 2 }}>
         <p
@@ -120,62 +89,6 @@ export default function Home() {
           </p>
         </div>
       </section>
-
-      <SectionReveal
-        as="div"
-        style={{ padding: "24px 20px 40px", position: "relative", zIndex: 2 }}
-      >
-        <div
-          data-phi-reveal
-          className="trust-bar"
-          style={{
-            maxWidth: "var(--maxw-wide)",
-            margin: "0 auto",
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-            gap: 0,
-            border: "1px solid rgb(var(--gold-rgb) / 0.15)",
-            borderRadius: "var(--radius-md)",
-            background: "rgb(var(--gold-rgb) / 0.02)",
-          }}
-        >
-          <TrustUnit big={<><NumberCounter value={STATS.scansLast30Days} /></>} small={SCANS_PHRASE} />
-          <TrustUnit big={<><NumberCounter value={STATS.organisationsResearched} /></>} small="organisations researched in full dossiers" />
-          <TrustUnit big="ABN 34 318 502 254" small="Australian-owned" tone="text" />
-          <TrustUnit big="Personally reviewed" small="by Kyle before delivery" tone="text" last />
-        </div>
-        <HoursCounter />
-        <p style={{ textAlign: "center", color: "var(--dim)", fontSize: "var(--fs-sm)", marginTop: 16 }}>
-          Every finding is verifiable.{" "}
-          <a href="/our-evidence-pack" style={{ color: "var(--gold)" }}>
-            See the actual quality of work you would get, before you pay a cent →
-          </a>
-        </p>
-        {arianceVisible && (
-          <p style={{ textAlign: "center", color: "var(--dim)", fontSize: "var(--fs-sm)", marginTop: 10 }}>
-            Latest build:{" "}
-            <a href={ariancePath} style={{ color: "var(--gold)" }}>
-              {ARIANCE.title} →
-            </a>
-          </p>
-        )}
-        {!arianceVisible && (
-          <p style={{ textAlign: "center", color: "var(--dim)", fontSize: "var(--fs-sm)", marginTop: 10 }}>
-            Hero case study:{" "}
-            <a href={`/case-studies/${CASES[0].slug}`} style={{ color: "var(--gold)" }}>
-              {CASES[0].title} →
-            </a>
-          </p>
-        )}
-        <p style={{ textAlign: "center", color: "var(--dim)", fontSize: "var(--fs-sm)", marginTop: 10 }}>
-          <a href="/case-studies" style={{ color: "var(--dim)", textDecoration: "underline", textUnderlineOffset: 3 }}>
-            See the case studies
-          </a>
-        </p>
-        {/* Testimonials / case studies go here once client 1 to 3 are delivered.
-            Do not fabricate proof before then. The honest trust units above
-            are the only proof that exists right now. */}
-      </SectionReveal>
 
       {/* ═══ THE FREE AI AUDIT ═══ */}
       <SectionReveal style={{ padding: "var(--space-20) 20px", position: "relative", zIndex: 2 }}>
@@ -240,45 +153,10 @@ export default function Home() {
       <OpenLoop>You have seen the receipts. Would it be okay if I looked at your business the same way, free, and told you straight what I find? A no is welcome.</OpenLoop>
       <Analogy k="healthcheck" />
       <FreeStart />
-    </>
-  );
-}
 
-function TrustUnit({
-  big,
-  small,
-  tone = "gold",
-  last,
-}: {
-  big: React.ReactNode;
-  small: string;
-  tone?: "gold" | "text";
-  last?: boolean;
-}) {
-  return (
-    <div
-      style={{
-        padding: "18px 20px",
-        textAlign: "center",
-        borderRight: last ? "none" : "1px solid rgb(var(--gold-rgb) / 0.10)",
-      }}
-    >
-      <div
-        style={{
-          fontFamily: "var(--font-display), Georgia, serif",
-          color: tone === "gold" ? "var(--gold)" : "var(--ice)",
-          fontSize: tone === "gold" ? "clamp(1.4rem, 3vw, 1.75rem)" : "var(--fs-lg)",
-          fontWeight: 700,
-          letterSpacing: "0.02em",
-          lineHeight: 1.15,
-          marginBottom: 4,
-        }}
-      >
-        {big}
-      </div>
-      <div style={{ fontSize: "var(--fs-xs)", color: "var(--dim)", letterSpacing: "0.06em", textTransform: "uppercase" }}>
-        {small}
-      </div>
-    </div>
+      <p style={{ textAlign: "center", color: "var(--dim)", fontSize: "var(--fs-sm)", padding: "0 20px var(--space-12)" }}>
+        <a href="/about" style={{ color: "var(--gold)" }}>About Titanos: who we are, the evidence and the method →</a>
+      </p>
+    </>
   );
 }

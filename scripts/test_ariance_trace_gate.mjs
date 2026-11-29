@@ -27,7 +27,7 @@ console.log(`INFO ariance figures: ${real.rows.length - real.notFile.length} fil
 ok(real.allowed || !real.consent, "gate: consent is false whenever any figure is not file-traced");
 const page = readFileSync(join(root, "app/case-studies/ariance/page.tsx"), "utf8");
 ok(/index: false, follow: false/.test(page) && /arianceVisible \? /.test(page), "page emits noindex unless arianceVisible");
-for (const f of ["app/case-studies/page.tsx", "app/page.tsx", "lib/routes.ts"]) ok(/arianceVisible/.test(readFileSync(join(root, f), "utf8")), `${f} only references ariance behind arianceVisible`);
+for (const f of ["app/case-studies/page.tsx", "components/home-redesign/CompanySections.tsx", "lib/routes.ts"]) ok(/arianceVisible/.test(readFileSync(join(root, f), "utf8")), `${f} only references ariance behind arianceVisible`);
 ok(!/ariance/i.test(readFileSync(join(root, "app/sitemap.ts"), "utf8")), "sitemap.ts holds no hard-coded ariance entry");
 
 // mutants

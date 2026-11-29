@@ -27,6 +27,7 @@ export const LINKS: NavItem[] = [
   { label: "AI Partnership", href: "/ai-delivery", external: false },
   { label: "Compliance", href: "/compliance", external: false },
   { label: "Monitor", href: "/monitor", external: false },
+  { label: "Privacy Care", href: "/privacy-care", external: false },
   { label: "Blog", href: "/blog", external: false },
   { label: "Black Ice", href: "/black-ice", external: false },
   { label: "Leads", href: "/leads", external: false },
@@ -74,6 +75,7 @@ export const MORE_LINKS: NavItem[] = LINKS.filter(
 // listed here still renders, under "More", so the derivation stays total.
 const META: Record<string, { group: string; blurb: string }> = {
   "/products": { group: "Tools", blurb: "Guides, templates and short courses to keep" },
+  "/privacy-care": { group: "Tools", blurb: "Privacy policy and shopper data care for online stores" },
   "/scan": { group: "Tools", blurb: "Free email security check" },
   "/x-ray": { group: "Tools", blurb: "Free workflow X-Ray: find the bottleneck, in your browser" },
   "/our-evidence-pack": { group: "Tools", blurb: "What a TITANOS report looks like" },

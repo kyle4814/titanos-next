@@ -7,20 +7,29 @@ const out = process.argv[2] || "out";
 let fail = 0;
 const ok = (c, m) => { console.log(`${c ? "PASS" : "FAIL"} ${m}`); if (!c) fail = 1; };
 const html = fs.readFileSync(`${out}/index.html`, "utf8");
+// 2026-11-29: the company sections moved from the homepage to /about; their checks read the built about page.
+const aboutHtml = fs.readFileSync(`${out}/about.html`, "utf8");
+const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
+const aboutText = strip(aboutHtml);
 const body = html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ");
 const text = body.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
 ok((html.match(/<h1[ >]/g) || []).length === 1, "exactly one h1");
 ok(/Economy is <em>Live<\/em>/i.test(html), "h1 carries the gold LIVE");
 for (const bad of ["1,240,000", "98.7%", "36,000+", "72%", "4.8x", "-86%", "Trusted by", "4.2 MB", "2.9 MB", "7.6 MB", "72% Higher Margin"]) ok(!text.includes(bad), `no unsourced placeholder "${bad}"`);
-for (const good of ["3,543", "652 / 666", "256,217", "8.4x", "Illustrative render", "not a real TITANOS office", "Built for operators who want receipts", "© 2026 TITANOS"]) ok(text.includes(good) || text.includes(good.replace("©", "©")), `page carries "${good}"`);
-ok(!/[–—]/.test(text.slice(text.indexOf("The Proof"), text.indexOf("Everything else is one tap away"))), "no em or en dash in the redesigned sections");
+for (const bad of ["1,240,000", "98.7%", "36,000+", "72%", "4.8x", "-86%", "Trusted by", "4.2 MB", "2.9 MB", "7.6 MB", "72% Higher Margin"]) ok(!aboutText.includes(bad), `about page: no unsourced placeholder "${bad}"`);
+for (const good of ["3,543", "652 / 666", "256,217", "8.4x", "Illustrative render", "not a real TITANOS office", "Built for operators who want receipts"]) ok(aboutText.includes(good), `about page carries "${good}"`);
+ok(text.includes("© 2026 TITANOS"), "homepage carries the 2026 footer");
+for (const good of ["What we do for you", "Email domain protection", "Privacy Care for online stores", "Automation that gives you hours back", "About Titanos"]) ok(text.includes(good), `homepage leads with "${good}"`);
+ok(text.indexOf("What we do for you") > 0 && text.indexOf("What we do for you") < text.indexOf("Find the right offer"), "what we do for you sits right under the hero");
+ok(!/[–—]/.test(text.slice(text.indexOf("The Proof"), text.indexOf("Everything else is one tap away"))), "no em or en dash in the homepage sections");
+ok(!/[–—]/.test((aboutText.match(/Work commits[\s\S]*?Receipts, Not Claims[\s\S]*?Built for operators who want receipts/) || [""])[0]), "no em or en dash in the relocated company sections");
 // real proof files and real sizes
 for (const [f, label] of [["declaration/TITANOS_Declaration_2026-11.pdf", "Declaration"], ["sample-evidence-pack-excerpt.pdf", "evidence pack"], ["proof/trading-app-build-replay.log", "replay log"]]) {
   const p = path.join(out, f);
   ok(fs.existsSync(p), `${label} file exported`);
   const b = fs.statSync(p).size;
   const shown = b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${(b / 1024).toFixed(b < 10240 ? 1 : 0)} KB`;
-  ok(text.includes(shown), `${label} size ${shown} matches the file on disk`);
+  ok(aboutText.includes(shown), `${label} size ${shown} matches the file on disk`);
 }
 // every internal link resolves
 const hrefs = [...new Set([...html.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]))].filter((h) => !h.startsWith("/_next"));

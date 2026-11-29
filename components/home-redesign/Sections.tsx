@@ -35,11 +35,11 @@ export function Hero() {
         <p className="pe-eyebrow pe-rise" style={{ ["--d" as string]: "0ms" }}>AI <i>×</i> Automation <i>×</i> Proof <i>×</i> Enterprise</p>
         <h1 id="pe-h1" className="pe-rise" style={{ ["--d" as string]: "90ms" }}>The Proof<br />Economy is <em>Live</em></h1>
         <p className="pe-sub pe-rise" style={{ ["--d" as string]: "160ms" }}>
-          AI engineering and automation built for real operations. See the working systems, the tests behind them and the evidence for every figure.
+          Protect your email domain, keep your online store's privacy policy accurate, and get hours back from the work that eats your week. Start with a free scan, no card needed.
         </p>
         <div className="pe-cta-row pe-rise" style={{ ["--d" as string]: "230ms" }}>
-          <Link href="/offers" className="pe-btn pe-btn--gold pe-btn--lg">See what we build <Icon name="arrow" size={18} stroke={2} /></Link>
-          <Link href="/proof" className="pe-btn pe-btn--dark pe-btn--lg"><Icon name="play" size={14} stroke={2} /> View Proof</Link>
+          <Link href="/scan" className="pe-btn pe-btn--gold pe-btn--lg">Run the free scan <Icon name="arrow" size={18} stroke={2} /></Link>
+          <Link href="#what-we-do" className="pe-btn pe-btn--dark pe-btn--lg">See what we do for you</Link>
         </div>
       </div>
     </section>

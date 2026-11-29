@@ -26,6 +26,7 @@ const PRODUCTS: L[] = [
   { label: "All offers", href: "/offers", blurb: "Every door, free to enterprise" },
   { label: "AI Partnership", href: "/ai-delivery", blurb: "Retainers that build the system" },
   { label: "Compliance Monitor", href: "/monitor", blurb: "Ongoing compliance checks" },
+  { label: "Privacy Care", href: "/privacy-care", blurb: "Privacy policy care for online stores" },
   { label: "Verified leads", href: "/leads", blurb: "Public business information only" },
   { label: "Free scan", href: "/scan", blurb: "Free email security check" },
   { label: "Products and courses", href: "/products", blurb: "Guides, templates, short courses" },

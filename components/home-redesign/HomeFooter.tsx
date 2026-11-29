@@ -5,7 +5,7 @@ import { LINKS } from "@/lib/navLinks";
 
 const COLS: { h: string; links: [string, string][] }[] = [
   { h: "Platform", links: [["How it works", "/how-it-works"], ["Engineering record", "/engineering"], ["Methodology", "/methodology"], ["Live HUD", "/hud"], ["Trust and safety", "/trust"], ["The learning loop", "/learning-loop"]] },
-  { h: "Products", links: [["All offers", "/offers"], ["AI Partnership", "/ai-delivery"], ["Compliance", "/compliance"], ["Monitor", "/monitor"], ["Verified leads", "/leads"], ["Free scan", "/scan"], ["Courses", "/courses"], ["Free AI Readiness Guide (PDF)", "/ai-readiness-guide.pdf"]] },
+  { h: "Products", links: [["All offers", "/offers"], ["AI Partnership", "/ai-delivery"], ["Compliance", "/compliance"], ["Monitor", "/monitor"], ["Privacy Care", "/privacy-care"], ["Verified leads", "/leads"], ["Free scan", "/scan"], ["Courses", "/courses"], ["Free AI Readiness Guide (PDF)", "/ai-readiness-guide.pdf"]] },
   { h: "Company", links: [["About", "/about"], ["Case studies", "/case-studies"], ["Proof", "/proof"], ["Evidence pack", "/our-evidence-pack"], ["The declaration", "/declaration"], ["Pricing", "/pricing"], ["FAQ", "/faq"], ["Sectors", "/sectors"], ["The deep field", "/deep-field"], ["Contact", "/contact"]] },
 ];
 

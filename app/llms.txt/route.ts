@@ -19,6 +19,7 @@ const KEY_PAGES: [string, string][] = [
   ["/ai-delivery", "what an AI implementation engagement involves"],
   ["/compliance", "fixed-price Privacy Act and Essential Eight pack for Australian small business"],
   ["/monitor", "recurring security and compliance monitoring subscription"],
+  ["/privacy-care", "privacy policy and shopper data care for online stores: AU$490 one-off, or AU$149 a month for the bundle"],
   ["/leads", "verified contact lists, with a 30-day replacement for bounced addresses"],
   ["/scan", "external attack-surface check, run only on a domain the owner asks us to look at"],
   ["/methodology", "exactly what the scan checks and how to reproduce any finding"],
