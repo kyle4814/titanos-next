@@ -43,6 +43,7 @@ const pc = read("app/privacy-care/page.tsx");
 ok((pc.match(/<FreeAuditForm /g) || []).length === 2, "form appears twice on /privacy-care (top and bottom)");
 ok(!/<AnimatedButton[^>]*buy\.stripe|<AnimatedButton href=\{PRIVACY_CARE\.links/.test(pc), "no untracked Stripe buttons on /privacy-care");
 ok(/free_audit_submit|FreeAuditForm/.test(read("app/free-audit/page.tsx")), "/free-audit page renders the form");
+ok(read("app/privacy-care/page.tsx").includes("href=\"/free-audit\""), "/privacy-care links to /free-audit (no orphan page)");
 ok(/connect-src[^;]*api\.web3forms\.com/.test(read("app/layout.tsx")), "CSP connect-src allows web3forms");
 ok(fs.existsSync(new URL("../docs/FREE_AUDIT_FORM.md", import.meta.url)), "docs/FREE_AUDIT_FORM.md exists");
 for (const f of ["lib/forms.ts", "components/FreeAuditForm.tsx", "components/BuyButton.tsx", "app/free-audit/page.tsx", "docs/FREE_AUDIT_FORM.md"]) ok(!/[–—]/.test(read(f)), `no em or en dash in ${f}`);

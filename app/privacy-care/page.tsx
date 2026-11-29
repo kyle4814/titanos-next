@@ -172,7 +172,8 @@ export default function PrivacyCarePage() {
             The free scan reads public records for your domain and tells you in plain English what it finds. It costs nothing, needs no card, and a no is welcome.
           </p>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center" }}>
-            <AnimatedButton href="/scan" variant="primary">RUN THE FREE SCAN →</AnimatedButton>
+            <AnimatedButton href="/free-audit" variant="primary">ASK FOR A FREE AUDIT →</AnimatedButton>
+            <AnimatedButton href="/scan" variant="secondary">RUN THE FREE SCAN →</AnimatedButton>
             <AnimatedButton href={BOOK_HREF} variant="secondary">BOOK A FREE CALL</AnimatedButton>
           </div>
         </SectionReveal>
