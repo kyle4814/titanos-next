@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 let passed = 0;
 const t = (name, fn) => { fn(); passed++; console.log("ok  ", name); };
 const read = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
-const lib = read("lib/owner.ts"), client = read("app/app/client.tsx"), page = read("app/app/page.tsx"), index = read("portal-api/src/index.ts");
+const lib = read("lib/owner.ts"), client = read("app/app/client.tsx") + read("components/app/dash/Dash.tsx") + read("components/app/dash/helpers.ts"), page = read("app/app/page.tsx"), index = read("portal-api/src/index.ts");
 
 t("page exists, is noindex, canonical /app", () => { assert.match(page, /index: false/); assert.match(page, /titanos\.tech\/app"/); assert.ok(existsSync(new URL("../app/app/client.tsx", import.meta.url))); });
 t("every API path the browser calls exists as a Worker route", () => {
@@ -46,5 +46,13 @@ t("migration 0003 is additive only and never touches the live tables", () => {
   const m = read("portal-api/migrations/0003_owner_seat.sql");
   assert.doesNotMatch(m, /\b(DROP|ALTER)\b/i); assert.match(m, /CREATE TABLE IF NOT EXISTS owner_state/);
   assert.doesNotMatch(m, /\b(orders|scan_requests|subscribers)\b/);
+});
+t("dashboard: level, hours, quests, findings pills and plan cards exist; no banned dashes in the dash files", () => {
+  for (const c of ["LevelCard", "HoursCard", "QuestCard", "FindingCard", "PlanCard"]) assert.match(client, new RegExp(`function ${c}`));
+  for (const p of ["PROVEN FIXED", "FAULT RETURNED", "MONITORING"]) assert.match(client, new RegExp(p));
+  for (const f of ["components/app/dash/Dash.tsx", "components/app/dash/helpers.ts", "app/app/dashboard.module.css"]) assert.doesNotMatch(read(f), /[\u2013\u2014]/, f);
+});
+t("xp progress is computed only from overview xp plus open quest xp", () => {
+  assert.match(read("components/app/dash/helpers.ts"), /o\.xp \+ open/);
 });
 console.log(`\ntest_owner_seat: ${passed} passed`);

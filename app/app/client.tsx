@@ -1,17 +1,19 @@
 "use client";
 
 import "@/app/app/portal.css";
+import s from "@/app/app/dashboard.module.css";
+import { FindingCard, HoursCard, LevelCard, PlanCard, QuestCard } from "@/components/app/dash/Dash";
+import { planName } from "@/components/app/dash/helpers";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { browserApi, signedIn, errorText, ApiError } from "@/lib/portal";
+import { browserApi, call, signedIn, errorText, ApiError } from "@/lib/portal";
 import { hireAPro, aud, PRO_ERRORS } from "@/lib/pro";
-import { FIX_RESULT_TEXT, OWNER_ERRORS, STATE_LABEL, badgeLine, getOverview, hoursLine, levelBar, listOwnerDomains, oneTapFix, reportMarkdown, rescan, undoFix, type DomainRow, type OwnerOverview } from "@/lib/owner";
+import { FIX_RESULT_TEXT, OWNER_ERRORS, getOverview, listOwnerDomains, oneTapFix, reportMarkdown, rescan, undoFix, type DomainRow, type OwnerOverview } from "@/lib/owner";
 
-const when = (t: number) => new Date(t).toISOString().slice(0, 16).replace("T", " ") + " UTC";
 const msgOf = (e: unknown) => (e instanceof ApiError && (OWNER_ERRORS[e.code] || PRO_ERRORS[e.code])) || errorText(e);
 
-// The owner seat: My Level, Findings (with proof state), Quests (one tap), Monitor, Reports, hours given back.
+// The owner home: welcome, Business Level, hours given back, quests (one tap), findings with proof state, plan.
 export default function OwnerClient() {
   const [domains, setDomains] = useState<DomainRow[] | null>(null);
   const [id, setId] = useState("");
@@ -21,6 +23,8 @@ export default function OwnerClient() {
   const [report, setReport] = useState("");
   const [lastFix, setLastFix] = useState<string | null>(null);
   const [authed, setAuthed] = useState<boolean | null>(null);
+  const [billing, setBilling] = useState<any>(null);
+  const [now, setNow] = useState(0);
 
   const run = useCallback(async (fn: () => Promise<void>) => {
     setBusy(true); setMsg("");
@@ -28,6 +32,8 @@ export default function OwnerClient() {
   }, []);
   useEffect(() => {
     const ok = signedIn(browserApi()); setAuthed(ok);
+    setNow(Date.now());
+    if (ok) call(browserApi(), "GET", "/billing").then(setBilling).catch(() => setBilling(null));
     if (ok) run(async () => { const r = await listOwnerDomains(browserApi()); setDomains(r.domains); if (r.domains[0]) setId(r.domains[0].id); });
   }, [run]);
   useEffect(() => { if (id) run(async () => setO(await getOverview(browserApi(), id))); }, [id, run]);
@@ -36,61 +42,40 @@ export default function OwnerClient() {
   if (domains && !domains.length) return <main className="pp-main pp-main--narrow"><h1>My Level</h1><p>No verified domain yet. <Link href="/order/monitor">Verify your domain</Link> to start. Verifying proves the site is yours, so nobody else can look at it as you.</p></main>;
 
   const fix = (check: string) => run(async () => { const r = await oneTapFix(browserApi(), id, check); setO(r.overview); setLastFix(r.fixId && (r.result === "proven" || r.result === "partial") ? r.fixId : null); setMsg(FIX_RESULT_TEXT[r.result] ?? r.detail); });
+  const hire = (check: string) => run(async () => { const r = await hireAPro(browserApi(), id, check); setMsg(`Job raised at ${aud(r.job.priceCents)}, paid out to the pro only after our re-scan shows it fixed. Opening payment.`); window.location.href = r.payUrl; });
 
   return (
     <main className="pp-main">
-      <h1>My Level</h1>
+      <header className={s.head}>
+        <span className={s.eyebrow}>Welcome back{o ? ` \u00b7 ${o.domain}` : ""}</span>
+        <h1 className={s.title}>My Level</h1>
+      </header>
       {domains && domains.length > 1 && (
-        <label>Domain <select value={id} onChange={(e) => setId(e.target.value)} style={{ minHeight: 44 }}>{domains.map((d) => <option key={d.id} value={d.id}>{d.domain}</option>)}</select></label>
+        <label className={s.picker}>Domain <select value={id} onChange={(e) => setId(e.target.value)} style={{ minHeight: 44 }}>{domains.map((d) => <option key={d.id} value={d.id}>{d.domain}</option>)}</select></label>
       )}
-      {msg && <p role="status" style={{ color: "var(--pe-gold-hi)", margin: 0 }}>{msg}</p>}
+      {msg && <p role="status" className={s.status}>{msg}</p>}
+      {!o && !msg && <div className={s.skeleton} aria-busy="true" />}
       {o && (<>
-        <section className="pe-card pe-card--pad pp-card" aria-label="Business Level">
-          <strong style={{ fontSize: "var(--fs-h3, 1.4rem)" }}>{o.domain}: Level {o.level} of 10, {o.levelName}</strong>
-          <div role="img" aria-label={`Level ${o.level} of 10`} style={{ display: "flex", gap: 4 }}>{levelBar(o.level).map((on, i) => <span key={i} style={{ flex: 1, height: 10, borderRadius: 3, background: on ? "var(--gold)" : "var(--border)" }} />)}</div>
-          {o.next && <small>Next, Level {o.next.level} ({o.next.name}): {o.next.why}.</small>}
-          <small>{badgeLine(o)}. {hoursLine(o.hours)}. {o.xp} points earned from proven fixes.</small>
-          <small>{o.lastScan ? `Last scan ${when(o.lastScan.at)}, grade ${o.lastScan.grade}.` : "No scan yet."} We read public DNS records only and touch nothing on your servers.</small>
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <button type="button" className="pe-btn pe-btn--gold pe-btn--sm" disabled={busy} onClick={() => run(async () => setO(await rescan(browserApi(), id)))}>RE-SCAN NOW</button>
-            <button type="button" className="pe-btn pe-btn--dark pe-btn--sm" disabled={busy} onClick={() => run(async () => setReport(await reportMarkdown(browserApi(), id)))}>SHOW MY REPORT</button>
-          </div>
-        </section>
+        <div className={s.top}>
+          <LevelCard o={o} />
+          <HoursCard o={o} now={now} busy={busy} onRescan={() => run(async () => setO(await rescan(browserApi(), id)))} onReport={() => run(async () => setReport(await reportMarkdown(browserApi(), id)))} />
+        </div>
 
-        <section className="pe-card pe-card--pad pp-card" aria-label="Quests">
-          <h2>Quests</h2>
-          {!o.quests.open.length && <p style={{ margin: 0 }}>Nothing open. Every control we check is passing.</p>}
-          {o.quests.open.map((q) => (
-            <div key={q.id} className="pp-line">
-              <strong>{q.title}</strong> <small>({q.severity === "FAIL" ? "important" : "improvement"}, {q.xp} points, about {q.minutesWithPlan} min with our plan instead of {q.minutesByHand} by hand; MODELLED)</small>
-              <p style={{ margin: "6px 0" }}>{q.evidence}</p>
-              {q.kind === "auto"
-                ? <button type="button" className="pe-btn pe-btn--gold pe-btn--sm" disabled={busy} onClick={() => fix(q.check)}>FIX IT FOR ME (UNDOABLE)</button>
-                : <small>Guided: follow the steps on <Link href="/scan">the scan page</Link> or ask for a pro. We do not guess records only your provider knows.</small>}
-              <div style={{ marginTop: 6 }}><button type="button" className="pe-btn pe-btn--dark pe-btn--sm" disabled={busy} onClick={() => run(async () => { const r = await hireAPro(browserApi(), id, q.check); setMsg(`Job raised at ${aud(r.job.priceCents)}, paid out to the pro only after our re-scan shows it fixed. Opening payment.`); window.location.href = r.payUrl; })}>GET A PRO TO FIX IT (PAID ONLY AFTER RE-SCAN)</button></div>
-            </div>
-          ))}
+        <h2 className={s.h2}>Quests</h2>
+        <div className={s.list}>
+          {!o.quests.open.length && <div className={s.card}><p className={s.sub}>Nothing open. Every control we check is passing.</p></div>}
+          {o.quests.open.map((q) => <QuestCard key={q.id} q={q} busy={busy} onFix={() => fix(q.check)} onHire={() => hire(q.check)} />)}
           {lastFix && <button type="button" className="pe-btn pe-btn--dark pe-btn--sm" disabled={busy} onClick={() => run(async () => { setO(await undoFix(browserApi(), id, lastFix)); setLastFix(null); setMsg("Undone. The exact previous records are back."); })}>UNDO THE LAST CHANGE</button>}
-        </section>
+        </div>
 
-        <section className="pe-card pe-card--pad pp-card" aria-label="Findings">
-          <h2>Findings and proof</h2>
-          {o.findings.map((f) => (
-            <div key={f.check} style={{ display: "flex", gap: 12, flexWrap: "wrap", borderTop: "1px solid var(--border)", paddingTop: 8 }}>
-              <strong style={{ minWidth: 80 }}>{f.check}</strong>
-              <span style={{ color: f.state === "REGRESSED" ? "#f87171" : f.state === "OPEN" ? "var(--pe-gold)" : "#4ade80" }}>{STATE_LABEL[f.state]}{f.unreadable ? " (last scan could not read it)" : ""}</span>
-              <small style={{ flexBasis: "100%", wordBreak: "break-word" }}>{f.detail}</small>
-            </div>
-          ))}
-        </section>
+        <h2 className={s.h2}>Findings and receipts</h2>
+        <div className={`${s.list} ${s.cols}`}>{o.findings.map((f) => <FindingCard key={f.check} f={f} />)}</div>
 
-        <section className="pe-card pe-card--pad pp-card" aria-label="Monitor">
-          <h2>Stays-fixed monitor</h2>
-          <p style={{ margin: 0 }}>{o.monitor.active ? "On. We re-scan every day and tell you the moment a fix stops holding." : "Off. You can re-scan by hand any time. The monitor re-scans daily and emails you if a fix stops holding."} {!o.monitor.active && <Link href="/order/monitor">Turn on the monitor</Link>}</p>
-          {o.events.slice(0, 8).map((e, i) => <small key={i}>{when(e.at)}: {e.detail}</small>)}
-        </section>
+        <h2 className={s.h2}>Plan</h2>
+        <PlanCard plan={planName(billing, o.monitor.active)} monitor={o.monitor.active} events={o.events} />
 
-        {report && <section className="pe-card pe-card--pad pp-card" aria-label="Report"><h2>Report</h2><pre style={{ whiteSpace: "pre-wrap", margin: 0 }}>{report}</pre></section>}
+        {report && <section className={s.card} aria-label="Report"><span className={s.label}>Report</span><pre style={{ whiteSpace: "pre-wrap", margin: 0 }}>{report}</pre></section>}
+        <p className={s.foot}>Passive checks only. Nobody replaced. <Link href="/app/keys">API keys</Link> · <Link href="/app/estate">Estate</Link> · <Link href="/app/partner">Partner</Link></p>
       </>)}
     </main>
   );
