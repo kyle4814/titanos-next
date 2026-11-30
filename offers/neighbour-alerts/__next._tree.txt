@@ -7,4 +7,4 @@
 :HL["/_next/static/chunks/1efeusyubdya5.css","style"]
 :HL["/_next/static/chunks/2sz-j-0m9xvjx.css","style"]
 :HL["/_next/static/chunks/0r2u8r696t1-d.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"offers","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"neighbour-alerts","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"hyNiWrgQSI0xFnNmudUQj"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"offers","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"neighbour-alerts","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"UZFiYXjbgmpYi4RDJqrGA"}

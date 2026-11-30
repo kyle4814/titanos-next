@@ -643,20 +643,20 @@ https://titanos.tech/privacy-reform
 
 ### /labs
 
-- https://titanos.tech/labs
-- https://titanos.tech/labs/issue-001
-- https://titanos.tech/labs/issue-001/scorecard
-- https://titanos.tech/labs/issue-002
-- https://titanos.tech/labs/issue-003
-- https://titanos.tech/labs/issue-004
-- https://titanos.tech/labs/issue-005
-- https://titanos.tech/labs/issue-006
-- https://titanos.tech/labs/issue-007
-- https://titanos.tech/labs/issue-008
-- https://titanos.tech/labs/issue-009
-- https://titanos.tech/labs/issue-010
-- https://titanos.tech/labs/issue-011
-- https://titanos.tech/labs/issue-012
+- https://titanos.tech/labs/
+- https://titanos.tech/labs/issue-001/
+- https://titanos.tech/labs/issue-001/scorecard/
+- https://titanos.tech/labs/issue-002/
+- https://titanos.tech/labs/issue-003/
+- https://titanos.tech/labs/issue-004/
+- https://titanos.tech/labs/issue-005/
+- https://titanos.tech/labs/issue-006/
+- https://titanos.tech/labs/issue-007/
+- https://titanos.tech/labs/issue-008/
+- https://titanos.tech/labs/issue-009/
+- https://titanos.tech/labs/issue-010/
+- https://titanos.tech/labs/issue-011/
+- https://titanos.tech/labs/issue-012/
 
 ### /leads
 
