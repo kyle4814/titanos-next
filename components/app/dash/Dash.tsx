@@ -60,7 +60,7 @@ export function FindingCard({ f }: { f: OwnerFinding }) {
     <div className={s.card}>
       <span className={`${s.pill} ${s[p.cls]}`}>{p.text}</span>
       <h3 className={s.fTitle}>{f.check}</h3>
-      <p className={s.sub}>{f.detail}{f.unreadable ? " The last scan could not read it." : ""}</p>
+      <p className={s.sub}>{f.detail}{f.unreadable && !/could not read/i.test(f.detail) ? " The last scan could not read it." : ""}</p>
     </div>
   );
 }
