@@ -11,6 +11,7 @@ const mq = css.slice(css.indexOf("@media (max-width: 980px)"));
 ok(!/\.pe-nav__login[^{]*\{[^}]*display:\s*none/.test(mq.split("}")[0] + "}"), "Log in is not hidden on mobile");
 ok(/\.pe-nav__login \{ margin-left: auto/.test(mq), "mobile Log in sits left of the burger");
 const lc = rd("app/app/login/client.tsx");
-ok(/Log in or create your account/.test(lc) && /requestLogin/.test(lc) && /type="email"/.test(lc), "login page has email form and the create-account heading");
+ok(/loginPassword/.test(lc) && /requestLogin/.test(lc) && /Email me a login link instead/.test(lc) && /Forgot password\?/.test(lc) && /Create an account/.test(lc) && /current-password/.test(rd("app/app/login/authkit.tsx") + lc), "login page has password form, forgot, create account and the magic link door");
+ok(/new-password/.test(rd("app/app/signup/client.tsx")) && /resetTokenFromHash/.test(rd("app/app/reset/client.tsx")) && /forgotPassword/.test(rd("app/app/forgot/client.tsx")), "signup, forgot and reset pages exist");
 ok(!/[–—]/.test(lc + nav), "no em or en dashes");
 console.log(fail ? `FAIL ${fail}` : "ALL PASS"); process.exit(fail ? 1 : 0);
