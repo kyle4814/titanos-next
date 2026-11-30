@@ -40,7 +40,9 @@ export function toolAndGuideLines(): string[] {
 
 /** Every indexable route, grouped by top-level section. Built from the same registry as sitemap.xml, so the two cannot drift. */
 export function routeIndexLines(): string[] {
-  const routes = indexableRoutes().map((r) => r.path);
+  const all = indexableRoutes();
+  const routes = all.map((r) => r.path);
+  const urlOf = new Map(all.map((r) => [r.path, r.url] as const));   // public/ pages carry their trailing-slash canonical
   const groups = new Map<string, string[]>();
   for (const p of routes) {
     const seg = p === "/" ? "" : p.split("/")[1];
@@ -51,7 +53,7 @@ export function routeIndexLines(): string[] {
   const out = ["## Complete route index (every page in the sitemap)", "", `${routes.length} indexable pages, the same list as ${SITE}/sitemap.xml, grouped by section.`, ""];
   for (const [seg, ps] of [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
     out.push(`### ${seg === "" ? "Home" : "/" + seg}`, "");
-    for (const p of [...ps].sort()) out.push(`- ${SITE}${p}`);
+    for (const p of [...ps].sort()) out.push(`- ${urlOf.get(p) ?? SITE + p}`);
     out.push("");
   }
   return out;
