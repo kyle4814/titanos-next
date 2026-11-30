@@ -1,0 +1,26 @@
+.wrap { display: flex; flex-direction: column; gap: 16px; }
+.card { border: 1px solid var(--pe-line); border-radius: var(--pe-r-card); background: var(--pe-card2); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.plan { border-color: var(--pe-line-gold); background: linear-gradient(160deg, rgba(212, 175, 55, 0.1), var(--pe-card2) 60%); }
+.eyebrow { font: 600 11px/1 var(--font-mono), monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pe-gold); }
+.title { font: 700 20px/1.2 var(--font-body), system-ui, sans-serif; color: #fff; margin: 0; }
+.price { font: 800 clamp(26px, 8vw, 34px)/1 var(--font-body), system-ui, sans-serif; color: var(--pe-gold); margin: 0; }
+.meta { color: var(--pe-mute); font-size: 14px; margin: 0; }
+.pill { display: inline-block; align-self: flex-start; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; border: 1px solid var(--pe-line); }
+.pillOk { color: var(--pe-ok, #4ade80); border-color: rgba(74, 222, 128, 0.4); }
+.pillWarn { color: var(--pe-gold); border-color: var(--pe-line-gold); }
+.pillDim { color: var(--pe-mute); }
+.actions { display: flex; flex-direction: column; gap: 10px; }
+.actions > * { width: 100%; text-align: center; justify-content: center; }
+.item { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--pe-line); padding-top: 12px; }
+.item:first-of-type { border-top: 0; padding-top: 0; }
+.itemHead { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.itemName { color: #fff; font-weight: 600; overflow-wrap: anywhere; }
+.itemAmt { color: var(--pe-text); font-variant-numeric: tabular-nums; }
+.status { padding: 12px 14px; border: 1px solid var(--pe-line-gold); border-radius: var(--pe-r-card); background: var(--pe-card2); margin: 0; }
+.empty { color: var(--pe-mute); margin: 0; }
+.danger { border-color: rgba(255, 107, 107, 0.3); }
+.link { color: var(--pe-gold); min-height: 44px; display: inline-flex; align-items: center; }
+@media (min-width: 640px) {
+  .actions { flex-direction: row; flex-wrap: wrap; }
+  .actions > * { width: auto; }
+}
