@@ -54,7 +54,8 @@ const CSP =
   // analytics beacon (SiteAnalytics.tsx — write-only, no cookies).
   // fetch() is governed by connect-src; the legacy form-action
   // 'mailto:' directive below covers the noscript mailto fallback only.
-  "connect-src 'self' https://cloudflare-dns.com https://api.titanos.tech https://portal-api.titanos.tech https://book-api.titanos.tech https://vault.titanos.tech https://cloudflareinsights.com https://api.web3forms.com https://formsubmit.co; " +
+  // 2026-11-30: https://titanos.tech listed explicitly too (same-origin API mount /api/book + /api/portal; 'self' covers production, this covers local test hosts).
+  "connect-src 'self' https://cloudflare-dns.com https://api.titanos.tech https://portal-api.titanos.tech https://book-api.titanos.tech https://vault.titanos.tech https://cloudflareinsights.com https://api.web3forms.com https://formsubmit.co https://titanos.tech; " +
   // frame-src allows the vault.titanos.tech partner-signup embed only.
   "frame-src 'self' https://vault.titanos.tech; " +
   "base-uri 'self'; " +
