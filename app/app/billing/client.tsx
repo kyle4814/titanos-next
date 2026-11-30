@@ -1,12 +1,15 @@
 "use client";
 
 import "@/app/app/portal.css";
+import s from "./billing.module.css";
 
 import { useCallback, useEffect, useState } from "react";
 import { browserApi, call, errorText, signOut, signedIn } from "@/lib/portal";
 import { PENDING_RETRY_LABEL, PENDING_STILL_TEXT, submitRefund } from "@/lib/refund";
+import { PRODUCT_INFO, currentPlan, dateAu, money, priceLine, productName, subState, type Purchase, type Sub } from "./catalogue";
 
-const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c] as string));
+const esc = (x: string) => x.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c] as string));
+const BTN = "pe-btn pe-btn--dark pe-btn--sm";
 
 export default function BillingClient() {
   const [data, setData] = useState<any>(null);
@@ -33,40 +36,95 @@ export default function BillingClient() {
   const exportData = async () => { try { const j = await call(browserApi(), "GET", "/account/export"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(j, null, 2)], { type: "application/json" })); a.download = "titanos-my-data.json"; a.click(); } catch (e) { setMsg(errorText(e)); } };
   const del = () => { if (window.confirm("Delete your account? Subscriptions are cancelled and your details are erased. Invoices are kept without your email, as tax law requires.")) act(async () => { await call(browserApi(), "DELETE", "/account", { confirm: "DELETE" }); await signOut(browserApi()); setData(null); return "Account deleted."; }); };
 
+  const subs: Sub[] = data?.subscriptions ?? [];
+  const purchases: Purchase[] = data?.purchases ?? [];
+  const plan = data ? currentPlan(subs) : null;
+  const planPurchase = plan ? purchases.find((p) => p.id === plan.purchaseId) : undefined;
+  const planState = plan ? subState(plan) : null;
+
   return (
     <main className="pp-main pp-main--narrow">
       <h1>Billing</h1>
-      <p><a href="/app/keys">API keys for software and agents</a></p>
-      {msg && <p role="status">{msg}</p>}
+      {msg && <p role="status" className={s.status}>{msg}</p>}
       {pending && (
-        <div role="status" data-testid="refund-pending" className="pp-row pp-row--live">
+        <div role="status" data-testid="refund-pending" className={`${s.card} ${s.plan}`}>
           <p>{pending.text}</p>
           {pending.refundId && <p>Refund reference: <code>{pending.refundId}</code></p>}
-          <button className="pe-btn pe-btn--dark pe-btn--sm" onClick={() => refund(pending.purchaseId, true)}>{PENDING_RETRY_LABEL}</button>
+          <button className={BTN} onClick={() => refund(pending.purchaseId, true)}>{PENDING_RETRY_LABEL}</button>
         </div>
       )}
-      {data && (<>
-        <h2>Purchases</h2>
-        {data.purchases.length === 0 && <p>No purchases yet.</p>}
-        {data.purchases.map((p: any) => {
-          const sub = data.subscriptions.find((s: any) => s.purchaseId === p.id);
-          return (
-            <div key={p.id} className="pp-row" style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
-              <span>{p.productId.replace(/_/g, " ")} · AU${(p.amountCents / 100).toFixed(2)} · {p.status}{sub?.cancelAt ? ` · ends ${new Date(sub.cancelAt).toLocaleDateString("en-AU")}` : ""}</span>
-              <span style={{ display: "flex", gap: 8 }}>
-                {sub && !sub.cancelAt && !sub.cancelledAt && <button className="pe-btn pe-btn--dark pe-btn--sm" onClick={() => cancel(sub.id)}>Cancel</button>}
-                {p.status === "paid" && <button className="pe-btn pe-btn--dark pe-btn--sm" onClick={() => refund(p.id)}>Request refund</button>}
-              </span>
+      {data && (
+        <div className={s.wrap}>
+          <section className={`${s.card} ${s.plan}`} aria-labelledby="bl-plan" data-testid="plan-card">
+            <span className={s.eyebrow}>Your plan</span>
+            {plan ? (<>
+              <h2 id="bl-plan" className={s.title}>{productName(plan.productId)}</h2>
+              <p className={s.price}>{priceLine(planPurchase?.amountCents ?? PRODUCT_INFO[plan.productId]?.amountCents ?? 0, plan.productId)}</p>
+              <span className={`${s.pill} ${planState === "active" ? s.pillOk : s.pillWarn}`}>{planState === "active" ? "Active" : `Ends ${dateAu(plan.cancelAt as number)}`}</span>
+              <p className={s.meta}>Started {dateAu(plan.startedAt)}.</p>
+              <div className={s.actions}>
+                {planState === "active" && <button className={BTN} onClick={() => cancel(plan.id)}>Cancel plan</button>}
+                {data.portalUrl && <a className={BTN} href={data.portalUrl}>Update your card on Stripe</a>}
+              </div>
+            </>) : (<>
+              <h2 id="bl-plan" className={s.title}>No active plan</h2>
+              <p className={s.meta}>You have no subscription running. The free scan costs nothing, and plans are listed on the pricing page.</p>
+              <div className={s.actions}>
+                <a className={BTN} href="/pricing">See plans</a>
+                {data.portalUrl && <a className={BTN} href={data.portalUrl}>Update your card on Stripe</a>}
+              </div>
+            </>)}
+          </section>
+
+          <section className={s.card} aria-labelledby="bl-buy">
+            <h2 id="bl-buy" className={s.title}>Purchases</h2>
+            {purchases.length === 0 && <p className={s.empty}>No purchases yet.</p>}
+            {purchases.map((p) => {
+              const sub = subs.find((x) => x.purchaseId === p.id);
+              return (
+                <div key={p.id} className={s.item}>
+                  <div className={s.itemHead}><span className={s.itemName}>{productName(p.productId)}</span><span className={s.itemAmt}>{money(p.amountCents)}</span></div>
+                  <span className={`${s.pill} ${p.status === "paid" ? s.pillOk : s.pillDim}`}>{p.status}</span>
+                  {p.paidAt && <p className={s.meta}>Paid {dateAu(p.paidAt)}{sub?.cancelAt ? `. Ends ${dateAu(sub.cancelAt)}` : ""}</p>}
+                  {(sub && !sub.cancelAt && !sub.cancelledAt || p.status === "paid") && (
+                    <div className={s.actions}>
+                      {sub && !sub.cancelAt && !sub.cancelledAt && <button className={BTN} onClick={() => cancel(sub.id)}>Cancel</button>}
+                      {p.status === "paid" && <button className={BTN} onClick={() => refund(p.id)}>Request refund</button>}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </section>
+
+          <section className={s.card} aria-labelledby="bl-inv">
+            <h2 id="bl-inv" className={s.title}>Invoices</h2>
+            {invoices.length === 0 && <p className={s.empty}>No invoices yet.</p>}
+            {invoices.map((i) => (
+              <div key={i.id} className={s.item}>
+                <div className={s.itemHead}><span className={s.itemName}>{i.number}</span><span className={s.itemAmt}>{money(i.amountCents)}</span></div>
+                {i.issuedAt && <p className={s.meta}>{productName(i.productId)}, issued {dateAu(i.issuedAt)}</p>}
+                <div className={s.actions}><button className={BTN} onClick={() => invoice(i.id)}>View invoice</button></div>
+              </div>
+            ))}
+          </section>
+
+          <section className={s.card} aria-labelledby="bl-more">
+            <h2 id="bl-more" className={s.title}>Software and agents</h2>
+            <p className={s.meta}>Keys let your own software or an AI agent use your account.</p>
+            <a className={s.link} href="/app/keys">API keys for software and agents</a>
+          </section>
+
+          <section className={`${s.card} ${s.danger}`} aria-labelledby="bl-data">
+            <h2 id="bl-data" className={s.title}>Your data</h2>
+            <p className={s.meta}>Download everything we hold about you, or delete your account.</p>
+            <div className={s.actions}>
+              <button className={BTN} onClick={exportData}>Download my data</button>
+              <button className={`${BTN} pe-btn--danger`} onClick={del}>Delete my account</button>
             </div>
-          );
-        })}
-        {data.portalUrl && <p><a href={data.portalUrl}>Update your card on Stripe</a></p>}
-        <h2>Invoices</h2>
-        {invoices.length === 0 && <p>No invoices yet.</p>}
-        {invoices.map((i) => (<p key={i.id}><button className="pe-btn pe-btn--dark pe-btn--sm" onClick={() => invoice(i.id)}>{i.number}</button> AU${(i.amountCents / 100).toFixed(2)}</p>))}
-        <h2>Your data</h2>
-        <p style={{ display: "flex", gap: 10 }}><button className="pe-btn pe-btn--dark pe-btn--sm" onClick={exportData}>Download my data</button><button className="pe-btn pe-btn--dark pe-btn--sm pe-btn--danger" onClick={del}>Delete my account</button></p>
-      </>)}
+          </section>
+        </div>
+      )}
     </main>
   );
 }
