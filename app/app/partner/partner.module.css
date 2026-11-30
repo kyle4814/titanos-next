@@ -3,17 +3,18 @@
 .card h2 { margin: 0; }
 .eyebrow { font: 600 12px/1 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pe-gold); }
 .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.stat { border: 1px solid var(--pe-line); border-radius: var(--pe-r-md); padding: 12px; display: flex; flex-direction: column; gap: 4px; }
-.stat b { font-size: 22px; color: #fff; letter-spacing: -0.02em; }
+.stat { min-width: 0; border: 1px solid var(--pe-line); border-radius: var(--pe-r-md); padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.stat b { font-size: clamp(16px, 5vw, 22px); overflow-wrap: anywhere; color: #fff; letter-spacing: -0.02em; }
 .stat span { font-size: 13px; color: var(--pe-mute); }
 .gold { border-color: var(--pe-line-gold); }
 .code { font: 700 20px/1.2 var(--font-mono), monospace; letter-spacing: 0.06em; color: var(--pe-gold); border: 1px dashed var(--pe-line-gold); border-radius: var(--pe-r-md); padding: 12px 14px; word-break: break-all; }
 .note { font-size: 14px; color: var(--pe-mute); margin: 0; }
-.pill { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--pe-line); color: var(--pe-mute); }
+.pill { display: inline-block; white-space: nowrap; flex: none; font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--pe-line); color: var(--pe-mute); }
 .pillOk { color: #4ade80; border-color: rgba(74, 222, 128, 0.4); }
 .pillWarn { color: var(--pe-gold); border-color: var(--pe-line-gold); }
 .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .item { border: 1px solid var(--pe-line); border-radius: var(--pe-r-md); padding: 12px; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.item > div:first-child { min-width: 0; overflow-wrap: anywhere; }
 .item small { display: block; color: var(--pe-mute); }
 .form { display: grid; gap: 10px; grid-template-columns: 1fr; }
 .amt { font-weight: 700; white-space: nowrap; }

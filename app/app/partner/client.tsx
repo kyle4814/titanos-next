@@ -41,7 +41,7 @@ export default function PartnerClient() {
           <span className={css.eyebrow}>Referral earnings</span>
           <h2>Your referral code</h2>
           {partner.refCode ? <div className={css.code}>{partner.refCode}</div> : <p className={css.note}>Your code appears once the partner terms are accepted.</p>}
-          <p className={css.note}>New clients enter this code in their portal before their first purchase. Referrals are paid on new customers only. You must say you earn a commission when you recommend us.</p>
+          <p className={css.note}>A code only applies before a client's first purchase. Entering a code in the client portal is not available in the app yet. You must say you earn a commission when you recommend us.</p>
           <div className={css.stats}>
             <div className={css.stat}><b>{ent.aud(sum.availableCents)}</b><span>Available to pay out</span></div>
             <div className={css.stat}><b>{ent.aud(sum.earnedCents)}</b><span>Commission earned</span></div>
