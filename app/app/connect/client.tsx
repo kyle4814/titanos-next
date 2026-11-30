@@ -26,7 +26,7 @@ export default function ConnectClient() {
       <h1>Connectors</h1>
       <p>One place for the tools you already use. Only connections that are really working are marked Connected. For the rest, tell us you want it and we will tell you when it is ready.</p>
       {status === "loading" && <p role="status">Loading your connections.</p>}
-      {status === "signedout" && <p>Sign in from any <a href="/order/monitor">order page</a> to see your connections.</p>}
+      {status === "signedout" && <p>Sign in to see your connections. <a href="/app/login">Log in or create your account</a>.</p>}
       {status === "error" && <p role="alert" className="pp-bad">{err || "We could not load your connections."}</p>}
       {status === "ready" && (
         <ul className={styles.list}>
