@@ -57,6 +57,10 @@ body.titanos-app .music-toggle, body.titanos-app .finder-fab, body.titanos-app .
 .ap-linkrow:hover { border-color: var(--pe-gold); }
 .ap-linkrow > span { display: flex; flex-direction: column; gap: 2px; }
 .ap-linkrow svg { color: var(--pe-gold); flex: none; }
+/* The top bar already carries the brand, so the per-page TITANOS eyebrow above every h1 is a duplicate inside the app. */
+.ap-shell .pp-main h1::before, .ap-auth .pp-main h1::before { display: none; }
+/* Phone: no room for 'Welcome back, <name>' beside the brand and sign-out; keep the name and let the page header say welcome. */
+@media (max-width: 559px) { .ap-top__hello { display: none; } .ap-top__who strong { margin-left: 0; } }
 @media (min-width: 560px) { .ap-top__out span { display: inline; } }
 @media (min-width: 900px) {
   .ap-shell:not(.ap-shell--out) { padding-left: var(--ap-side); }

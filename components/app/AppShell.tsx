@@ -62,7 +62,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <header className="ap-top">
         <Brand />
         <p className="ap-top__who">
-          {signedIn ? <><span className="ap-top__hello">Welcome back</span>{name ? <>, <strong>{name}</strong></> : null}</> : <span className="ap-top__hello">Not signed in</span>}
+          {signedIn ? <><span className="ap-top__hello">Welcome back{name ? ", " : ""}</span>{name ? <strong>{name}</strong> : null}</> : <span className="ap-top__hello">Not signed in</span>}
         </p>
         {signedIn
           ? <button type="button" className="ap-top__out" onClick={doSignOut} disabled={busy}><LogOut size={16} aria-hidden="true" /><span>{busy ? "Signing out" : "Sign out"}</span></button>
