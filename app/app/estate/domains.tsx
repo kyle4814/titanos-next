@@ -23,7 +23,7 @@ export default function DomainList({ assets, admin, onVerify }: { assets: Estate
         <tbody>{assets.map((a) => (
           <tr key={a.id}>
             <td>{a.label}</td>
-            <td><span className={styles.label}>Group</span> <span>{a.group}</span></td>
+            <td><span className={styles.label}>Group</span> <span>{a.group || "-"}</span></td>
             <td className={styles.num}><span className={styles.label}>Grade</span> <span>{gradeText(a)}</span></td>
             <td className={styles.num}><span className={styles.label}>Findings</span> <span>{findingsText(a)}</span></td>
             <td className={styles.act}>{!a.verified && admin && <button className="pe-btn pe-btn--dark pe-btn--sm" onClick={() => onVerify(a)}>Verify</button>}</td>
