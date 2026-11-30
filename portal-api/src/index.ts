@@ -19,6 +19,7 @@ import { drainTickScheduled, isDrainTick, type DrainTickOpts } from "./shop/drai
 import { Throttle, ThrottledError, throttleKey } from "./throttle.ts";
 import { buildDeps as defaultBuildDeps, BuildDepsError, throttleFor, THROTTLE_LIMITS as LIMITS } from "./build_deps.ts";
 import { bookingRoute, BOOKING_PATH } from "./booking/routes.ts";
+import * as pwd from "./password.ts";
 import { parseSubscribe, CONSENT_TEXT } from "./subscribe.ts";
 import { runPayoutTick, type TickResult } from "./enterprise/payout_tick.ts";
 
@@ -168,6 +169,12 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   }
   if (path === "/auth/request" && m === "POST") { await svc.requestLogin(d, (await body(req)).email); return json({ ok: true }, 202); } // same answer for known and unknown emails
   if (path === "/auth/verify" && m === "POST") { const tok = (await body(req)).token; return json(await throttled(d, req, "login", "", () => svc.verifyLogin(d, tok))); }
+  // Password accounts (0029). Signup is email-verified, so it never returns a session; confirm does. Every answer is the same for known and unknown emails.
+  if (path === "/auth/signup" && m === "POST") { const b = await body(req); await counted(d, req, "pwsignup"); await pwd.signup(d, b); return json({ ok: true }, 202); }
+  if (path === "/auth/signup/confirm" && m === "POST") { const tok = (await body(req)).token; return json(await throttled(d, req, "pwsignup_confirm", "", () => pwd.confirmSignup(d, tok))); }
+  if (path === "/auth/login" && m === "POST") { const b = await body(req); return json(await throttled(d, req, "pwlogin", String(b.email ?? ""), () => pwd.loginWithPassword(d, b))); }
+  if (path === "/auth/forgot" && m === "POST") { const b = await body(req); await counted(d, req, "pwforgot"); await pwd.forgot(d, b.email); return json({ ok: true }, 202); }
+  if (path === "/auth/reset" && m === "POST") { const b = await body(req); return json(await throttled(d, req, "pwreset", "", () => pwd.resetPassword(d, b))); }
   if (path === "/stripe/webhook" && m === "POST") {
     const raw = await req.text();
     if (raw.length > 1_000_000) throw new HttpError(413, "body_too_large");
@@ -223,6 +230,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
     if (seg[0] === "pro" && seg[1] === "jobs" && seg[3] === "deliver" && m === "POST") return json(await mkt.deliver(d, a, seg[2], (await body(req)).note));
     return json({ error: "not_found", path }, 404);
   }
+  if (path === "/auth/password" && m === "POST") { const b = await body(req); return json(await throttled(d, req, "pwchange", a.id, () => pwd.changePassword(d, a, b))); }
   if (path === "/me" && m === "GET") return json({ id: a.id, email: a.email, seat: a.seat });
   if (path === "/domains" && m === "POST") return json(await svc.addDomain(d, a, (await body(req)).domain), 201);
   if (path === "/domains" && m === "GET") return json({ domains: (await d.store.domainsFor(a.id)).map((x) => ({ id: x.id, domain: x.domain, verified: !!x.verifiedAt })) });

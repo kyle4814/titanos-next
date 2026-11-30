@@ -22,7 +22,7 @@ import type { OwnerStore, ZoneProvider } from "./owner/engine.ts";
 import type { DohFetch } from "../../lib/guestscan/scan.ts";
 export interface OwnerDeps { store: OwnerStore; doh: (domain: string) => DohFetch; zones: ZoneProvider }
 import { marketExport, hasActiveMarketJobs, type MarketDeps } from "./market/service.ts";
-export interface Deps { subscribers?: import("./subscribe.ts").SubscriberStore; owner?: OwnerDeps; market?: MarketDeps; store: Store; billing: BillingProvider; dns: TxtResolver; mailer: Mailer; now: () => number; siteOrigin: string; webhookSecret?: string; receiptSecret?: string; receiptKeyring?: import("./agent/receipt.ts").ReceiptKeyring; operatorSecret?: string; log?: (line: string) => void; model?: import("./agent/tools.ts").ModelClient; ent?: EntContext; throttle?: import("./throttle.ts").Throttle; booking?: import("./booking/types.ts").BookingDeps }
+export interface Deps { passwords?: import("./password.ts").PasswordStore; subscribers?: import("./subscribe.ts").SubscriberStore; owner?: OwnerDeps; market?: MarketDeps; store: Store; billing: BillingProvider; dns: TxtResolver; mailer: Mailer; now: () => number; siteOrigin: string; webhookSecret?: string; receiptSecret?: string; receiptKeyring?: import("./agent/receipt.ts").ReceiptKeyring; operatorSecret?: string; log?: (line: string) => void; model?: import("./agent/tools.ts").ModelClient; ent?: EntContext; throttle?: import("./throttle.ts").Throttle; booking?: import("./booking/types.ts").BookingDeps }
 // f181: HttpError lives in util.ts (service.ts <-> plan_change_service.ts was a runtime import cycle); re-exported so every caller keeps working.
 export { HttpError } from "./util.ts";
 import { HttpError } from "./util.ts";
@@ -539,6 +539,7 @@ export async function deleteAccount(d: Deps, a: Account, confirm: unknown) {
   await entSvc.assertCanDelete(d, a.id); // C8: refuse to orphan a tenant by deleting its last admin
   for (const s of await d.store.subscriptionsFor(a.id)) if (!s.cancelledAt && !s.cancelAt) await cancelSubscription(d, a, s.id);
   await d.store.anonymiseAccount(a.id, d.now());
+  await d.passwords?.deletePassword(a.id);   // the credential goes with the account
   await entSvc.onAccountDeleted(d, a.id); // C8: memberships, referral
   return { status: "deleted" as const, retained: "invoices and payment records, kept without your email as required by tax law" };
 }

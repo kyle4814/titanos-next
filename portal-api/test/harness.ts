@@ -6,6 +6,7 @@ import { D1ShadowStore } from "./d1_agent_store.ts";
 import { MockBilling, signStripePayload, StripeHttpBilling } from "../src/stripe.ts";
 import { fakeResolver } from "../src/dns.ts";
 import { MockMailer, type Deps } from "../src/service.ts";
+import { MemoryPasswordStore } from "../src/password.ts";
 
 export const RECEIPT_SECRET = "rcpt_test_fixture_secret";
 export class MockModel { calls: { apiKey: string; prompt: string }[] = []; fail = false; async complete(o: { apiKey: string; prompt: string }) { this.calls.push(o); if (this.fail) throw new Error("boom"); return "MOCK EXPLANATION"; } }
@@ -27,7 +28,7 @@ export function make(kindOrOpts: StoreKind | { d1?: boolean } = "memory", d1?: F
   const kind: StoreKind = typeof kindOrOpts === "string" ? kindOrOpts : "memory";
   const agentD1 = (typeof kindOrOpts === "object" && !!kindOrOpts.d1) || (kind === "memory" && process.env.PORTAL_STORE === "d1agent");
   const store: MemoryStore = agentD1 ? new D1ShadowStore() : newStore(kind, d1), billing = new MockBilling(), dns = fakeResolver({}), mailer = new MockMailer(), model = new MockModel();
-  const deps: Deps = { store, billing, dns, mailer, now: () => clock.t, siteOrigin: "https://titanos.tech", webhookSecret: SECRET, receiptSecret: RECEIPT_SECRET, model };
+  const deps: Deps = { passwords: new MemoryPasswordStore(), store, billing, dns, mailer, now: () => clock.t, siteOrigin: "https://titanos.tech", webhookSecret: SECRET, receiptSecret: RECEIPT_SECRET, model };
   const req = (method: string, path: string, opts: { token?: string; body?: unknown; headers?: Record<string, string> } = {}) =>
     handle(new Request("https://api.test" + path, { method, headers: { ...(opts.body === undefined ? {} : { "content-type": "application/json" }), ...(opts.token ? { authorization: `Bearer ${opts.token}` } : {}), ...(opts.headers ?? {}) }, body: opts.body === undefined ? undefined : JSON.stringify(opts.body) }), { TITANOS_SITE_ORIGIN: "https://titanos.tech" }, deps);
   const j = async (r: Response) => (await r.json()) as any;

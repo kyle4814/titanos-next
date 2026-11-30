@@ -31,6 +31,7 @@ import { D1BookingStore } from "./booking/store.ts";
 import { telegramNotifier } from "./booking/telegram.ts";
 import type { PayoutProvider } from "./enterprise/types.ts";
 import { D1SubscriberStore } from "./subscribe.ts";
+import { D1PasswordStore } from "./password.ts";
 
 export type BuildDepsReason = "missing_binding" | "store_adapter_unavailable" | "live_key_refused";
 export class BuildDepsError extends Error {
@@ -151,6 +152,7 @@ export function buildDeps(env: Env, opts: BuildOpts = {}): Deps {
   return {
     ...(opts.side === false ? {} : sideDeps(env, opts.fetchFn)),
     subscribers: new D1SubscriberStore(db),
+    passwords: new D1PasswordStore(db),
     store, billing: opts.billing ?? billingFor(env, opts.fetchFn), dns: opts.dns ?? dohResolver(opts.fetchFn),
     mailer: opts.mailer ?? mailerFor(env, now, opts.fetchFn), now, siteOrigin,
     webhookSecret: env.STRIPE_WEBHOOK_SECRET || undefined,
