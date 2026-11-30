@@ -5,6 +5,12 @@ bash scripts/test_no_doctrine_leak_bites.sh
 node scripts/test_no_doctrine_leak.mjs
 node scripts/test_nav_links.mjs
 node scripts/test_app_shell.mjs
+node scripts/test_app_shop.mjs
+node scripts/test_billing_page.mjs
+node scripts/test_concierge_button.mjs
+node --experimental-strip-types scripts/test_connect.mjs
+node scripts/test_estate_cards.mjs
+node --no-warnings --experimental-strip-types scripts/test_partner_earnings.mjs
 node scripts/test_home_login.mjs
 node scripts/test_footer_case_studies.mjs
 node scripts/test_monitor_domain.mjs

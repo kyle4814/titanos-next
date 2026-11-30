@@ -77,3 +77,5 @@ body.titanos-app .music-toggle, body.titanos-app .finder-fab, body.titanos-app .
 .ap-auth__body { flex: 1; display: flex; align-items: center; justify-content: center; }
 .ap-auth__body > .pp-main { width: min(100% - 32px, 480px); min-height: 0; padding-block: 32px 48px; }
 @media (prefers-reduced-motion: reduce) { .ap-nav__link, .ap-top__out { transition: none; } }
+
+@media print { .ap-top, .ap-nav { display: none !important; } }

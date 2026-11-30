@@ -8,3 +8,5 @@
 .title { margin: 0; font-size: 1.1rem; color: var(--ice, #e8eaf0); }
 .close { min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--border, #2a2d36); background: transparent; color: var(--ice, #e8eaf0); cursor: pointer; }
 @media (min-width: 720px) { .scrim { align-items: center; } .sheet { border-radius: 16px; } .fab { bottom: 24px; right: 24px; } }
+
+@media print { .fab, .scrim { display: none !important; } }

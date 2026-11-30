@@ -50,6 +50,12 @@ export const ROUTES = [
   R("POST", "/mcp", "key", "const auth = await authenticateKey", { b: { jsonrpc: "2.0", id: 1, method: "tools/list" } }),
   R("POST", "/auth/request", "auth", 'path === "/auth/request"', { refs: { email: "email" } }),
   R("POST", "/auth/verify", "auth", 'path === "/auth/verify"', { refs: { token: "loginToken" } }),
+  R("POST", "/auth/signup", "auth", 'path === "/auth/signup" && m === "POST"', { b: { email: "nobody@example.invalid", password: "correct horse battery" } }),
+  R("POST", "/auth/signup/confirm", "auth", 'path === "/auth/signup/confirm"', { b: { token: "su_forged" } }),
+  R("POST", "/auth/login", "auth", 'path === "/auth/login"', { b: { email: "nobody@example.invalid", password: "wrong password here" } }),
+  R("POST", "/auth/forgot", "auth", 'path === "/auth/forgot"', { b: { email: "nobody@example.invalid" } }),
+  R("POST", "/auth/reset", "auth", 'path === "/auth/reset"', { b: { token: "pr_forged", password: "correct horse battery" } }),
+  R("POST", "/auth/password", "account", 'path === "/auth/password"', { b: { password: "short" } }), // too short on purpose: rejected before any credential or session changes, so the attack world survives the run
   R("POST", "/stripe/webhook", "webhook", 'path === "/stripe/webhook"', { b: { id: "evt_forged", type: "checkout.session.completed", data: { object: {} } } }),
   // ---- index.ts: marketplace
   R("GET", "/market/leaderboard", "public", 'path === "/market/leaderboard"'),

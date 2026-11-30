@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 let passed = 0;
 const t = (name, fn) => { fn(); passed++; console.log("ok  ", name); };
 const read = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
-const lib = read("lib/pro.ts"), client = read("app/pro/client.tsx"), page = read("app/pro/page.tsx"), index = read("portal-api/src/index.ts"), owner = read("app/app/client.tsx");
+const lib = read("lib/pro.ts"), client = read("app/pro/client.tsx"), page = read("app/pro/page.tsx"), index = read("portal-api/src/index.ts"), owner = read("app/app/client.tsx") + read("components/app/dash/Dash.tsx");
 
 t("page exists, is noindex, canonical /pro", () => { assert.match(page, /index: false/); assert.match(page, /titanos\.tech\/pro"/); assert.ok(existsSync(new URL("../app/pro/client.tsx", import.meta.url))); });
 t("every API path the browser calls exists as a Worker route with the same method", () => {
@@ -39,10 +39,10 @@ t("every job status has a label and none says paid or fixed without the re-scan 
   for (const k of ["open", "claimed", "delivered", "disputed"]) assert.doesNotMatch(labels[k], /\bpaid\b/i, k);
 });
 t("claim and payout copy promises payment only AFTER the re-scan", () => {
-  assert.match(client, /after the re-scan confirms the fix/); assert.match(client, /paid only after|payment follows proof/i); assert.match(owner, /PAID ONLY AFTER RE-SCAN/);
+  assert.match(client, /after the re-scan confirms the fix/); assert.match(client, /paid only after|payment follows proof/i); assert.match(owner, /paid only after our re-scan shows it fixed/i);
 });
 t("owner page hire button posts to hireAPro and a guided quest still gets no auto-fix button", () => {
-  assert.match(owner, /hireAPro\(browserApi\(\), id, q\.check\)/); assert.match(owner, /q\.kind === "auto"/);
+  assert.match(owner, /hireAPro\(browserApi\(\), id, check\)/); assert.match(owner, /q\.kind === "auto"/);
 });
 t("pro page needs payout setup before the claim button works", () => { assert.match(client, /disabled=\{busy \|\| !onboarded\}/); });
 t("no em or en dashes, no model call, no secret in the new client files", () => {
