@@ -1,0 +1,21 @@
+/* Domain list: a table from 720px up, stacked cards below it. One DOM, so screen readers keep table semantics. */
+.wrap { width: 100%; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--border, rgba(255,255,255,.15)); }
+.table td { padding: 10px; border-bottom: 1px solid var(--border, rgba(255,255,255,.08)); overflow-wrap: anywhere; }
+.num { text-align: center !important; }
+.act { text-align: right; }
+.label { display: none; }
+
+@media (max-width: 719px) {
+  .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table tr { border: 1px solid var(--border, rgba(255,255,255,.15)); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; }
+  .table td { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; border: 0; text-align: right; }
+  .table td:first-child { display: block; text-align: left; font-weight: 700; font-size: 1.05rem; padding-bottom: 8px; }
+  .label { display: inline; opacity: .7; font-weight: 400; text-align: left; flex: none; }
+  .num { text-align: right !important; }
+  .act { display: block; text-align: left; padding-top: 10px; }
+  .act button { width: 100%; min-height: 44px; }
+}
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
