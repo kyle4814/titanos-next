@@ -14,7 +14,7 @@ export class ApiError extends Error {
 export const ERROR_TEXT: Record<string, string> = {
   invalid_email: "Enter a valid email address.",
   too_many_requests: "Too many login links requested. Try again in an hour.",
-  token_invalid_or_used: "That login link has expired or was already used. Request a new one.",
+  token_invalid_or_used: "That link has expired or was already used. Request a new one.",
   invalid_domain: "Enter a domain like yourbusiness.com.au.",
   txt_record_not_found: "We could not see the TXT record yet. DNS can take a few minutes. Try again shortly.",
   dns_lookup_failed: "The DNS lookup failed. Try again in a minute.",
@@ -22,11 +22,12 @@ export const ERROR_TEXT: Record<string, string> = {
   verified_domain_required: "Verify the domain first. It proves the site is yours before we monitor or assess it.",
   store_unavailable: "Online checkout is not open yet. Email {EMAIL} and we will set you up by hand.",
   invalid_credentials: "That email and password do not match. Check them and try again, or use Forgot password.",
-  weak_password: "Choose a longer password (at least 8 characters).",
-  password_too_short: "Choose a longer password (at least 8 characters).",
+  weak_password: "Choose a longer password (at least 10 characters).",
+  password_too_short: "Choose a longer password (at least 10 characters).",
   email_taken: "An account with that email already exists. Log in instead, or use Forgot password.",
   reset_token_invalid: "That reset link has expired or was already used. Request a new one.",
   token_expired: "That reset link has expired or was already used. Request a new one.",
+  invalid_token: "That link is not valid. Request a new one.",
   not_found: "Not found.",
   unauthenticated: "Please sign in again.",
 };
@@ -50,14 +51,19 @@ export const requestLogin = (api: Api, email: string) => call(api, "POST", "/aut
 type Account = { id: string; email: string; seat: string };
 // Every door (magic link, signup, password login, password reset) returns {session, account}; one place stores it.
 function storeSession(api: Api, r: any) {
+  if (!r || typeof r.session !== "string" || !r.session) throw new ApiError(500, "error"); // never store a non-session ("undefined")
   api.storage.setItem(PORTAL.SESSION_KEY, r.session);
   return r.account as Account;
 }
 export async function completeLogin(api: Api, token: string) {
   return storeSession(api, await call(api, "POST", "/auth/verify", { token }, false));
 }
-export const signup = async (api: Api, email: string, password: string, name?: string) =>
-  storeSession(api, await call(api, "POST", "/auth/signup", name ? { email, password, name } : { email, password }, false));
+// Backend signup is email-verified: POST /auth/signup answers 202 {ok:true} and mails a link (/app/login#signup=su_...); no session yet.
+export const signup = (api: Api, email: string, password: string, name?: string) =>
+  call(api, "POST", "/auth/signup", name ? { email, password, name } : { email, password }, false);
+export const confirmSignup = async (api: Api, token: string) =>
+  storeSession(api, await call(api, "POST", "/auth/signup/confirm", { token }, false));
+export const signupTokenFromHash = (hash: string) => hash.match(/signup=(su_[0-9a-f]+)/)?.[1] ?? null;
 export const loginPassword = async (api: Api, email: string, password: string) =>
   storeSession(api, await call(api, "POST", "/auth/login", { email, password }, false));
 export const forgotPassword = (api: Api, email: string) => call(api, "POST", "/auth/forgot", { email }, false);
@@ -77,5 +83,5 @@ export const startCheckout = (api: Api, product: string, domain?: string) => cal
 export const loginTokenFromHash = (hash: string) => hash.match(/token=(ll_[0-9a-f]+)/)?.[1] ?? null;
 
 // Reset links are /app/reset#token=...: fragment only, so the token never reaches a server log.
-export const resetTokenFromHash = (hash: string) => hash.match(/token=([A-Za-z0-9_-]{16,})/)?.[1] ?? null;
-export const MIN_PASSWORD = 8;
+export const resetTokenFromHash = (hash: string) => hash.match(/(?:reset|token)=(pr_[0-9a-f]+)/)?.[1] ?? null;
+export const MIN_PASSWORD = 10; // matches portal-api password.ts MIN_PASSWORD

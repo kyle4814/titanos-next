@@ -49,9 +49,19 @@ t("password auth client functions hit the four endpoints with the agreed bodies 
   assert.match(c, /"\/auth\/login", \{ email, password \}/);
   assert.match(c, /"\/auth\/forgot", \{ email \}/);
   assert.match(c, /"\/auth\/reset", \{ token, password \}/);
-  assert.equal((c.match(/storeSession\(api/g) ?? []).length, 5); // definition + verify, signup, login, reset
+  assert.equal((c.match(/storeSession\(api/g) ?? []).length, 5); // definition + verify, confirmSignup, login, reset
   for (const [p, re] of [["app/app/login/client.tsx", /current-password/], ["app/app/signup/client.tsx", /new-password/], ["app/app/reset/client.tsx", /new-password/]]) assert.match(read(p), re);
   assert.match(read("app/app/reset/client.tsx"), /replaceState/);
+});
+t("client matches the backend password contract (links, token shapes, min length, no session stored from signup)", () => {
+  const c = read("lib/portal.ts"), l = read("app/app/login/client.tsx");
+  assert.match(c, /"\/auth\/signup\/confirm", \{ token \}/); assert.match(c, /MIN_PASSWORD = 10/);
+  assert.match(c, /signup=\(su_/); assert.match(c, /\(\?:reset\|token\)=\(pr_/);
+  assert.match(c, /typeof r\.session !== "string"/);
+  assert.doesNotMatch(c, /storeSession\(api, await call\(api, "POST", "\/auth\/signup", /);
+  assert.match(l, /reset=pr_/); assert.match(l, /confirmSignup/);
+  const m = (h) => h.match(/(?:reset|token)=(pr_[0-9a-f]+)/)?.[1] ?? null;
+  assert.equal(m("#reset=pr_" + "ab12".repeat(12)), "pr_" + "ab12".repeat(12)); assert.equal(m("#token=<script>"), null);
 });
 t("portal pages are noindex and not in the sitemap", () => {
   for (const p of ["app/app/login/page.tsx", "app/app/signup/page.tsx", "app/app/forgot/page.tsx", "app/app/reset/page.tsx", "app/app/billing/page.tsx"]) assert.match(read(p), /robots: \{ index: false/);

@@ -3,7 +3,7 @@
 import "@/app/app/portal.css";
 
 import { useEffect, useState } from "react";
-import { browserApi, completeLogin, errorText, loginPassword, loginTokenFromHash, requestLogin } from "@/lib/portal";
+import { browserApi, completeLogin, confirmSignup, errorText, loginPassword, loginTokenFromHash, requestLogin, signupTokenFromHash } from "@/lib/portal";
 import { AuthCard, AuthLink, PasswordField, TextField } from "./authkit";
 
 // Standard login: email + password. The emailed login link is kept as a secondary door. The link is /app/login#token=...:
@@ -16,10 +16,13 @@ export default function LoginClient() {
   const [password, setPassword] = useState("");
   const [useLink, setUseLink] = useState(false);
   useEffect(() => {
-    const token = loginTokenFromHash(window.location.hash);
+    const h = window.location.hash;
+    if (/reset=pr_/.test(h)) { window.location.replace("/app/reset" + h); return; } // reset link lands here; the reset page reads and strips it
+    const signupTok = signupTokenFromHash(h);
+    const token = signupTok ?? loginTokenFromHash(h);
     if (!token) { setState("form"); return; }
     history.replaceState(null, "", window.location.pathname);
-    completeLogin(browserApi(), token).then(() => { setState("done"); window.location.href = "/app/billing"; }).catch((e) => { setState("error"); setMsg(errorText(e)); });
+    (signupTok ? confirmSignup : completeLogin)(browserApi(), token).then(() => { setState("done"); window.location.href = "/app/billing"; }).catch((e) => { setState("error"); setMsg(errorText(e)); });
   }, []);
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
