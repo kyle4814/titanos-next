@@ -97,7 +97,24 @@ export function devOutboxMailer(db: NonNullable<Env["DB"]>, now: () => number): 
     await db.prepare("INSERT INTO dev_outbox (to_addr, subject, body, created_at) VALUES (?, ?, ?, ?)").bind(to, subject, text, t).run();
   } };
 }
-export function mailerFor(env: Env, now: () => number): Mailer {
+// Live mailer over Resend (POST https://api.resend.com/emails). The key lives only in the Authorization header: a non-2xx throws a
+// fixed 502 mailer_failed and neither the key nor Resend's response body is ever read into the error or logged.
+export function resendMailer(apiKey: string, from: string, fetchFn: typeof fetch = fetch): Mailer {
+  return { async send(to, subject, text) {
+    let ok = false;
+    try {
+      const r = await fetchFn("https://api.resend.com/emails", {
+        method: "POST", headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
+        body: JSON.stringify({ from, to, subject, text }), signal: AbortSignal.timeout(8000),
+      });
+      ok = r.status >= 200 && r.status < 300;
+    } catch { ok = false; }
+    if (!ok) throw new HttpError(502, "mailer_failed");
+  } };
+}
+export function mailerFor(env: Env, now: () => number, fetchFn?: typeof fetch): Mailer {
+  const rk = env.RESEND_API_KEY?.trim();
+  if (rk) return resendMailer(rk, env.MAIL_FROM?.trim() || "TITANOS <login@titanos.tech>", fetchFn);
   if (env.DEV_OUTBOX !== "1" || !env.DB) return unavailableMailer;
   if (env.STRIPE_MODE === "live") throw new BuildDepsError("live_key_refused", "DEV_OUTBOX");
   return devOutboxMailer(env.DB, now);
@@ -135,7 +152,7 @@ export function buildDeps(env: Env, opts: BuildOpts = {}): Deps {
     ...(opts.side === false ? {} : sideDeps(env, opts.fetchFn)),
     subscribers: new D1SubscriberStore(db),
     store, billing: opts.billing ?? billingFor(env, opts.fetchFn), dns: opts.dns ?? dohResolver(opts.fetchFn),
-    mailer: opts.mailer ?? mailerFor(env, now), now, siteOrigin,
+    mailer: opts.mailer ?? mailerFor(env, now, opts.fetchFn), now, siteOrigin,
     webhookSecret: env.STRIPE_WEBHOOK_SECRET || undefined,
     booking: { store: new D1BookingStore(db), notify: telegramNotifier(env, opts.fetchFn), log: (l) => console.log(l) },
   };

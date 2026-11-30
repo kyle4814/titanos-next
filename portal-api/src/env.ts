@@ -39,6 +39,8 @@ export interface Env {
   SSO_SEAL_KEYS?: string;          // JSON keyring for sealing SSO client secrets (never echoed); absent = SSO config answers 503
   TELEGRAM_BOT_TOKEN?: string;     // worker secret, never echoed or logged; with TELEGRAM_CHAT_ID it turns on the booking alert to Kyle
   TELEGRAM_CHAT_ID?: string;       // worker secret (Kyle's own chat id); absent = bookings still work, no alert
+  RESEND_API_KEY?: string;         // worker SECRET (wrangler secret put), never echoed or logged; set = login mail is sent via Resend
+  MAIL_FROM?: string;              // optional sender, default "TITANOS <login@titanos.tech>" (domain must be verified in Resend)
   DEV_OUTBOX?: string;             // TEST MODE only: "1" parks outgoing mail in the dev_outbox table (0025); refused when STRIPE_MODE is "live"
   ESTATE_KV?: { get(key: string): Promise<string | null>; put(key: string, value: string, opts?: { expirationTtl?: number }): Promise<void> };  // C8 f321: optional KV namespace for the estate cache + refresh limiter; absent = Memory adapters
 }

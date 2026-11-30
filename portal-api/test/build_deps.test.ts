@@ -109,3 +109,45 @@ test("mutation: dropping the DB binding check is caught", { skip: process.env.BU
     } finally { rmSync(mp, { force: true }); }
   }
 });
+
+// ---- Resend mailer (live login mail) ----
+{
+  const { resendMailer, mailerFor, unavailableMailer } = (await import(MOD)) as typeof import("../src/build_deps.ts");
+  const KEY = "re_test_SECRET_KEY_123";
+  test("resendMailer: POSTs to Resend with bearer auth and the JSON body", async () => {
+    const calls: { u: string; o: any }[] = [];
+    const f = (async (u: any, o: any) => { calls.push({ u: String(u), o }); return new Response("{}", { status: 200 }); }) as typeof fetch;
+    await resendMailer(KEY, "TITANOS <login@titanos.tech>", f).send("a@b.com", "Subj", "Body");
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].u, "https://api.resend.com/emails");
+    assert.equal(calls[0].o.method, "POST");
+    assert.equal(calls[0].o.headers.authorization, `Bearer ${KEY}`);
+    assert.deepEqual(JSON.parse(calls[0].o.body), { from: "TITANOS <login@titanos.tech>", to: "a@b.com", subject: "Subj", text: "Body" });
+  });
+  test("resendMailer: non-2xx and network failure -> 502 mailer_failed, no key or body leak", async () => {
+    for (const f of [
+      (async () => new Response(`bad key ${KEY}`, { status: 401 })) as typeof fetch,
+      (async () => new Response("x", { status: 500 })) as typeof fetch,
+      (async () => { throw new Error("net " + KEY); }) as typeof fetch,
+    ]) {
+      await assert.rejects(resendMailer(KEY, "f@x.com", f).send("a@b.com", "s", "t"), (e: any) => e.status === 502 && e.message === "mailer_failed" && !JSON.stringify(e).includes(KEY) && !String(e.stack).includes(KEY));
+    }
+  });
+  test("mailerFor: RESEND_API_KEY selects Resend (MAIL_FROM or default); absent keeps the old behaviour", async () => {
+    const bodies: any[] = [];
+    const f = (async (_u: any, o: any) => { bodies.push(JSON.parse(o.body)); return new Response("{}", { status: 200 }); }) as typeof fetch;
+    await mailerFor({ RESEND_API_KEY: KEY } as any, () => 0, f).send("a@b.com", "s", "t");
+    await mailerFor({ RESEND_API_KEY: KEY, MAIL_FROM: "X <x@titanos.tech>" } as any, () => 0, f).send("a@b.com", "s", "t");
+    assert.equal(bodies[0].from, "TITANOS <login@titanos.tech>");
+    assert.equal(bodies[1].from, "X <x@titanos.tech>");
+    assert.equal(mailerFor({} as any, () => 0), unavailableMailer);
+    assert.equal(mailerFor({ RESEND_API_KEY: "  " } as any, () => 0), unavailableMailer);
+  });
+  test("buildDeps: RESEND_API_KEY wires the Resend mailer through opts.fetchFn", async () => {
+    let hit = "";
+    const f = (async (u: any) => { hit = String(u); return new Response("{}", { status: 200 }); }) as typeof fetch;
+    const d = buildDeps(env({ RESEND_API_KEY: KEY }) as any, { storeFactory: factory, side: false, fetchFn: f });
+    await d.mailer.send("a@b.com", "s", "t");
+    assert.equal(hit, "https://api.resend.com/emails");
+  });
+}

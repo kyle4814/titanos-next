@@ -10,6 +10,14 @@ TITANOS_SITE_ORIGIN = "https://titanos.tech"
 # and read by the operator through wrangler. buildDeps refuses this with STRIPE_MODE="live". Remove when a real mailer is bound.
 DEV_OUTBOX = "1"
 
+# LIVE LOGIN MAIL (Resend). RESEND_API_KEY is a SECRET, never a var, never committed:
+#   wrangler secret put RESEND_API_KEY
+# Optional var MAIL_FROM (default "TITANOS <login@titanos.tech>"; the sending domain must be verified in Resend).
+# When RESEND_API_KEY is set it wins over DEV_OUTBOX. For live, REMOVE DEV_OUTBOX above (and only then consider STRIPE_MODE).
+
+# Custom domain for the site (lib/config.ts PORTAL.API_BASE). Uncomment ONLY at deploy time; Cloudflare creates the DNS record.
+# routes = [{ pattern = "portal-api.titanos.tech", custom_domain = true }]
+
 # Booking alert (2026-11-12): two worker SECRETS, never vars, never committed:
 #   wrangler secret put TELEGRAM_BOT_TOKEN     (the bot token Kyle's kernel already uses for his DM alerts)
 #   wrangler secret put TELEGRAM_CHAT_ID       (Kyle's own chat id)

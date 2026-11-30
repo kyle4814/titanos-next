@@ -99,9 +99,9 @@ export const AUDIT_MESSAGE_HREF = "/audit#message";
 export const BOOK_HREF = "/book";
 export const CONTACT_HREF = "/contact";
 
-// C2 portal API (portal-api/ Worker). Same origin as the live Worker; the new routes mount beside the old ones on deploy.
+// C2 portal API (portal-api/ Worker) on its own host, portal-api.titanos.tech (api.titanos.tech is the old Flask worker with no /auth routes).
 // Until that owner-approved deploy, these calls return 404 and the UI shows its "checkout not open yet" message.
 export const PORTAL = {
-  API_BASE: "https://api.titanos.tech",
+  API_BASE: "https://portal-api.titanos.tech",
   SESSION_KEY: "titanos.session",
 };
