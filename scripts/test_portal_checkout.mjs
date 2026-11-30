@@ -49,7 +49,7 @@ t("password auth client functions hit the four endpoints with the agreed bodies 
   assert.match(c, /"\/auth\/login", \{ email, password \}/);
   assert.match(c, /"\/auth\/forgot", \{ email \}/);
   assert.match(c, /"\/auth\/reset", \{ token, password \}/);
-  assert.equal((c.match(/storeSession\(api/g) ?? []).length, 4); // verify, signup, login, reset
+  assert.equal((c.match(/storeSession\(api/g) ?? []).length, 5); // definition + verify, signup, login, reset
   for (const [p, re] of [["app/app/login/client.tsx", /current-password/], ["app/app/signup/client.tsx", /new-password/], ["app/app/reset/client.tsx", /new-password/]]) assert.match(read(p), re);
   assert.match(read("app/app/reset/client.tsx"), /replaceState/);
 });
