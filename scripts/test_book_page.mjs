@@ -26,7 +26,9 @@ ok(/href="\/privacy"/.test(book), "/book links the privacy page");
 const bk = rd("lib/booking.ts");
 const apiBase = /API_BASE\s*=\s*"(https:\/\/[^"]+)"/.exec(bk)?.[1];
 const layout = rd("app/layout.tsx");
-ok(!!apiBase && new RegExp(`connect-src[^;\\n]*${apiBase.replace(/[.]/g, "\\.")}`).test(layout), `CSP connect-src allows ${apiBase}`);
+// 2026-11-30: the API is mounted same-origin (https://titanos.tech/api/book), which connect-src 'self' already covers.
+const sameOrigin = !!apiBase && apiBase.startsWith("https://titanos.tech/") && /connect-src 'self'/.test(layout);
+ok(!!apiBase && (sameOrigin || new RegExp(`connect-src[^;\\n]*${apiBase.replace(/[.]/g, "\\.")}`).test(layout)), `CSP connect-src allows ${apiBase}`);
 ok(/BookingPage/.test(rd("app/book/page.tsx")) && /\$\{API_BASE\}\/slots/.test(bk) && /\$\{API_BASE\}\/book/.test(bk) && /\$\{API_BASE\}\/cancel/.test(bk), "the page calls /slots, /book and /cancel through lib/booking.ts API_BASE");
 ok(!/https:\/\/book-api/.test(["BookingPage", "BookingForm", "Confirmation", "SlotPicker"].map((n) => rd(`components/booking/${n}.tsx`)).join("")), "API_BASE is the one constant: no component hard codes the host");
 ok(/0414 244 544/.test(bk) && /kyle@titanos\.tech/.test(bk), "outage fallback carries the phone and email");
