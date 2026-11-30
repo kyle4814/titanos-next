@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { browserApi, errorText, signedIn } from "@/lib/portal";
 import * as ent from "@/lib/portal-ent";
 import PartnerBook from "@/components/PartnerBook";
+import css from "./partner.module.css";
+import { summariseEarnings, NO_EARNINGS_TEXT, kindLabel } from "./earnings";
 
 
 // Partner seat: your client portals (metadata only until a client allows sharing), the commission ledger and payouts.
@@ -28,32 +30,51 @@ export default function PartnerClient() {
     });
   }, []);
   if (!partner) return <main className="pp-main"><h1>Partner</h1>{msg && <p role="status">{msg}</p>}</main>;
+  const sum = summariseEarnings(led?.entries, led?.availableCents);
+  const pill = (c: any) => c.sharing ? <span className={`${css.pill} ${css.pillOk}`}>Sharing estate</span> : <span className={css.pill}>Metadata only</span>;
   return (
     <main className="pp-main">
       <h1>{partner.name}</h1>
-      <p>Preview. Your referral code: <code>{partner.refCode}</code>. You must say you earn a commission when you recommend us.</p>
       {msg && <p role="status">{msg}</p>}
-      <div className="pe-card pe-card--pad pp-card">
-        <h2>Client portals</h2>
-        {list.length === 0 && <p>No client portals yet.</p>}
-        <ul>{list.map((c) => <li key={c.id}>{c.name} ({c.slug}). {c.sharing ? "Sharing their estate with you." : "Not sharing their estate with you."}</li>)}</ul>
-        <input aria-label="Client name"  placeholder="Client name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />{" "}
-        <input aria-label="Portal address"  placeholder="portal-address" value={f.slug} onChange={(e) => setF({ ...f, slug: e.target.value.toLowerCase() })} />{" "}
-        <input aria-label="Client admin email"  placeholder="client admin email" value={f.clientAdminEmail} onChange={(e) => setF({ ...f, clientAdminEmail: e.target.value })} />{" "}
-        <button className="pe-btn pe-btn--dark pe-btn--sm" onClick={() => act(async () => { await ent.createPortal(api(), partner.id, f); setF({ name: "", slug: "", clientAdminEmail: "" }); await load(partner); })}>Create portal</button>
+      <div className={css.stack}>
+        <section className={`${css.card} ${css.gold}`} aria-label="Referral earnings">
+          <span className={css.eyebrow}>Referral earnings</span>
+          <h2>Your referral code</h2>
+          {partner.refCode ? <div className={css.code}>{partner.refCode}</div> : <p className={css.note}>Your code appears once the partner terms are accepted.</p>}
+          <p className={css.note}>A code only applies before a client's first purchase. Entering a code in the client portal is not available in the app yet. You must say you earn a commission when you recommend us.</p>
+          <div className={css.stats}>
+            <div className={css.stat}><b>{ent.aud(sum.availableCents)}</b><span>Available to pay out</span></div>
+            <div className={css.stat}><b>{ent.aud(sum.earnedCents)}</b><span>Commission earned</span></div>
+            <div className={css.stat}><b>{sum.commissions}</b><span>Paid referral invoices</span></div>
+            <div className={css.stat}><b>{ent.aud(sum.clawedBackCents)}</b><span>Clawed back</span></div>
+          </div>
+          {!sum.hasEarnings && <p className={css.note}>{NO_EARNINGS_TEXT}</p>}
+          {led && <p className={css.note}>{led.rateNote}.</p>}
+          <div className="pp-actions"><button className="pe-btn pe-btn--dark pe-btn--sm" disabled={sum.availableCents <= 0} onClick={() => act(async () => { const r = await ent.requestPayout(api(), partner.id); setMsg(r.status === "pending_approval" ? "Payout requested. Larger payouts are approved by Kyle before they are sent." : "Payout sent."); await load(partner); })}>Request payout</button></div>
+        </section>
+
+        <section className={css.card} aria-label="Client portals">
+          <h2>Client portals</h2>
+          {list.length === 0 && <p className={css.note}>No client portals yet.</p>}
+          <ul className={css.list}>{list.map((c) => <li key={c.id} className={css.item}><div>{c.name}<small>{c.slug}</small></div>{pill(c)}</li>)}</ul>
+          <div className={css.form}>
+            <input aria-label="Client name" placeholder="Client name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
+            <input aria-label="Portal address" placeholder="portal-address" value={f.slug} onChange={(e) => setF({ ...f, slug: e.target.value.toLowerCase() })} />
+            <input aria-label="Client admin email" placeholder="client admin email" value={f.clientAdminEmail} onChange={(e) => setF({ ...f, clientAdminEmail: e.target.value })} />
+            <button className="pe-btn pe-btn--dark pe-btn--sm" onClick={() => act(async () => { await ent.createPortal(api(), partner.id, f); setF({ name: "", slug: "", clientAdminEmail: "" }); await load(partner); })}>Create portal</button>
+          </div>
+        </section>
+
+        <PartnerBook partnerId={partner.id} />
+
+        {led && (
+          <section className={css.card} aria-label="Commission ledger">
+            <h2>Commission ledger</h2>
+            {led.entries.length === 0 && <p className={css.note}>No ledger entries yet.</p>}
+            <ul className={css.list}>{led.entries.map((e: any) => <li key={e.id} className={css.item}><div>{kindLabel(e.kind)}<small>{e.source ?? "No client label"}{e.rateBps ? ` · ${e.rateBps / 100}% (${e.rateVersion})` : ""}</small></div><span className={css.amt}>{ent.aud(e.amountCents)}</span></li>)}</ul>
+          </section>
+        )}
       </div>
-      <PartnerBook partnerId={partner.id} />
-      {led && (
-        <div className="pe-card pe-card--pad pp-card">
-          <h2>Commission ledger</h2>
-          <p>Available to pay out: {ent.aud(led.availableCents)}. {led.rateNote}.</p>
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
-            <thead><tr><th align="left">Entry</th><th align="left">Source</th><th align="right">Amount</th><th align="left">Rate</th></tr></thead>
-            <tbody>{led.entries.map((e: any) => <tr key={e.id}><td>{e.kind}</td><td>{e.source ?? "-"}</td><td align="right">{ent.aud(e.amountCents)}</td><td>{e.rateBps ? `${e.rateBps / 100}% (${e.rateVersion})` : "-"}</td></tr>)}</tbody>
-          </table>
-          <button className="pe-btn pe-btn--dark pe-btn--sm" style={{ marginTop: 12 }} onClick={() => act(async () => { const r = await ent.requestPayout(api(), partner.id); setMsg(r.status === "pending_approval" ? "Payout requested. Larger payouts are approved by Kyle before they are sent." : "Payout sent."); await load(partner); })}>Request payout</button>
-        </div>
-      )}
     </main>
   );
 }
