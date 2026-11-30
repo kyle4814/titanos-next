@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import LoginClient from "./client";
 
 export const metadata: Metadata = {
-  title: "Log in or create your account | TITANOS",
-  description: "Log in or create your TITANOS account with an emailed link. No password.",
+  title: "Log in | TITANOS",
+  description: "Log in to your TITANOS account with your email and password, or an emailed login link.",
   alternates: { canonical: "https://titanos.tech/app/login" },
   robots: { index: false, follow: false },
 };

@@ -21,6 +21,12 @@ export const ERROR_TEXT: Record<string, string> = {
   domain_already_verified_by_another_account: "That domain is already verified by another account. Email {EMAIL} and we will sort it out.",
   verified_domain_required: "Verify the domain first. It proves the site is yours before we monitor or assess it.",
   store_unavailable: "Online checkout is not open yet. Email {EMAIL} and we will set you up by hand.",
+  invalid_credentials: "That email and password do not match. Check them and try again, or use Forgot password.",
+  weak_password: "Choose a longer password (at least 8 characters).",
+  password_too_short: "Choose a longer password (at least 8 characters).",
+  email_taken: "An account with that email already exists. Log in instead, or use Forgot password.",
+  reset_token_invalid: "That reset link has expired or was already used. Request a new one.",
+  token_expired: "That reset link has expired or was already used. Request a new one.",
   not_found: "Not found.",
   unauthenticated: "Please sign in again.",
 };
@@ -41,11 +47,22 @@ export async function call(api: Api, method: string, path: string, body?: Json, 
   return j ?? text;
 }
 export const requestLogin = (api: Api, email: string) => call(api, "POST", "/auth/request", { email }, false);
-export async function completeLogin(api: Api, token: string) {
-  const r = await call(api, "POST", "/auth/verify", { token }, false);
+type Account = { id: string; email: string; seat: string };
+// Every door (magic link, signup, password login, password reset) returns {session, account}; one place stores it.
+function storeSession(api: Api, r: any) {
   api.storage.setItem(PORTAL.SESSION_KEY, r.session);
-  return r.account as { id: string; email: string; seat: string };
+  return r.account as Account;
 }
+export async function completeLogin(api: Api, token: string) {
+  return storeSession(api, await call(api, "POST", "/auth/verify", { token }, false));
+}
+export const signup = async (api: Api, email: string, password: string, name?: string) =>
+  storeSession(api, await call(api, "POST", "/auth/signup", name ? { email, password, name } : { email, password }, false));
+export const loginPassword = async (api: Api, email: string, password: string) =>
+  storeSession(api, await call(api, "POST", "/auth/login", { email, password }, false));
+export const forgotPassword = (api: Api, email: string) => call(api, "POST", "/auth/forgot", { email }, false);
+export const resetPassword = async (api: Api, token: string, password: string) =>
+  storeSession(api, await call(api, "POST", "/auth/reset", { token, password }, false));
 export const signedIn = (api: Api) => !!api.storage.getItem(PORTAL.SESSION_KEY);
 // f404: revoke the token on the server first (POST /auth/logout, sends the Bearer token via call), then clear local state
 // whether or not the POST worked (offline, 401 on an already-revoked token, 5xx). Never throws; safe to call twice.
@@ -58,3 +75,7 @@ export const addDomain = (api: Api, domain: string) => call(api, "POST", "/domai
 export const verifyDomain = (api: Api, id: string) => call(api, "POST", `/domains/${id}/verify`);
 export const startCheckout = (api: Api, product: string, domain?: string) => call(api, "POST", "/checkout", { product, domain });
 export const loginTokenFromHash = (hash: string) => hash.match(/token=(ll_[0-9a-f]+)/)?.[1] ?? null;
+
+// Reset links are /app/reset#token=...: fragment only, so the token never reaches a server log.
+export const resetTokenFromHash = (hash: string) => hash.match(/token=([A-Za-z0-9_-]{16,})/)?.[1] ?? null;
+export const MIN_PASSWORD = 8;
