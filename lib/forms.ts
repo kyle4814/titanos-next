@@ -15,7 +15,7 @@ export const FORM_CONFIG: { provider: FormProvider; accessKey: string; to: strin
 };
 
 // TITANOS booking Worker. Keep equal to the one constant in lib/booking.ts (the book-page lane owns it); the CSP in app/layout.tsx must allow it.
-export const API_BASE = "https://book-api.titanos.tech";
+export const API_BASE = "https://titanos.tech/api/book";   // same-origin mount (2026-11-30), see lib/config.ts PORTAL
 export const API_AUDIT_URL = API_BASE + "/audit";
 
 export const WEB3FORMS_URL = "https://api.web3forms.com/submit";

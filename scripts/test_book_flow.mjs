@@ -26,7 +26,7 @@ const base = `http://127.0.0.1:${server.address().port}`;
 let browser;
 try { browser = await chromium.launch(); } catch { console.log("SKIP test_book_flow (no browser)"); server.close(); process.exit(0); }
 
-const API = "https://book-api.titanos.tech";
+const API = "https://titanos.tech/api/book";   // same-origin mount (2026-11-30)
 const FRI = Date.UTC(2026, 10, 13, 6, 0), MIN = 60000;
 const mk = (ms, available = true) => ({ start_iso: new Date(ms).toISOString(), end_iso: new Date(ms + 30 * MIN).toISOString(), available });
 const slots = [0, 30, 60, 90].map((m) => mk(FRI + m * MIN)).concat([mk(FRI + 120 * MIN, false), mk(FRI + 3 * 86400000)]);
@@ -39,8 +39,8 @@ async function run(name, mode, fn) {
   await ctx.route("**/*", async (route) => {
     const u = new URL(route.request().url());
     if (u.hostname === "127.0.0.1") return route.continue();
-    if (u.origin !== API) return route.abort();
-    const m = route.request().method(), p = u.pathname;
+    if (!u.href.startsWith(API + "/")) return route.abort();
+    const m = route.request().method(), p = u.pathname.slice(new URL(API).pathname.length);
     if (m === "OPTIONS") return route.fulfill({ status: 204, headers: { ...cors, "access-control-allow-headers": "content-type", "access-control-allow-methods": "GET, POST, OPTIONS" } });
     if (mode === "down") return route.abort();
     if (p === "/slots") { slotCalls++; return route.fulfill({ status: 200, headers: cors, body: JSON.stringify({ tz: "Australia/Brisbane", slots }) }); }

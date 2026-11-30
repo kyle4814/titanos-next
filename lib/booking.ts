@@ -2,7 +2,7 @@
 // Contract (Cloudflare Worker): GET /slots?from&days, POST /book, GET /ics/<id>, POST /cancel. No "@/" imports so plain node can test it.
 import { groupSlots, visitorTimeZone, BRISBANE_TZ, type ApiSlot, type DaySlots } from "./booking-ui.ts";
 
-export const API_BASE = "https://book-api.titanos.tech";
+export const API_BASE = "https://titanos.tech/api/book";   // same-origin mount (2026-11-30), see lib/config.ts PORTAL
 export const BOOKING_PHONE = "0414 244 544";
 export const BOOKING_PHONE_TEL = "tel:+61414244544";
 export const BOOKING_EMAIL = "kyle@titanos.tech";
@@ -36,8 +36,9 @@ export function groupWire(wire: unknown, visitorTz: string): DaySlots[] { return
 // The .ics link may come back relative ("/ics/bk_1") or absolute; only ever link to the API host.
 export function resolveIcsUrl(u: string): string | null {
   try {
-    const url = new URL(u, API_BASE + "/");
-    return url.origin === new URL(API_BASE).origin ? url.href : null;
+    // API_BASE carries a path (/api/book), so a root-relative "/ics/x" is joined onto it, never onto the site root.
+    const url = new URL(u.startsWith("/") && !u.startsWith("//") ? API_BASE + u : u, API_BASE + "/");
+    return url.href.startsWith(API_BASE + "/") ? url.href : null;
   } catch { return null; }
 }
 

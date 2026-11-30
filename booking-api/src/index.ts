@@ -2,6 +2,7 @@ import {
   TZ, MAX_DAYS, brisbaneDate, generateSlots, validateBooking, validateAudit, buildIcs,
   formatBrisbane, randomHex, timingSafeEqual, corsOrigin, parseDate,
 } from "./lib.ts";
+import { unmount } from "./mount.ts";
 import { handleAdmin, applyBlocked, isDayBlocked } from "./admin.ts";
 export { SlotCoordinator } from "./slot_do.ts";
 
@@ -222,4 +223,4 @@ export async function handle(req: Request, env: Env, now: Date = new Date()): Pr
   }
 }
 
-export default { fetch: (req: Request, env: Env) => handle(req, env) };
+export default { fetch: (req: Request, env: Env) => handle(unmount(req), env) };

@@ -1,4 +1,5 @@
 import type { Env } from "./env.ts";
+import { unmount } from "./mount.ts";
 import * as svc from "./service.ts";
 import { HttpError, type Deps } from "./service.ts";
 import { verifyStripeSignature } from "./stripe.ts";
@@ -268,7 +269,8 @@ export function createWorker(opts: WorkerOpts = {}) {
   const makeThrottle = opts.makeThrottle ?? (opts.buildDeps || opts.throttle ? undefined : (env: Env) => throttleFor(env, opts.now, opts.log));
   const fixed = opts.throttle ?? (makeThrottle ? undefined : new Throttle({ ...THROTTLE_LIMITS, now: opts.now ?? (() => Date.now()), log: opts.log }));
   return {
-    fetch(req: Request, env: Env): Promise<Response> {
+    fetch(rawReq: Request, env: Env): Promise<Response> {
+      const req = unmount(rawReq);   // same-origin mount: titanos.tech/api/portal/* -> /*
       return Promise.resolve().then(() => {
         let base: Deps | undefined;
         try { base = build(env); } catch (e) {

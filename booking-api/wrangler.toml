@@ -10,7 +10,7 @@ id = "ec3b9f7f3765415dba65a40ec7032c74"
 [vars]
 # Production allows only the real site. For local dev use: wrangler dev --var ALLOWED_ORIGINS:"https://titanos.tech,http://localhost:3000"
 ALLOWED_ORIGINS = "https://titanos.tech"
-PUBLIC_BASE_URL = "https://book-api.titanos.tech"
+PUBLIC_BASE_URL = "https://titanos.tech/api/book"   # same-origin mount (2026-11-30): .ics links stay on the site origin
 
 # Secrets (never committed): wrangler secret put TELEGRAM_BOT_TOKEN ; wrangler secret put TELEGRAM_DM_ID
 # ADMIN_TOKEN (>= 16 random chars) enables /admin/*: wrangler secret put ADMIN_TOKEN. Unset = admin off.
@@ -31,3 +31,8 @@ enabled = false
 [[routes]]
 pattern = "book-api.titanos.tech"
 custom_domain = true
+
+# Same-origin mount (2026-11-30): the site calls titanos.tech/api/book/*, so no CORS header is needed (the zone strips it).
+[[routes]]
+pattern = "titanos.tech/api/book/*"
+zone_name = "titanos.tech"

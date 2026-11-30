@@ -10,7 +10,7 @@ const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), "utf8")
 const good = { url: "https://www.Shop.example.com.au/products?x=1", name: "Sam", email: "sam@example.com", businessType: "online-store", message: "", honeypot: "", source: "t" };
 ok(F.FORM_CONFIG.provider === "api", "default provider is the booking Worker API");
 ok(F.FORM_CONFIG.to === "kyle@titanos.tech", "mailto goes to kyle@titanos.tech");
-ok(F.endpointFor() === "https://book-api.titanos.tech/audit", "api provider posts to API_BASE/audit");
+ok(F.endpointFor() === "https://titanos.tech/api/book/audit", "api provider posts to API_BASE/audit");
 ok(F.endpointFor({ provider: "mailto", accessKey: "", to: "a@b.co" }) === null, "mailto provider has no network endpoint");
 const ap = F.buildPayload(good);
 ok(ap.url === "shop.example.com.au" && ap.name === "Sam" && ap.business_type === "online-store" && ap.honeypot === "" && !("access_key" in ap), "api payload matches the /audit contract");

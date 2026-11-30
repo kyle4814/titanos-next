@@ -4,7 +4,11 @@ main = "src/index.ts"
 compatibility_date = "2026-11-01"
 
 # Custom domain for the site (lib/config.ts PORTAL.API_BASE). Top level, NOT under [vars] (2026-11-30: it landed as a var once).
-routes = [{ pattern = "portal-api.titanos.tech", custom_domain = true }]
+routes = [
+  { pattern = "portal-api.titanos.tech", custom_domain = true },
+  # Same-origin mount (2026-11-30): the site calls titanos.tech/api/portal/*, so no CORS header is needed (the zone strips it).
+  { pattern = "titanos.tech/api/portal/*", zone_name = "titanos.tech" },
+]
 
 [vars]
 STRIPE_MODE = "test"

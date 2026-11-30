@@ -99,9 +99,10 @@ export const AUDIT_MESSAGE_HREF = "/audit#message";
 export const BOOK_HREF = "/book";
 export const CONTACT_HREF = "/contact";
 
-// C2 portal API (portal-api/ Worker) on its own host, portal-api.titanos.tech (api.titanos.tech is the old Flask worker with no /auth routes).
+// C2 portal API (portal-api/ Worker), mounted SAME-ORIGIN at titanos.tech/api/portal (2026-11-30): a zone header rule strips
+// access-control-allow-origin, so cross-origin calls to portal-api.titanos.tech fail in the browser. Same origin needs no CORS.
 // Until that owner-approved deploy, these calls return 404 and the UI shows its "checkout not open yet" message.
 export const PORTAL = {
-  API_BASE: "https://portal-api.titanos.tech",
+  API_BASE: "https://titanos.tech/api/portal",
   SESSION_KEY: "titanos.session",
 };
