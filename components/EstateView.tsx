@@ -2,6 +2,7 @@
 // /enterprise#estate: renders the estate view-model from a clearly labelled synthetic example estate.
 // No fetch, no scanning, no outreach: the rows below are made up and nothing here reads a real domain.
 import { useMemo, useState } from "react";
+import styles from "@/app/app/estate/estate.module.css";
 import { buildEstateView, SAMPLE_ESTATE, SAMPLE_NOW, SYNTHETIC_LABEL, type Grade } from "@/lib/estate-ui";
 
 const SHOW: Grade[] = ["A", "B", "C", "D", "F", "UNKNOWN"];
@@ -24,15 +25,15 @@ export default function EstateView() {
         <input type="checkbox" checked={showStale} onChange={(e) => setShowStale(e.target.checked)} /> Show out of date scans
       </label>
       {view.empty || rows.length === 0 ? <p style={{ margin: 0 }}>{view.emptyText}</p> : (
-        <table>
-          <thead><tr><th>Domain</th><th>Grade</th><th>Owner</th><th>Last scanned</th></tr></thead>
+        <table className={styles.table} aria-label="Example domains">
+          <thead><tr><th scope="col">Domain</th><th scope="col">Grade</th><th scope="col">Owner</th><th scope="col">Last scanned</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.domain}>
                 <td>{r.domain}</td>
-                <td>{r.grade === "UNKNOWN" ? "Not read" : r.grade}</td>
-                <td>{r.owner}</td>
-                <td>{r.ageMinutes === null ? "Not scanned yet" : `${r.ageMinutes} min ago`}{r.stale ? " (out of date)" : ""}</td>
+                <td><span className={styles.label}>Grade</span> <span>{r.grade === "UNKNOWN" ? "Not read" : r.grade}</span></td>
+                <td><span className={styles.label}>Owner</span> <span>{r.owner}</span></td>
+                <td><span className={styles.label}>Last scanned</span> <span>{r.ageMinutes === null ? "Not scanned yet" : `${r.ageMinutes} min ago`}{r.stale ? " (out of date)" : ""}</span></td>
               </tr>
             ))}
           </tbody>

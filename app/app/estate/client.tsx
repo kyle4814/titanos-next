@@ -5,6 +5,7 @@ import "@/app/app/portal.css";
 import { useCallback, useEffect, useState } from "react";
 import { browserApi, errorText, signedIn } from "@/lib/portal";
 import * as ent from "@/lib/portal-ent";
+import DomainList from "./domains";
 
 
 // Estate view for an enterprise or client tenant. Every figure here comes from the API; the scan source is shown as the
@@ -54,14 +55,7 @@ export default function EstateClient() {
           <h2>{view.tenant.name}</h2>
           <p>{view.totals.verified} of {view.totals.assets} domains verified. Critical {view.totals.critical}, high {view.totals.high}, medium {view.totals.medium}, low {view.totals.low}. Average score {view.totals.averageScore ?? "n/a"}{view.totals.unknown ? `. ${view.totals.unknown} could not be read just now (UNKNOWN, not a pass or a fail)` : ""}.</p>
           <p style={{ opacity: 0.8 }}>Data source: {view.dataSource}</p>
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
-            <thead><tr><th align="left">Domain</th><th align="left">Group</th><th>Grade</th><th>Findings</th><th /></tr></thead>
-            <tbody>{view.assets.map((a: any) => (
-              <tr key={a.id}><td>{a.label}</td><td>{a.group}</td><td align="center">{a.status === "UNKNOWN" ? "UNKNOWN" : a.grade ?? "not verified"}</td>
-                <td align="center">{a.status === "ASSESSED" ? a.findings.critical + a.findings.high + a.findings.medium + a.findings.low : "-"}</td>
-                <td>{!a.verified && admin && <button className="pe-btn pe-btn--dark pe-btn--sm" onClick={() => act(async () => { await ent.verifyAsset(api(), tid, a.id); await load(tid); })}>Verify</button>}</td></tr>
-            ))}</tbody>
-          </table>
+          <DomainList assets={view.assets} admin={!!admin} onVerify={(a) => act(async () => { await ent.verifyAsset(api(), tid, a.id); await load(tid); })} />
         </div>
       )}
       {admin && (<>
