@@ -292,3 +292,30 @@ describe("password hashing", () => {
     assert.equal(r.hash, pbkdf2Sync(PW, Buffer.from(r.salt, "hex"), r.iterations, 32, "sha256").toString("hex"));
   });
 });
+
+// SEC-BACK regression: pre-hijack. An attacker signing up with a victim's email must never get their chosen password installed.
+for (const kind of ["memory", "d1"] as StoreKind[]) {
+  describe(`password auth pre-hijack [${kind}]`, () => {
+    test("signup on an existing account mails a reset link, never a signup link carrying the requester's password", async () => {
+      const s = setup(kind);
+      const u = await s.signedUp("v@example.com", PW);
+      const before = s.mails("v@example.com", "#signup=").length;
+      await s.call("POST", "/auth/signup", { body: { email: "v@example.com", password: "attacker-chosen-pw" } });
+      assert.equal(s.mails("v@example.com", "#signup=").length, before);
+      assert.equal(s.mails("v@example.com", "#reset=pr_").length, 1);
+      assert.equal((await s.call("POST", "/auth/login", { body: { email: "v@example.com", password: "attacker-chosen-pw" } })).status, 401);
+      assert.equal((await s.call("POST", "/auth/login", { body: { email: "v@example.com", password: PW } })).status, 200);
+      assert.ok(u.session);
+    });
+    test("a signup link issued before the account existed cannot overwrite the password once it does", async () => {
+      const s = setup(kind);
+      await s.call("POST", "/auth/signup", { body: { email: "w@example.com", password: "attacker-chosen-pw" } });
+      const tok = s.tokenFrom("w@example.com", /#signup=(su_[0-9a-f]+)/);
+      const m = await s.login("w@example.com");   // owner arrives by magic link first
+      assert.ok(m.account.id);
+      const c = await s.call("POST", "/auth/signup/confirm", { body: { token: tok } });
+      assert.equal(c.status, 409);
+      assert.equal((await s.call("POST", "/auth/login", { body: { email: "w@example.com", password: "attacker-chosen-pw" } })).status, 401);
+    });
+  });
+}

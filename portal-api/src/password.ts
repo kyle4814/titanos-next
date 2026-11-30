@@ -126,6 +126,13 @@ export async function signup(d: Deps, b: Record<string, unknown>): Promise<void>
   const name = cleanName(b.name);
   const rec = await hashPassword(pw);   // always hashed, so an over-budget or existing email costs the same time as a fresh one
   if (!(await mayMail(d, email))) return;
+  // PRE-HIJACK GUARD: if a live account already owns this email, never mail a signup link carrying the REQUESTER's password. The owner
+  // clicking "confirm" would otherwise install a password the attacker chose. They get a reset link instead (they choose the password themselves).
+  if (await liveAccount(d, email)) {
+    const rt = await issue(d, email, "reset", RESET_TTL_MS);
+    await d.mailer.send(email, "Set your TITANOS password", `Someone asked to create a TITANOS account with this email, which already has one. To set a password, open this link within 30 minutes and choose it yourself:\n${d.siteOrigin}/app/login#reset=${rt}\nIf you did not ask for this, ignore it. Nothing has changed.`);
+    return;
+  }
   const token = await issue(d, email, "signup", SIGNUP_TTL_MS, { pw: rec, name });
   await d.mailer.send(email, "Confirm your TITANOS account", `Open this link within 60 minutes to confirm your email and finish creating your account:\n${d.siteOrigin}/app/login#signup=${token}\nIf you did not ask for this, ignore it and nothing will be created.`);
 }
@@ -138,8 +145,9 @@ export async function confirmSignup(d: Deps, tokenIn: unknown): Promise<Session>
   let acct = await liveAccount(d, t.email);
   const existed = !!acct;
   if (!acct) { acct = { id: randomToken("acc", 12), email: t.email, seat: "owner", createdAt: d.now() }; await d.store.putAccount(acct); }
+  // An account that appeared after the link was issued is NOT given the link's password (pre-hijack race): the proven email still opens a session, like a magic link.
+  if (existed) throw new HttpError(409, "account_exists_use_reset");
   await ps.setPassword({ accountId: acct.id, ...t.pw, name: t.name, updatedAt: d.now() });
-  if (existed) await d.store.deleteSessionsFor(acct.id);   // the password changed hands: older sessions end
   return openSession(d, acct);
 }
 /** POST /auth/login {email,password}. One generic 401 for unknown email, no password set, deleted account and wrong password. */
