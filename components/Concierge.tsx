@@ -6,9 +6,10 @@ import { loadAsk } from "@/lib/concierge/lazy";
 import type { Ask } from "@/lib/concierge/lazy";
 import { viewOf } from "@/lib/concierge/view";
 import type { View } from "@/lib/concierge/view";
+import type { Seat } from "@/lib/concierge/types";
 import s from "./Concierge.module.css";
 
-export default function Concierge() {
+export default function Concierge({ seat = "guest" }: { seat?: Seat }) {
   const askRef = useRef<Promise<Ask> | null>(null);   // catalogue JSON is fetched on first ask, then reused
   const [q, setQ] = useState("");
   const [view, setView] = useState<View | null>(null);
@@ -17,7 +18,7 @@ export default function Concierge() {
     if (!q.trim()) return;
     try {
       if (!askRef.current) askRef.current = loadAsk();
-      setView(viewOf(await (await askRef.current)(q, "guest")));
+      setView(viewOf(await (await askRef.current)(q, seat)));
     } catch {
       askRef.current = null;
       setView({ text: "I could not load my shelves just now, and nothing was saved. Please reach a person.", links: [{ label: "Contact a person", href: "/contact" }], saved: false });
