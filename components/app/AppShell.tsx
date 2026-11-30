@@ -8,6 +8,7 @@ import { CreditCard, Globe, Home, LogOut, Plug, ShoppingBag, UserRound } from "l
 import { browserApi, call, signOut } from "@/lib/portal";
 import { listOwnerDomains } from "@/lib/owner";
 import { TABS, activeTab, isAuthPath, welcomeName, type TabKey } from "./shellModel";
+import ConciergeButton from "./ConciergeButton";
 import { announceSessionChange, useSignedIn } from "./useSession";
 
 const ICONS: Record<TabKey, typeof Home> = { home: Home, domains: Globe, shop: ShoppingBag, connect: Plug, billing: CreditCard, account: UserRound };
@@ -86,6 +87,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
       )}
       <div className="ap-body">{children}</div>
+      {signedIn && <ConciergeButton />}
     </div>
   );
 }
