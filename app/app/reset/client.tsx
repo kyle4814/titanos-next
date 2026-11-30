@@ -22,7 +22,7 @@ export default function ResetClient() {
     if (password.length < MIN_PASSWORD) { setMsg(`Choose a password of at least ${MIN_PASSWORD} characters.`); return; }
     setBusy(true); setMsg("");
     resetPassword(browserApi(), token, password)
-      .then(() => { window.location.href = "/app/billing"; })
+      .then(() => { window.location.href = "/app"; })
       .catch((err) => { setBusy(false); setMsg(errorText(err)); });
   };
   return (

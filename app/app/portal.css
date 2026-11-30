@@ -51,7 +51,7 @@ body.titanos-app .music-toggle, body.titanos-app .finder-fab, body.titanos-app .
 .ap-nav__link[data-active="true"] { color: var(--pe-gold-hi); box-shadow: inset 0 2px 0 var(--pe-gold); }
 .ap-nav__link:hover { color: #fff; }
 .ap-body { min-width: 0; }
-.ap-shell:not(.ap-shell--out) .ap-body { padding-bottom: calc(var(--ap-tabs) + env(safe-area-inset-bottom) + 12px); }
+.ap-shell:not(.ap-shell--out) .ap-body { padding-bottom: calc(var(--ap-tabs) + env(safe-area-inset-bottom) + 84px); }
 .ap-shell .pp-main { padding-top: clamp(20px, 4vw, 40px); }
 .ap-linkrow { display: flex; align-items: center; gap: 14px; min-height: 64px; text-decoration: none; color: var(--pe-text); }
 .ap-linkrow:hover { border-color: var(--pe-gold); }
@@ -69,7 +69,7 @@ body.titanos-app .music-toggle, body.titanos-app .finder-fab, body.titanos-app .
   .ap-nav ul { display: flex; flex-direction: column; gap: 4px; }
   .ap-nav__link { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 10px; font-size: 15px; box-shadow: none !important; }
   .ap-nav__link[data-active="true"] { background: rgba(212, 175, 55, 0.12); }
-  .ap-shell:not(.ap-shell--out) .ap-body { padding-bottom: 24px; }
+  .ap-shell:not(.ap-shell--out) .ap-body { padding-bottom: 96px; }
 }
 /* Auth layout: no tabs, centred */
 .ap-auth { min-height: 100dvh; display: flex; flex-direction: column; color: var(--pe-text); }

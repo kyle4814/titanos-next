@@ -22,7 +22,7 @@ export default function LoginClient() {
     const token = signupTok ?? loginTokenFromHash(h);
     if (!token) { setState("form"); return; }
     history.replaceState(null, "", window.location.pathname);
-    (signupTok ? confirmSignup : completeLogin)(browserApi(), token).then(() => { setState("done"); window.location.href = "/app/billing"; }).catch((e) => { setState("error"); setMsg(errorText(e)); });
+    (signupTok ? confirmSignup : completeLogin)(browserApi(), token).then(() => { setState("done"); window.location.href = "/app"; }).catch((e) => { setState("error"); setMsg(errorText(e)); });
   }, []);
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,7 +31,7 @@ export default function LoginClient() {
       requestLogin(browserApi(), email.trim()).then(() => setState("sent")).catch((err) => { setState("form"); setMsg(errorText(err)); });
       return;
     }
-    loginPassword(browserApi(), email.trim(), password).then(() => { setState("done"); window.location.href = "/app/billing"; }).catch((err) => { setState("form"); setMsg(errorText(err)); });
+    loginPassword(browserApi(), email.trim(), password).then(() => { setState("done"); window.location.href = "/app"; }).catch((err) => { setState("form"); setMsg(errorText(err)); });
   };
   const formShown = state === "form" || state === "sending" || state === "error";
   return (

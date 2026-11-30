@@ -111,15 +111,15 @@ try {
   await pg.goto("about:blank"); await go("/app/reset#token=pr_abc123");
   ok(!/token=/.test(pg.url()), "reset: token stripped from the address bar");
   await pg.fill('input[name="password"]', "brand new password"); await pg.click('button[type="submit"]');
-  await pg.waitForURL(/\/app\/billing/); await pg.waitForTimeout(700);
-  ok((await session()) === SESSION, "reset: session stored and redirected to /app/billing");
+  await pg.waitForURL(u => new URL(u).pathname.replace(/\/$/, "") === "/app"); await pg.waitForTimeout(700);
+  ok((await session()) === SESSION, "reset: session stored and redirected to /app");
   await fresh();
 
   // Password login success
   await fresh();
   await go("/app/login");
   await pg.fill('input[name="email"]', "owner@smithplumbing.com.au"); await pg.fill('input[name="password"]', "correct horse battery");
-  await pg.click('button[type="submit"]'); await pg.waitForURL(/\/app\/billing/); await pg.waitForTimeout(700);
+  await pg.click('button[type="submit"]'); await pg.waitForURL(u => new URL(u).pathname.replace(/\/$/, "") === "/app"); await pg.waitForTimeout(700);
   ok((await session()) === SESSION, "login: right password stores the session");
 
   // Dashboard (a fresh context that starts signed in)
