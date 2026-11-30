@@ -26,7 +26,7 @@ export function HoursCard({ o, now, busy, onRescan, onReport }: { o: OwnerOvervi
     <section className={s.card} aria-label="Hours given back">
       <span className={s.label}>Hours given back</span>
       <p className={s.big}>{o.hours.hours} hours</p>
-      <p className={s.sub}>{hoursLine(o.hours)}. {o.hours.label.split(":")[0]}.</p>
+      <p className={s.sub}>{hoursLine(o.hours)}. Time saved versus doing the fixes by hand.</p>
       <span className={`${s.pill} ${o.lastScan ? s.pOk : s.pUnk}`}>{o.lastScan ? `Last re-scan: ${ago(o.lastScan.at, now)}, grade ${o.lastScan.grade}` : "No scan yet"}</span>
       {o.lastScan && <p className={s.sub}>{when(o.lastScan.at)}. We read public DNS records only and touch nothing on your servers.</p>}
       <div className={s.btns}>
@@ -47,9 +47,9 @@ export function QuestCard({ q, busy, onFix, onHire }: { q: OwnerQuest; busy: boo
         {q.kind === "auto"
           ? <button type="button" className="pe-btn pe-btn--gold pe-btn--sm" disabled={busy} onClick={onFix}>FIX IT, ONE TAP (UNDOABLE)</button>
           : <Link className="pe-btn pe-btn--dark pe-btn--sm" href="/scan">OPEN GUIDE</Link>}
-        <button type="button" className="pe-btn pe-btn--dark pe-btn--sm" disabled={busy} onClick={onHire}>HIRE A PRO (PAID AFTER RE-SCAN)</button>
+        <button type="button" className="pe-btn pe-btn--dark pe-btn--sm" disabled={busy} onClick={onHire}>HIRE A PRO</button>
       </div>
-      {q.kind !== "auto" && <p className={s.sub}>Guided: we do not guess records only your provider knows.</p>}
+      <p className={s.sub}>{q.kind !== "auto" ? "Guided: we do not guess records only your provider knows. " : ""}A pro is paid only after our re-scan shows it fixed.</p>
     </div>
   );
 }
