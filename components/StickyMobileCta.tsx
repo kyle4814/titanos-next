@@ -16,9 +16,13 @@
 // consistent with every other link on the site.
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { BOOK_HREF } from "@/lib/config";
+import { isAppPath } from "@/components/app/shellModel";
 
 export default function StickyMobileCta() {
+  // The customer app has its own bottom tab bar; the sales bar would sit on top of it.
+  if (isAppPath(usePathname())) return null;
   return (
     <div className="sticky-mobile-cta">
       <Link href={BOOK_HREF}>Book a free call</Link>

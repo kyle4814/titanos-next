@@ -30,3 +30,50 @@
 @media (prefers-reduced-motion: reduce) { .pp-main .pe-btn { transition: none; } }
 .pp-main .pp-card table { display: block; overflow-x: auto; }
 .pp-main .pp-card table thead, .pp-main .pp-card table tbody { white-space: nowrap; }
+
+/* ===== App shell (components/app/AppShell.tsx): top bar, bottom tabs on phone, side nav on desktop ===== */
+body.titanos-app .music-toggle, body.titanos-app .finder-fab, body.titanos-app .finder-sheet, body.titanos-app .vault-edge-thread { display: none !important; }
+.ap-shell { --ap-top: 56px; --ap-tabs: 64px; --ap-side: 232px; min-height: 100dvh; color: var(--pe-text); }
+.ap-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; min-height: 44px; }
+.ap-brand__mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--pe-gold); color: #0a0b0d; font: 800 16px/1 var(--font-body), system-ui, sans-serif; }
+.ap-brand__word { font: 700 13px/1 var(--font-mono), monospace; letter-spacing: 0.22em; color: var(--pe-gold-hi); }
+.ap-top { position: sticky; top: 0; z-index: 30; height: var(--ap-top); display: flex; align-items: center; gap: 12px; padding: 0 16px; background: rgba(6, 7, 8, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--pe-line); }
+.ap-top__who { flex: 1; min-width: 0; margin: 0; font: 400 14px/1.2 var(--font-body), system-ui, sans-serif; color: var(--pe-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.ap-top__who strong { color: #fff; font-weight: 700; }
+.ap-top__out { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 12px; border: 1px solid var(--pe-line-strong); border-radius: 10px; background: transparent; color: var(--pe-text); font: 600 14px/1 var(--font-body), system-ui, sans-serif; cursor: pointer; text-decoration: none; }
+.ap-top__out:hover:not(:disabled) { border-color: var(--pe-gold); color: var(--pe-gold-hi); }
+.ap-top__out:disabled { opacity: 0.5; cursor: wait; }
+.ap-top__out--gold { background: var(--pe-gold); border-color: var(--pe-gold); color: #0a0b0d; }
+.ap-top__out span { display: none; }
+.ap-nav { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; background: rgba(6, 7, 8, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--pe-line-gold); padding-bottom: env(safe-area-inset-bottom); }
+.ap-nav ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); }
+.ap-nav__link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: var(--ap-tabs); padding: 6px 2px; text-decoration: none; color: var(--pe-mute); font: 600 11px/1.1 var(--font-body), system-ui, sans-serif; }
+.ap-nav__link[data-active="true"] { color: var(--pe-gold-hi); box-shadow: inset 0 2px 0 var(--pe-gold); }
+.ap-nav__link:hover { color: #fff; }
+.ap-body { min-width: 0; }
+.ap-shell:not(.ap-shell--out) .ap-body { padding-bottom: calc(var(--ap-tabs) + env(safe-area-inset-bottom) + 12px); }
+.ap-shell .pp-main { padding-top: clamp(20px, 4vw, 40px); }
+.ap-linkrow { display: flex; align-items: center; gap: 14px; min-height: 64px; text-decoration: none; color: var(--pe-text); }
+.ap-linkrow:hover { border-color: var(--pe-gold); }
+.ap-linkrow > span { display: flex; flex-direction: column; gap: 2px; }
+.ap-linkrow svg { color: var(--pe-gold); flex: none; }
+/* The top bar already carries the brand, so the per-page TITANOS eyebrow above every h1 is a duplicate inside the app. */
+.ap-shell .pp-main h1::before, .ap-auth .pp-main h1::before { display: none; }
+/* Phone: no room for 'Welcome back, <name>' beside the brand and sign-out; keep the name and let the page header say welcome. */
+@media (max-width: 559px) { .ap-top__hello { display: none; } .ap-top__who strong { margin-left: 0; } }
+@media (min-width: 560px) { .ap-top__out span { display: inline; } }
+@media (min-width: 900px) {
+  .ap-shell:not(.ap-shell--out) { padding-left: var(--ap-side); }
+  .ap-shell:not(.ap-shell--out) .ap-top { margin-left: calc(-1 * var(--ap-side)); padding-left: 24px; padding-right: 24px; }
+  .ap-nav { top: var(--ap-top); bottom: 0; right: auto; width: var(--ap-side); border-top: 0; border-right: 1px solid var(--pe-line); padding: 16px 12px; background: rgba(6, 7, 8, 0.6); z-index: 20; }
+  .ap-nav ul { display: flex; flex-direction: column; gap: 4px; }
+  .ap-nav__link { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 10px; font-size: 15px; box-shadow: none !important; }
+  .ap-nav__link[data-active="true"] { background: rgba(212, 175, 55, 0.12); }
+  .ap-shell:not(.ap-shell--out) .ap-body { padding-bottom: 24px; }
+}
+/* Auth layout: no tabs, centred */
+.ap-auth { min-height: 100dvh; display: flex; flex-direction: column; color: var(--pe-text); }
+.ap-auth__head { display: flex; justify-content: center; padding: 20px 16px 0; }
+.ap-auth__body { flex: 1; display: flex; align-items: center; justify-content: center; }
+.ap-auth__body > .pp-main { width: min(100% - 32px, 480px); min-height: 0; padding-block: 32px 48px; }
+@media (prefers-reduced-motion: reduce) { .ap-nav__link, .ap-top__out { transition: none; } }
