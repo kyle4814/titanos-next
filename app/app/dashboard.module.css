@@ -1,0 +1,36 @@
+/* Owner dashboard (/app). Phone first, dark and gold. Tokens come from site-system.css. */
+.head { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font: 600 12px/1 var(--font-mono), monospace; letter-spacing: var(--pe-track-eyebrow); color: var(--pe-gold); text-transform: uppercase; overflow-wrap: anywhere; }
+.title.title { font: 800 clamp(1.5rem, 6vw, 2.2rem)/1.1 var(--font-body), system-ui, sans-serif; color: #fff; letter-spacing: -0.02em; margin: 0; overflow-wrap: anywhere; }
+.picker { display: flex; gap: 10px; align-items: center; color: var(--pe-mute); font-size: 14px; }
+.status { color: var(--pe-gold-hi, var(--pe-gold)); margin: 0; }
+.top { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .top { grid-template-columns: 1.3fr 1fr; } .cols { grid-template-columns: 1fr 1fr; } }
+.card { border: 1px solid var(--pe-line-gold, var(--pe-line)); border-radius: var(--pe-r-card, 14px); background: var(--pe-card2, #0b0b0b); padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.label { font: 600 11px/1 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pe-mute); }
+.big { font: 800 clamp(1.9rem, 9vw, 2.6rem)/1 var(--font-body), system-ui, sans-serif; color: var(--pe-gold); margin: 0; }
+.sub { color: var(--pe-mute); font-size: 14px; line-height: 1.45; margin: 0; overflow-wrap: anywhere; }
+.segs { display: flex; gap: 4px; }
+.seg { flex: 1; height: 12px; border-radius: 3px; background: var(--pe-line, #222); }
+.segOn { background: var(--pe-gold); }
+.track { height: 8px; border-radius: 999px; background: var(--pe-line, #222); overflow: hidden; }
+.fill { height: 100%; background: linear-gradient(90deg, #8a6d1f, var(--pe-gold)); }
+.pill { display: inline-flex; align-self: flex-start; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
+.pOk { color: #4ade80; border-color: rgba(74, 222, 128, 0.5); }
+.pBad { color: #f87171; border-color: rgba(248, 113, 113, 0.5); }
+.pWatch { color: var(--pe-gold); border-color: rgba(212, 175, 55, 0.5); }
+.pOpen { color: #fbbf24; border-color: rgba(251, 191, 36, 0.5); }
+.pUnk { color: var(--pe-mute); border-color: var(--pe-line); }
+.h2.h2 { font: 700 14px/1.2 var(--font-mono), monospace; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pe-gold); margin: 14px 0 0; text-align: center; }
+/* the page-scoped .pp-main h1/h2 rules in portal.css outrank a single class, hence the doubled selectors above */
+.list { display: flex; flex-direction: column; gap: 12px; }
+.cols { display: grid; gap: 12px; grid-template-columns: 1fr; }
+.qTitle { line-height: 1.25; font-weight: 700; color: var(--pe-gold); font-size: 1.05rem; margin: 0; overflow-wrap: anywhere; }
+.btns { display: flex; flex-direction: column; gap: 8px; }
+.btns button, .btns a { width: 100%; justify-content: center; text-align: center; }
+@media (min-width: 560px) { .btns { flex-direction: row; flex-wrap: wrap; } .btns button, .btns a { width: auto; } }
+.fTitle { line-height: 1.25; font-weight: 700; color: #fff; margin: 0; overflow-wrap: anywhere; }
+.more summary { cursor: pointer; color: var(--pe-mute); font-size: 14px; min-height: 44px; display: flex; align-items: center; }
+.events { display: flex; flex-direction: column; gap: 6px; }
+.foot { color: var(--pe-mute); font-size: 13px; text-align: center; }
+.skeleton { height: 120px; border-radius: 14px; background: var(--pe-card2, #0b0b0b); border: 1px solid var(--pe-line); }
