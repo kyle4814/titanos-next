@@ -3,6 +3,7 @@
 import { HttpError, type Deps } from "../service.ts";
 import type { Account, ApiKey } from "../store.ts";
 import { sha256Hex, randomToken } from "../util.ts";
+import { ipAllowed } from "../api/ip.ts";
 import { capsOf, dayStartOf } from "./caps.ts";
 import { hashOf, newReceiptId, ringOf, signWithRing } from "./receipt.ts";
 import { TOOLS, toolByName, publicTool, ToolError, type ToolDef } from "./tools.ts";
@@ -14,11 +15,14 @@ export const idemTiming = { waitMs: 5_000, pollMs: 5 }; // how long a loser wait
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export interface AuthedKey { key: ApiKey; account: Account }
-export async function authenticateKey(d: Deps, bearer: string | null): Promise<AuthedKey | null> {
+// A key is refused when revoked, past its expiry (keys v2), on a deleted account, or, when it carries an IP allow-list, called from an address outside it.
+export async function authenticateKey(d: Deps, bearer: string | null, ip?: string): Promise<AuthedKey | null> {
   const m = bearer?.match(/^Bearer (tk_[0-9a-f]{48})$/);
   if (!m) return null;
   const key = await d.store.keyByHash(await sha256Hex(m[1]));
   if (!key || key.revokedAt) return null;
+  if (key.expiresAt !== undefined && key.expiresAt <= d.now()) return null;
+  if (key.ipAllow && !ipAllowed(ip, key.ipAllow)) return null;
   const account = await d.store.accountById(key.accountId);
   if (!account || account.deletedAt) return null;
   return { key, account };
@@ -48,6 +52,7 @@ export async function callTool(d: Deps, auth: AuthedKey, id: unknown, name: unkn
   const t = typeof name === "string" ? toolByName(name) : undefined;
   if (!t) return err(id, -32602, "unknown_tool");
   if (!auth.key.scopes.includes(t.scope)) return toolText(id, { error: "scope_denied", needs: t.scope }, true);
+  if (auth.key.domainIds) return toolText(id, { error: "domain_restricted_key", detail: "The agent door does not honour a domain allow-list yet, so a key that has one cannot call tools." }, true);   // rev-sec: fail closed
   const ring = ringOf(d);
   if (!ring) return err(id, -32603, "receipts_unavailable"); // fail closed: no signing secret, no calls
   const bad = validate(t, argsIn);
@@ -138,7 +143,7 @@ export async function handleMcp(d: Deps, auth: AuthedKey, msg: Rpc | Rpc[], hdr:
   switch (method) {
     case "initialize": return ok(id, { protocolVersion: PROTOCOL_VERSION, capabilities: { tools: { listChanged: false } }, serverInfo: { name: "titanos", version: "0.1.0" }, instructions: "TITANOS agent door. Passive, public-record checks only; every call returns a signed receipt." });
     case "ping": return ok(id, {});
-    case "tools/list": return ok(id, { tools: TOOLS.filter((t) => auth.key.scopes.includes(t.scope)).map(({ name, title, description, scope, credits, modelBacked, input }) => ({ name, title, description, inputSchema: { type: "object", required: input.required, properties: input.properties, additionalProperties: false }, annotations: { readOnlyHint: true, openWorldHint: false }, _meta: { scope, credits, modelBacked } })) });
+    case "tools/list": return ok(id, { tools: TOOLS.filter((t) => !auth.key.domainIds && auth.key.scopes.includes(t.scope)).map(({ name, title, description, scope, credits, modelBacked, input }) => ({ name, title, description, inputSchema: { type: "object", required: input.required, properties: input.properties, additionalProperties: false }, annotations: { readOnlyHint: true, openWorldHint: false }, _meta: { scope, credits, modelBacked } })) });
     case "tools/call": return callTool(d, auth, id, params?.name, params?.arguments, hdr);
     default: return err(id, -32601, "method_not_found");
   }

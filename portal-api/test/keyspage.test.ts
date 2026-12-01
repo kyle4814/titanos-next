@@ -6,7 +6,8 @@ import { make } from "./harness.ts";
 import { SCOPES } from "../src/agent/tools.ts";
 import { DEFAULT_KEY_CAP_DAILY, DEFAULT_KEY_CAP_TOTAL, MAX_KEY_CAP_DAILY, MAX_KEY_CAP_TOTAL } from "../src/agent/caps.ts";
 import { handle } from "../src/index.ts";
-import { KeysController, MemoryKeysCall, SCOPE_IDS, CAP_DEFAULTS, CAP_MAX, type CallFn } from "../../lib/keysPage.ts";
+import { API_SCOPES, KEY_PRESETS } from "../src/api/scopes.ts";
+import { KeysController, MemoryKeysCall, PRESETS, SCOPE_IDS, CAP_DEFAULTS, CAP_MAX, type CallFn } from "../../lib/keysPage.ts";
 
 const CONTACT = "help@example.com.au"; // synthetic contact; the page passes SITE.KYLE_EMAIL
 // The page's `call` (lib/portal.ts) as a fetch against the handler: same status/code semantics as ApiError.
@@ -26,7 +27,8 @@ const closedHandler: CallFn = async (method, path, body) => {
 };
 
 test("scope list, defaults and limits match the server (no drift)", () => {
-  assert.deepEqual([...SCOPE_IDS].sort(), [...SCOPES].sort());
+  assert.deepEqual([...SCOPE_IDS].sort(), [...SCOPES, ...API_SCOPES].sort());
+  assert.deepEqual(Object.fromEntries(Object.entries(PRESETS).map(([k, v]) => [k, [...v.scopes].sort()])), Object.fromEntries(Object.entries(KEY_PRESETS).map(([k, v]) => [k, [...v].sort()])), "presets mirror the server");
   assert.deepEqual([CAP_DEFAULTS.daily, CAP_DEFAULTS.total, CAP_MAX.daily, CAP_MAX.total], [DEFAULT_KEY_CAP_DAILY, DEFAULT_KEY_CAP_TOTAL, MAX_KEY_CAP_DAILY, MAX_KEY_CAP_TOTAL]);
 });
 

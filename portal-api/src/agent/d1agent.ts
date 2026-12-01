@@ -16,7 +16,12 @@ import type { AgentReceipt, ApiKey, CreditEntry, CreditOrder } from "../store.ts
 type Row = Record<string, unknown>;
 const num = (v: unknown): number | undefined => (v === null || v === undefined || v === "" ? undefined : Number(v));
 const n = (v: unknown) => (v === undefined ? null : v);
-const toKey = (r: Row): ApiKey => ({ id: String(r.id), accountId: String(r.account_id), hash: String(r.key_hash), scopes: String(r.scopes ?? "") === "" ? [] : String(r.scopes).split(","), createdAt: Number(r.created_at), revokedAt: num(r.revoked_at), capDaily: num(r.cap_daily), capTotal: num(r.cap_total), ...(r.prefix ? { prefix: String(r.prefix) } : {}) });
+// A stored JSON string list. Anything unparsable becomes [""], a list that matches nothing, so a corrupt allow-list denies instead of opening the key.
+const jlist = (v: unknown): string[] => { try { const a = JSON.parse(String(v)); return Array.isArray(a) && a.every((x) => typeof x === "string") ? a : [""]; } catch { return [""]; } };
+const toKey = (r: Row): ApiKey => ({ id: String(r.id), accountId: String(r.account_id), hash: String(r.key_hash), scopes: String(r.scopes ?? "") === "" ? [] : String(r.scopes).split(","), createdAt: Number(r.created_at), revokedAt: num(r.revoked_at), capDaily: num(r.cap_daily), capTotal: num(r.cap_total), ...(r.prefix ? { prefix: String(r.prefix) } : {}),
+  // keys v2 (0031): all optional, NULL = not set.
+  ...(r.name ? { name: String(r.name) } : {}), ...(num(r.expires_at) !== undefined ? { expiresAt: num(r.expires_at) } : {}), ...(num(r.last_used_at) !== undefined ? { lastUsedAt: num(r.last_used_at) } : {}),
+  ...(r.domain_ids ? { domainIds: jlist(r.domain_ids) } : {}), ...(r.ip_allow ? { ipAllow: jlist(r.ip_allow) } : {}) });
 const toEntry = (r: Row): CreditEntry & { keyId?: string } => ({ id: String(r.id), accountId: String(r.account_id), delta: Number(r.delta), reason: String(r.reason) as CreditEntry["reason"], ref: String(r.ref), at: Number(r.at), ...(r.key_id ? { keyId: String(r.key_id) } : {}) });
 const toOrder = (r: Row): CreditOrder => ({ id: String(r.id), accountId: String(r.account_id), checkoutId: String(r.checkout_id), packId: String(r.pack_id), credits: Number(r.credits), paid: Number(r.paid) === 1 });
 const toReceipt = (r: Row): AgentReceipt => ({ id: String(r.id), tool: String(r.tool), keyId: String(r.key_id), accountId: String(r.account_id), at: Number(r.at), inputSha: String(r.input_sha), outputSha: String(r.output_sha), credits: Number(r.credits), mode: String(r.mode) as AgentReceipt["mode"], sig: String(r.sig), ...(r.idem === null || r.idem === undefined ? {} : { idem: String(r.idem) }), ...(r.kid ? { kid: String(r.kid) } : {}) });
@@ -36,11 +41,13 @@ export class D1AgentStore {
   // ---- api keys. The hash is written once at creation and never updated; tenant and hash are immutable on conflict.
   async putKey(k: ApiKey) {
     await this.exec(
-      "INSERT INTO api_keys (id, account_id, key_hash, scopes, created_at, revoked_at, cap_daily, cap_total, prefix) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET scopes = excluded.scopes, revoked_at = excluded.revoked_at, cap_daily = excluded.cap_daily, cap_total = excluded.cap_total WHERE api_keys.account_id = excluded.account_id",
-      k.id, k.accountId, k.hash, k.scopes.join(","), k.createdAt, n(k.revokedAt), n(k.capDaily), n(k.capTotal), n(k.prefix));
+      "INSERT INTO api_keys (id, account_id, key_hash, scopes, created_at, revoked_at, cap_daily, cap_total, prefix, name, expires_at, last_used_at, domain_ids, ip_allow) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET scopes = excluded.scopes, revoked_at = excluded.revoked_at, cap_daily = excluded.cap_daily, cap_total = excluded.cap_total, name = excluded.name, expires_at = excluded.expires_at, last_used_at = excluded.last_used_at, domain_ids = excluded.domain_ids, ip_allow = excluded.ip_allow WHERE api_keys.account_id = excluded.account_id",
+      k.id, k.accountId, k.hash, k.scopes.join(","), k.createdAt, n(k.revokedAt), n(k.capDaily), n(k.capTotal), n(k.prefix), n(k.name), n(k.expiresAt), n(k.lastUsedAt), k.domainIds ? JSON.stringify(k.domainIds) : null, k.ipAllow ? JSON.stringify(k.ipAllow) : null);
   }
   async keysFor(accountId: string) { return (await this.many("SELECT * FROM api_keys WHERE account_id = ? ORDER BY rowid", accountId)).map(toKey); }
   async keyById(id: string, accountId?: string) { const r = accountId === undefined ? await this.one("SELECT * FROM api_keys WHERE id = ?", id) : await this.one("SELECT * FROM api_keys WHERE id = ? AND account_id = ?", id, accountId); return r && toKey(r); }
+  // Last-use stamp: ONE conditional UPDATE, never a read-modify-write of the whole row (a stale putKey could otherwise un-revoke a key). At most one write per 10 minutes.
+  async touchKey(id: string, at: number, minGapMs: number) { await this.exec("UPDATE api_keys SET last_used_at = ? WHERE id = ? AND (last_used_at IS NULL OR last_used_at <= ?)", at, id, at - minGapMs); }
   async keyByHash(hash: string) { const r = await this.one("SELECT * FROM api_keys WHERE key_hash = ?", hash); return r && toKey(r); }
   // F48 lookup by key-id prefix. 8 chars uses the substr(id,1,8) index (migration 0005); a shorter prefix is a range scan on the primary key.
   async keysByPrefix(prefix: string, accountId?: string) {

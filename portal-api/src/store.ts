@@ -14,7 +14,7 @@ export interface ReviewCard { id: string; accountId: string; purchaseId: string;
 export type { RefundCase } from "./refund_card.ts";
 import type { RefundCase } from "./refund_card.ts";
 // prefix (F23): non-secret "tk_" + 8 hex handle shown on the keys page; capDaily / capTotal in credits, undefined = conservative defaults, never unlimited.
-export interface ApiKey { id: string; accountId: string; hash: string; prefix?: string; scopes: string[]; createdAt: number; revokedAt?: number; capDaily?: number; capTotal?: number }
+export interface ApiKey { id: string; accountId: string; hash: string; prefix?: string; scopes: string[]; createdAt: number; revokedAt?: number; capDaily?: number; capTotal?: number; name?: string; expiresAt?: number; lastUsedAt?: number; domainIds?: string[]; ipAllow?: string[] }
 
 export interface CreditEntry { id: string; accountId: string; keyId?: string; delta: number; reason: "topup" | "debit" | "reversal"; ref: string; at: number }
 export type { KeySpend, CappedDebit } from "./agent/d1agent.ts";
@@ -27,6 +27,7 @@ export interface Store {
   keysByPrefix(prefix: string, accountId?: string): Promise<ApiKey[]>; // accountId (F58): the tenant filter, applied in the WHERE
   receiptsForKey(keyId: string, limit: number, accountId?: string): Promise<AgentReceipt[]>; // newest first
   keyByHash(hash: string): Promise<ApiKey | undefined>;
+  touchKey(id: string, at: number, minGapMs: number): Promise<void>; // keys v2: stamp last_used_at at most once per minGapMs, never rewrites any other field
   creditBalance(accountId: string): Promise<number>;
   creditApply(accountId: string, delta: number, reason: CreditEntry["reason"], ref: string, at: number, keyId?: string): Promise<number | undefined>; // new balance, or undefined if it would go below 0. keyId books the row to a key (a reversal must carry it so the key's spend is given back)
   // F176 (F19 wired): balance + per-key daily cap + per-key total cap + ledger write in ONE atomic step. A cap of N allows spend up to and including N.
@@ -317,6 +318,7 @@ export class MemoryStore implements Store {
   async keysByPrefix(p: string, accountId?: string) { return [...this.keys.values()].filter((k) => k.id.startsWith(p) && (accountId === undefined || k.accountId === accountId)); }
   async receiptsForKey(keyId: string, limit: number, accountId?: string) { return [...this.receipts.values()].filter((r) => r.keyId === keyId && (accountId === undefined || r.accountId === accountId)).sort((a, b) => b.at - a.at).slice(0, limit); }
   async keyByHash(h: string) { return [...this.keys.values()].find((k) => k.hash === h); }
+  async touchKey(id: string, at: number, minGapMs: number) { const k = this.keys.get(id); if (k && (k.lastUsedAt === undefined || k.lastUsedAt <= at - minGapMs)) k.lastUsedAt = at; }
   async creditBalance(id: string) { return this.ledger.filter((e) => e.accountId === id).reduce((n, e) => n + e.delta, 0); }
   // F98: SYNCHRONOUS check-and-write (no await between the balance read and the push), and (reason, ref) is unique, as in the D1 ledger
   // (UNIQUE (reason, ref)). Before F98 this awaited creditBalance first, so 45 of 60 parallel 1-credit debits were served on a balance of 25,

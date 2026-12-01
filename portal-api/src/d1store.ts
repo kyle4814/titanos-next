@@ -121,6 +121,7 @@ export class D1Store implements Store {
   async keysFor(accountId: string) { return this.door.keysFor(accountId); }
   async keyById(id: string, accountId?: string) { return this.door.keyById(id, accountId); }
   async keyByHash(hash: string) { return this.door.keyByHash(hash); }
+  async touchKey(id: string, at: number, minGapMs: number) { await this.door.touchKey(id, at, minGapMs); }
   // F176/F19 capped debit, F17 idempotency reserve: one atomic statement each, in D1AgentStore.
   async creditDebitCapped(o: DebitInput): Promise<CappedDebit> { return this.door.creditDebitCapped(o); }
   async keySpend(keyId: string, dayStart: number, accountId?: string): Promise<KeySpend> { return this.door.keySpend(keyId, dayStart, accountId); }
