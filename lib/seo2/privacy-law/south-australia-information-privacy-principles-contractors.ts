@@ -38,6 +38,13 @@ const entry: Seo2Entry = {
       ],
     },
     {
+      h2: "Bidding for new work",
+      body: [
+        "Read the tender documents before you price. A privacy schedule can add costs, such as storing data inside Australia, running access logs, completing a security questionnaire or accepting an audit. Pricing these in at the start is easier than absorbing them after you have won. Ask the agency which of its information is personal information, because that decides how much of the schedule applies to you.",
+        "If a document refers to the Information Privacy Principles without explanation, ask for the version of PC012 the agency is working from, since the instruction has been amended more than once.",
+      ],
+    },
+    {
       h2: "The federal layer and recording laws",
       body: [
         "If your business is covered by the federal Privacy Act, you follow the Australian Privacy Principles for all your work, and the notifiable data breaches scheme applies. South Australia's Surveillance Devices Act 2016 also controls recording of private conversations and activities, which is separate from PC012.",
@@ -72,7 +79,7 @@ const entry: Seo2Entry = {
     },
     {
       q: "Do I need to follow it if I have no government contract?",
-      a: "No. Without a contract you are not bound by it.",
+      a: "No. Without a government contract the instruction does not bind you, and your privacy duties come from the federal Act if it covers you.",
     },
   ],
   sources: [

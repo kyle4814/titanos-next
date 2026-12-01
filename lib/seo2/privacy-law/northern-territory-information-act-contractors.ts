@@ -74,7 +74,7 @@ const entry: Seo2Entry = {
     },
     {
       q: "Who oversees the Act?",
-      a: "The Northern Territory Information Commissioner.",
+      a: "The Northern Territory Information Commissioner oversees the Act, and agencies often route complaints and guidance requests through that office.",
     },
     {
       q: "Can I store the data interstate?",

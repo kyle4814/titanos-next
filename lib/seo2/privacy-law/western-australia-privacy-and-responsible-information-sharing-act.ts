@@ -73,7 +73,7 @@ const entry: Seo2Entry = {
     },
     {
       q: "Do I still need to follow the federal Privacy Act?",
-      a: "If you meet its tests, yes. The two apply side by side.",
+      a: "If you meet its tests, yes. The two Acts apply side by side, so a covered business follows both for the work each one reaches.",
     },
   ],
   sources: [
