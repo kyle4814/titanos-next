@@ -23,6 +23,8 @@ import { bookingRoute, BOOKING_PATH } from "./booking/routes.ts";
 import * as pwd from "./password.ts";
 import { parseSubscribe, CONSENT_TEXT } from "./subscribe.ts";
 import { v1Route, V1_PATH } from "./api/router.ts";
+import { webhookRoute } from "./webhooks/routes.ts";
+import { webhookTick } from "./webhooks/service.ts";
 import { runPayoutTick, type TickResult } from "./enterprise/payout_tick.ts";
 
 export const SERVICE = "titanos-portal-api";
@@ -269,6 +271,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (path === "/keys" && m === "GET") return json({ keys: await svc.listKeys(d, a) });
   if (seg[0] === "keys" && seg.length === 2 && m === "PATCH") { const b = await body(req); return json(await svc.setKeyCaps(d, a, seg[1], { capDaily: b.capDaily, capTotal: b.capTotal })); }
   if (seg[0] === "keys" && seg.length === 2 && m === "DELETE") { await svc.revokeKey(d, a, seg[1]); return json({ ok: true }); }
+  if (seg[0] === "webhooks" || seg[0] === "deliveries") { const r = await webhookRoute(req, path, d, a, (scope) => counted(d, req, scope, a.id)); if (r) return r; }   // signed outbound webhooks (src/webhooks)
   if (path === "/agent/credits" && m === "GET") return json({ balance: await d.store.creditBalance(a.id), entries: (await d.store.creditEntries(a.id)).slice(-50) });
   if (path === "/agent/credits/topup" && m === "POST") return json(await startTopup(d, a, (await body(req)).pack), 201);
   if (path === "/account/export" && m === "GET") return json(await svc.exportData(d, a));
@@ -309,6 +312,7 @@ export function createWorker(opts: WorkerOpts = {}) {
       const run = async (): Promise<void> => {
         if (isDrainTick(event)) { await drainTickScheduled(event, env, { now: opts.now, ...opts.drainTick }); return; }
         await workerScheduled(event, env);
+        try { const bd = defaultBuildDeps(env); if (bd.webhooks) await webhookTick(bd.webhooks); } catch { console.log("webhook tick failed"); }   // retries and the 5 day health sweep; no cron trigger is registered yet (GATE5)
         const now = typeof event?.scheduledTime === "number" ? event.scheduledTime : (opts.now ?? (() => Date.now()))();
         const o = await scheduledTick(env, now);
         console.log(`scheduled ${o.label}`);
