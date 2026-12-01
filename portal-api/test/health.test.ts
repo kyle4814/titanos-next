@@ -10,7 +10,7 @@ const badDb = { prepare: () => { throw new Error("boom"); } };
 test("health: 200 with db ok and test mode by default", async () => {
   const r = await call("/health", { DB: okDb as never });
   assert.equal(r.status, 200);
-  assert.deepEqual(await r.json(), { ok: true, service: "titanos-portal-api", version: "0.1.0", stripe_mode: "test", db: "ok" });
+  assert.deepEqual(await r.json(), { ok: true, service: "titanos-portal-api", version: "0.1.0", stripe_mode: "test", billing_ready: false, db: "ok" });
 });
 test("health: no DB bound is reported, not hidden", async () => {
   const b = await (await call("/health", {})).json() as { db: string; ok: boolean };

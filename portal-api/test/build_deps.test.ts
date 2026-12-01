@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { FakeD1 } from "./fake_d1.ts";
 import { MemoryStore } from "../src/store.ts";
-import { MockBilling, StripeHttpBilling } from "../src/stripe.ts";
+import { MockBilling, StripeHttpBilling, RefusingBilling } from "../src/stripe.ts";
 import { sha256Hex } from "../src/util.ts";
 import worker, { createWorker } from "../src/index.ts";
 import { MockMailer } from "../src/service.ts";
@@ -31,11 +31,19 @@ test("explicit noStoreFactory still refuses with the named reason; the DEFAULT f
   assert.throws(() => buildDeps(env(), { storeFactory: noStoreFactory }), (e: any) => e.reason === "store_adapter_unavailable");
   assert.ok(buildDeps(env()).store instanceof D1Store);
 });
-test("billing: fake by default, test key gives Stripe HTTP, live key refused", () => {
+test("billing: fake by default, test key gives Stripe HTTP, live key in test mode refused (never thrown)", () => {
   assert.ok(billingFor({}) instanceof MockBilling);
   assert.ok(billingFor({ STRIPE_SECRET_KEY: "sk_test_FAKEFAKE" }) instanceof StripeHttpBilling);
-  assert.throws(() => billingFor({ STRIPE_SECRET_KEY: "sk_live_FAKEFAKE" }), (e: any) => e.reason === "live_key_refused");
-  assert.throws(() => billingFor({ STRIPE_SECRET_KEY: "sk_test_FAKEFAKE", STRIPE_MODE: "live" }), (e: any) => e.reason === "live_key_refused");
+  const refused = (e: any, reason: string) => { const b = billingFor(e); assert.ok(b instanceof RefusingBilling, "refusing: " + reason); assert.equal((b as RefusingBilling).reason, reason); };
+  refused({ STRIPE_SECRET_KEY: "sk_live_FAKEFAKE" }, "live_key_in_test_mode");
+  refused({ STRIPE_SECRET_KEY: "rk_live_FAKEFAKE", STRIPE_MODE: "test" }, "live_key_in_test_mode");
+  refused({ STRIPE_SECRET_KEY: "sk_test_FAKEFAKE", STRIPE_MODE: "live", STRIPE_WEBHOOK_SECRET: "whsec_x" }, "test_key_in_live_mode");
+  refused({ STRIPE_SECRET_KEY: "rk_live_FAKEFAKE", STRIPE_MODE: "live" }, "live_webhook_secret_missing");
+  refused({ STRIPE_SECRET_KEY: "rk_live_FAKEFAKE", STRIPE_MODE: "live", STRIPE_WEBHOOK_SECRET: "  " }, "live_webhook_secret_missing");
+  refused({ STRIPE_SECRET_KEY: "rk_live_FAKEFAKE", STRIPE_MODE: "live", STRIPE_WEBHOOK_SECRET: "whsec_x", DEV_OUTBOX: "1" }, "live_dev_outbox_set");
+  refused({ STRIPE_MODE: "live", STRIPE_WEBHOOK_SECRET: "whsec_x" }, "live_key_missing");
+  refused({ STRIPE_SECRET_KEY: "garbage", STRIPE_MODE: "live", STRIPE_WEBHOOK_SECRET: "whsec_x" }, "live_key_malformed");
+  for (const k of ["sk_live_FAKEFAKE", "rk_live_FAKEFAKE"]) assert.ok(billingFor({ STRIPE_SECRET_KEY: k, STRIPE_MODE: "live", STRIPE_WEBHOOK_SECRET: "whsec_x" }) instanceof StripeHttpBilling);
 });
 test("buildDeps assembles Deps from a present binding", () => {
   const d = buildDeps(env({ STRIPE_WEBHOOK_SECRET: "whsec_x" }), { storeFactory: factory });
@@ -84,7 +92,7 @@ test("no secret value is logged or returned", async () => {
   const bodies = [await (await get(w, "/me", noDb)).text(), await (await get(w, "/health", noDb)).text()];
   const live = await get(createWorker({ buildDeps: (x) => buildDeps(x, { storeFactory: factory }), log: (l) => logs.push(l) }), "/me", { ...env(), ...noDb, STRIPE_SECRET_KEY: "sk_live_SECRETVALUE000" });
   bodies.push(await live.text());
-  assert.equal(live.status, 503);
+  assert.equal(live.status, 401);   // a live key in test mode no longer downs every route: /me is just unauthenticated
   const all = logs.join("\n") + bodies.join("\n");
   for (const s of [...SECRETS, "sk_live_SECRETVALUE000"]) assert.ok(!all.includes(s), "leaked " + s);
   assert.ok(logs.length >= 2);
@@ -96,7 +104,9 @@ test("mutation: dropping the DB binding check is caught", { skip: process.env.BU
   const muts: [string, string][] = [
     ['if (!db) throw new BuildDepsError("missing_binding", "DB");', ""],
     ['if (!siteOrigin) throw new BuildDepsError("missing_binding", "TITANOS_SITE_ORIGIN");', ""],
-    ['throw new BuildDepsError("live_key_refused");\n  if (k.startsWith("sk_test_")', 'void 0;\n  if (k.startsWith("sk_test_")'],
+    ['if (isLiveKey) return { mode: "test", kind: "refused"', 'if (false) return { mode: "test", kind: "refused"'],
+    ['if (!env.STRIPE_WEBHOOK_SECRET?.trim()) return refuse("live_webhook_secret_missing");', ''],
+    ['if (env.DEV_OUTBOX === "1") return refuse("live_dev_outbox_set");', ''],
   ];
   for (const [from, to] of muts) {
     assert.ok(src.includes(from), "mutation anchor missing: " + from);
@@ -151,3 +161,81 @@ test("mutation: dropping the DB binding check is caught", { skip: process.env.BU
     assert.equal(hit, "https://api.resend.com/emails");
   });
 }
+
+// ---- 2026-12-01 live billing: the live key can never take down auth again, and live checkout is real only when fully configured ----
+const LIVE = { STRIPE_MODE: "live", STRIPE_SECRET_KEY: "rk_live_SECRETVALUE000", STRIPE_WEBHOOK_SECRET: "whsec_SECRETVALUE456" };
+const post = (w: { fetch(r: Request, e: any): Promise<Response> }, path: string, e: any, body: unknown = {}, headers: Record<string, string> = {}) =>
+  w.fetch(new Request("https://api.test" + path, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body) }), e);
+
+test("REGRESSION 2026-12-01 outage: a live key in test mode keeps /auth/request 202, billing routes 503", async () => {
+  const w = createWorker();   // the real default build, D1Store, no injected deps
+  const e = { ...env(), DEV_OUTBOX: "1", STRIPE_SECRET_KEY: "sk_live_SECRETVALUE000", STRIPE_MODE: "test" };
+  assert.equal((await post(w, "/auth/request", e, { email: "synthetic@example.invalid" })).status, 202);
+  assert.equal((await get(w, "/health", e)).status, 200);
+  const hb = await (await get(w, "/health", e)).json() as any;
+  assert.equal(hb.billing_ready, false); assert.equal(hb.stripe_mode, "test");
+  const wh = await post(w, "/stripe/webhook", e, { id: "evt_1" });
+  assert.equal(wh.status, 503); assert.match(((await wh.json()) as any).error, /^billing_unavailable:live_key_in_test_mode$/);
+  assert.ok(!JSON.stringify(hb).includes("sk_live_"));
+});
+test("live mode with a missing webhook secret or DEV_OUTBOX: auth works, billing + webhook 503, health billing_ready false", async () => {
+  for (const [extra, reason] of [[{ STRIPE_WEBHOOK_SECRET: "" }, "live_webhook_secret_missing"], [{ DEV_OUTBOX: "1" }, "live_dev_outbox_set"], [{ STRIPE_SECRET_KEY: "sk_test_x" }, "test_key_in_live_mode"]] as const) {
+    const w = createWorker(), e = { ...env(), ...LIVE, ...extra };
+    const hb = await (await get(w, "/health", e)).json() as any;
+    assert.equal(hb.stripe_mode, "live"); assert.equal(hb.billing_ready, false);
+    // login: DEV_OUTBOX is refused in live mode so mail answers its own 503 (mailer_unavailable), but NOT deps_unavailable
+    const r = await post(w, "/auth/request", e, { email: "synthetic@example.invalid" });
+    assert.notEqual(((await r.json().catch(() => ({}))) as any).error, "deps_unavailable");
+    const wh = await post(w, "/stripe/webhook", e, {});
+    assert.equal(wh.status, 503); assert.equal(((await wh.json()) as any).error, "billing_unavailable:" + reason);
+  }
+});
+test("live mode fully configured: health billing_ready true, deps carry live StripeHttpBilling, dev outbox still refused", async () => {
+  const e = { ...env(), ...LIVE };
+  const hb = await (await get(createWorker(), "/health", e)).json() as any;
+  assert.deepEqual([hb.stripe_mode, hb.billing_ready], ["live", true]);
+  assert.ok(!JSON.stringify(hb).includes("rk_live_") && !JSON.stringify(hb).includes("whsec_"));
+  const d = buildDeps(e, { storeFactory: factory });
+  assert.ok(d.billing instanceof StripeHttpBilling); assert.equal(d.stripeMode, "live");
+  assert.equal(d.market!.payments, (await import("../src/build_deps.ts")).refusingJobPayments);   // Connect stays test-only
+  const d2 = buildDeps({ ...e, DEV_OUTBOX: "1" }, { storeFactory: factory });
+  assert.ok(d2.billing instanceof RefusingBilling);
+});
+test("live checkout: live key in the Authorization header, amount from the catalogue, idempotency key sent, live-mode webhook ignores livemode:false", async () => {
+  const { PRODUCTS } = await import("../src/catalogue.ts");
+  const calls: { url: string; init: any }[] = [];
+  const fakeFetch = (async (url: any, init: any) => { calls.push({ url: String(url), init }); return new Response(JSON.stringify({ id: "cs_live_FAKE1", url: "https://checkout.stripe.com/c/pay/cs_live_FAKE1" }), { status: 200 }); }) as typeof fetch;
+  const db = new FakeD1(), e = { DB: db as never, TITANOS_SITE_ORIGIN: ORIGIN, ...LIVE };
+  const d = buildDeps(e, { fetchFn: fakeFetch, side: false });   // real D1Store over FakeD1
+  assert.ok(d.billing instanceof StripeHttpBilling);
+  await d.store.putAccount({ id: "acc_1", email: "buyer@example.invalid", seat: "owner", createdAt: 1 });
+  const out = await (await import("../src/service.ts")).startCheckout(d, { id: "acc_1", email: "buyer@example.invalid" } as never, "ai_growth", undefined);
+  assert.equal(calls.length, 1);
+  const c = calls[0]; const sent = new URLSearchParams(c.init.body);
+  assert.equal(c.url, "https://api.stripe.com/v1/checkout/sessions");
+  assert.equal(c.init.headers.authorization, "Bearer rk_live_SECRETVALUE000");
+  assert.equal(sent.get("line_items[0][price_data][unit_amount]"), String(PRODUCTS.ai_growth.amountCents));
+  assert.equal(sent.get("line_items[0][price_data][currency]"), "aud");
+  assert.equal(sent.get("mode"), "subscription");
+  assert.equal(c.init.headers["idempotency-key"], out.purchaseId);
+  assert.ok(out.purchaseId.length > 4);
+  assert.equal(out.checkoutUrl, "https://checkout.stripe.com/c/pay/cs_live_FAKE1");
+  // a client cannot choose the price: unknown product refused before any Stripe call
+  await assert.rejects((await import("../src/service.ts")).startCheckout(d, { id: "acc_1", email: "b@example.invalid" } as never, "free_money", undefined), (x: any) => x.status === 400);
+  assert.equal(calls.length, 1);
+  // GET path (reconciler): live key, session lookup
+  const getFetch = (async (url: any, init: any) => { calls.push({ url: String(url), init }); return new Response(JSON.stringify({ id: "cs_live_FAKE1", status: "complete", payment_status: "paid", payment_intent: "pi_1", customer: "cus_1" }), { status: 200 }); }) as typeof fetch;
+  const s = await buildDeps(e, { fetchFn: getFetch, side: false }).billing.retrieveSession("cs_live_FAKE1");
+  assert.equal(s.paymentStatus, "paid"); assert.equal(calls[1].init.headers.authorization, "Bearer rk_live_SECRETVALUE000");
+});
+test("live webhook: a signed livemode:false event is ignored, never applied; a live event is processed", async () => {
+  const { signStripePayload } = await import("../src/stripe.ts");
+  const e = { ...env(), ...LIVE }, w = createWorker();
+  const send = async (ev: object) => { const raw = JSON.stringify(ev); return w.fetch(new Request("https://api.test/stripe/webhook", { method: "POST", headers: { "stripe-signature": await signStripePayload(raw, LIVE.STRIPE_WEBHOOK_SECRET, Math.floor(Date.now() / 1000)) }, body: raw }), e); };
+  const t = await send({ id: "evt_t", type: "customer.subscription.deleted", livemode: false, data: { object: { id: "sub_1" } } });
+  assert.deepEqual(await t.json(), { result: "ignored" });
+  const l = await send({ id: "evt_l", type: "customer.subscription.deleted", livemode: true, data: { object: { id: "sub_1" } } });
+  assert.equal(l.status, 200); assert.deepEqual(await l.json(), { result: "handled" });
+  const bad = await w.fetch(new Request("https://api.test/stripe/webhook", { method: "POST", headers: { "stripe-signature": "t=1,v1=00" }, body: "{}" }), e);
+  assert.equal(bad.status, 400);
+});

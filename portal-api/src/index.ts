@@ -2,7 +2,7 @@ import type { Env } from "./env.ts";
 import { unmount } from "./mount.ts";
 import * as svc from "./service.ts";
 import { HttpError, type Deps } from "./service.ts";
-import { verifyStripeSignature } from "./stripe.ts";
+import { verifyStripeSignature, RefusingBilling } from "./stripe.ts";
 import { PRODUCTS } from "./catalogue.ts";
 import * as own from "./owner/service.ts";
 import * as mkt from "./market/service.ts";
@@ -17,7 +17,7 @@ import { entRoute } from "./enterprise/routes.ts";
 import { workerScheduled } from "./owner/cron.ts";
 import { drainTickScheduled, isDrainTick, type DrainTickOpts } from "./shop/drain_tick_worker.ts";
 import { Throttle, ThrottledError, throttleKey } from "./throttle.ts";
-import { buildDeps as defaultBuildDeps, BuildDepsError, throttleFor, THROTTLE_LIMITS as LIMITS } from "./build_deps.ts";
+import { buildDeps as defaultBuildDeps, BuildDepsError, billingStatus, throttleFor, THROTTLE_LIMITS as LIMITS } from "./build_deps.ts";
 import { bookingRoute, BOOKING_PATH } from "./booking/routes.ts";
 import * as pwd from "./password.ts";
 import { parseSubscribe, CONSENT_TEXT } from "./subscribe.ts";
@@ -37,9 +37,9 @@ export async function health(env: Env): Promise<Response> {
       db = "error";
     }
   }
-  const mode = env.STRIPE_MODE === "live" ? "live" : "test";
+  const bs = billingStatus(env);   // booleans and a mode only: never a key, never a secret value
   const ok = db !== "error";
-  return json({ ok, service: SERVICE, version: VERSION, stripe_mode: mode, db }, ok ? 200 : 503);
+  return json({ ok, service: SERVICE, version: VERSION, stripe_mode: bs.mode, billing_ready: bs.ready, db }, ok ? 200 : 503);
 }
 
 const MAX_BODY = 64 * 1024;
@@ -176,10 +176,12 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (path === "/auth/forgot" && m === "POST") { const b = await body(req); await counted(d, req, "pwforgot"); await pwd.forgot(d, b.email); return json({ ok: true }, 202); }
   if (path === "/auth/reset" && m === "POST") { const b = await body(req); return json(await throttled(d, req, "pwreset", "", () => pwd.resetPassword(d, b))); }
   if (path === "/stripe/webhook" && m === "POST") {
+    if (d.billing instanceof RefusingBilling) throw new HttpError(503, "billing_unavailable:" + d.billing.reason);   // inconsistent Stripe setup: refuse BEFORE reading or trusting anything (Stripe retries)
     const raw = await req.text();
     if (raw.length > 1_000_000) throw new HttpError(413, "body_too_large");
     if (!(await verifyStripeSignature(raw, req.headers.get("stripe-signature"), d.webhookSecret, Math.floor(d.now() / 1000)))) throw new HttpError(400, "bad_signature");
     let ev; try { ev = JSON.parse(raw); } catch { throw new HttpError(400, "invalid_json"); }
+    if (d.stripeMode === "live" && ev?.livemode === false) return json({ result: "ignored" });   // a test-mode event can never touch live purchases
     const isCheckoutDone = ev?.type === "checkout.session.completed" || ev?.type === "checkout.session.async_payment_succeeded";
     const mj = isCheckoutDone ? ev?.data?.object?.metadata?.market_job_id : undefined;
     if (typeof mj === "string") {   // a marketplace job funding, not a C2 purchase

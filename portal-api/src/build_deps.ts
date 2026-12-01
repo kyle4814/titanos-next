@@ -6,7 +6,7 @@ import type { Env } from "./env.ts";
 import type { Deps, Mailer } from "./service.ts";
 import { HttpError } from "./service.ts";
 import type { Store } from "./store.ts";
-import { MockBilling, StripeHttpBilling, type BillingProvider } from "./stripe.ts";
+import { MockBilling, RefusingBilling, StripeHttpBilling, type BillingProvider } from "./stripe.ts";
 import { dohResolver, type TxtResolver } from "./dns.ts";
 import { Throttle } from "./throttle.ts";
 import { D1ThrottleStore } from "./d1throttle.ts";
@@ -50,12 +50,34 @@ export const noStoreFactory: StoreFactory = () => { throw new BuildDepsError("st
 // as missing_binding:DB, so a per-isolate MemoryStore can never stand in for the shared database.
 export const d1StoreFactory: StoreFactory = (db) => new D1Store(db);
 
-// Fake billing unless the Env carries a TEST key. A live key is refused outright (live Stripe is GATE2, not this lane).
+// Billing selection. NEVER throws: a misconfigured Stripe setup must fail ONLY the billing routes (checkout, billing, webhook),
+// never auth, login, health or dashboard reads (2026-12-01 outage: a live key on the worker 503'd every /auth/* route).
+// LIVE needs ALL of: STRIPE_MODE === "live", a key starting sk_live_/rk_live_, STRIPE_WEBHOOK_SECRET set, DEV_OUTBOX not "1".
+// Any mismatch yields a RefusingBilling carrying a reason NAME (never a value); the webhook route refuses on it too.
+// Test mode: no key = MockBilling (no network), a sk_test_/rk_test_ key = Stripe test; a LIVE key in test mode is refused.
+export interface BillingStatus { mode: string; kind: string; ready: boolean; reason?: string }
+export function billingStatus(env: Env): BillingStatus {
+  const k = env.STRIPE_SECRET_KEY?.trim() ?? "";
+  const isLiveKey = k.startsWith("sk_live_") || k.startsWith("rk_live_"), isTestKey = k.startsWith("sk_test_") || k.startsWith("rk_test_");
+  if (env.STRIPE_MODE === "live") {
+    const refuse = (reason: string): BillingStatus => ({ mode: "live", kind: "refused", ready: false, reason });
+    if (!k) return refuse("live_key_missing");
+    if (isTestKey) return refuse("test_key_in_live_mode");
+    if (!isLiveKey) return refuse("live_key_malformed");
+    if (!env.STRIPE_WEBHOOK_SECRET?.trim()) return refuse("live_webhook_secret_missing");
+    if (env.DEV_OUTBOX === "1") return refuse("live_dev_outbox_set");
+    return { mode: "live", kind: "live", ready: true };
+  }
+  if (!k) return { mode: "test", kind: "mock", ready: false };
+  if (isLiveKey) return { mode: "test", kind: "refused", ready: false, reason: "live_key_in_test_mode" };
+  if (isTestKey) return { mode: "test", kind: "test", ready: true };
+  return { mode: "test", kind: "mock", ready: false };
+}
 export function billingFor(env: Env, fetchFn?: typeof fetch): BillingProvider {
-  const k = env.STRIPE_SECRET_KEY?.trim();
-  if (!k) return new MockBilling();
-  if (env.STRIPE_MODE === "live" || k.startsWith("sk_live_") || k.startsWith("rk_live_")) throw new BuildDepsError("live_key_refused");
-  if (k.startsWith("sk_test_") || k.startsWith("rk_test_")) return new StripeHttpBilling(k, "test", fetchFn);
+  const st = billingStatus(env), k = env.STRIPE_SECRET_KEY?.trim() ?? "";
+  if (st.kind === "refused") return new RefusingBilling(st.reason ?? "unknown");
+  if (st.kind === "live") return new StripeHttpBilling(k, "live", fetchFn);
+  if (st.kind === "test") return new StripeHttpBilling(k, "test", fetchFn);
   return new MockBilling();
 }
 
@@ -72,8 +94,9 @@ export const refusingJobPayments: JobPayments = {
 };
 // No zone write access to any customer's DNS: auto-fix answers no_zone (the engine's own honest path), the checks still run.
 export const noZones: ZoneProvider = { zoneFor: () => undefined };
-// Market payments: Stripe Connect in TEST mode only when a test key is bound; otherwise refuse. A live key never reaches here
-// (billingFor already threw live_key_refused for the same env).
+// Market payments: Stripe Connect in TEST mode only when a test key is bound; otherwise refuse. Connect (job funding, transfers,
+// payouts to third parties) deliberately stays TEST-ONLY in live mode: it moves money to other people, the restricted live key was only
+// proven for Checkout, and it has had no live review. Live mode therefore gets refusingJobPayments / refusingPayouts (503), never a surprise transfer.
 export function jobPaymentsFor(env: Env, fetchFn?: typeof fetch): JobPayments {
   const k = env.STRIPE_SECRET_KEY?.trim();
   if (k && env.STRIPE_MODE !== "live" && (k.startsWith("sk_test_") || k.startsWith("rk_test_"))) return new StripeConnectPayments(k, "test", fetchFn);
@@ -117,7 +140,7 @@ export function mailerFor(env: Env, now: () => number, fetchFn?: typeof fetch): 
   const rk = env.RESEND_API_KEY?.trim();
   if (rk) return resendMailer(rk, env.MAIL_FROM?.trim() || "TITANOS <login@titanos.tech>", fetchFn);
   if (env.DEV_OUTBOX !== "1" || !env.DB) return unavailableMailer;
-  if (env.STRIPE_MODE === "live") throw new BuildDepsError("live_key_refused", "DEV_OUTBOX");
+  if (env.STRIPE_MODE === "live") return unavailableMailer;   // dev outbox is refused in live mode; never throw (that would take down every route), login mail just answers 503 mailer_unavailable
   return devOutboxMailer(env.DB, now);
 }
 // f381: the dispute trail over D1 (migrations 0006 audit_anchor + 0007 dispute_case). The tenant of a case is the job's owner account,
@@ -155,7 +178,7 @@ export function buildDeps(env: Env, opts: BuildOpts = {}): Deps {
     passwords: new D1PasswordStore(db),
     store, billing: opts.billing ?? billingFor(env, opts.fetchFn), dns: opts.dns ?? dohResolver(opts.fetchFn),
     mailer: opts.mailer ?? mailerFor(env, now, opts.fetchFn), now, siteOrigin,
-    webhookSecret: env.STRIPE_WEBHOOK_SECRET || undefined,
+    webhookSecret: env.STRIPE_WEBHOOK_SECRET || undefined, stripeMode: billingStatus(env).mode === "live" ? "live" : "test",
     booking: { store: new D1BookingStore(db), notify: telegramNotifier(env, opts.fetchFn), log: (l) => console.log(l) },
   };
 }

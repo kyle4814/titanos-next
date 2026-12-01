@@ -1,4 +1,4 @@
-import { hmacSha256Hex, timingSafeEqual, randomToken } from "./util.ts";
+import { hmacSha256Hex, timingSafeEqual, randomToken, HttpError } from "./util.ts";
 
 // ---- webhook signature (Stripe scheme: header "t=<unix>,v1=<hex hmac of `${t}.${payload}`>") ----
 export async function verifyStripeSignature(payload: string, header: string | null, secret: string | undefined, nowSec: number, toleranceSec = 300): Promise<boolean> {
@@ -50,6 +50,19 @@ export class MockBilling implements BillingProvider {
   async portalUrl(customerId: string) { return `https://portal.mock.invalid/${customerId}`; }
 }
 
+// Billing that refuses every call with a typed 503 naming the REASON (a config name, never a value). Used when the Stripe setup is
+// inconsistent, so only the billing routes fail while auth, login, health and dashboard reads keep working.
+export class RefusingBilling implements BillingProvider {
+  readonly reason: string;
+  constructor(reason: string) { this.reason = reason; }
+  private no(): never { throw new HttpError(503, "billing_unavailable:" + this.reason); }
+  async retrieveSession(): Promise<SessionInfo> { return this.no(); }
+  async createCheckout(): Promise<{ id: string; url: string }> { return this.no(); }
+  async cancelSubscription(): Promise<void> { return this.no(); }
+  async refund(): Promise<{ id: string }> { return this.no(); }
+  async portalUrl(): Promise<string> { return this.no(); }
+}
+
 // Real Stripe over fetch (form-encoded). Refuses a key that does not match the declared mode, so a live key
 // can never be used while STRIPE_MODE says test. Never used by tests except with an injected fake fetch.
 export class StripeHttpBilling implements BillingProvider {
@@ -68,7 +81,7 @@ export class StripeHttpBilling implements BillingProvider {
     if (!r.ok) throw new Error(`stripe_${r.status}`);
     return (await r.json()) as Record<string, unknown>;
   }
-  // GET only. NOT exercised against live Stripe (PENDING LIVE, GATE2): tests inject a fake fetch.
+  // GET only. Tested with an injected fake fetch; the first real live call is the Stripe Dashboard test purchase on go-live.
   async retrieveSession(id: string): Promise<SessionInfo> {
     const r = await this.fetchFn(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(id)}?expand[]=subscription`, { method: "GET", headers: { authorization: `Bearer ${this.key}` } });
     if (!r.ok) throw new Error(`stripe_${r.status}`);

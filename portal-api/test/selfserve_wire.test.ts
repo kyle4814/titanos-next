@@ -44,12 +44,14 @@ test("refusing providers answer a typed 503, never move money", async () => {
   assert.equal(await refusingJobPayments.accountReady("acct"), false);
   assert.equal(noZones.zoneFor("example.com"), undefined);
   assert.equal(jobPaymentsFor({ STRIPE_SECRET_KEY: "sk_live_x", STRIPE_MODE: "test" } as any), refusingJobPayments);
+  // Connect (third-party money movement) stays TEST-ONLY: a fully valid live setup still gets the refusing provider
+  assert.equal(jobPaymentsFor({ STRIPE_SECRET_KEY: "rk_live_x", STRIPE_MODE: "live", STRIPE_WEBHOOK_SECRET: "whsec_x" } as any), refusingJobPayments);
 });
-test("mailer: unavailable by default, dev outbox only with DEV_OUTBOX=1, refused in live mode", () => {
+test("mailer: unavailable by default, dev outbox only with DEV_OUTBOX=1, never in live mode", () => {
   const db = new FakeD1();
   assert.equal(mailerFor(env(db), Date.now), unavailableMailer);
   assert.notEqual(mailerFor(env(db, { DEV_OUTBOX: "1" }), Date.now), unavailableMailer);
-  assert.throws(() => mailerFor(env(db, { DEV_OUTBOX: "1", STRIPE_MODE: "live" }), Date.now), (e: any) => e.reason === "live_key_refused");
+  assert.equal(mailerFor(env(db, { DEV_OUTBOX: "1", STRIPE_MODE: "live" }), Date.now), unavailableMailer);   // refused, but never a throw that would down every route
 });
 test("without DEV_OUTBOX the login request still fails closed (503 mailer_unavailable)", async () => {
   const db = new FakeD1(), w = createWorker();
