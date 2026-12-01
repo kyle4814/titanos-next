@@ -6,6 +6,7 @@ node scripts/test_no_doctrine_leak.mjs
 node scripts/test_nav_links.mjs
 node scripts/test_app_shell.mjs
 node scripts/test_app_shell_e2e.mjs
+node scripts/test_money_path_e2e.mjs
 node scripts/test_app_shop.mjs
 node scripts/test_billing_page.mjs
 node scripts/test_concierge_button.mjs
