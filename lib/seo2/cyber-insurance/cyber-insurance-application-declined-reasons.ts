@@ -63,7 +63,7 @@ const entry: Seo2Entry = {
   faqs: [
     { q: "Does a decline affect my next application?", a: "You may be asked whether you have been declined before, and you must answer truthfully. A decline that you fixed and can explain is easier to deal with than one you leave out." },
     { q: "Can I appeal a decline?", a: "You can ask the insurer to reconsider with new evidence and, if you think the process was unfair, use the insurer's complaints process and the external dispute resolution scheme it names. This is general information only." },
-    { q: "Will fixing the gap guarantee cover?", a: "No. Insurers decide for themselves, and no one can promise a result. Fixing the gap improves your chances and reduces your real risk." },
+    { q: "Will fixing the gap mean I get cover?", a: "No. Insurers decide for themselves, and no one can promise a result. Fixing the gap improves your chances and reduces your real risk." },
     { q: "Can TITANOS get me approved?", a: "No. TITANOS does not sell insurance or give financial product advice. We help you understand the questions and prepare evidence." },
   ],
   sources: [
