@@ -118,6 +118,7 @@ export function discoveryJwks(fetchFn: typeof fetch = fetch): (issuer: string) =
 }
 const integrationKeysOf = (env: Env): SealKeyring | undefined => { try { return parseSealKeys(env.INTEGRATION_SEAL_KEYS); } catch { return undefined; } };   // absent = notifier writes 503, never plaintext
 const sealKeysOf = (env: Env): SealKeyring | undefined => { try { return parseSealKeys(env.SSO_SEAL_KEYS); } catch { return undefined; } };   // absent = putSso 503, never plaintext
+const integrationSealKeysOf = (env: Env): SealKeyring | undefined => { try { return parseSealKeys(env.INTEGRATION_SEAL_KEYS); } catch { return undefined; } };   // absent = DNS connect 503, never plaintext
 // TEST MODE mailer: DEV_OUTBOX="1" parks each message in the dev_outbox table (0025) instead of sending it. Refused in live mode.
 export function devOutboxMailer(db: NonNullable<Env["DB"]>, now: () => number): Mailer {
   return { async send(to, subject, text) {
@@ -196,6 +197,7 @@ export function buildDeps(env: Env, opts: BuildOpts = {}): Deps {
     booking: { store: new D1BookingStore(db), notify: telegramNotifier(env, opts.fetchFn), log: (l) => console.log(l) },
     events: new D1EventStore(db),
     notify: { store: new D1NotifyStore(db), sealKeys: integrationKeysOf(env), fetchFn: opts.fetchFn, log: (l) => console.log(l) },
+    dnsconn: { db, seal: integrationSealKeysOf(env), fetch: opts.fetchFn },
     hire: { store: new D1HireStore(db), notify: telegramNotifier(env, opts.fetchFn), log: (l) => console.log(l) },
     ...(webhooks ? { webhooks } : {}),
   };

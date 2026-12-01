@@ -19,6 +19,7 @@ import { agentCard } from "./agent/files.ts";
 import { json, text, empty } from "./http.ts";
 import { entRoute } from "./enterprise/routes.ts";
 import { psaRoute } from "./psa/routes.ts";
+import { dnsRoute } from "./dnsconn/routes.ts";
 import { workerScheduled } from "./owner/cron.ts";
 import { drainTickScheduled, isDrainTick, type DrainTickOpts } from "./shop/drain_tick_worker.ts";
 import { Throttle, ThrottledError, throttleKey } from "./throttle.ts";
@@ -233,6 +234,7 @@ async function route(req: Request, path: string, d: Deps, env: Env): Promise<Res
   const sr = await siemRoute(req, path, d, (scope, who) => counted(d, req, scope, who)); if (sr) return sr;   // SIEM export (src/siem)
   const a = await svc.authenticate(d, req.headers.get("authorization"));
   if (seg[0] === "psa") return psaRoute(req, path, d, env, a);   // PSA ticket push (lane psa): src/psa/routes.ts
+  const dnsr = await dnsRoute(req, path, d, a, (scope) => counted(d, req, scope, a.id)); if (dnsr) return dnsr;   // DNS connector (session only)
   if (seg[0] === "market" || seg[0] === "pro") {
     if (path === "/market/jobs" && m === "POST") return json(await mkt.createJob(d, a, await body(req)), 201);
     if (path === "/market/jobs" && m === "GET") return json(await mkt.myJobs(d, a));
