@@ -6,6 +6,7 @@ import { verifyStripeSignature, RefusingBilling } from "./stripe.ts";
 import { PRODUCTS } from "./catalogue.ts";
 import * as own from "./owner/service.ts";
 import * as ownp from "./owner/pages.ts";
+import { clientsRoute } from "./clients.ts";
 import * as mkt from "./market/service.ts";
 import { authenticateKey, handleMcp } from "./agent/mcp.ts";
 import { startTopup, handleCreditEvent, CREDIT_PACKS } from "./agent/credits.ts";
@@ -90,7 +91,7 @@ function cors(res: Response, env: Env): Response {
   const o = env.TITANOS_SITE_ORIGIN?.trim();
   // F363: a wildcard or "null" origin is a misconfiguration, never echoed (fail closed: no CORS header). The request Origin is never read.
   if (o && o !== "*" && o !== "null") {
-    res.headers.set("access-control-allow-origin", o); res.headers.set("access-control-allow-headers", "authorization, content-type"); res.headers.set("access-control-allow-methods", "GET, POST, PATCH, DELETE, OPTIONS");
+    res.headers.set("access-control-allow-origin", o); res.headers.set("access-control-allow-headers", "authorization, content-type"); res.headers.set("access-control-allow-methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
     const v = res.headers.get("vary");   // append, never overwrite (an invoice already says vary: accept)
     if (!v || !/(^|,)\s*(origin|\*)\s*(,|$)/i.test(v)) res.headers.set("vary", v ? `${v}, origin` : "origin");
   }
@@ -243,6 +244,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "reports") return json(await ownp.listReports(d, a));
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "GET") return json(await ownp.listHires(d, a));
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "POST") { const b = await body(req); await counted(d, req, "hire"); await counted(d, req, "hire_acct", a.id); const r = await ownp.requestHire(d, a, b); return json(r, r.duplicate ? 200 : 201); }
+  if (seg[0] === "app" && seg[1] === "clients") { const r = await clientsRoute(d, a, m, seg, () => body(req)); if (r) return json(r); }
   if (seg[0] === "app" && seg[1] === "domains") {
     if (seg.length === 4 && seg[3] === "scans" && m === "GET") return json(await ownp.scanHistory(d, a, seg[2]));
     if (seg.length === 2 && m === "GET") return json(await own.listDomains(d, a));
