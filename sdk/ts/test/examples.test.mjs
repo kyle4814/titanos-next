@@ -16,7 +16,7 @@ test("the TypeScript examples run against the mock server", async () => {
     const dom = { id: "d1", domain: "example.com", verified: true, verifiedAt: 1, record: { type: "TXT", name: "n", value: "v" }, level: 1, levelName: "Basic", lastScanAt: 1, openFindings: 1 };
     mock.script("listDomains", [{ status: 200, body: { data: [dom], next_cursor: null } }]);
     const a = await run(process.execPath, ["--experimental-strip-types", "--no-warnings", join(SDK, "ts/examples/scan.mjs"), "example.com"], { env: env(mock) });
-    assert.match(a.stdout, /example\.com: level 1/);
+    assert.match(a.stdout, /: level 1 \(example\), 1 open/);
     assert.deepEqual(mock.calls.map((c) => c.operationId), ["listDomains", "runScan"]);
     mock.reset();
     const b = await run(process.execPath, ["--experimental-strip-types", "--no-warnings", join(SDK, "ts/examples/open_findings.mjs")], { env: env(mock) });

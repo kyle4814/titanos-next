@@ -19,7 +19,7 @@ class ExampleTests(unittest.TestCase):
             mock.script("listDomains", [{"status": 200, "body": {"data": [dom], "next_cursor": None}}])
             r = subprocess.run([sys.executable, "-I", str(ROOT / "examples" / "scan.py"), "example.com"], capture_output=True, text=True, timeout=30, env={"PATH": os.environ.get("PATH", ""), "TITANOS_API_KEY": KEY, "TITANOS_BASE_URL": mock.url})
             self.assertEqual(r.returncode, 0, r.stderr)
-            self.assertIn("example.com: level 1", r.stdout)
+            self.assertIn(": level 1 (example), 1 open", r.stdout)
             self.assertEqual([c["operationId"] for c in mock.calls], ["listDomains", "runScan"])
         finally:
             mock.close()
