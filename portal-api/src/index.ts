@@ -6,6 +6,7 @@ import { verifyStripeSignature, RefusingBilling } from "./stripe.ts";
 import { PRODUCTS } from "./catalogue.ts";
 import * as own from "./owner/service.ts";
 import * as ownp from "./owner/pages.ts";
+import { levelHistory } from "./levelhistory.ts";
 import * as mkt from "./market/service.ts";
 import { authenticateKey, handleMcp } from "./agent/mcp.ts";
 import { startTopup, handleCreditEvent, CREDIT_PACKS } from "./agent/credits.ts";
@@ -245,6 +246,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "POST") { const b = await body(req); await counted(d, req, "hire"); await counted(d, req, "hire_acct", a.id); const r = await ownp.requestHire(d, a, b); return json(r, r.duplicate ? 200 : 201); }
   if (seg[0] === "app" && seg[1] === "domains") {
     if (seg.length === 4 && seg[3] === "scans" && m === "GET") return json(await ownp.scanHistory(d, a, seg[2]));
+    if (seg.length === 4 && seg[3] === "level-history" && m === "GET") return json(await levelHistory(d, a, seg[2]));
     if (seg.length === 2 && m === "GET") return json(await own.listDomains(d, a));
     const id = seg[2];
     if (seg.length === 3 && m === "GET") return json(await own.getOverview(d, a, id));
