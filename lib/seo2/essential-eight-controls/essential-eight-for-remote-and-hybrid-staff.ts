@@ -66,7 +66,7 @@ const entry: Seo2Entry = {
   ],
   sources: [
     { label: "ASD Essential Eight maturity model", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight/essential-eight-maturity-model" },
-    { label: "ASD small business cyber security guidance", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/small-business-cyber-security" },
+    { label: "ASD small business cyber security guidance", url: "https://www.cyber.gov.au/small-business-hub" },
     { label: "OAIC, APP 11 security of personal information", url: "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-11-app-11-security-of-personal-information" },
   ],
   related: ["/essential-eight/controls", "/templates/byod-policy-template", "/templates/remote-work-security-policy-template", "/essential-eight/controls/essential-eight-for-macs-and-mixed-fleets", "/free-audit"],

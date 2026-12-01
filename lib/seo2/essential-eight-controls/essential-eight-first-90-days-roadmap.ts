@@ -70,7 +70,7 @@ const entry: Seo2Entry = {
   sources: [
     { label: "ASD Essential Eight maturity model", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight/essential-eight-maturity-model" },
     { label: "ASD Essential Eight overview", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight" },
-    { label: "ASD small business cyber security guidance", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/small-business-cyber-security" },
+    { label: "ASD small business cyber security guidance", url: "https://www.cyber.gov.au/small-business-hub" },
   ],
   related: ["/essential-eight/controls", "/essential-eight/controls/maturity-level-one-checklist", "/templates/essential-eight-self-assessment-checklist", "/free-audit", "/book"],
   updated: "2026-12-01",
