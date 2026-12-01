@@ -6,9 +6,10 @@ import css from "./reports.module.css";
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { ApiError, browserApi, errorText, signedIn } from "@/lib/portal";
 import { listReports, reportMarkdown, type OwnerReportRow, type OwnerReports } from "@/lib/owner";
+import { FileText, Inbox } from "lucide-react";
 import { parseMarkdown, reportFileName, type Block, type Inline } from "./md";
 
-const when = (at: number | null) => (at ? new Date(at).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" }) : "No scan yet");
+const when = (at: number | null) => (at ? new Date(at).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short", timeZone: "Australia/Brisbane" }) : "No scan yet");
 const msgOf = (e: unknown) => (e instanceof ApiError && e.message && e.code === "not_found" ? "That domain was not found on your account." : errorText(e));
 
 function Inl({ items }: { items: Inline[] }) {
@@ -42,9 +43,11 @@ export default function ReportsClient() {
   const [data, setData] = useState<OwnerReports | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState("");
+  const [loadErr, setLoadErr] = useState("");
+  const [filter, setFilter] = useState<"all" | "scanned" | "unscanned">("all");
   const [open, setOpen] = useState<{ id: string; domain: string; md: string; at: number } | null>(null);
 
-  const load = useCallback(async () => { try { setData(await listReports(browserApi())); setMsg(""); } catch (e) { setMsg(msgOf(e)); } }, []);
+  const load = useCallback(async () => { try { setData(await listReports(browserApi())); setMsg(""); setLoadErr(""); } catch (e) { setLoadErr(msgOf(e)); } }, []);
   useEffect(() => { const ok = signedIn(browserApi()); setAuthed(ok); if (ok) load(); }, [load]);
 
   // Generate and View both fetch the report endpoint, which builds it from the latest stored scan. Nothing is archived.
@@ -58,20 +61,44 @@ export default function ReportsClient() {
     const a = document.createElement("a"); a.href = url; a.download = reportFileName(r.domain, r.lastScanAt, o.at); document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
   });
 
+  const all = data?.reports ?? [];
+  const nScanned = all.filter((r) => r.lastScanAt !== null).length;
+  const nUnscanned = all.length - nScanned;
+  const list = all.filter((r) => filter === "all" || (filter === "scanned" ? r.lastScanAt !== null : r.lastScanAt === null));
+  const chips: { id: "all" | "scanned" | "unscanned"; label: string; n: number }[] = [{ id: "all", label: "All", n: all.length }, { id: "scanned", label: "Scanned", n: nScanned }, { id: "unscanned", label: "Not scanned yet", n: nUnscanned }];
   return (
     <main className="pp-main pp-main--narrow">
-      <h1>Reports</h1>
-      <p>One report for each verified domain, built from its latest scan. View it here or download it as a text file.</p>
-      {msg && <p role="status">{msg}</p>}
+      <header className={css.pageHead}>
+        <span className={css.eyebrow}>Your plan</span>
+        <h1>Reports</h1>
+        <p className={css.lead}>One report for each verified domain, built from its latest scan. View it here or download it as a text file.</p>
+      </header>
+      {msg && <p role="status" className={css.status}>{msg}</p>}
       {authed === false && <p>Sign in from any <a href="/order/monitor">order page</a> to see your reports.</p>}
-      {authed && !data && !msg && <p role="status">Loading your reports.</p>}
+      {authed && !data && !loadErr && <div className={css.skelWrap} role="status"><span className={css.vh}>Loading your reports.</span><div className={css.skel} /><div className={css.skel} /></div>}
+      {loadErr && !data && (
+        <div className={css.err} role="alert">
+          <h2 className={css.h3}>We could not load this</h2>
+          <p className={css.meta}>{loadErr}</p>
+          <button type="button" className="pe-btn pe-btn--dark pe-btn--sm" onClick={() => { setLoadErr(""); load(); }}>Try again</button>
+        </div>
+      )}
       {data && (<>
         <p className={css.note}>{data.note}</p>
-        {data.reports.length === 0 && <p>No verified domains yet, so there is nothing to report on. Add and verify a domain first.</p>}
+        <dl className={css.counts} aria-label="Report counts">
+          <div className={css.count}><dt>Domains</dt><dd>{all.length}</dd></div>
+          <div className={css.count}><dt>Scanned</dt><dd>{nScanned}</dd></div>
+          <div className={css.count}><dt>Not scanned yet</dt><dd>{nUnscanned}</dd></div>
+        </dl>
+        {all.length > 0 && <div className={css.chips} role="group" aria-label="Filter reports">
+          {chips.map((c) => <button key={c.id} type="button" className={css.chip} aria-pressed={filter === c.id} onClick={() => setFilter(c.id)}>{c.label} ({c.n})</button>)}
+        </div>}
+        {all.length === 0 && <div className={css.empty}><Inbox size={28} aria-hidden="true" /><h2 className={css.h3}>No reports yet</h2><p className={css.meta}>No verified domains yet, so there is nothing to report on. Add and verify a domain first.</p></div>}
+        {all.length > 0 && list.length === 0 && <div className={css.empty}><h2 className={css.h3}>Nothing matches</h2><p className={css.meta}>No reports match this filter.</p></div>}
         <section className={css.stack} aria-label="Your reports">
-          {data.reports.map((r) => (
+          {list.map((r) => (
             <div key={r.domainId} data-domain-id={r.domainId} className={css.card}>
-              <div className={css.head}><span className={css.domain}>{r.domain}</span><span className={css.meta}>{r.levelName}</span></div>
+              <div className={css.head}><span className={css.domain}><FileText size={16} aria-hidden="true" /> {r.domain}</span><span className={css.pill}>{r.levelName}</span></div>
               <p className={css.meta}>Latest scan: {when(r.lastScanAt)}{r.grade ? `, grade ${r.grade}` : ""}{r.score !== null ? `, score ${r.score}` : ""}</p>
               {r.lastScanAt === null && <p className={css.meta}>This domain has not been scanned yet, so the report will say so.</p>}
               <div className={css.actions}>
