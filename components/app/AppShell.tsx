@@ -12,7 +12,7 @@ import ConciergeButton from "./ConciergeButton";
 import { announceSessionChange, useSignedIn } from "./useSession";
 
 const ICONS: Record<TabKey, typeof Home> = { home: Home, domains: Globe, shop: ShoppingBag, connect: Plug, account: UserRound };
-const MORE_ICONS: Record<MoreKey, typeof Home> = { findings: ScanSearch, quests: ListChecks, reports: FileText, autofix: Wrench, scans: History, hire: LifeBuoy, billing: CreditCard, keys: Plug, partner: Handshake };
+const MORE_ICONS: Partial<Record<MoreKey, typeof Home>> = { findings: ScanSearch, quests: ListChecks, reports: FileText, autofix: Wrench, scans: History, hire: LifeBuoy, billing: CreditCard, keys: Plug, partner: Handshake };
 
 function Brand() {
   return <Link href="/app" className="ap-brand" aria-label="TITANOS home"><span className="ap-brand__mark" aria-hidden="true">T</span><span className="ap-brand__word">TITANOS</span></Link>;
@@ -91,7 +91,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <p className="ap-nav__group">{g === "plan" ? "Your plan" : "Billing"}</p>
                 <ul>
                   {side.filter((m) => m.group === g).map((m) => {
-                    const Icon = MORE_ICONS[m.key];
+                    const Icon = MORE_ICONS[m.key] ?? Home;
                     const on = more === m.key;
                     return (
                       <li key={m.key}>
