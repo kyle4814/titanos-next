@@ -15,7 +15,8 @@ const entry: Seo2Entry = {
       "h2": "Two ways to set up the support address",
       "body": [
         "You can forward your own mailbox into Zendesk, so customers write to your address and tickets are created, and you can send replies as that address. Receiving and sending are separate paths and each needs its own attention.",
-        "Forwarding in is mostly a mailbox setting. Sending out as your domain is the part that needs DNS, since Zendesk's servers are third parties from the point of view of everyone checking your records."
+        "Forwarding in is mostly a mailbox setting. Sending out as your domain is the part that needs DNS, since Zendesk's servers are third parties from the point of view of everyone checking your records.",
+        "If tickets arrive but replies never seem to reach customers, suspect the sending side first. Ask a customer, or a spare personal mailbox, to confirm that a reply landed in the inbox and not in junk, then compare the headers with a message sent from your normal mailbox."
       ]
     },
     {
