@@ -15,3 +15,11 @@ export { default as howLongDoIHaveToNotifyADataBreach } from "@/lib/seo2/questio
 export { default as howLongToKeepCustomerRecordsAustralia } from "@/lib/seo2/questions/how-long-to-keep-customer-records-australia";
 export { default as isATaxFileNumberDifferentFromOtherPersonalInformation } from "@/lib/seo2/questions/is-a-tax-file-number-different-from-other-personal-information";
 export { default as whatIsANotifiableDataBreach } from "@/lib/seo2/questions/what-is-a-notifiable-data-breach";
+export { default as whatIsDmarcAndDoINeedIt } from "@/lib/seo2/questions/what-is-dmarc-and-do-i-need-it";
+export { default as isDmarcMandatoryInAustralia } from "@/lib/seo2/questions/is-dmarc-mandatory-in-australia";
+export { default as howToSetUpDmarcForMyDomain } from "@/lib/seo2/questions/how-to-set-up-dmarc-for-my-domain";
+export { default as whatDoesSpfFailMean } from "@/lib/seo2/questions/what-does-spf-fail-mean";
+export { default as howDoIStopSomeoneSpoofingMyEmailAddress } from "@/lib/seo2/questions/how-do-i-stop-someone-spoofing-my-email-address";
+export { default as howDoIKnowIfMyEmailAccountHasBeenHacked } from "@/lib/seo2/questions/how-do-i-know-if-my-email-account-has-been-hacked";
+export { default as whatIsBusinessEmailCompromise } from "@/lib/seo2/questions/what-is-business-email-compromise";
+export { default as howToCheckMyDmarcRecord } from "@/lib/seo2/questions/how-to-check-my-dmarc-record";
