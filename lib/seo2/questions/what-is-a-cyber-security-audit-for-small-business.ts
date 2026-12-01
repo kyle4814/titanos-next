@@ -50,7 +50,7 @@ const entry: Seo2Entry = {
     {
       h2: "After the audit",
       body: [
-        "The audit is a snapshot. Plan a retest once the first fixes are done, and keep the report with your policies, because insurers and customers may ask for it. This is general information, not legal advice or a guarantee of security.",
+        "The audit is a snapshot. Plan a retest once the first fixes are done, and keep the report with your policies, because insurers and customers may ask for it. This is general information, not legal advice, and it does not promise security.",
       ],
     },
   ],

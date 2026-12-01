@@ -22,7 +22,7 @@ const entry: Seo2Entry = {
       body: [
         "A reporting business entity that makes a ransomware payment, or is aware that someone else made one on its behalf, must report it to the Australian Signals Directorate within 72 hours of making the payment or becoming aware of it. A reporting business entity is a business carrying on business in Australia whose annual turnover is above the threshold set in the rules, and it also includes responsible entities for critical infrastructure assets.",
         "The rules made under the Act set the turnover threshold, and at the time of writing it is AU$3 million. A business below the threshold and not responsible for a critical infrastructure asset is not a reporting business entity, so the mandatory report does not apply to it. That does not stop a small business reporting a cyber incident voluntarily through ReportCyber, and it should still tell its insurer, its bank and the police where appropriate.",
-        "Reporting is not an instruction to pay. The Australian Government's position, as published on cyber.gov.au, is to discourage paying a ransom, because payment does not guarantee recovery of data. Verify the threshold and the reporting form on cyber.gov.au before you act.",
+        "Reporting is not an instruction to pay. The Australian Government's position, as published on cyber.gov.au, is to discourage paying a ransom, because paying does not ensure the data comes back. Verify the threshold and the reporting form on cyber.gov.au before you act.",
       ],
     },
     {

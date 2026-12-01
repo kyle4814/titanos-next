@@ -21,7 +21,7 @@ const entry: Seo2Entry = {
     {
       h2: "Who is asked to, without a law behind it",
       body: [
-        "Several groups are not bound by statute but meet the Essential Eight anyway, because someone with leverage over them asks.",
+        "Several groups are not bound by statute but meet the Essential Eight anyway, because someone with influence over them asks.",
       ],
       bullets: [
         "Suppliers to government. A tender or panel contract can require a stated maturity level as a condition of doing the work, and a supplier that cannot show it may not be shortlisted.",
