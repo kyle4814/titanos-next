@@ -29,7 +29,7 @@ const entry: Seo2Entry = {
       h2: "Controls insurers tend to press on",
       body: [
         "The controls are the same ones other businesses are asked about, with more weight on privileged access. Multi-factor authentication on every technician account and on the remote management platform is close to universal. Insurers also ask about tested backups that an attacker with administrator rights cannot delete, patching of your own systems, endpoint detection and an incident response plan that names who calls clients.",
-        "The Australian Signals Directorate publishes the Essential Eight as a baseline that many insurers and clients recognise. Working to it, and keeping evidence, gives you a common language with underwriters. See our [Essential Eight guide](/essential-eight) for how the controls fit together.",
+        "The Australian Signals Directorate publishes the Essential Eight as a baseline that many insurers and clients recognise. Working to it, and keeping evidence, gives you a common language with underwriters. See our [Essential Eight guide](/essential-eight/controls/maturity-level-one-checklist) for how the controls fit together.",
       ],
     },
     {

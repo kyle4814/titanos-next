@@ -71,7 +71,7 @@ const entry: Seo2Entry = {
     { label: "ASD, small business cyber security handbook", url: "https://www.cyber.gov.au/publication/small-business-cyber-security-handbook" },
     { label: "Insurance Contracts Act 1984, Federal Register of Legislation", url: "https://www.legislation.gov.au/C2004A02944/latest/text" },
   ],
-  related: ["/cyber-insurance", "/essential-eight", "/essential-eight/controls/maturity-level-one-checklist", "/free-audit"],
+  related: ["/cyber-insurance", "/essential-eight/controls/maturity-level-one-checklist", "/free-audit"],
   updated: "2026-12-01",
 };
 
