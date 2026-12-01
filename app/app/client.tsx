@@ -78,7 +78,7 @@ export default function OwnerClient() {
         <PlanCard plan={planName(billing, o.monitor.active)} monitor={o.monitor.active} events={o.events} />
 
         {report && <section className={s.card} aria-label="Report"><span className={s.label}>Report</span><pre style={{ whiteSpace: "pre-wrap", margin: 0 }}>{report}</pre></section>}
-        <p className={s.foot}>Passive checks only. Nobody replaced. <Link href="/app/keys">API keys</Link> · <Link href="/app/estate">Estate</Link> · <Link href="/app/partner">Partner</Link></p>
+        <p className={s.foot}>Passive checks only. Nobody replaced. <Link href="/app/keys">API keys</Link> · <Link href="/app/notifications">Notifications</Link> · <Link href="/app/estate">Estate</Link> · <Link href="/app/partner">Partner</Link></p>
       </>)}
     </main>
   );

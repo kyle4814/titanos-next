@@ -30,6 +30,7 @@ import { parseSealKeys, type SealKeyring } from "./enterprise/seal.ts";
 import { D1BookingStore } from "./booking/store.ts";
 import { telegramNotifier } from "./booking/telegram.ts";
 import { D1HireStore } from "./owner/hire.ts";
+import { D1NotifyStore } from "./notify/store.ts";
 import type { PayoutProvider } from "./enterprise/types.ts";
 import { D1SubscriberStore } from "./subscribe.ts";
 import { D1PasswordStore } from "./password.ts";
@@ -113,6 +114,7 @@ export function discoveryJwks(fetchFn: typeof fetch = fetch): (issuer: string) =
   };
   return async (issuer) => { const conf = await get(issuer.replace(/\/+$/, "") + "/.well-known/openid-configuration"); return get(String(conf?.jwks_uri ?? "")); };
 }
+const integrationKeysOf = (env: Env): SealKeyring | undefined => { try { return parseSealKeys(env.INTEGRATION_SEAL_KEYS); } catch { return undefined; } };   // absent = notifier writes 503, never plaintext
 const sealKeysOf = (env: Env): SealKeyring | undefined => { try { return parseSealKeys(env.SSO_SEAL_KEYS); } catch { return undefined; } };   // absent = putSso 503, never plaintext
 // TEST MODE mailer: DEV_OUTBOX="1" parks each message in the dev_outbox table (0025) instead of sending it. Refused in live mode.
 export function devOutboxMailer(db: NonNullable<Env["DB"]>, now: () => number): Mailer {
@@ -181,6 +183,7 @@ export function buildDeps(env: Env, opts: BuildOpts = {}): Deps {
     mailer: opts.mailer ?? mailerFor(env, now, opts.fetchFn), now, siteOrigin,
     webhookSecret: env.STRIPE_WEBHOOK_SECRET || undefined, stripeMode: billingStatus(env).mode === "live" ? "live" : "test",
     booking: { store: new D1BookingStore(db), notify: telegramNotifier(env, opts.fetchFn), log: (l) => console.log(l) },
+    notify: { store: new D1NotifyStore(db), sealKeys: integrationKeysOf(env), fetchFn: opts.fetchFn, log: (l) => console.log(l) },
     hire: { store: new D1HireStore(db), notify: telegramNotifier(env, opts.fetchFn), log: (l) => console.log(l) },
   };
 }

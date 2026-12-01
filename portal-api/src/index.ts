@@ -20,6 +20,7 @@ import { drainTickScheduled, isDrainTick, type DrainTickOpts } from "./shop/drai
 import { Throttle, ThrottledError, throttleKey } from "./throttle.ts";
 import { buildDeps as defaultBuildDeps, BuildDepsError, billingStatus, throttleFor, THROTTLE_LIMITS as LIMITS } from "./build_deps.ts";
 import { bookingRoute, BOOKING_PATH } from "./booking/routes.ts";
+import { notifyRoute } from "./notify/routes.ts";
 import * as pwd from "./password.ts";
 import { parseSubscribe, CONSENT_TEXT } from "./subscribe.ts";
 import { runPayoutTick, type TickResult } from "./enterprise/payout_tick.ts";
@@ -214,6 +215,8 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   }
   const er = await entRoute(req, path, d);
   if (er) return er;
+  const nr = await notifyRoute(req, path, d, { auth: () => svc.authenticate(d, req.headers.get("authorization")), limit: (scope, who) => counted(d, req, scope, who) });   // native notifiers (lane ntf): Slack, Teams, Discord, Telegram, email
+  if (nr) return nr;
   const a = await svc.authenticate(d, req.headers.get("authorization"));
   if (seg[0] === "market" || seg[0] === "pro") {
     if (path === "/market/jobs" && m === "POST") return json(await mkt.createJob(d, a, await body(req)), 201);
