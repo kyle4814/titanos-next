@@ -1,4 +1,4 @@
-// D1 persistence for the DNS connector (migration 0031). Every read is scoped by account_id in the WHERE, so one account never reaches another's rows.
+// D1 persistence for the DNS connector (migration 0037). Every read is scoped by account_id in the WHERE, so one account never reaches another's rows.
 import type { D1Like } from "../env.ts";
 import type { Rule } from "./consent.ts";
 

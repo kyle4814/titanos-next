@@ -1,4 +1,4 @@
-// Shared rig for the webhook suites. SYNTHETIC: a real-SQLite D1 stand-in that applies migrations/0031_webhooks.sql, with a transactional batch()
+// Shared rig for the webhook suites. SYNTHETIC: a real-SQLite D1 stand-in that applies migrations/0033_webhooks.sql, with a transactional batch()
 // like D1's, a scripted receiver (fetch) and a scripted resolver. Nothing here touches the network.
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
@@ -9,7 +9,7 @@ import { make } from "./harness.ts";
 
 export class WhD1 implements D1Like {
   db = new DatabaseSync(":memory:"); failBatchAt = -1;
-  constructor() { this.db.exec(readFileSync(new URL("../migrations/0031_webhooks.sql", import.meta.url), "utf8")); }
+  constructor() { this.db.exec(readFileSync(new URL("../migrations/0033_webhooks.sql", import.meta.url), "utf8")); }
   prepare(sql: string): D1Statement {
     const self = this; let args: unknown[] = [];
     const st: D1Statement & { sql: string } = {

@@ -1,4 +1,4 @@
-// Outbox stores. MemoryEventStore (tests, local) and D1EventStore (migration 0031) share one contract; the parity test runs both.
+// Outbox stores. MemoryEventStore (tests, local) and D1EventStore (migration 0032) share one contract; the parity test runs both.
 // Every read that serves a customer carries account_id in its WHERE clause (tenant isolation); listAfter is the internal consumer cursor
 // (delivery, notifier and SIEM pumps) and is never exposed on a route.
 import type { D1Like } from "../enterprise/store_d1.ts";

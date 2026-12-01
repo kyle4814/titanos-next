@@ -26,7 +26,7 @@ async function rig(events: EventStore = new MemoryEventStore(), domain = "acme.c
 }
 
 for (const kind of ["memory", "d1"] as const) {
-  const mk = (): EventStore => (kind === "d1" ? new D1EventStore(new FakeD1(["0031_events_outbox.sql"])) : new MemoryEventStore());
+  const mk = (): EventStore => (kind === "d1" ? new D1EventStore(new FakeD1(["0032_events_outbox.sql"])) : new MemoryEventStore());
   test(`${kind}: owner flow writes domain, scan, finding, fix, level, badge, report and undo events once each`, async () => {
     const r = await rig(mk()); const { h, me, id } = r;
     assert.equal(await r.count("domain.added"), 1); assert.equal(await r.count("domain.verified"), 1);

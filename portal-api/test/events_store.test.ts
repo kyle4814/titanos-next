@@ -5,7 +5,7 @@ import { D1EventStore, MemoryEventStore, redact, type EventStore } from "../src/
 import { API_VERSION, EVENT_TYPES, EMITTED, envelope, type NewEvent } from "../src/events/types.ts";
 
 // Synthetic data only (example domains, fake ids). Both stores run the same contract.
-const kinds: [string, () => EventStore][] = [["memory", () => new MemoryEventStore()], ["d1", () => new D1EventStore(new FakeD1(["0031_events_outbox.sql"]))]];
+const kinds: [string, () => EventStore][] = [["memory", () => new MemoryEventStore()], ["d1", () => new D1EventStore(new FakeD1(["0032_events_outbox.sql"]))]];
 const ev = (id: string, o: Partial<NewEvent> = {}): NewEvent => ({ id, accountId: "acc_a", domainId: "dom_1", domain: "acme.example", type: "scan.completed", occurredAt: 1000, data: { grade: "A" }, ...o });
 
 for (const [name, mk] of kinds) {
@@ -67,9 +67,9 @@ test("catalogue: types are unique, dotted, and every emitted type is in it", () 
   for (const t of EVENT_TYPES) assert.match(t, /^[a-z]+(\.[a-z_]+)+$/, t);
   for (const t of EMITTED) assert.ok((EVENT_TYPES as readonly string[]).includes(t), t);
 });
-test("migration 0031 stays additive: no DROP, no ALTER of an existing table", async () => {
+test("migration 0032 stays additive: no DROP, no ALTER of an existing table", async () => {
   const { readFileSync } = await import("node:fs");
-  const sql = readFileSync(new URL("../migrations/0031_events_outbox.sql", import.meta.url), "utf8");
+  const sql = readFileSync(new URL("../migrations/0032_events_outbox.sql", import.meta.url), "utf8");
   assert.doesNotMatch(sql, /\b(DROP|DELETE|UPDATE|ALTER)\b/i);
   assert.match(sql, /CREATE TABLE IF NOT EXISTS event_log/); assert.match(sql, /CREATE TABLE IF NOT EXISTS domain_emit_cursor/);
 });

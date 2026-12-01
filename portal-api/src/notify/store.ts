@@ -1,4 +1,4 @@
-// Notifier stores: an in-memory one (tests, previews) and the D1 one over migrations/0031_notifiers.sql. Every channel query carries account_id
+// Notifier stores: an in-memory one (tests, previews) and the D1 one over migrations/0034_notifiers.sql. Every channel query carries account_id
 // in its WHERE clause (tenant isolation); channelById / channelByConfirm / channelByUnsub are the only unscoped reads and exist for the tick
 // and the two token links, where the caller proves the account by token or by the outbox row.
 import type { D1Like } from "../env.ts";

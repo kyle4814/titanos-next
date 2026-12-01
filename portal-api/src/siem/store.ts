@@ -1,4 +1,4 @@
-// SiemStore: a Memory adapter (tests, and a Worker with no D1) and a D1 adapter over migration 0031_siem.sql.
+// SiemStore: a Memory adapter (tests, and a Worker with no D1) and a D1 adapter over migration 0035_siem.sql.
 // Every query carries account_id. Compare and set on cursor_seq and lease_until makes overlapping ticks safe.
 import type { D1Like } from "../env.ts";
 import type { DestRow, EventReader, EventRow, SiemStore } from "./types.ts";

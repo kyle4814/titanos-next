@@ -1,4 +1,4 @@
-// PSA stores: one interface, a Memory adapter (tests, preview) and a D1 adapter over migration 0031. Every method carries account_id
+// PSA stores: one interface, a Memory adapter (tests, preview) and a D1 adapter over migration 0036. Every method carries account_id
 // in its WHERE clause (tenant isolation rule of 0003_enterprise.sql). The sealed credentials never leave the connection row.
 import type { D1Like } from "../env.ts";
 import { EMPTY_MAPPING, type PsaConnection, type PsaMapping, type TicketLink, type LinkState } from "./types.ts";

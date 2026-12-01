@@ -1,5 +1,5 @@
 // Native notifiers: shared types. The channel kinds, channel states and outbox states are paired with the SQL CHECK lists in
-// migrations/0031_notifiers.sql by scripts/migration_lint.mjs, so a new value here without a migration fails the lint.
+// migrations/0034_notifiers.sql by scripts/migration_lint.mjs, so a new value here without a migration fails the lint.
 import type { SealKeyring } from "../enterprise/seal.ts";
 import type { Mailer } from "../service.ts";
 

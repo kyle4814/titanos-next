@@ -1,7 +1,7 @@
 // The public event contract (docs/INTEGRATIONS_ARCHITECTURE.md section 2.4). The catalogue below is the ONLY list of types that may ever be
 // emitted; emit() refuses anything else, and test/events_catalogue.test.ts pins both directions (emitted subset of catalogue, fixtures cover EMITTED).
 export const API_VERSION = "2026-12-01";
-export const MAX_DATA_BYTES = 60_000;       // under the 65,536 CHECK in 0031, leaving room for the envelope
+export const MAX_DATA_BYTES = 60_000;       // under the 65,536 CHECK in 0032, leaving room for the envelope
 export const RETENTION_MS = 400 * 86_400_000;
 
 export const EVENT_TYPES = [
