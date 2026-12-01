@@ -17,25 +17,27 @@ export default function ScansClient() {
   const [hist, setHist] = useState<OwnerScanHistory | null>(null);
   const [domains, setDomains] = useState<DomainRow[] | null>(null);
   const [msg, setMsg] = useState("");
+  const [err, setErr] = useState("");
+  const [out, setOut] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const loadHistory = useCallback(async (d: string) => {
-    try { setHist(await scanHistory(browserApi(), d)); } catch (e) { setMsg(msgOf(e)); }
+    try { setErr(""); setHist(await scanHistory(browserApi(), d)); } catch (e) { setErr(msgOf(e)); }
   }, []);
 
   useEffect(() => {
     const d = domainIdFromSearch(window.location.search);
     setId(d);
-    if (!signedIn(browserApi())) { setMsg("Sign in from any order page to see your scan history."); return; }
+    if (!signedIn(browserApi())) { setOut(true); return; }
     if (d) loadHistory(d);
-    else listOwnerDomains(browserApi()).then((r) => setDomains(r.domains)).catch((e) => setMsg(msgOf(e)));
+    else listOwnerDomains(browserApi()).then((r) => setDomains(r.domains)).catch((e) => setErr(msgOf(e)));
   }, [loadHistory]);
 
   const runScan = async () => {
     if (!id || busy) return;
-    setBusy(true); setMsg("");
+    setBusy(true); setMsg(""); setErr("");
     try { await rescan(browserApi(), id); await loadHistory(id); setMsg("Scan finished. The new result is at the top."); }
-    catch (e) { setMsg(msgOf(e)); }
+    catch (e) { setErr(msgOf(e)); }
     finally { setBusy(false); }
   };
 
@@ -44,13 +46,37 @@ export default function ScansClient() {
 
   return (
     <main className="pp-main">
-      <h1>Scan history</h1>
+      <header className={s.head1}>
+        <p className={s.eyebrow}>Your plan</p>
+        <h1>Scan history</h1>
+        <p className={s.meta}>Every scan we have run on a domain you verified, newest first.</p>
+      </header>
       {msg && <p className={s.status} role="status">{msg}</p>}
+      {err && (
+        <div className={`${s.card} ${s.err}`} role="alert" data-testid="scans-error">
+          <h2 className={s.title}>We could not load this</h2>
+          <p className={s.meta}>{err}</p>
+          <div className={s.actions}><button type="button" className={BTN} onClick={() => window.location.reload()}>Try again</button></div>
+        </div>
+      )}
       <div className={s.wrap}>
+        {out && (
+          <div className={`${s.card} ${s.empty}`} data-testid="scans-signedout">
+            <h2 className={s.title}>Sign in to see your scans</h2>
+            <p className={s.meta}>Your scan history is kept on your account.</p>
+            <div className={s.actions}><a className="pe-btn pe-btn--gold pe-btn--sm" href="/app/login">Log in</a></div>
+          </div>
+        )}
         {id === null && domains && (
           <div className={s.card}>
             <h2 className={s.title}>Choose a domain</h2>
-            {domains.length === 0 && <p className={s.meta}>No verified domains yet. Add and verify one from your dashboard.</p>}
+            {domains.length === 0 && (
+              <div className={s.empty} data-testid="scans-empty">
+                <h3 className={s.title}>No verified domains yet</h3>
+                <p className={s.meta}>Scans run on a domain you have proven you own. Add and verify one and its history lands here.</p>
+                <div className={s.actions}><a className="pe-btn pe-btn--gold pe-btn--sm" href="/app/estate">Go to your domains</a></div>
+              </div>
+            )}
             {domains.map((d) => (
               <div className={s.row} key={d.id}>
                 <a className={s.link} href={`/app/scans?d=${encodeURIComponent(d.id)}`}>{d.domain}</a>
@@ -69,6 +95,7 @@ export default function ScansClient() {
             <div className={s.actions}>
               <button className={BTN} onClick={runScan} disabled={busy}>{busy ? "Scanning..." : "Re-scan now"}</button>
               <a className="pe-btn pe-btn--sm" href="/app">Back to dashboard</a>
+              <a className="pe-btn pe-btn--dark pe-btn--sm" href="/app/scans">All domains</a>
             </div>
             <p className={s.meta}>A re-scan reads your public DNS records only. It changes nothing on your domain.</p>
           </div>
@@ -92,7 +119,9 @@ export default function ScansClient() {
             </ol>
           </div>
         )}
-        {id === undefined && <p className={s.meta}>Loading.</p>}
+        {!out && !err && ((id === undefined) || (id === null && !domains) || (id && !hist)) && (
+          <div className={`${s.card} ${s.skel}`} role="status" data-testid="scans-loading"><span className={s.srOnly}>Loading</span><span className={s.bar} aria-hidden="true" /><span className={s.bar} aria-hidden="true" /></div>
+        )}
       </div>
     </main>
   );

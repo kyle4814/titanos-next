@@ -14,7 +14,20 @@
 .when { color: var(--pe-mute); font-size: 13px; font-variant-numeric: tabular-nums; }
 .diff { font: 12px/1.5 var(--font-mono), monospace; background: rgba(0, 0, 0, 0.25); border-radius: 8px; padding: 8px 10px; overflow-wrap: anywhere; white-space: pre-wrap; margin: 0; }
 .select { min-height: 44px; }
-@media (min-width: 640px) {
+@media (min-width: 560px) {
   .actions { flex-direction: row; flex-wrap: wrap; }
   .actions > * { width: auto; }
 }
+
+/* Spec states and phone pass: skeleton, error card, 44px targets, mobile-first (560 only). */
+.card { min-width: 0; }
+.err { border-left: 3px solid #f87171; }
+.skel { display: flex; flex-direction: column; gap: 10px; min-height: 64px; }
+.bar { display: block; height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--pe-line) 25%, rgba(255, 255, 255, 0.16) 50%, var(--pe-line) 75%); background-size: 200% 100%; animation: afShimmer 1.4s linear infinite; }
+.bar + .bar { width: 60%; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes afShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .bar { animation: none; } }
+.actions > * { min-height: 44px; }
+.select { max-width: 100%; }
+.diff { max-width: 100%; }

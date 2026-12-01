@@ -22,11 +22,12 @@ export default function AutofixClient() {
   const [made, setMade] = useState<MadeFix[]>([]);
   const [applied, setApplied] = useState<Record<string, PlanEdit[]>>({});
   const [msg, setMsg] = useState("");
+  const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
 
   const run = useCallback(async (fn: () => Promise<void>) => {
-    setBusy(true); setMsg("");
-    try { await fn(); } catch (e) { setMsg(msgOf(e)); } finally { setBusy(false); }
+    setBusy(true); setMsg(""); setErr("");
+    try { await fn(); } catch (e) { setErr(msgOf(e)); } finally { setBusy(false); }
   }, []);
   const refresh = useCallback(async (domainId: string) => {
     const [q, ov] = await Promise.all([listQuests(browserApi()), getOverview(browserApi(), domainId)]);
@@ -68,6 +69,7 @@ export default function AutofixClient() {
     <main className="pp-main">
       <div className={s.wrap}>
         <header>
+          <p className={s.eyebrow}>Your plan</p>
           <h1>Auto-fix</h1>
           <p className={s.meta}>We only change DNS records for a domain you have verified. {HOW_IT_WORKS}</p>
         </header>
@@ -75,11 +77,12 @@ export default function AutofixClient() {
           <label>Domain <select className={s.select} value={id} onChange={(e) => setId(e.target.value)}>{domains.map((d) => <option key={d.id} value={d.id}>{d.domain}</option>)}</select></label>
         )}
         {msg && <p className={s.status} role="status" aria-live="polite">{msg}</p>}
+        {err && <div className={`${s.card} ${s.err}`} role="alert" data-testid="autofix-error"><h2 className={s.title}>We could not complete that</h2><p className={s.meta}>{err}</p></div>}
 
         <section className={s.card} aria-labelledby="af-now">
           <p className={s.eyebrow}>Ready now</p>
           <h2 id="af-now" className={s.title}>What we can fix for you</h2>
-          {!o && !msg && <p className={s.empty}>Loading.</p>}
+          {!o && !msg && !err && <div className={s.skel} role="status" data-testid="autofix-loading"><span className={s.srOnly}>Loading</span><span className={s.bar} aria-hidden="true" /><span className={s.bar} aria-hidden="true" /></div>}
           {o && !ready.length && <p className={s.empty}>Nothing is waiting for a one tap fix right now. A fix shows here when a scan finds a fault we can correct safely.</p>}
           {ready.map((q) => { const x = explain(q.check); return (
             <div key={q.id} className={s.row}>
