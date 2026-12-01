@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { make } from "./harness.ts";
-import { sha256Hex } from "../src/util.ts";
+import { sha256Hex, HttpError } from "../src/util.ts";
 import { ipaasRoute, hooksFromWebhookService, IPAAS_SCOPE, TAG, type HookBackend, type HookInfo, type WebhookServiceLike } from "../src/ipaas.ts";
 import { IPAAS_EVENTS, IPAAS_API_VERSION, sampleEnvelope } from "../src/ipaas_events.ts";
 import type { Deps } from "../src/service.ts";
@@ -16,7 +16,7 @@ class FakeHooks implements HookBackend {
   rows: { accountId: string; id: string; url: string; description: string; eventTypes: string[] }[] = [];
   n = 0;
   async create(_d: Deps, a: { id: string }, i: { url: string; eventTypes: string[]; description: string }) {
-    if (!i.url.startsWith("https://")) throw Object.assign(new Error("x"), { status: 400, code: "invalid_url" });
+    if (!i.url.startsWith("https://")) throw new HttpError(400, "invalid_url");
     const id = `whe_${++this.n}`;
     this.rows.push({ accountId: a.id, id, url: i.url, description: i.description, eventTypes: i.eventTypes });
     return { id, secret: "whsec_TESTSECRETTESTSECRETTESTSECRET00", created_at: "2026-12-01T00:00:00.000Z" };
