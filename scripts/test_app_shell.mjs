@@ -1,17 +1,22 @@
 // App shell model: tabs, active tab, auth routes, welcome label, and the marketing chrome being suppressed under /app. Run via npm test.
 import { readFileSync } from "node:fs";
-import { TABS, activeTab, isAuthPath, isAppPath, normalisePath, welcomeName } from "../components/app/shellModel.ts";
+import { TABS, MORE_LINKS, activeMore, activeTab, isAuthPath, isAppPath, normalisePath, welcomeName } from "../components/app/shellModel.ts";
 
 let fail = 0;
 const ok = (c, m) => { console.log(`${c ? "PASS" : "FAIL"} ${m}`); if (!c) fail++; };
 const eq = (a, b, m) => ok(a === b, `${m} (got ${JSON.stringify(a)})`);
 
-eq(TABS.map((t) => t.label).join(","), "Home,Domains,Shop,Connect,Billing,Account", "six tabs in order");
-eq(TABS.map((t) => t.href).join(","), "/app,/app/estate,/app/shop,/app/connect,/app/billing,/app/account", "tab hrefs");
+eq(TABS.map((t) => t.label).join(","), "Home,Domains,Shop,Connect,Account", "five tabs in order");
+eq(TABS.map((t) => t.href).join(","), "/app,/app/estate,/app/shop,/app/connect,/app/account", "tab hrefs");
 eq(activeTab("/app"), "home", "/app is Home");
 eq(activeTab("/app/"), "home", "/app/ is Home");
 eq(activeTab("/app/estate"), "domains", "estate is Domains");
-eq(activeTab("/app/billing"), "billing", "billing tab");
+eq(activeTab("/app/billing"), "account", "billing sits under Account");
+for (const k of ["findings", "quests", "reports", "autofix", "scans", "hire"]) { eq(activeTab("/app/" + k), "account", k + " sits under Account"); eq(activeMore("/app/" + k + "/"), k, k + " is a More link"); }
+eq(activeMore("/app/estate"), null, "estate is not a More link");
+eq(activeMore("/app/findingsx"), null, "prefix boundary");
+eq(TABS.length, 5, "phone keeps five bottom tabs");
+ok(MORE_LINKS.every((m) => m.href.startsWith("/app/") && !m.href.includes("—")), "More hrefs are app paths");
 eq(activeTab("/app/keys"), "account", "keys sits under Account");
 eq(activeTab("/app/partner/x"), "account", "partner sits under Account");
 eq(activeTab("/app/shop/item"), "shop", "shop sub-route");
@@ -33,6 +38,8 @@ for (const f of ["components/Nav.tsx", "components/Footer.tsx", "components/Stic
   ok(/signedIn\s*\?\s*<Link href="\/app" className="[^"]*pe-nav__login">Dashboard<\/Link>\s*:\s*<Link href="\/app\/login"[^>]*>Log in<\/Link>/.test(hn), "HomeNav: signed in shows Dashboard (/app), signed out shows Log in");
   ok(!/\{!signedIn && <Link href="\/app\/login"/.test(hn), "HomeNav never leaves the phone header with no way into the app (regression 2026-12-01)"); }
 ok(/AppShell/.test(read("app/app/layout.tsx")), "app/app/layout.tsx renders AppShell");
-ok(/\/app\/keys/.test(read("app/app/account/client.tsx")) && /\/app\/partner/.test(read("app/app/account/client.tsx")), "account page links keys and partner");
+{ const ac = read("app/app/account/client.tsx");
+  ok(/MORE_LINKS/.test(ac), "account hub renders every More link (phone route to the plan pages)");
+  ok(["keys", "partner", "findings", "quests", "reports", "autofix", "scans", "hire", "billing"].every((k) => MORE_LINKS.some((m) => m.key === k)), "hub covers keys, partner, billing and all plan pages"); }
 console.log(fail ? `FAIL ${fail}` : "ALL PASS");
 process.exit(fail ? 1 : 0);
