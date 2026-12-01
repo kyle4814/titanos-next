@@ -1,3 +1,4 @@
+import { clipHeadline } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import { withSeo } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
@@ -10,12 +11,12 @@ import { FLEX } from "@/lib/flex";
 import s from "@/components/w2b/blog.module.css";
 
 const baseMetadata: Metadata = {
-  title: "Blog: Titanos",
+  title: "Blog: Privacy Act, Email Security and AI for AU Business",
   description:
     "Notes on AI implementation, Privacy Act compliance, and revenue that's already sitting in your business. Written for AU trades and small-service operators.",
   alternates: { canonical: "https://titanos.tech/blog" },
   openGraph: {
-    title: "Blog: Titanos",
+    title: "Blog: Privacy Act, Email Security and AI for AU Business",
     description:
       "Notes on AI implementation, Privacy Act compliance, and revenue that's already sitting in your business.",
     type: "website",
@@ -43,7 +44,7 @@ export default function BlogIndexPage() {
     },
     blogPost: posts.map((p) => ({
       "@type": "BlogPosting",
-      headline: p.title,
+      headline: clipHeadline(p.title),
       url: `https://titanos.tech/blog/${p.slug}`,
       datePublished: p.date,
     })),
