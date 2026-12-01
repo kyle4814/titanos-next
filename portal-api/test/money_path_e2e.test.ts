@@ -61,7 +61,7 @@ for (const kind of ["memory", "d1"] as StoreKind[]) {
         assert.equal(pending[0].accountId, account.id); assert.equal(pending[0].domain, p.needsVerifiedDomain ? DOMAIN : undefined);
         const before = await s.call("GET", "/billing", { token: session });
         assert.equal(before.body.purchases[0].status, "pending");
-        const mailsBefore = s.mailer.outbox.length;
+        const mailsBefore = s.mailer.outbox.length; let mailsAfterPay = mailsBefore;
 
         const sessionObj = { id: pending[0].checkoutId, payment_status: "paid", amount_total: p.amountCents, payment_intent: `pi_${co.body.purchaseId}`, customer: `cus_${account.id}`, metadata: { purchase_id: co.body.purchaseId, source: PORTAL_SOURCE, product_id: p.id, account_id: account.id }, ...(p.mode === "subscription" ? { subscription: `sub_${co.body.purchaseId}` } : {}) };
         const w = await s.hook("checkout.session.completed", sessionObj);
@@ -76,12 +76,14 @@ for (const kind of ["memory", "d1"] as StoreKind[]) {
         const inv = (await s.call("GET", "/invoices", { token: session })).body.invoices;
         assert.equal(inv.length, 1); assert.equal(inv[0].amountCents, p.amountCents); assert.equal(inv[0].purchaseId, co.body.purchaseId);
         // The receipt is the numbered invoice (above). By design the webhook sends NO mail (webhook_order and refund_wire pin that), so the outbox is untouched.
-        assert.equal(s.mailer.outbox.length, mailsBefore, "payment webhook sends no email");
+        // Compatible with w50/a-emails: the webhook sends either no mail (this base) or exactly ONE buyer receipt to the account email, never anything else.
+        const sent = s.mailer.outbox.slice(mailsBefore); mailsAfterPay = s.mailer.outbox.length;
+        assert.ok(sent.length === 0 || (sent.length === 1 && sent[0].to === email && /receipt/i.test(sent[0].subject)), "payment webhook sends at most one receipt to the buyer");
 
         // replay of the same event id: duplicate, nothing new
         const again = await s.hook("checkout.session.completed", sessionObj, "evt_replay_x");
         assert.equal(again.status, 200);
-        assert.equal(s.mailer.outbox.length, mailsBefore);
+        assert.equal(s.mailer.outbox.length, mailsAfterPay, "replay sends no second mail");
         assert.equal((await s.call("GET", "/invoices", { token: session })).body.invoices.length, 1);
       });
     }
