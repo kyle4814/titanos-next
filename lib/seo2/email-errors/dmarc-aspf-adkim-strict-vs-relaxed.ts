@@ -64,9 +64,9 @@ const entry: Seo2Entry = {
     "Revert the tag if a legitimate sender starts failing.",
   ],
   faqs: [
-    { q: "What are the defaults for aspf and adkim?", a: "Both default to r, relaxed, according to RFC 7489 section 6.3." },
+    { q: "What are the defaults for aspf and adkim?", a: "Both default to r, relaxed, according to RFC 7489 section 6.3, so a record that leaves them out uses relaxed alignment for SPF and for DKIM." },
     { q: "Does strict alignment make my domain more secure?", a: "Only slightly in specific cases. Relaxed still blocks senders on unrelated domains. Strict mainly separates your own subdomains from each other." },
-    { q: "Do I need both SPF and DKIM to align?", a: "No. One aligned pass of either is enough for DMARC to pass." },
+    { q: "Do I need both SPF and DKIM to align?", a: "No. One aligned pass of either SPF or DKIM is enough for DMARC to pass, so a message does not need both to line up with the From domain." },
     { q: "Can I set different modes for SPF and DKIM?", a: "Yes. The two tags are independent, so you can use strict for one and relaxed for the other." },
   ],
   sources: [
