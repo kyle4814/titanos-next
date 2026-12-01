@@ -20,11 +20,11 @@ export const metadata: Metadata = withSeo("/integrations/siem", {
 });
 
 const STATUS: { route: string; how: string; status: string; note: string }[] = [
-  { route: "Pull feed (JSON lines or CEF)", how: "GET /v1/siem/feed with an API key that has the siem:read scope", status: "Works through the API once the event stream is switched on", note: "Built and tested against simulated data. Any collector that can poll an HTTP URL with a Bearer header can read it." },
+  { route: "Pull feed (JSON lines or CEF)", how: "GET /v1/siem/feed with an API key that has the siem:read scope", status: "Not live. Works through the API once the API is deployed and the event stream is switched on", note: "Built and tested against simulated data. Any collector that can poll an HTTP URL with a Bearer header can read it." },
   { route: "Splunk HEC push", how: "TITANOS posts batches to your Splunk HTTP Event Collector", status: "Planned as a native integration", note: "Built and tested against a simulated Splunk server. Not yet tested against a real Splunk Cloud stack, so we do not call it live." },
   { route: "Microsoft Sentinel push", how: "TITANOS posts to the Logs Ingestion API of your own data collection rule", status: "Planned as a native integration", note: "Built and tested against a simulated Microsoft sign-in and ingestion endpoint. Not yet tested in a real Azure tenant." },
-  { route: "Generic push (NDJSON or CEF)", how: "TITANOS posts batches to an HTTPS URL you give us", status: "Works through the generic layer once the event stream is switched on", note: "For any collector with an HTTPS inbound endpoint." },
-  { route: "Syslog", how: "A small forwarder you run inside your network reads the pull feed and writes syslog", status: "Works through the pull feed", note: "TITANOS itself does not send syslog. A cloud worker cannot send UDP, so the forwarder is the honest route." },
+  { route: "Generic push (NDJSON or CEF)", how: "TITANOS posts batches to an HTTPS URL you give us", status: "Not live. Works through the generic layer once the API is deployed and the event stream is switched on", note: "Built and tested against simulated data only. For any collector with an HTTPS inbound endpoint." },
+  { route: "Syslog", how: "A small forwarder you run inside your network reads the pull feed and writes syslog", status: "Not live. Works through the pull feed once that is live", note: "TITANOS itself does not send syslog. A cloud worker cannot send UDP, so the forwarder is the honest route." },
 ];
 
 const CEF_ROWS: [string, string][] = [
@@ -69,7 +69,7 @@ export default function SiemPage() {
           <h1>{TITLE}</h1>
           <p className="ig-meta">By <Link href="/about">Kyle Deligny</Link>, Titanos, Brisbane. Last reviewed {REVIEWED_LABEL}.</p>
           <p>
-            If your business or your clients run a SIEM, the TITANOS findings can land in it next to everything else. Each time a scan opens a finding, proves one fixed or sees one come back, TITANOS writes an event. You can read those events as a feed, or have us post them to Splunk, Microsoft Sentinel or any HTTPS collector. This page says exactly which of those routes work today and which do not.
+            If your business or your clients run a SIEM, the TITANOS findings can land in it next to everything else. The design is that each time a scan opens a finding, proves one fixed or sees one come back, TITANOS writes an event, and you read those events as a feed or have us post them to Splunk, Microsoft Sentinel or any HTTPS collector. None of this is live today: the code is built and tested against simulated data, the API is not deployed and the event stream is not switched on. The table says what each route needs before it works.
           </p>
           <p>
             TITANOS is not affiliated with or endorsed by Splunk, Microsoft or any other vendor named here. The names are used only to say what the feed can be read by.
