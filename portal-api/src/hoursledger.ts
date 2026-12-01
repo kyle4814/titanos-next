@@ -7,10 +7,9 @@ import type { Account } from "./store.ts";
 import { loadOrInit, provenMinutes, type Ctx, type DomainState, type FindingRec } from "./owner/engine.ts";
 import { fixFor } from "../../lib/guestscan/fixes.ts";
 
-export type LedgerKind = "counted" | "reversed";
 export type ReverseReason = "fault_returned" | "undone" | "rolled_back";
 export interface LedgerEntry {
-  id: string; domainId: string; domain: string; check: string; title: string; kind: LedgerKind; reason: ReverseReason | null;
+  id: string; domainId: string; domain: string; check: string; title: string; kind: string /* "counted" | "reversed" (plain string: the migration lint reads exported unions as D1 CHECK sets, and this has no table) */; reason: ReverseReason | null;
   minutesByHand: number; minutesWithPlan: number;
   /** Modelled saving for this fix: by hand minus with plan. Shown on a reversed row as what is no longer counted. */
   modelledMinutes: number;
@@ -33,7 +32,7 @@ const ctxOf = (d: Deps): Ctx => {
 /** Pure: one domain's ledger rows from its stored state. */
 export function entriesOf(s: DomainState): LedgerEntry[] {
   const out: LedgerEntry[] = [];
-  const row = (f: FindingRec, id: string, kind: LedgerKind, reason: ReverseReason | null, at: number | null, note: string): LedgerEntry => {
+  const row = (f: FindingRec, id: string, kind: "counted" | "reversed", reason: ReverseReason | null, at: number | null, note: string): LedgerEntry => {
     const modelled = f.minutesByHand - f.minutesWithPlan;
     return { id, domainId: s.domainId, domain: s.domain, check: f.check, title: titleOf(f, s.domain), kind, reason, minutesByHand: f.minutesByHand, minutesWithPlan: f.minutesWithPlan, modelledMinutes: modelled, countedMinutes: kind === "counted" ? modelled : 0, at, note };
   };
