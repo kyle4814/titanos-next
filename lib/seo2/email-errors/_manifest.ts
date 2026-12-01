@@ -28,3 +28,11 @@ export { default as spfFlatteningProsAndCons } from "@/lib/seo2/email-errors/spf
 export { default as spfIp4VsIncludeVsAMxMechanisms } from "@/lib/seo2/email-errors/spf-ip4-vs-include-vs-a-mx-mechanisms";
 export { default as spfRecordSyntaxErrorsAndTypos } from "@/lib/seo2/email-errors/spf-record-syntax-errors-and-typos";
 export { default as spfVoidLookupLimitPermerror } from "@/lib/seo2/email-errors/spf-void-lookup-limit-permerror";
+export { default as someoneIsSendingEmailsPretendingToBeMyDomain } from "@/lib/seo2/email-errors/someone-is-sending-emails-pretending-to-be-my-domain";
+export { default as howToCheckIfYourDomainCanBeSpoofed } from "@/lib/seo2/email-errors/how-to-check-if-your-domain-can-be-spoofed";
+export { default as emailsGoingToSpamAfterDmarcReject } from "@/lib/seo2/email-errors/emails-going-to-spam-after-dmarc-reject";
+export { default as bounce55057DmarcRejection } from "@/lib/seo2/email-errors/bounce-550-5-7-1-dmarc-rejection";
+export { default as emailHeaderAnalysisSpfDkimDmarcPassFail } from "@/lib/seo2/email-errors/email-header-analysis-spf-dkim-dmarc-pass-fail";
+export { default as arcAuthenticatedReceivedChainExplained } from "@/lib/seo2/email-errors/arc-authenticated-received-chain-explained";
+export { default as bimiRequirementsForSmallBusiness } from "@/lib/seo2/email-errors/bimi-requirements-for-small-business";
+export { default as mtaStsAndTlsRptForSmallBusiness } from "@/lib/seo2/email-errors/mta-sts-and-tls-rpt-for-small-business";
