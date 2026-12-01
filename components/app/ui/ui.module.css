@@ -1,0 +1,98 @@
+/* Shared dashboard primitives. Colours come only from --db-* variables. */
+.card, .cardQuiet {
+  display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  background: var(--db-card); border: 1px solid var(--db-line-gold);
+  border-radius: var(--db-radius); padding: var(--db-pad); color: var(--db-ink);
+  text-decoration: none; box-sizing: border-box;
+}
+.cardQuiet { background: var(--db-card-quiet); border-color: var(--db-line); }
+a.card, a.cardQuiet { transition: border-color var(--pe-dur, 0.18s) var(--pe-ease, ease); }
+a.card:hover, a.cardQuiet:hover { border-color: var(--db-accent); }
+.cardHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.cardLabel { font-family: var(--font-mono, monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--db-ink-2); }
+.cardTitle { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.25; color: var(--db-ink); overflow-wrap: anywhere; }
+
+.tile { composes: card; }
+.tileLabel { font-family: var(--font-mono, monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--db-ink-2); }
+.tileValue { font-size: clamp(1.9rem, 9vw, 2.6rem); font-weight: 800; line-height: 1; color: var(--db-accent); overflow-wrap: anywhere; }
+.tileUnknown { color: var(--db-ink-2); }
+.tileSub { margin: 0; font-size: 0.9375rem; line-height: 1.45; color: var(--db-ink-2); }
+.tileCaption { font-size: 13px; color: var(--db-ink-3); }
+.tileWide { grid-column: 1 / -1; }
+.segs { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.seg { height: 12px; border-radius: 2px; background: var(--db-line); }
+.segOn { background: var(--db-accent); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 12px;
+  border: 1px solid currentColor; border-radius: var(--pe-r-pill, 999px);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; box-sizing: border-box;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.pill svg { width: 14px; height: 14px; flex: none; }
+.pProven { color: var(--db-st-proven); }
+.pReturned { color: var(--db-st-returned); }
+.pWatch { color: var(--db-st-watch); }
+.pOpen { color: var(--db-st-open); }
+.pUnknown { color: var(--db-st-unknown); }
+
+.empty {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; min-width: 0;
+  background: var(--db-card); border: 1px dashed var(--db-line); border-radius: var(--db-radius);
+  padding: calc(var(--db-pad) * 1.5) var(--db-pad); color: var(--db-ink); box-sizing: border-box;
+}
+.emptyIcon { width: 28px; height: 28px; color: var(--db-ink-3); }
+.emptyTitle { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+.emptyBody { margin: 0; max-width: 68ch; font-size: 0.9375rem; line-height: 1.45; color: var(--db-ink-2); }
+.emptyAction { margin-top: 4px; }
+
+.skel {
+  position: relative; overflow: hidden; min-height: 96px; min-width: 0;
+  background: var(--db-card); border: 1px solid var(--db-line); border-radius: var(--db-radius); box-sizing: border-box;
+}
+.skel::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--db-line) 40%, transparent), transparent);
+  transform: translateX(-100%); animation: skelMove 1.4s linear infinite;
+}
+@keyframes skelMove { to { transform: translateX(100%); } }
+.skelList { display: grid; gap: var(--db-gap); }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.err {
+  display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  background: var(--db-card); border: 1px solid var(--db-line); border-left: 3px solid var(--db-st-returned);
+  border-radius: var(--db-radius); padding: var(--db-pad); color: var(--db-ink); box-sizing: border-box;
+}
+.errTitle { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+.errBody { margin: 0; font-size: 0.9375rem; line-height: 1.45; color: var(--db-ink-2); overflow-wrap: anywhere; }
+.errBtn {
+  align-self: flex-start; min-height: var(--db-tap); padding: 0 16px; cursor: pointer;
+  background: transparent; color: var(--db-ink); border: 1px solid var(--db-line-gold); border-radius: var(--pe-r-md, 8px);
+  font: inherit; font-weight: 600;
+}
+.errBtn:hover { border-color: var(--db-accent); }
+
+.tablewrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--db-line); border-radius: var(--db-radius); background: var(--db-card); }
+.tablewrap:focus-visible { outline: 2px solid var(--db-focus); outline-offset: 2px; }
+.table { width: 100%; border-collapse: collapse; color: var(--db-ink); font-size: 0.9375rem; }
+.table caption { text-align: left; padding: 12px var(--db-pad); color: var(--db-ink-2); font-size: 13px; }
+.table th { text-align: left; padding: 0 var(--db-pad); height: 40px; font-family: var(--font-mono, monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--db-ink-2); border-bottom: 1px solid var(--db-line); }
+.table td { padding: 0 var(--db-pad); height: 48px; border-bottom: 1px solid var(--db-line); overflow-wrap: anywhere; }
+.table tr:last-child td { border-bottom: 0; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Phone: tables with more than three columns stack as cards, column name from data-label. */
+@media (max-width: 759px) {
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .stack, .stack tbody, .stack tr, .stack td { display: block; width: 100%; box-sizing: border-box; }
+  .stack tr { padding: 8px 0; border-bottom: 1px solid var(--db-line); }
+  .stack tr:last-child { border-bottom: 0; }
+  .stack td { height: auto; min-height: 32px; padding: 4px var(--db-pad); border: 0; text-align: left; }
+  .stack td::before { content: attr(data-label); display: block; font-family: var(--font-mono, monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--db-ink-3); }
+  .stack .num { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel::after { animation: none; display: none; }
+  a.card, a.cardQuiet { transition: none; }
+}
