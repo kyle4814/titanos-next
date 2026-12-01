@@ -47,7 +47,7 @@ export default function IntegrationsHub() {
           <h1>{HUB.h1}</h1>
           <ByLine />
           <p>
-            {CATALOGUE.length} tools and standards, each with one honest status. Find the tool you use, see how it would connect, and see what works today and what does not. If a tool is missing, any tool that can send or receive a webhook or call an API can still connect once the integration layer launches.
+            {CATALOGUE.length} tools and standards, each with one honest status. Find the tool you use, see how it would connect, and see what works today and what does not. If a tool is missing, any tool that can receive a webhook or call an API can still connect once the integration layer launches.
           </p>
           <Disclaimer />
           <div className="ig-banner">
@@ -64,7 +64,7 @@ export default function IntegrationsHub() {
 
           <h2 id="developers">Developer docs: connect anything</h2>
           <p>
-            Every tool that can send or receive a webhook, or call an API, can connect. The generic layer has four parts, and none is live yet:
+            Every tool that can receive a webhook, or call an API, can connect. The generic layer has four parts, and none is live yet:
           </p>
           <ul className="ig-list">
             <li><Link href={entryPath("generic-webhooks")}>Signed outbound webhooks</Link> on finding created, regressed, resolved and scan completed, so any URL can receive an event.</li>
@@ -75,7 +75,7 @@ export default function IntegrationsHub() {
           <p>Each entry page lists the exact setup steps for its route. No credentials are ever shown on these pages.</p>
 
           <h2 id="request">Do not see your tool? Ask for it</h2>
-          <p>Every tool that can send or receive a webhook or call an API can connect: see the <a href="#developers">developer docs</a>. If you want something built first, tell us which tool and what should happen. Requests decide what we build first.</p>
+          <p>Every tool that can receive a webhook or call an API can connect: see the <a href="#developers">developer docs</a>. If you want something built first, tell us which tool and what should happen. Requests decide what we build first.</p>
           <RequestForm />
 
           <h2 id="trades">{HUB.tradesH2}</h2>

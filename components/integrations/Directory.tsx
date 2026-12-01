@@ -61,7 +61,7 @@ export default function Directory({ items, groups, statusLabels }: { items: DirI
       </p>
 
       {shown.length === 0 ? (
-        <p>Nothing matches. If the tool can send or receive a webhook, or call an API, it can still connect: use the request form below.</p>
+        <p>Nothing matches. If the tool can receive a webhook, or call an API, it can still connect: use the request form below.</p>
       ) : (
         <ul className="ig-dir-list">
           {shown.map((i) => (

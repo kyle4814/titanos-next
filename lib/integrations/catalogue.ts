@@ -91,11 +91,6 @@ const ALSO: Record<string, string[]> = {
 };
 
 const LIVE_STEPS: Record<string, (n: string) => string[]> = {
-  email: () => [
-    "Create a TITANOS account with the email address that should get alerts.",
-    "Add the domains you want watched.",
-    "When a fixed problem returns, an email arrives with a link to the proof and the one-tap fix.",
-  ],
   "generic-dns-lookup": () => [
     "Open the free email spoofing check.",
     "Type any domain, at any DNS provider. No login is needed.",
@@ -182,7 +177,7 @@ function steps(e: { slug: string; name: string; status: IntegrationStatus; direc
         "This integration is planned. There is nothing to set up yet.",
         e.group === "DNS and registrars" || e.group === "Email platforms and senders"
           ? "Until then the free email spoofing check reads the public SPF, DKIM and DMARC records for any domain, at any provider."
-          : `Once the integration layer launches, anything that can send or receive a webhook or call an API can connect, and ${n} is expected to be reachable that way.`,
+          : `Once the integration layer launches, anything that can receive a webhook or call an API can connect, and ${n} is expected to be reachable that way.`,
         "Tell us you want it with the request form on the integrations page. Requests decide what we build first.",
       ];
   }

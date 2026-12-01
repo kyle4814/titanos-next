@@ -35,15 +35,19 @@ for (const r of rows) {
     ok(!!live && live.refs.length > 0, `${r.slug}: LIVE needs a code reference`);
     for (const f of live?.refs ?? []) ok(fs.existsSync(path.join(root, f)), `${r.slug}: LIVE reference ${f} exists`);
   }
-  ok(deriveStatus(r.slug, r.method, r.direction, r.source) === r.status, `${r.slug}: status is derived, not typed`);
+  ok(deriveStatus(r.slug, r.method, r.direction, r.source, r.docsUrl) === r.status, `${r.slug}: status is derived, not typed`);
   groupOf(r.category);
 }
 // No lane builds an inbound webhook route, so nothing that needs TITANOS to receive events may read as working through the layer.
 ok(!rows.some((r) => r.status === "VIA_WEBHOOK" && r.direction === "pull"), "no VIA_WEBHOOK entry that needs an inbound TITANOS route");
 // The MCP door has no fix tool: no entry may say an agent can request or apply a fix.
-ok(!rows.some((r) => /mcp/i.test(r.method) && /(request|apply|asks? for) a fix/i.test(r.summary.replace(/Applying a fix by agent is planned[^.]*\./, ""))), "no MCP entry claims an agent can request a fix");
+ok(!rows.some((r) => /mcp/i.test(r.method) && /(request|apply|asks? for) (a )?fix(es)?/i.test(r.summary.replace(/Applying a fix by agent is planned[^.]*\./, ""))), "no MCP entry claims an agent can request a fix");
 // Docs links confirmed dead on 2026-12-02 must not come back.
 for (const bad of ["developer.auvik.com", "developer.ns1.com", "developers.quoter.com", "level.io/docs/api", "mxtoolbox.com/api/", "insightvm/api-overview", "docs.cursor.com"]) ok(!RAW_ROWS.includes(bad), `dead docs link ${bad} is gone`);
+// A VIA_* entry needs a docs link (a public API or webhook to point to), unless it is a TITANOS surface or an open-source automation tool.
+ok(rows.filter((r) => r.status.startsWith("VIA_") && !r.docsUrl).every((r) => ["titanos-mcp", "titanos-rest-api", "webhook", "postman", "activepieces", "automatisch", "huginn"].includes(r.slug)), "no VIA_* entry without a docs link");
+ok(!/\b(partner's|partnered|official partner|certified|endorsed)\b/i.test(RAW_ROWS), "no implied partnership in the catalogue rows");
+ok(rows.find((r) => r.slug === "email")?.status === "PLANNED", "email alerts are not shown as live until a cron trigger is registered");
 ok(Object.keys(LIVE_REFS).every((s) => rows.find((r) => r.slug === s)?.status === "LIVE"), "every LIVE_REFS entry is LIVE");
 ok(rows.filter((r) => r.status === "LIVE").length === Object.keys(LIVE_REFS).length, "no LIVE entry without LIVE_REFS");
 for (const f of ["lib/integrations/catalogue.ts", "lib/integrations/derive.mjs", "app/integrations/page.tsx", "app/integrations/[slug]/page.tsx", "components/integrations/Directory.tsx", "components/integrations/RequestForm.tsx"]) {
@@ -65,7 +69,7 @@ if (fs.existsSync(out)) {
     ok(/Filter by category/.test(h) && /<select/.test(h), "hub has category and status filters");
     ok(/PSA, ticketing and ITSM \(\d+\)/.test(h), "hub shows counts per category");
     ok(/Do not see your tool/.test(h) && /mailto:|Email the request/.test(h), "hub has the request form");
-    ok(/id="developers"/.test(h) && /can send or receive a webhook/.test(h), "hub has the developer docs block");
+    ok(/id="developers"/.test(h) && /can receive a webhook/.test(h), "hub has the developer docs block");
     for (const t of TRADE_GUIDE_SLUGS) ok(h.includes(`href="/integrations/${t}"`), `hub links the ${t} guide`);
   }
   const sm = fs.existsSync(path.join(out, "sitemap.xml")) ? fs.readFileSync(path.join(out, "sitemap.xml"), "utf8") : "";
