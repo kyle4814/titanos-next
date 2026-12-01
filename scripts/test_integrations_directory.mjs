@@ -15,8 +15,8 @@ const DASH = /[–—]/;
 const rows = parseRows(RAW_ROWS);
 
 // ---- source layer
-ok(rows.length >= 400, `catalogue has ${rows.length} entries (expected 438)`);
-ok(rows.length === 438, `catalogue entry count is 438, got ${rows.length}`);
+ok(rows.length >= 400, `catalogue has ${rows.length} entries (expected 440)`);
+ok(rows.length === 440, `catalogue entry count is 440, got ${rows.length}`);
 const slugs = rows.map((r) => r.slug);
 const dup = slugs.filter((s, i) => slugs.indexOf(s) !== i);
 ok(dup.length === 0, `slugs unique (duplicates: ${dup.join(", ")})`);
@@ -45,7 +45,7 @@ ok(!rows.some((r) => /mcp/i.test(r.method) && /(request|apply|asks? for) (a )?fi
 // Docs links confirmed dead on 2026-12-02 must not come back.
 for (const bad of ["developer.auvik.com", "developer.ns1.com", "developers.quoter.com", "level.io/docs/api", "mxtoolbox.com/api/", "insightvm/api-overview", "docs.cursor.com"]) ok(!RAW_ROWS.includes(bad), `dead docs link ${bad} is gone`);
 // A VIA_* entry needs a docs link (a public API or webhook to point to), unless it is a TITANOS surface or an open-source automation tool.
-ok(rows.filter((r) => r.status.startsWith("VIA_") && !r.docsUrl).every((r) => ["titanos-mcp", "titanos-rest-api", "webhook", "postman", "activepieces", "automatisch", "huginn"].includes(r.slug)), "no VIA_* entry without a docs link");
+ok(rows.filter((r) => r.status.startsWith("VIA_") && !r.docsUrl).every((r) => ["titanos-mcp", "titanos-rest-api", "webhook", "postman", "activepieces", "automatisch", "huginn", "titanos-cli", "titanos-typescript-sdk", "titanos-python-sdk", "generic-rest-api"].includes(r.slug)), "no VIA_* entry without a docs link");
 ok(!/\b(partner's|partnered|official partner|certified|endorsed)\b/i.test(RAW_ROWS), "no implied partnership in the catalogue rows");
 ok(rows.find((r) => r.slug === "email")?.status === "PLANNED", "email alerts are not shown as live until a cron trigger is registered");
 ok(Object.keys(LIVE_REFS).every((s) => rows.find((r) => r.slug === s)?.status === "LIVE"), "every LIVE_REFS entry is LIVE");
