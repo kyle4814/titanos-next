@@ -20,3 +20,11 @@ export { default as essentialEightForRemoteAndHybridStaff } from "@/lib/seo2/ess
 export { default as essentialEightScopingYourEnvironment } from "@/lib/seo2/essential-eight-controls/essential-eight-scoping-your-environment";
 export { default as maturityLevelThreeOverview } from "@/lib/seo2/essential-eight-controls/maturity-level-three-overview";
 export { default as maturityLevelTwoChecklist } from "@/lib/seo2/essential-eight-controls/maturity-level-two-checklist";
+export { default as essentialEightAndCloudSaasApps } from "@/lib/seo2/essential-eight-controls/essential-eight-and-cloud-saas-apps";
+export { default as essentialEightWithMicrosoftIntune } from "@/lib/seo2/essential-eight-controls/essential-eight-with-microsoft-intune";
+export { default as essentialEightWithNoItStaff } from "@/lib/seo2/essential-eight-controls/essential-eight-with-no-it-staff";
+export { default as immutableAndOfflineBackupsForRansomware } from "@/lib/seo2/essential-eight-controls/immutable-and-offline-backups-for-ransomware";
+export { default as patchingTimeframesForInternetFacingServices } from "@/lib/seo2/essential-eight-controls/patching-timeframes-for-internet-facing-services";
+export { default as phishingResistantMfaAndPasskeys } from "@/lib/seo2/essential-eight-controls/phishing-resistant-mfa-and-passkeys";
+export { default as separateAdminAccountsSetup } from "@/lib/seo2/essential-eight-controls/separate-admin-accounts-setup";
+export { default as vulnerabilityScanningForEssentialEight } from "@/lib/seo2/essential-eight-controls/vulnerability-scanning-for-essential-eight";
