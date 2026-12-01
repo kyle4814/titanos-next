@@ -12,3 +12,11 @@ export { default as emailForwardingBreaksSpf } from "@/lib/seo2/email-errors/ema
 export { default as gmailYahooBulkSenderRulesRejections } from "@/lib/seo2/email-errors/gmail-yahoo-bulk-sender-rules-rejections";
 export { default as nullSpfAndDmarcForParkedDomains } from "@/lib/seo2/email-errors/null-spf-and-dmarc-for-parked-domains";
 export { default as spfTooManyDnsLookups } from "@/lib/seo2/email-errors/spf-too-many-dns-lookups";
+export { default as dmarcAspfAdkimStrictVsRelaxed } from "@/lib/seo2/email-errors/dmarc-aspf-adkim-strict-vs-relaxed";
+export { default as dmarcMultipleRecordsError } from "@/lib/seo2/email-errors/dmarc-multiple-records-error";
+export { default as dmarcPctTagGradualRollout } from "@/lib/seo2/email-errors/dmarc-pct-tag-gradual-rollout";
+export { default as dmarcRecordPublishedOnWrongHostname } from "@/lib/seo2/email-errors/dmarc-record-published-on-wrong-hostname";
+export { default as dmarcReportsFromUnknownSendersWhatToDo } from "@/lib/seo2/email-errors/dmarc-reports-from-unknown-senders-what-to-do";
+export { default as dmarcRuaReportAddressNotAuthorised } from "@/lib/seo2/email-errors/dmarc-rua-report-address-not-authorised";
+export { default as dmarcRufForensicReportsExplained } from "@/lib/seo2/email-errors/dmarc-ruf-forensic-reports-explained";
+export { default as dmarcTxtRecordTooLongOrSplitQuotes } from "@/lib/seo2/email-errors/dmarc-txt-record-too-long-or-split-quotes";
