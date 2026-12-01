@@ -99,12 +99,12 @@ export class PsaController {
     if (isSignedOut(e)) return this.set({ status: "signedout", connections: [], message: "" });
     this.set({ message: psaErrorText(e, this.email), status: this.state.status === "loading" ? "error" : this.state.status });
   }
-  async load() {
+  async load(keepMessage = false) {
     if (!this.signedIn()) return this.set({ status: "signedout", connections: [], message: "" });
     this.set({ status: "loading" });
     try {
       const r = await this.call("GET", "/psa/connections"); const t = await this.call("GET", "/psa/tickets");
-      this.set({ status: "ready", connections: (r.connections as any[]).map(toRow), tickets: (t.tickets as any[]).map((x) => ({ findingId: x.findingId, domain: x.domain, ticketRef: x.ticketRef, state: x.state })), message: "" });
+      this.set({ status: "ready", connections: (r.connections as any[]).map(toRow), tickets: (t.tickets as any[]).map((x) => ({ findingId: x.findingId, domain: x.domain, ticketRef: x.ticketRef, state: x.state })), ...(keepMessage ? {} : { message: "" }) });
     } catch (e) { this.fail(e); }
   }
   async create(kind: PsaKind, name: string, baseUrl: string, credentials: Record<string, string>) {
@@ -114,23 +114,23 @@ export class PsaController {
       const body: Record<string, unknown> = { kind, name, credentials }; if (baseUrl.trim()) body.baseUrl = baseUrl.trim();
       const c = await this.call("POST", "/psa/connections", body);
       this.set({ message: "Connection saved. Test it, then map your domains." });
-      await this.load(); return String(c.id);
+      await this.load(true); return String(c.id);
     } catch (e) { this.fail(e); return false; }
   }
   async saveMapping(id: string, form: MappingForm) {
-    try { await this.call("PUT", `/psa/connections/${id}/mapping`, mappingBody(form)); this.set({ message: "Mapping saved." }); await this.load(); return true; }
+    try { await this.call("PUT", `/psa/connections/${id}/mapping`, mappingBody(form)); this.set({ message: "Mapping saved." }); await this.load(true); return true; }
     catch (e) { this.fail(e); return false; }
   }
   async test(id: string) {
-    try { await this.call("POST", `/psa/connections/${id}/test`); this.set({ message: "Connected. The PSA accepted the credentials." }); await this.load(); return true; }
-    catch (e) { const code = (e as { code?: string })?.code; this.fail(code ? e : { code: "auth_rejected" }); await this.load(); return false; }
+    try { await this.call("POST", `/psa/connections/${id}/test`); this.set({ message: "Connected. The PSA accepted the credentials." }); await this.load(true); return true; }
+    catch (e) { const code = (e as { code?: string })?.code; this.fail(code ? e : { code: "auth_rejected" }); await this.load(true); return false; }
   }
   async preview(id: string, type: string, domain: string) {
     try { const p = await this.call("POST", `/psa/connections/${id}/preview`, { type, ...(domain.trim() ? { domain: domain.trim() } : {}) }); this.set({ preview: { id, wouldDo: String(p.wouldDo), draft: p.draft, requests: p.requests ?? [] }, message: "" }); }
     catch (e) { this.fail(e); }
   }
   async remove(id: string) {
-    try { await this.call("DELETE", `/psa/connections/${id}`); this.set({ message: "Connection removed.", preview: null }); await this.load(); }
+    try { await this.call("DELETE", `/psa/connections/${id}`); this.set({ message: "Connection removed.", preview: null }); await this.load(true); }
     catch (e) { this.fail(e); }
   }
 }
