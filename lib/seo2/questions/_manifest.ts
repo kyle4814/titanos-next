@@ -23,3 +23,11 @@ export { default as howDoIStopSomeoneSpoofingMyEmailAddress } from "@/lib/seo2/q
 export { default as howDoIKnowIfMyEmailAccountHasBeenHacked } from "@/lib/seo2/questions/how-do-i-know-if-my-email-account-has-been-hacked";
 export { default as whatIsBusinessEmailCompromise } from "@/lib/seo2/questions/what-is-business-email-compromise";
 export { default as howToCheckMyDmarcRecord } from "@/lib/seo2/questions/how-to-check-my-dmarc-record";
+export { default as doIHaveToTellCustomersIfTheirDataIsLeaked } from "@/lib/seo2/questions/do-i-have-to-tell-customers-if-their-data-is-leaked";
+export { default as doSmallBusinessesHaveToReportADataBreach } from "@/lib/seo2/questions/do-small-businesses-have-to-report-a-data-breach";
+export { default as doesThePrivacyActApplyToMySoleTraderBusiness } from "@/lib/seo2/questions/does-the-privacy-act-apply-to-my-sole-trader-business";
+export { default as howLongDoIHaveToReportADataBreach } from "@/lib/seo2/questions/how-long-do-i-have-to-report-a-data-breach";
+export { default as whatAreTheAustralianPrivacyPrinciples } from "@/lib/seo2/questions/what-are-the-australian-privacy-principles";
+export { default as whatIsPersonalInformationUnderThePrivacyAct } from "@/lib/seo2/questions/what-is-personal-information-under-the-privacy-act";
+export { default as whatIsSensitiveInformationUnderThePrivacyAct } from "@/lib/seo2/questions/what-is-sensitive-information-under-the-privacy-act";
+export { default as whatIsThePenaltyForADataBreachInAustralia } from "@/lib/seo2/questions/what-is-the-penalty-for-a-data-breach-in-australia";
