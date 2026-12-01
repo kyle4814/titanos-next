@@ -19,6 +19,9 @@ export const PAIRS = [
   { name: "seat states", ts: { file: "src/market/entitlements.ts", type: "SubStatus" }, sql: { table: "seat_subscriptions", column: "status" } },
   { name: "card kinds", ts: { file: "src/market/store.ts", iface: "MarketCard", prop: "kind" }, sql: { table: "market_cards", column: "kind" } },
   { name: "ledger kinds", ts: { file: "src/enterprise/types.ts", type: "LedgerKind" }, sql: { table: "partner_ledger", column: "kind" } },
+  { name: "webhook endpoint states", ts: { file: "src/webhooks/store.ts", type: "WebhookEndpointStatus" }, sql: { table: "webhook_endpoint", column: "status" } },
+  { name: "delivery states", ts: { file: "src/webhooks/store.ts", type: "DeliveryState" }, sql: { table: "outbound_delivery", column: "state" } },
+  { name: "delivery target kinds", ts: { file: "src/webhooks/store.ts", type: "DeliveryTargetKind" }, sql: { table: "outbound_delivery", column: "target_kind" } },
   { name: "tenant kinds", ts: { file: "src/enterprise/types.ts", type: "TenantKind" }, sql: { table: "tenants", column: "kind" } },
 ];
 

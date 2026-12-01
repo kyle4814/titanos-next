@@ -29,6 +29,7 @@ import { makeBookFacts } from "./enterprise/book_facts.ts";
 import { parseSealKeys, type SealKeyring } from "./enterprise/seal.ts";
 import { D1BookingStore } from "./booking/store.ts";
 import { telegramNotifier } from "./booking/telegram.ts";
+import type { WebhookDeps } from "./webhooks/service.ts";
 import { D1HireStore } from "./owner/hire.ts";
 import type { PayoutProvider } from "./enterprise/types.ts";
 import { D1SubscriberStore } from "./subscribe.ts";
@@ -166,6 +167,13 @@ export function sideDeps(env: Env, fetchFn?: typeof fetch): { owner: OwnerDeps; 
   };
 }
 
+// Outbound webhooks need the sealing keyring for signing secrets. INTEGRATION_SEAL_KEYS absent or malformed = no webhooks (routes answer 503), never a plaintext secret.
+export function webhooksFor(env: Env, now: () => number, store: Pick<Store, "accountById">, mailer: Mailer, fetchFn?: typeof fetch): WebhookDeps | undefined {
+  const db = env.DB; let seal: SealKeyring;
+  try { seal = parseSealKeys(env.INTEGRATION_SEAL_KEYS); } catch { return undefined; }
+  if (!db) return undefined;
+  return { db, seal, now, fetchFn, log: (l) => console.log(l), notifyOwner: async (accountId, subject, text) => { const acc = await store.accountById(accountId); if (acc) await mailer.send(acc.email, subject, text); } };
+}
 export function buildDeps(env: Env, opts: BuildOpts = {}): Deps {
   const db = env.DB;
   if (!db) throw new BuildDepsError("missing_binding", "DB");
@@ -173,15 +181,18 @@ export function buildDeps(env: Env, opts: BuildOpts = {}): Deps {
   if (!siteOrigin) throw new BuildDepsError("missing_binding", "TITANOS_SITE_ORIGIN");
   const store = (opts.storeFactory ?? d1StoreFactory)(db, env);
   const now = opts.now ?? (() => Date.now());
+  const mailer = opts.mailer ?? mailerFor(env, now, opts.fetchFn);
+  const webhooks = webhooksFor(env, now, store, mailer, opts.fetchFn);
   return {
     ...(opts.side === false ? {} : sideDeps(env, opts.fetchFn)),
     subscribers: new D1SubscriberStore(db),
     passwords: new D1PasswordStore(db),
     store, billing: opts.billing ?? billingFor(env, opts.fetchFn), dns: opts.dns ?? dohResolver(opts.fetchFn),
-    mailer: opts.mailer ?? mailerFor(env, now, opts.fetchFn), now, siteOrigin,
+    mailer, now, siteOrigin,
     webhookSecret: env.STRIPE_WEBHOOK_SECRET || undefined, stripeMode: billingStatus(env).mode === "live" ? "live" : "test",
     booking: { store: new D1BookingStore(db), notify: telegramNotifier(env, opts.fetchFn), log: (l) => console.log(l) },
     hire: { store: new D1HireStore(db), notify: telegramNotifier(env, opts.fetchFn), log: (l) => console.log(l) },
+    ...(webhooks ? { webhooks } : {}),
   };
 }
 

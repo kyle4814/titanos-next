@@ -18,6 +18,7 @@
     "app/keys.html",
     "app/login.html",
     "app/partner.html",
+    "app/webhooks.html",
     "audit.html",
     "audit/booked.html",
     "black-ice.html",
