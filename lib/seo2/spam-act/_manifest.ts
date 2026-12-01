@@ -11,3 +11,11 @@ export { default as referralAndForwardToAFriendEmails } from "@/lib/seo2/spam-ac
 export { default as spamActPenaltiesAndAcmaEnforcement } from "@/lib/seo2/spam-act/spam-act-penalties-and-acma-enforcement";
 export { default as spamActVsPrivacyActDirectMarketing } from "@/lib/seo2/spam-act/spam-act-vs-privacy-act-direct-marketing";
 export { default as transactionalVsMarketingMessages } from "@/lib/seo2/spam-act/transactional-vs-marketing-messages";
+export { default as conspicuousPublicationOfWorkEmailAddresses } from "@/lib/seo2/spam-act/conspicuous-publication-of-work-email-addresses";
+export { default as spamActAndAutomatedSalesOutreachTools } from "@/lib/seo2/spam-act/spam-act-and-automated-sales-outreach-tools";
+export { default as spamActAndCharityAndPoliticalEmails } from "@/lib/seo2/spam-act/spam-act-and-charity-and-political-emails";
+export { default as spamActAndEventRegistrationEmails } from "@/lib/seo2/spam-act/spam-act-and-event-registration-emails";
+export { default as spamActAndLinkedinOrSocialDirectMessages } from "@/lib/seo2/spam-act/spam-act-and-linkedin-or-social-direct-messages";
+export { default as spamActAndSharingListsWithPartners } from "@/lib/seo2/spam-act/spam-act-and-sharing-lists-with-partners";
+export { default as spamActConsentRecordsWhatToKeep } from "@/lib/seo2/spam-act/spam-act-consent-records-what-to-keep";
+export { default as spamActForRecruitmentAndHrEmails } from "@/lib/seo2/spam-act/spam-act-for-recruitment-and-hr-emails";
