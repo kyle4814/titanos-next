@@ -84,7 +84,7 @@ const entry: Seo2Entry = {
     },
   ],
   sources: [
-    { label: "ASD: small business cyber security guidance (cyber.gov.au)", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/small-business-cyber-security" },
+    { label: "ASD: small business cyber security guidance (cyber.gov.au)", url: "https://www.cyber.gov.au/small-business-hub" },
     { label: "OAIC: guide to securing personal information", url: "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/guide-to-securing-personal-information" },
     { label: "Scamwatch (scamwatch.gov.au)", url: "https://www.scamwatch.gov.au/" },
   ],

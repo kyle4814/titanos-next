@@ -85,7 +85,7 @@ const entry: Seo2Entry = {
   sources: [
     { label: "ASD: Essential Eight maturity model (cyber.gov.au)", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight/essential-eight-maturity-model" },
     { label: "ASD: Essential Eight (cyber.gov.au)", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight" },
-    { label: "ASD: small business cyber security guidance (cyber.gov.au)", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/small-business-cyber-security" },
+    { label: "ASD: small business cyber security guidance (cyber.gov.au)", url: "https://www.cyber.gov.au/small-business-hub" },
   ],
   related: ["/guides/essential-eight-small-business", "/products/essential-eight-ml1-checklist", "/compare/essential-eight-self-assessment-vs-independent-assessment", "/free-audit", "/book"],
   updated: "2026-12-01",

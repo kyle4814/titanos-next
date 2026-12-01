@@ -80,7 +80,7 @@ const entry: Seo2Entry = {
   sources: [
     { label: "Cyber Security Act 2024 (legislation.gov.au)", url: "https://www.legislation.gov.au/C2024A00098/latest/text" },
     { label: "ASD: report cyber security incidents (cyber.gov.au)", url: "https://www.cyber.gov.au/report-and-recover/report" },
-    { label: "ASD: small business cyber security guidance (cyber.gov.au)", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/small-business-cyber-security" },
+    { label: "ASD: small business cyber security guidance (cyber.gov.au)", url: "https://www.cyber.gov.au/small-business-hub" },
   ],
   related: ["/guides/essential-eight-small-business", "/questions/can-i-be-fined-for-poor-cyber-security-in-australia", "/templates/incident-response-plan-template", "/free-audit", "/book"],
   updated: "2026-12-01",
