@@ -12,3 +12,11 @@ export { default as misconfiguredCloudStorageExposedFiles } from "@/lib/seo2/bre
 export { default as supplierOrCloudProviderBreach } from "@/lib/seo2/breach-scenarios/supplier-or-cloud-provider-breach";
 export { default as websiteFormOrCheckoutSkimmingBreach } from "@/lib/seo2/breach-scenarios/website-form-or-checkout-skimming-breach";
 export { default as wrongPatientOrWrongClientDocumentSentByPostOrPortal } from "@/lib/seo2/breach-scenarios/wrong-patient-or-wrong-client-document-sent-by-post-or-portal";
+export { default as businessEmailCompromiseInvoiceRedirectBreach } from "@/lib/seo2/breach-scenarios/business-email-compromise-invoice-redirect-breach";
+export { default as compromisedMicrosoft365AccountInboxRules } from "@/lib/seo2/breach-scenarios/compromised-microsoft-365-account-inbox-rules";
+export { default as credentialStuffingCloudAccountBreach } from "@/lib/seo2/breach-scenarios/credential-stuffing-cloud-account-breach";
+export { default as payrollOrEmployeeRecordsBreach } from "@/lib/seo2/breach-scenarios/payroll-or-employee-records-breach";
+export { default as printedRecordsLostOrLeftInPublic } from "@/lib/seo2/breach-scenarios/printed-records-lost-or-left-in-public";
+export { default as ransomwareAttackRecoveryTimeline } from "@/lib/seo2/breach-scenarios/ransomware-attack-recovery-timeline";
+export { default as usbOrExternalDriveLostWithClientData } from "@/lib/seo2/breach-scenarios/usb-or-external-drive-lost-with-client-data";
+export { default as websiteHackedCustomerDataExposed } from "@/lib/seo2/breach-scenarios/website-hacked-customer-data-exposed";
