@@ -5,6 +5,7 @@ bash scripts/test_no_doctrine_leak_bites.sh
 node scripts/test_no_doctrine_leak.mjs
 node scripts/test_nav_links.mjs
 node scripts/test_app_shell.mjs
+node scripts/test_notices.mjs
 node scripts/test_app_shell_e2e.mjs
 node scripts/test_money_path_e2e.mjs
 node scripts/test_app_shop.mjs
