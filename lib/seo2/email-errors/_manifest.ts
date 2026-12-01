@@ -12,3 +12,11 @@ export { default as emailForwardingBreaksSpf } from "@/lib/seo2/email-errors/ema
 export { default as gmailYahooBulkSenderRulesRejections } from "@/lib/seo2/email-errors/gmail-yahoo-bulk-sender-rules-rejections";
 export { default as nullSpfAndDmarcForParkedDomains } from "@/lib/seo2/email-errors/null-spf-and-dmarc-for-parked-domains";
 export { default as spfTooManyDnsLookups } from "@/lib/seo2/email-errors/spf-too-many-dns-lookups";
+export { default as someoneIsSendingEmailsPretendingToBeMyDomain } from "@/lib/seo2/email-errors/someone-is-sending-emails-pretending-to-be-my-domain";
+export { default as howToCheckIfYourDomainCanBeSpoofed } from "@/lib/seo2/email-errors/how-to-check-if-your-domain-can-be-spoofed";
+export { default as emailsGoingToSpamAfterDmarcReject } from "@/lib/seo2/email-errors/emails-going-to-spam-after-dmarc-reject";
+export { default as bounce55057DmarcRejection } from "@/lib/seo2/email-errors/bounce-550-5-7-1-dmarc-rejection";
+export { default as emailHeaderAnalysisSpfDkimDmarcPassFail } from "@/lib/seo2/email-errors/email-header-analysis-spf-dkim-dmarc-pass-fail";
+export { default as arcAuthenticatedReceivedChainExplained } from "@/lib/seo2/email-errors/arc-authenticated-received-chain-explained";
+export { default as bimiRequirementsForSmallBusiness } from "@/lib/seo2/email-errors/bimi-requirements-for-small-business";
+export { default as mtaStsAndTlsRptForSmallBusiness } from "@/lib/seo2/email-errors/mta-sts-and-tls-rpt-for-small-business";
