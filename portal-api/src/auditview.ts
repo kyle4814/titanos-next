@@ -5,15 +5,16 @@ import type { Deps } from "./service.ts";
 import type { Account } from "./store.ts";
 
 export const AUDIT_DEFAULT_LIMIT = 100, AUDIT_MAX_LIMIT = 200;
-export type AuditKind = "key_created" | "key_revoked" | "domain_verified" | "purchase_paid" | "purchase_refunded" | "subscription_started" | "subscription_ended" | "hire_requested";
-export interface AuditEvent { id: string; at: number; kind: AuditKind; title: string; detail: string }
+export const AUDIT_EVENT_TYPES = ["key_created", "key_revoked", "domain_verified", "purchase_paid", "purchase_refunded", "subscription_started", "subscription_ended", "hire_requested"] as const;
+export type AuditEventType = (typeof AUDIT_EVENT_TYPES)[number];
+export interface AuditEvent { id: string; at: number; kind: AuditEventType; title: string; detail: string }
 export const AUDIT_NOT_RECORDED = [
   "Sign-ins and sign-outs",
   "Password changes and resets",
   "When a domain was first added (only when it was verified)",
   "Changes to key spending limits",
 ];
-const KIND_RANK: Record<AuditKind, number> = { key_created: 0, key_revoked: 1, domain_verified: 2, purchase_paid: 3, purchase_refunded: 4, subscription_started: 5, subscription_ended: 6, hire_requested: 7 };
+const RANK = (t: AuditEventType) => AUDIT_EVENT_TYPES.indexOf(t);
 
 export function auditLimit(raw: string | null | undefined): number {
   if (raw === null || raw === undefined || !/^\d{1,6}$/.test(raw.trim())) return AUDIT_DEFAULT_LIMIT;
@@ -21,7 +22,7 @@ export function auditLimit(raw: string | null | undefined): number {
   return n < 1 ? AUDIT_DEFAULT_LIMIT : Math.min(n, AUDIT_MAX_LIMIT);
 }
 // Newest first; equal times fall back to kind then id so the order is stable across calls.
-export const byNewest = (x: AuditEvent, y: AuditEvent) => y.at - x.at || KIND_RANK[x.kind] - KIND_RANK[y.kind] || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
+export const byNewest = (x: AuditEvent, y: AuditEvent) => y.at - x.at || RANK(x.kind) - RANK(y.kind) || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
 const aud = (cents: number) => `AU$${(cents / 100).toFixed(2)}`;
 const safe = (s: unknown) => String(s ?? "").replace(/[\r\n]+/g, " ").slice(0, 200);
 
