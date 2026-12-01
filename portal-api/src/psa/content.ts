@@ -14,7 +14,9 @@ const CHECKS: Record<string, { name: string; fix: string }> = {
 export const checkName = (c: string) => CHECKS[c.toLowerCase()]?.name ?? c;
 export const SEVERITIES: Severity[] = ["critical", "high", "medium", "low"];
 export const asSeverity = (v: unknown): Severity => (SEVERITIES as string[]).includes(String(v).toLowerCase()) ? (String(v).toLowerCase() as Severity) : "medium";
-const str = (v: unknown, max = 600) => (typeof v === "string" ? v : v == null ? "" : String(v)).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").slice(0, max);
+// Anything read from a customer's DNS ends up in these strings (an SPF record is quoted back in `detail`). HaloPSA and other desks render ticket text as HTML,
+// so angle brackets are replaced before the text leaves us: a record can never plant markup in an MSP's ticket queue (rev-sec). Legitimate SPF, DKIM and DMARC text has none.
+const str = (v: unknown, max = 600) => (typeof v === "string" ? v : v == null ? "" : String(v)).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/[<>]/g, " ").slice(0, max);
 export const findingIdOf = (e: PsaEvent): string => str(e.data?.finding_id, 200);
 export const domainOf = (e: PsaEvent): string => str(e.domain?.name, 253).toLowerCase();
 
