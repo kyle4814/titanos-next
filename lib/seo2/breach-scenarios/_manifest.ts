@@ -20,3 +20,11 @@ export { default as printedRecordsLostOrLeftInPublic } from "@/lib/seo2/breach-s
 export { default as ransomwareAttackRecoveryTimeline } from "@/lib/seo2/breach-scenarios/ransomware-attack-recovery-timeline";
 export { default as usbOrExternalDriveLostWithClientData } from "@/lib/seo2/breach-scenarios/usb-or-external-drive-lost-with-client-data";
 export { default as websiteHackedCustomerDataExposed } from "@/lib/seo2/breach-scenarios/website-hacked-customer-data-exposed";
+export { default as breachInvolvingDriverLicenceOrPassportDetails } from "@/lib/seo2/breach-scenarios/breach-involving-driver-licence-or-passport-details";
+export { default as breachInvolvingHealthRecordsAtASmallClinic } from "@/lib/seo2/breach-scenarios/breach-involving-health-records-at-a-small-clinic";
+export { default as breachInvolvingTaxFileNumbers } from "@/lib/seo2/breach-scenarios/breach-involving-tax-file-numbers";
+export { default as dataBreachWhenTheOaicContactsYou } from "@/lib/seo2/breach-scenarios/data-breach-when-the-oaic-contacts-you";
+export { default as notifyingAffectedIndividualsSampleWording } from "@/lib/seo2/breach-scenarios/notifying-affected-individuals-sample-wording";
+export { default as notifyingTheOaicStepByStep } from "@/lib/seo2/breach-scenarios/notifying-the-oaic-step-by-step";
+export { default as seriousHarmAssessmentWorkedExamples } from "@/lib/seo2/breach-scenarios/serious-harm-assessment-worked-examples";
+export { default as thirtyDayAssessmentPeriodForASuspectedBreach } from "@/lib/seo2/breach-scenarios/thirty-day-assessment-period-for-a-suspected-breach";
