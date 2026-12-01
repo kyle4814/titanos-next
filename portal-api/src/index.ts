@@ -22,6 +22,7 @@ import { buildDeps as defaultBuildDeps, BuildDepsError, billingStatus, throttleF
 import { bookingRoute, BOOKING_PATH } from "./booking/routes.ts";
 import * as pwd from "./password.ts";
 import { parseSubscribe, CONSENT_TEXT } from "./subscribe.ts";
+import { dataioRoute } from "./dataio/route.ts";
 import { runPayoutTick, type TickResult } from "./enterprise/payout_tick.ts";
 
 export const SERVICE = "titanos-portal-api";
@@ -234,6 +235,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
     return json({ error: "not_found", path }, 404);
   }
   if (path === "/auth/password" && m === "POST") { const b = await body(req); return json(await throttled(d, req, "pwchange", a.id, () => pwd.changePassword(d, a, b))); }
+  if (seg[0] === "v1" && (seg[1] === "exports" || seg[1] === "imports")) return dataioRoute(req, seg, d, a);   // CSV/JSON export and domain import (src/dataio)
   if (path === "/me" && m === "GET") return json({ id: a.id, email: a.email, seat: a.seat });
   if (path === "/domains" && m === "POST") return json(await svc.addDomain(d, a, (await body(req)).domain), 201);
   if (path === "/domains" && m === "GET") return json({ domains: (await d.store.domainsFor(a.id)).map((x) => ({ id: x.id, domain: x.domain, verified: !!x.verifiedAt })) });
