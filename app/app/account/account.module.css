@@ -1,0 +1,19 @@
+.card { border: 1px solid var(--pe-line-gold); border-radius: var(--pe-r-card); background: var(--pe-card2); padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card h2 { margin: 0; }
+.card p { margin: 0; max-width: 68ch; }
+.danger { border-color: rgba(248, 113, 113, 0.45); }
+.form { display: flex; flex-direction: column; gap: 8px; }
+.form label { font-weight: 600; font-size: 0.9375rem; }
+.form input { min-height: 44px; font-size: 16px; padding: 0 12px; background: var(--pe-bg2); color: var(--pe-text); border: 1px solid var(--pe-line-strong); border-radius: var(--pe-r-md); }
+.form input:focus-visible { outline: 2px solid var(--pe-gold-hi); outline-offset: 2px; }
+.form small { font-size: 13px; }
+.form button, .card > button { min-height: 44px; width: 100%; }
+.actions { display: flex; flex-direction: column; gap: 8px; }
+.mono { font-family: var(--font-mono), monospace; overflow-wrap: anywhere; }
+.ok { color: var(--pe-ok); }
+.err { color: var(--pe-warn); }
+@media (min-width: 560px) {
+  .form button, .card > button { width: auto; align-self: flex-start; }
+  .actions { flex-direction: row; }
+  .actions button { width: auto; }
+}

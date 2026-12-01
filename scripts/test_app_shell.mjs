@@ -1,6 +1,6 @@
 // App shell model: tabs, active tab, auth routes, welcome label, and the marketing chrome being suppressed under /app. Run via npm test.
 import { readFileSync } from "node:fs";
-import { TABS, MORE_LINKS, activeMore, activeTab, isAuthPath, isAppPath, normalisePath, welcomeName } from "../components/app/shellModel.ts";
+import { TABS, MORE_LINKS, MORE_GROUPS, backToAccount, activeMore, activeTab, isAuthPath, isAppPath, normalisePath, welcomeName } from "../components/app/shellModel.ts";
 
 let fail = 0;
 const ok = (c, m) => { console.log(`${c ? "PASS" : "FAIL"} ${m}`); if (!c) fail++; };
@@ -30,6 +30,26 @@ eq(normalisePath("/app/login/?x=1#y"), "/app/login", "normalise strips query, ha
 eq(welcomeName([{ domain: "smith.com.au" }], "a@b.co"), "smith.com.au", "welcome uses first domain");
 eq(welcomeName([], "a@b.co"), "a@b.co", "welcome falls back to email");
 eq(welcomeName(null, null), null, "welcome null when nothing known");
+
+
+// saas-06: the fifteen new routes, groups tools and insight, side:false by default, Back to Account rule.
+const NEW = ["team", "notifications", "schedule", "export", "activity", "audit", "key-usage", "clients", "status-page", "changelog", "search", "level-history", "hours-ledger", "pro-board", "agent-tools"];
+for (const k of NEW) {
+  const m = MORE_LINKS.find((x) => x.key === k);
+  ok(!!m, `${k} is a More link`);
+  ok(m && m.href === "/app/" + k && (m.group === "tools" || m.group === "insight") && m.side === false, `${k} is /app/${k}, group tools or insight, side:false`);
+  eq(activeTab("/app/" + k), "account", k + " sits under Account");
+  eq(activeMore("/app/" + k + "/x"), k, k + " sub-route resolves to its key");
+  ok(backToAccount("/app/" + k)?.href === "/app/account" && backToAccount("/app/" + k)?.label === "Back to Account", `${k} shows Back to Account`);
+}
+eq(activeMore("/app/key-usage"), "key-usage", "key-usage is not shadowed by keys");
+eq(activeMore("/app/keys"), "keys", "keys still resolves");
+eq(backToAccount("/app/account"), null, "the hub has no Back to Account");
+eq(backToAccount("/app/estate"), null, "a tab page has no Back to Account");
+eq(MORE_GROUPS.map((g) => g.key).join(","), "plan,account,tools,insight", "hub groups in order");
+ok(MORE_LINKS.every((m) => MORE_GROUPS.some((g) => g.key === m.group)), "every link sits in a listed group");
+eq(MORE_LINKS.filter((m) => m.group === "tools").length + MORE_LINKS.filter((m) => m.group === "insight").length, 15, "fifteen links in tools and insight");
+eq(new Set(MORE_LINKS.map((m) => m.key)).size, MORE_LINKS.length, "More keys are unique");
 
 // Structural: marketing chrome is suppressed under /app, and the header no longer offers Log in when signed in.
 const read = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
