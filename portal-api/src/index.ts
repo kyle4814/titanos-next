@@ -11,6 +11,7 @@ import { auditView } from "./auditview.ts";
 import { clientsRoute } from "./clients.ts";
 import { listActivity } from "./activity.ts";
 import { levelHistory } from "./levelhistory.ts";
+import { getHoursLedger } from "./hoursledger.ts";
 import * as mkt from "./market/service.ts";
 import { authenticateKey, handleMcp } from "./agent/mcp.ts";
 import { startTopup, handleCreditEvent, CREDIT_PACKS } from "./agent/credits.ts";
@@ -256,6 +257,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "notify-prefs" && (m === "GET" || m === "PUT")) return json(m === "GET" ? await prefs.getPrefs(d, a) : await prefs.putPrefs(d, a, await body(req)));
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "status-page" && m === "GET") return json(await sp.listStatusPages(d, a));
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "status-page" && m === "PUT") return json(await sp.setStatusPage(d, a, await body(req)));
+  if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "hours-ledger") return json(await getHoursLedger(d, a));
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "GET") return json(await ownp.listHires(d, a));
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "POST") { const b = await body(req); await counted(d, req, "hire"); await counted(d, req, "hire_acct", a.id); const r = await ownp.requestHire(d, a, b); return json(r, r.duplicate ? 200 : 201); }
   if (seg[0] === "app" && seg[1] === "team" && seg.length <= 3) return teamRoute(d, a, m, seg[2], () => body(req));
