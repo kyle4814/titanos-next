@@ -8,7 +8,7 @@
 import type { D1Like } from "./env.ts";
 import type { Account } from "./store.ts";
 import { HttpError, normaliseEmail, randomToken, sha256Hex, timingSafeEqual } from "./util.ts";
-import { SESSION_TTL_MS, LOGIN_LIMIT, LOGIN_WINDOW_MS, type Deps } from "./service.ts";
+import { SESSION_TTL_MS, LOGIN_LIMIT, LOGIN_WINDOW_MS, sendWelcome, type Deps } from "./service.ts";
 
 export const PBKDF2_ITERATIONS = 100_000;   // Cloudflare Workers WebCrypto refuses more than 100000
 export const MIN_PASSWORD = 10, MAX_PASSWORD = 200;
@@ -138,6 +138,7 @@ export async function confirmSignup(d: Deps, tokenIn: unknown): Promise<Session>
   // An account that appeared after the link was issued is NOT given the link's password (pre-hijack race): the proven email still opens a session, like a magic link.
   if (existed) throw new HttpError(409, "account_exists_use_reset");
   await ps.setPassword({ accountId: acct.id, ...t.pw, name: t.name, updatedAt: d.now() });
+  await sendWelcome(d, acct.email);
   return openSession(d, acct);
 }
 /** POST /auth/login {email,password}. One generic 401 for unknown email, no password set, deleted account and wrong password. */
