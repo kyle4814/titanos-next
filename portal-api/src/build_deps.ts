@@ -31,6 +31,7 @@ import { D1BookingStore } from "./booking/store.ts";
 import { telegramNotifier } from "./booking/telegram.ts";
 import { D1HireStore } from "./owner/hire.ts";
 import { D1TeamStore } from "./team.ts";
+import { D1PrefsStore } from "./prefs.ts";
 import type { PayoutProvider } from "./enterprise/types.ts";
 import { D1SubscriberStore } from "./subscribe.ts";
 import { D1PasswordStore } from "./password.ts";
@@ -184,6 +185,7 @@ export function buildDeps(env: Env, opts: BuildOpts = {}): Deps {
     booking: { store: new D1BookingStore(db), notify: telegramNotifier(env, opts.fetchFn), log: (l) => console.log(l) },
     hire: { store: new D1HireStore(db), notify: telegramNotifier(env, opts.fetchFn), log: (l) => console.log(l) },
     team: { store: new D1TeamStore(db) },
+    prefs: new D1PrefsStore(db),
   };
 }
 

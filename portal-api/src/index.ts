@@ -22,6 +22,7 @@ import { buildDeps as defaultBuildDeps, BuildDepsError, billingStatus, throttleF
 import { bookingRoute, BOOKING_PATH } from "./booking/routes.ts";
 import * as pwd from "./password.ts";
 import { teamRoute } from "./team.ts";
+import * as prefs from "./prefs.ts";
 import { parseSubscribe, CONSENT_TEXT } from "./subscribe.ts";
 import { runPayoutTick, type TickResult } from "./enterprise/payout_tick.ts";
 
@@ -91,7 +92,7 @@ function cors(res: Response, env: Env): Response {
   const o = env.TITANOS_SITE_ORIGIN?.trim();
   // F363: a wildcard or "null" origin is a misconfiguration, never echoed (fail closed: no CORS header). The request Origin is never read.
   if (o && o !== "*" && o !== "null") {
-    res.headers.set("access-control-allow-origin", o); res.headers.set("access-control-allow-headers", "authorization, content-type"); res.headers.set("access-control-allow-methods", "GET, POST, PATCH, DELETE, OPTIONS");
+    res.headers.set("access-control-allow-origin", o); res.headers.set("access-control-allow-headers", "authorization, content-type"); res.headers.set("access-control-allow-methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
     const v = res.headers.get("vary");   // append, never overwrite (an invoice already says vary: accept)
     if (!v || !/(^|,)\s*(origin|\*)\s*(,|$)/i.test(v)) res.headers.set("vary", v ? `${v}, origin` : "origin");
   }
@@ -242,6 +243,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "findings") return json(await ownp.listFindings(d, a));
   if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "quests") return json(await ownp.listQuests(d, a));
   if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "reports") return json(await ownp.listReports(d, a));
+  if (seg[0] === "app" && seg.length === 2 && seg[1] === "notify-prefs" && (m === "GET" || m === "PUT")) return json(m === "GET" ? await prefs.getPrefs(d, a) : await prefs.putPrefs(d, a, await body(req)));
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "GET") return json(await ownp.listHires(d, a));
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "POST") { const b = await body(req); await counted(d, req, "hire"); await counted(d, req, "hire_acct", a.id); const r = await ownp.requestHire(d, a, b); return json(r, r.duplicate ? 200 : 201); }
   if (seg[0] === "app" && seg[1] === "team" && seg.length <= 3) return teamRoute(d, a, m, seg[2], () => body(req));
