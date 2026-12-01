@@ -88,6 +88,10 @@
   {
    "key": "src/market/dispute.ts::AuditEntry.kind",
    "reason": "Audit-chain entry kind stored in the case JSON, not a CHECK column."
+  },
+  {
+   "key": "src/dataio/export.ts::EXPORT_KINDS",
+   "reason": "Export and import request vocabulary for src/dataio, validated in code on each request, never a column."
   }
  ],
  "checks": [
