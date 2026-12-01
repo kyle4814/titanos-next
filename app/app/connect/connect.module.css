@@ -5,3 +5,8 @@
 .head h2 { margin: 0; }
 .pill { font: 600 12px/1 var(--font-mono), monospace; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--pe-line); color: var(--pe-mute); }
 .on { color: var(--pe-ok, #4ade80); border-color: var(--pe-ok, #4ade80); }
+.item a { min-height: 44px; display: inline-flex; align-items: center; }
+.item a:focus-visible { outline: 2px solid var(--pe-gold-hi); outline-offset: 2px; }
+.pill::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; border: 2px solid currentColor; margin-right: 6px; vertical-align: -1px; }
+.on::before { background: currentColor; }
+.head h2 { font-size: 1.05rem; line-height: 1.25; }

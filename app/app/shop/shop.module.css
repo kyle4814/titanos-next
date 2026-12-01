@@ -2,12 +2,22 @@
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 .card { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--pe-line); border-radius: var(--pe-r-card); background: var(--pe-card2); }
-.name { margin: 0; font-weight: 700; color: #fff; font-size: 17px; line-height: 1.25; }
+.name { margin: 0; font-weight: 700; color: var(--pe-text); font-size: 17px; line-height: 1.25; }
 .price { margin: 0; color: var(--pe-gold); font-weight: 700; font-size: 20px; }
 .value { margin: 0; color: var(--pe-text); font-size: 14px; line-height: 1.45; flex: 1; }
 .terms { margin: 0; color: var(--pe-mute); font-size: 12px; }
 .buy { width: 100%; }
 .domainBar { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--pe-line-gold); border-radius: var(--pe-r-card); background: var(--pe-card2); }
-.domainBar label { color: #fff; font-size: 14px; }
+.domainBar label { color: var(--pe-text); font-size: 14px; }
 .domainBar select { width: 100%; }
 .note { margin: 0; color: var(--pe-mute); font-size: 13px; }
+.domainBar select { min-height: 44px; font-size: 16px; }
+.domainBar label { font-size: 14px; }
+.value { font-size: 15px; }
+.terms { font-size: 13px; }
+.buy { min-height: 44px; }
+.buy:focus-visible { outline: 2px solid var(--pe-gold-hi); outline-offset: 2px; }
+.domainSkel { min-height: 76px; border: 1px solid var(--pe-line); border-radius: var(--pe-r-card); background: var(--pe-card2); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .domainSkel { animation: shopPulse 1.4s linear infinite; } }
+@keyframes shopPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
