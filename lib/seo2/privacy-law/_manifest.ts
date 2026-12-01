@@ -1,11 +1,19 @@
 // One line per entry file in this folder, sorted by file name. Add yours here (merge=union keeps merges trivial).
+export { default as actHealthRecordsPrivacyAndAccessAct } from "@/lib/seo2/privacy-law/act-health-records-privacy-and-access-act";
 export { default as australianCapitalTerritory } from "@/lib/seo2/privacy-law/australian-capital-territory";
-export { default as newSouthWales } from "@/lib/seo2/privacy-law/new-south-wales";
-export { default as queensland } from "@/lib/seo2/privacy-law/queensland";
-export { default as tasmania } from "@/lib/seo2/privacy-law/tasmania";
-export { default as victoria } from "@/lib/seo2/privacy-law/victoria";
 export { default as healthRecordsLawsByState } from "@/lib/seo2/privacy-law/health-records-laws-by-state";
+export { default as newSouthWales } from "@/lib/seo2/privacy-law/new-south-wales";
 export { default as northernTerritory } from "@/lib/seo2/privacy-law/northern-territory";
+export { default as northernTerritoryInformationActContractors } from "@/lib/seo2/privacy-law/northern-territory-information-act-contractors";
+export { default as nswWorkplaceSurveillanceAct } from "@/lib/seo2/privacy-law/nsw-workplace-surveillance-act";
+export { default as queensland } from "@/lib/seo2/privacy-law/queensland";
+export { default as queenslandInformationPrivacyActContractedServiceProviders } from "@/lib/seo2/privacy-law/queensland-information-privacy-act-contracted-service-providers";
 export { default as southAustralia } from "@/lib/seo2/privacy-law/south-australia";
+export { default as southAustraliaInformationPrivacyPrinciplesContractors } from "@/lib/seo2/privacy-law/south-australia-information-privacy-principles-contractors";
 export { default as stateVsFederalPrivacyLaw } from "@/lib/seo2/privacy-law/state-vs-federal-privacy-law";
+export { default as tasmania } from "@/lib/seo2/privacy-law/tasmania";
+export { default as tasmaniaPersonalInformationProtectionActContractors } from "@/lib/seo2/privacy-law/tasmania-personal-information-protection-act-contractors";
+export { default as victoria } from "@/lib/seo2/privacy-law/victoria";
+export { default as victoriaSurveillanceDevicesAct } from "@/lib/seo2/privacy-law/victoria-surveillance-devices-act";
 export { default as westernAustralia } from "@/lib/seo2/privacy-law/western-australia";
+export { default as westernAustraliaPrivacyAndResponsibleInformationSharingAct } from "@/lib/seo2/privacy-law/western-australia-privacy-and-responsible-information-sharing-act";
