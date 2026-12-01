@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { FakeD1 } from "./fake_d1.ts";
+import { FakeD1 } from "./d1_fake.ts";
 import { D1EventStore, MemoryEventStore, redact, type EventStore } from "../src/events/store.ts";
 import { API_VERSION, EVENT_TYPES, EMITTED, envelope, type NewEvent } from "../src/events/types.ts";
 

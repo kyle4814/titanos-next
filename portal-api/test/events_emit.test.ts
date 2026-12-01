@@ -5,7 +5,7 @@ import { MemoryZone } from "../src/owner/dnsw.ts";
 import { MemoryOwnerStore, newState, DAY, type DomainState, type OwnerEvent } from "../src/owner/engine.ts";
 import { runMonitor } from "../src/owner/service.ts";
 import { healthy } from "./owner_harness.ts";
-import { FakeD1 } from "./fake_d1.ts";
+import { FakeD1 } from "./d1_fake.ts";
 import { D1EventStore, MemoryEventStore, type EventStore } from "../src/events/store.ts";
 import { emitOwnerState, emitBilling, reconcile, eventId, findingId } from "../src/events/emit.ts";
 import { EMITTED, EVENT_TYPES } from "../src/events/types.ts";
