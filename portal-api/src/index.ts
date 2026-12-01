@@ -19,6 +19,7 @@ import { workerScheduled } from "./owner/cron.ts";
 import { drainTickScheduled, isDrainTick, type DrainTickOpts } from "./shop/drain_tick_worker.ts";
 import { Throttle, ThrottledError, throttleKey } from "./throttle.ts";
 import { buildDeps as defaultBuildDeps, BuildDepsError, billingStatus, throttleFor, THROTTLE_LIMITS as LIMITS } from "./build_deps.ts";
+import { CONSOLE_PATH, consoleRoute } from "./console.ts";
 import { bookingRoute, BOOKING_PATH } from "./booking/routes.ts";
 import * as pwd from "./password.ts";
 import { parseSubscribe, CONSENT_TEXT } from "./subscribe.ts";
@@ -111,7 +112,7 @@ async function handleInner(req: Request, env: Env, deps?: Deps): Promise<Respons
   if (req.method === "OPTIONS") return empty(204);
   if (!deps) return json({ error: "store_unavailable" }, 503);
   try {
-    return await route(req, pathname, deps);
+    return await route(req, pathname, deps, env);
   } catch (e) {
     if (e instanceof ThrottledError) { const r = json({ error: e.code }, 429); r.headers.set("retry-after", String(e.retryAfterSec)); return r; }
     if (e instanceof HttpError) return json({ error: e.code }, e.status);
@@ -121,7 +122,7 @@ async function handleInner(req: Request, env: Env, deps?: Deps): Promise<Respons
   }
 }
 
-async function route(req: Request, path: string, d: Deps): Promise<Response> {
+async function route(req: Request, path: string, d: Deps, env?: Env): Promise<Response> {
   const m = req.method;
   const seg = path.split("/").filter(Boolean);
   if (path === "/v1/subscribe") {   // public mailing-list capture (declaration page). Capture only: no mail is ever sent from here.
@@ -263,6 +264,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   }
   if (seg[0] === "subscriptions" && seg[2] === "cancel" && m === "POST") return json(await svc.cancelSubscription(d, a, seg[1]));
   if (path === "/refunds" && m === "POST") return json(await svc.requestRefund(d, a, String((await body(req)).purchaseId ?? "")));
+  if (path === CONSOLE_PATH) return consoleRoute(d, a, env?.DB, m);   // w52/console: read-only integrations overview
   if (path === "/keys" && m === "POST") { const b = await body(req); return json(await svc.createKey(d, a, b.scopes, { capDaily: b.capDaily, capTotal: b.capTotal }), 201); }
   if (path === "/keys" && m === "GET") return json({ keys: await svc.listKeys(d, a) });
   if (seg[0] === "keys" && seg.length === 2 && m === "PATCH") { const b = await body(req); return json(await svc.setKeyCaps(d, a, seg[1], { capDaily: b.capDaily, capTotal: b.capTotal })); }
