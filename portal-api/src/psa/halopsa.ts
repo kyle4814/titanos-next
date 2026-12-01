@@ -38,12 +38,12 @@ export const halopsa: PsaDriver = {
     return call({ method: "POST", url: u(base, "/api/Actions"), headers: a.headers, body: JSON.stringify([{ ticket_id: n(ref), note: text, hiddenfromuser: false, outcome: "Note" }]) });
   },
   async getState(call, base, c, ref, m) {
-    const a = await authed(call, base, c); if ("fail" in a) return { res: a.fail, state: "unknown" };
+    const a = await authed(call, base, c); if ("fail" in a) return { res: a.fail, state: "ticket_unknown" };
     const res = await call({ method: "GET", url: u(base, `/api/Tickets/${encodeURIComponent(ref)}`), headers: a.headers });
-    if (res.status === 404) return { res, state: "missing" };
-    if (!res.ok) return { res, state: "unknown" };
+    if (res.status === 404) return { res, state: "ticket_missing" };
+    if (!res.ok) return { res, state: "ticket_unknown" };
     const closed = m.statusIds.resolved !== undefined ? String(res.json?.status_id) === m.statusIds.resolved : res.json?.status_id === 9;   // 9 = Closed in a default Halo tenant
-    return { res, state: closed ? "closed" : "open" };
+    return { res, state: closed ? "ticket_closed" : "ticket_open" };
   },
   async setState(call, base, c, ref, to, m) {
     const a = await authed(call, base, c); if ("fail" in a) return a.fail;

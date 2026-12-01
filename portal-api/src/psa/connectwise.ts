@@ -29,10 +29,10 @@ export const connectwise: PsaDriver = {
   addNote: (call, base, c, ref, text) => call({ method: "POST", url: url(base, `/service/tickets/${encodeURIComponent(ref)}/notes`), headers: cwAuth(c), body: JSON.stringify({ text, detailDescriptionFlag: true, internalAnalysisFlag: false }) }),
   async getState(call, base, c, ref, m) {
     const res = await call({ method: "GET", url: url(base, `/service/tickets/${encodeURIComponent(ref)}?fields=id,status,closedFlag`), headers: cwAuth(c) });
-    if (res.status === 404) return { res, state: "missing" };
-    if (!res.ok) return { res, state: "unknown" };
+    if (res.status === 404) return { res, state: "ticket_missing" };
+    if (!res.ok) return { res, state: "ticket_unknown" };
     const closed = res.json?.closedFlag === true || (m.statusIds.resolved !== undefined && String(res.json?.status?.id) === m.statusIds.resolved);
-    return { res, state: closed ? "closed" : "open" };
+    return { res, state: closed ? "ticket_closed" : "ticket_open" };
   },
   setState(call, base, c, ref, to, m) {
     const sid = to === "resolved" ? m.statusIds.resolved : m.statusIds.open;

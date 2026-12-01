@@ -26,11 +26,11 @@ export const autotask: PsaDriver = {
   addNote: (call, base, c, ref, text) => call({ method: "POST", url: u(base, `/Tickets/${encodeURIComponent(ref)}/Notes`), headers: atAuth(c), body: JSON.stringify({ ticketID: n(ref), title: "TITANOS update", description: text.slice(0, 32000), noteType: 1, publish: 1 }) }),
   async getState(call, base, c, ref, m) {
     const res = await call({ method: "GET", url: u(base, `/Tickets/${encodeURIComponent(ref)}`), headers: atAuth(c) });
-    if (res.status === 404 || (res.ok && !res.json?.item)) return { res, state: "missing" };
-    if (!res.ok) return { res, state: "unknown" };
+    if (res.status === 404 || (res.ok && !res.json?.item)) return { res, state: "ticket_missing" };
+    if (!res.ok) return { res, state: "ticket_unknown" };
     const st = String(res.json.item.status);
     const closed = m.statusIds.resolved !== undefined ? st === m.statusIds.resolved : st === "5";   // 5 = Complete in a default Autotask tenant
-    return { res, state: closed ? "closed" : "open" };
+    return { res, state: closed ? "ticket_closed" : "ticket_open" };
   },
   setState(call, base, c, ref, to, m) {
     const sid = to === "resolved" ? n(m.statusIds.resolved) ?? 5 : n(m.statusIds.open) ?? 1;

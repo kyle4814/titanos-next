@@ -98,10 +98,10 @@ async function onFixed(d: PsaDeps, c: PsaConnection, drv: PsaDriver, creds: PsaC
   if (link.lastEventId === e.id) return done(c, "noop");                           // a replay of an event already applied
   const ref = link.ticketRef;
   const st = await drv.getState(d.call, c.baseUrl, creds, ref, c.mapping);
-  if (st.state === "unknown") return failure(d, c, st.res);
-  if (st.state === "missing") { await patch(d, link, { lastKnownState: "missing", lastEventId: e.id }); return done(c, "noop", { error: "ticket_missing" }); }
+  if (st.state === "ticket_unknown") return failure(d, c, st.res);
+  if (st.state === "ticket_missing") { await patch(d, link, { lastKnownState: "missing", lastEventId: e.id }); return done(c, "noop", { error: "ticket_missing" }); }
   let action: PsaAction = "noted";
-  if (st.state === "open") {
+  if (st.state === "ticket_open") {
     const humanReopened = link.lastKnownState === "resolved" || link.lastKnownState === "human_reopened";
     if (humanReopened) { if (link.lastKnownState !== "human_reopened" && !(await patch(d, link, { lastKnownState: "human_reopened" }))) return retryLater(c, "state_conflict"); }
     else if (c.mapping.resolveOnFixed && (c.kind !== "connectwise" || c.mapping.statusIds.resolved !== undefined)) {
@@ -128,10 +128,10 @@ async function onRegressed(d: PsaDeps, c: PsaConnection, drv: PsaDriver, creds: 
   if (link.lastEventId === e.id) return done(c, "noop");
   const ref = link.ticketRef;
   const st = await drv.getState(d.call, c.baseUrl, creds, ref, c.mapping);
-  if (st.state === "unknown") return failure(d, c, st.res);
-  if (st.state === "missing") return create(d, c, drv, creds, e, link);
+  if (st.state === "ticket_unknown") return failure(d, c, st.res);
+  if (st.state === "ticket_missing") return create(d, c, drv, creds, e, link);
   let action: PsaAction = "noted";
-  if (st.state === "closed" && c.mapping.reopenOnRegressed && (c.kind !== "connectwise" || c.mapping.statusIds.open !== undefined)) {
+  if (st.state === "ticket_closed" && c.mapping.reopenOnRegressed && (c.kind !== "connectwise" || c.mapping.statusIds.open !== undefined)) {
     const r = await drv.setState(d.call, c.baseUrl, creds, ref, "open", c.mapping);
     if (!r.ok) return failure(d, c, r);
     action = "reopened";
