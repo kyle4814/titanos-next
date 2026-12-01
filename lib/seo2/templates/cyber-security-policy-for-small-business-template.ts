@@ -92,7 +92,7 @@ const entry: Seo2Entry = {
   ],
   sources: [
     { label: "ASD: Small business cyber security handbook (cyber.gov.au)", url: "https://www.cyber.gov.au/publication/small-business-cyber-security-handbook" },
-    { label: "ASD: Cyber security guidance for small business (cyber.gov.au)", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/small-business-cyber-security" },
+    { label: "ASD: Cyber security guidance for small business (cyber.gov.au)", url: "https://www.cyber.gov.au/small-business-hub" },
     { label: "OAIC: APP guidelines, Chapter 11, APP 11 security of personal information", url: "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-11-app-11-security-of-personal-information" },
   ],
   related: ["/templates/password-and-mfa-policy-template", "/templates/acceptable-use-policy-template", "/templates/incident-response-plan-template", "/templates/byod-policy-template", "/free-audit", "/book"],

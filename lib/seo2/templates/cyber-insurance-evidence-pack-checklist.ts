@@ -88,7 +88,7 @@ const entry: Seo2Entry = {
   sources: [
     { label: "ASD: Small business cyber security handbook (cyber.gov.au)", url: "https://www.cyber.gov.au/publication/small-business-cyber-security-handbook" },
     { label: "ASD: Essential Eight (cyber.gov.au)", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight" },
-    { label: "ASD: Cyber security guidance for small business (cyber.gov.au)", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/small-business-cyber-security" },
+    { label: "ASD: Cyber security guidance for small business (cyber.gov.au)", url: "https://www.cyber.gov.au/small-business-hub" },
   ],
   related: ["/templates/essential-eight-self-assessment-checklist", "/templates/incident-response-plan-template", "/cyber-insurance/how-to-read-a-cyber-insurance-proposal-form", "/cyber-insurance/backups-requirement-for-cyber-insurance", "/free-audit", "/book"],
   updated: "2026-12-01",
