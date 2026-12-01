@@ -32,6 +32,7 @@ export const N_TEXT: Record<string, string> = {
   channel_limit: "You already have 20 channels. Remove one first.",
   not_found: "That channel was not found.",
   not_confirmed: "That address has not confirmed yet. Ask them to use the link in the email.",
+  recipient_unsubscribed: "That person unsubscribed from these emails, so this channel cannot be switched back on. Use a different address, and that person will be asked to confirm it first.",
   invalid_name: "Give the channel a name of up to 60 characters.",
   invalid_kind: "Choose a channel type.",
   invalid_config: "Fill in the destination details.",
