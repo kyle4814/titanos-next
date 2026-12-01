@@ -1,0 +1,17 @@
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.card { border: 1px solid var(--pe-line); border-radius: 16px; background: var(--pe-card2); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.card > * { margin: 0; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.name { font-weight: 600; color: #fff; word-break: break-word; }
+.pill { font: 600 12px/1 var(--font-mono), monospace; letter-spacing: 0.06em; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--pe-line); color: var(--pe-mute); }
+.pillOn { color: var(--pe-ok, #4ade80); border-color: rgba(74, 222, 128, 0.4); }
+.pillOff { color: #ff9b9b; border-color: rgba(255, 107, 107, 0.4); }
+.meta { font-size: 14px; color: var(--pe-mute); word-break: break-word; }
+.note { font-size: 13px; color: var(--pe-mute); }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--pe-mute); }
+.field input, .field select { width: 100%; box-sizing: border-box; min-height: 44px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.banner { border: 1px solid var(--pe-line-gold); border-radius: 12px; padding: 12px 14px; }
+@media (max-width: 420px) { .row { grid-template-columns: 1fr; } .actions > button { flex: 1 1 100%; } }

@@ -1,7 +1,7 @@
 {
   "schema": "export-pages/1",
-  "count": 276,
-  "routes_count": 275,
+  "count": 277,
+  "routes_count": 276,
   "system_pages": [
     "404.html",
     "_not-found.html"
@@ -17,6 +17,7 @@
     "app/estate.html",
     "app/keys.html",
     "app/login.html",
+    "app/notifications.html",
     "app/partner.html",
     "app/webhooks.html",
     "audit.html",

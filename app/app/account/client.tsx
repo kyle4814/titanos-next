@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { CreditCard, FileText, Handshake, History, KeyRound, LifeBuoy, ListChecks, ScanSearch, Webhook, Wrench } from "lucide-react";
+import { CreditCard, FileText, Handshake, History, KeyRound, LifeBuoy, ListChecks, ScanSearch, Bell, Webhook, Wrench } from "lucide-react";
 import { SITE } from "@/lib/config";
 import { useSignedIn } from "@/components/app/useSession";
 import { MORE_LINKS, type MoreKey } from "@/components/app/shellModel";
 
 // Hub: links only, no data. On a phone this is how the plan pages are reached (five bottom tabs only).
-const ICONS: Record<MoreKey, typeof KeyRound> = { findings: ScanSearch, quests: ListChecks, reports: FileText, autofix: Wrench, scans: History, hire: LifeBuoy, billing: CreditCard, keys: KeyRound, webhooks: Webhook, partner: Handshake };
+const ICONS: Record<MoreKey, typeof KeyRound> = { findings: ScanSearch, quests: ListChecks, reports: FileText, autofix: Wrench, scans: History, hire: LifeBuoy, billing: CreditCard, keys: KeyRound, webhooks: Webhook, notifications: Bell, partner: Handshake };
 
 export default function AccountClient() {
   const signedIn = useSignedIn();

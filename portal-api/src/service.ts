@@ -26,7 +26,7 @@ import type { OwnerStore, ZoneProvider } from "./owner/engine.ts";
 import type { DohFetch } from "../../lib/guestscan/scan.ts";
 export interface OwnerDeps { store: OwnerStore; doh: (domain: string) => DohFetch; zones: ZoneProvider }
 import { marketExport, hasActiveMarketJobs, type MarketDeps } from "./market/service.ts";
-export interface Deps { passwords?: import("./password_types.ts").PasswordStore; subscribers?: import("./subscribe.ts").SubscriberStore; owner?: OwnerDeps; market?: MarketDeps; store: Store; billing: BillingProvider; dns: TxtResolver; mailer: Mailer; now: () => number; siteOrigin: string; webhookSecret?: string; stripeMode?: "test" | "live"; receiptSecret?: string; receiptKeyring?: import("./agent/receipt.ts").ReceiptKeyring; operatorSecret?: string; log?: (line: string) => void; model?: import("./agent/tools.ts").ModelClient; ent?: EntContext; throttle?: import("./throttle.ts").Throttle; booking?: import("./booking/types.ts").BookingDeps; hire?: import("./owner/hire.ts").HireDeps; webhooks?: import("./webhooks/service.ts").WebhookDeps; events?: import("./events/store.ts").EventStore }
+export interface Deps { passwords?: import("./password_types.ts").PasswordStore; subscribers?: import("./subscribe.ts").SubscriberStore; owner?: OwnerDeps; market?: MarketDeps; store: Store; billing: BillingProvider; dns: TxtResolver; mailer: Mailer; now: () => number; siteOrigin: string; webhookSecret?: string; stripeMode?: "test" | "live"; receiptSecret?: string; receiptKeyring?: import("./agent/receipt.ts").ReceiptKeyring; operatorSecret?: string; log?: (line: string) => void; model?: import("./agent/tools.ts").ModelClient; ent?: EntContext; throttle?: import("./throttle.ts").Throttle; booking?: import("./booking/types.ts").BookingDeps; hire?: import("./owner/hire.ts").HireDeps; webhooks?: import("./webhooks/service.ts").WebhookDeps; events?: import("./events/store.ts").EventStore; notify?: import("./notify/types.ts").NotifyBinding }
 // f181: HttpError lives in util.ts (service.ts <-> plan_change_service.ts was a runtime import cycle); re-exported so every caller keeps working.
 export { HttpError } from "./util.ts";
 import { HttpError } from "./util.ts";
@@ -537,7 +537,6 @@ export async function createKey(d: Deps, a: Account, scopesIn: unknown, caps: { 
   // F-C7: an allow-list, not a sanitiser. Any scope string the catalogue does not define (e.g. "admin") is a 400, never stored.
   // Omitted or empty means a key with no scopes, as before. Allowed = the six agent-door scopes plus the REST v1 scopes (api/scopes.ts).
   if (scopesIn !== undefined && !Array.isArray(scopesIn)) throw new HttpError(400, "invalid_scope");
-  const allowed: readonly string[] = ALL_KEY_SCOPES;
   const allowed: readonly string[] = [...new Set([...ALL_KEY_SCOPES, ...MCP_SCOPES])];
   const asked = (scopesIn ?? []) as unknown[];
   if (asked.length > MAX_KEY_SCOPES || asked.some((s) => typeof s !== "string" || !allowed.includes(s))) throw new HttpError(400, "invalid_scope");

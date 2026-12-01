@@ -1,6 +1,6 @@
 // Pure model for the /app/* shell: tabs, which routes are auth pages, which tab is active. No React, so scripts/test_app_shell.mjs can run it.
 export type TabKey = "home" | "domains" | "shop" | "connect" | "account";
-export type MoreKey = "findings" | "quests" | "reports" | "autofix" | "scans" | "hire" | "billing" | "keys" | "webhooks" | "partner";
+export type MoreKey = "findings" | "quests" | "reports" | "autofix" | "scans" | "hire" | "billing" | "keys" | "webhooks" | "notifications" | "partner";
 export interface Tab { key: TabKey; label: string; href: string; /** extra path prefixes that keep this tab highlighted */ also?: string[] }
 
 export const TABS: Tab[] = [
@@ -8,7 +8,7 @@ export const TABS: Tab[] = [
   { key: "domains", label: "Domains", href: "/app/estate" },
   { key: "shop", label: "Shop", href: "/app/shop" },
   { key: "connect", label: "Connect", href: "/app/connect" },
-  { key: "account", label: "Account", href: "/app/account", also: ["/app/findings", "/app/quests", "/app/reports", "/app/autofix", "/app/scans", "/app/hire", "/app/billing", "/app/keys", "/app/webhooks", "/app/partner"] },
+  { key: "account", label: "Account", href: "/app/account", also: ["/app/findings", "/app/quests", "/app/reports", "/app/autofix", "/app/scans", "/app/hire", "/app/billing", "/app/keys", "/app/webhooks", "/app/notifications", "/app/partner"] },
 ];
 
 /** Pages reached from the Account hub on a phone (five bottom tabs only) and listed in the desktop side nav under their group. */
@@ -23,6 +23,7 @@ export const MORE_LINKS: MoreLink[] = [
   { key: "billing", label: "Billing", href: "/app/billing", group: "account", blurb: "Your plans, invoices and payment details.", side: true },
   { key: "keys", label: "API keys", href: "/app/keys", group: "account", blurb: "Create and revoke keys for the Connector and your own tools.", side: false },
   { key: "webhooks", label: "Webhooks", href: "/app/webhooks", group: "account", blurb: "Send signed events to your own tools, with a log of every delivery.", side: false },
+  { key: "notifications", label: "Notifications", href: "/app/notifications", group: "account", blurb: "Send alerts to Slack, Teams, Discord, Telegram or email.", side: false },
   { key: "partner", label: "Partner and referrals", href: "/app/partner", group: "account", blurb: "Your partner link and referral earnings.", side: false },
 ];
 

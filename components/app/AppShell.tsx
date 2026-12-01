@@ -4,7 +4,7 @@ import "@/app/app/portal.css";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CreditCard, FileText, Globe, Handshake, History, Home, LifeBuoy, ListChecks, LogOut, Plug, ScanSearch, ShoppingBag, UserRound, Webhook, Wrench } from "lucide-react";
+import { CreditCard, FileText, Globe, Handshake, History, Home, LifeBuoy, ListChecks, LogOut, Plug, ScanSearch, ShoppingBag, UserRound, Bell, Webhook, Wrench } from "lucide-react";
 import { browserApi, call, signOut } from "@/lib/portal";
 import { listOwnerDomains } from "@/lib/owner";
 import { MORE_LINKS, TABS, activeMore, activeTab, isAuthPath, welcomeName, type MoreKey, type TabKey } from "./shellModel";
@@ -12,7 +12,7 @@ import ConciergeButton from "./ConciergeButton";
 import { announceSessionChange, useSignedIn } from "./useSession";
 
 const ICONS: Record<TabKey, typeof Home> = { home: Home, domains: Globe, shop: ShoppingBag, connect: Plug, account: UserRound };
-const MORE_ICONS: Record<MoreKey, typeof Home> = { findings: ScanSearch, quests: ListChecks, reports: FileText, autofix: Wrench, scans: History, hire: LifeBuoy, billing: CreditCard, keys: Plug, webhooks: Webhook, partner: Handshake };
+const MORE_ICONS: Record<MoreKey, typeof Home> = { findings: ScanSearch, quests: ListChecks, reports: FileText, autofix: Wrench, scans: History, hire: LifeBuoy, billing: CreditCard, keys: Plug, webhooks: Webhook, notifications: Bell, partner: Handshake };
 
 function Brand() {
   return <Link href="/app" className="ap-brand" aria-label="TITANOS home"><span className="ap-brand__mark" aria-hidden="true">T</span><span className="ap-brand__word">TITANOS</span></Link>;
