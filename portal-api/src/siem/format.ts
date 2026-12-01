@@ -55,7 +55,8 @@ export function toCef(e: Envelope): string {
     ["request", cefExt(d.proof_url ?? d.url, 1024)],
     ["msg", cefExt(d.detail ?? d.result ?? d.cause, 1024)],
   ];
-  const kept = ext.filter(([k, v]) => v !== "" || k === "rt");   // an absent field is left out, not sent as an empty value
+  // An absent field is left out, not sent as an empty value; a Label is dropped together with its empty value.
+  const kept = ext.filter(([k, v], i) => (k.endsWith("Label") ? ext[i + 1][1] !== "" : v !== "" || k === "rt"));
   const head = ["CEF:0", "TITANOS", "Monitor", "1", cefHeader(e.type, 64), cefHeader(NAMES[e.type] ?? e.type, 128), String(cefSeverity(e.type, d))].join("|");
   return `${head}|${kept.map(([k, v]) => `${k}=${v}`).join(" ")}`;
 }
