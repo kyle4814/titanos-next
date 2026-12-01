@@ -12,3 +12,11 @@ export { default as howToReadACyberInsuranceProposalForm } from "@/lib/seo2/cybe
 export { default as ransomwareCoverAndSublimits } from "@/lib/seo2/cyber-insurance/ransomware-cover-and-sublimits";
 export { default as socialEngineeringAndInvoiceFraudCover } from "@/lib/seo2/cyber-insurance/social-engineering-and-invoice-fraud-cover";
 export { default as whatDrivesCyberInsurancePremiums } from "@/lib/seo2/cyber-insurance/what-drives-cyber-insurance-premiums";
+export { default as cyberInsuranceApplicationDeclinedReasons } from "@/lib/seo2/cyber-insurance/cyber-insurance-application-declined-reasons";
+export { default as cyberInsuranceBusinessInterruptionCoverExplained } from "@/lib/seo2/cyber-insurance/cyber-insurance-business-interruption-cover-explained";
+export { default as cyberInsuranceCostForSmallBusinessAustralia } from "@/lib/seo2/cyber-insurance/cyber-insurance-cost-for-small-business-australia";
+export { default as cyberInsuranceExcessAndLimitsHowToChoose } from "@/lib/seo2/cyber-insurance/cyber-insurance-excess-and-limits-how-to-choose";
+export { default as cyberInsuranceForSoleTradersAndContractors } from "@/lib/seo2/cyber-insurance/cyber-insurance-for-sole-traders-and-contractors";
+export { default as cyberInsuranceRenewalQuestionsAndPreparation } from "@/lib/seo2/cyber-insurance/cyber-insurance-renewal-questions-and-preparation";
+export { default as cyberInsuranceWaitingPeriodsAndRetroactiveDates } from "@/lib/seo2/cyber-insurance/cyber-insurance-waiting-periods-and-retroactive-dates";
+export { default as doINeedCyberInsuranceSmallBusiness } from "@/lib/seo2/cyber-insurance/do-i-need-cyber-insurance-small-business";
