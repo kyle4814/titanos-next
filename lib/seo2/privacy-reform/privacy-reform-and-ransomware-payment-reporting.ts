@@ -4,7 +4,7 @@ const entry: Seo2Entry = {
   "slug": "privacy-reform-and-ransomware-payment-reporting",
   "label": "Privacy reform and ransomware payment reporting",
   "title": "Ransomware Payment Reporting and the Privacy Act",
-  "metaDescription": "Part 3 of the Cyber Security Act 2024 requires some businesses to report a ransomware payment within 72 hours. See who is covered and how it fits with privacy law.",
+  "metaDescription": "Some businesses must report a ransomware payment within 72 hours under the Cyber Security Act 2024. See who is covered and how it fits with the Privacy Act.",
   "h1": "Ransomware payment reporting and the Privacy Act: two separate duties",
   "intro": [
     "Under Part 3 of the Cyber Security Act 2024, a business that is a reporting business entity and pays a ransomware demand must report the payment within 72 hours. Status: commenced. The Act provides that Part 3 starts on a proclaimed day or, failing that, by the day after six months from Royal Assent, so no later than 30 May 2025. Date checked: 1 December 2026.",
