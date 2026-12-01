@@ -5,5 +5,3 @@ export { default as childrensOnlinePrivacyCode } from "@/lib/seo2/privacy-reform
 export { default as oaicPenaltyTiersAndInfringementNotices } from "@/lib/seo2/privacy-reform/oaic-penalty-tiers-and-infringement-notices";
 export { default as privacyAmendmentAct2024Overview } from "@/lib/seo2/privacy-reform/privacy-amendment-act-2024-overview";
 export { default as statutoryTortSeriousInvasionsOfPrivacy } from "@/lib/seo2/privacy-reform/statutory-tort-serious-invasions-of-privacy";
-export { default as app11TechnicalAndOrganisationalMeasures } from "@/lib/seo2/privacy-reform/app-11-technical-and-organisational-measures";
-export { default as overseasDisclosureAndPrescribedCountries } from "@/lib/seo2/privacy-reform/overseas-disclosure-and-prescribed-countries";

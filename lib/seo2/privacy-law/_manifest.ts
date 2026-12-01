@@ -9,5 +9,3 @@ export { default as northernTerritory } from "@/lib/seo2/privacy-law/northern-te
 export { default as southAustralia } from "@/lib/seo2/privacy-law/south-australia";
 export { default as stateVsFederalPrivacyLaw } from "@/lib/seo2/privacy-law/state-vs-federal-privacy-law";
 export { default as westernAustralia } from "@/lib/seo2/privacy-law/western-australia";
-export { default as newSouthWalesWorkplaceSurveillanceAct } from "@/lib/seo2/privacy-law/new-south-wales-workplace-surveillance-act";
-export { default as surveillanceAndListeningDevicesLawsByState } from "@/lib/seo2/privacy-law/surveillance-and-listening-devices-laws-by-state";

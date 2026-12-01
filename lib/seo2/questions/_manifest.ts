@@ -14,6 +14,4 @@ export { default as howDoIKnowIfMyEmailHasBeenHacked } from "@/lib/seo2/question
 export { default as howLongDoIHaveToNotifyADataBreach } from "@/lib/seo2/questions/how-long-do-i-have-to-notify-a-data-breach";
 export { default as howLongToKeepCustomerRecordsAustralia } from "@/lib/seo2/questions/how-long-to-keep-customer-records-australia";
 export { default as isATaxFileNumberDifferentFromOtherPersonalInformation } from "@/lib/seo2/questions/is-a-tax-file-number-different-from-other-personal-information";
-export { default as shouldIPayARansomwareDemand } from "@/lib/seo2/questions/should-i-pay-a-ransomware-demand";
 export { default as whatIsANotifiableDataBreach } from "@/lib/seo2/questions/what-is-a-notifiable-data-breach";
-export { default as whatIsTheDifferenceBetweenSpfDkimAndDmarc } from "@/lib/seo2/questions/what-is-the-difference-between-spf-dkim-and-dmarc";
