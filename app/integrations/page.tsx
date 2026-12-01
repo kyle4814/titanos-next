@@ -6,7 +6,9 @@ import { article, breadcrumbs, faqPage } from "@/lib/jsonld";
 import { ByLine, Crumbs, Disclaimer, Faq } from "@/components/integrations/GuideView";
 import "@/components/home-redesign/home-redesign.css";
 import "@/components/integrations/integrations.css";
-import { AS_AT, COMPLIANCE_SOURCES, GUIDES, HUB, REVIEWED, TASK_LABEL, type TaskKey } from "@/lib/integrations";
+import Directory, { type DirItem } from "@/components/integrations/Directory";
+import RequestForm from "@/components/integrations/RequestForm";
+import { AS_AT, CATALOGUE, COMPLIANCE_SOURCES, GROUPS, GUIDES, HUB, REVIEWED, STATUS_LABEL, TASK_LABEL, countsByStatus, entryPath, type TaskKey } from "@/lib/integrations";
 
 
 export const metadata: Metadata = withSeo("/integrations", {
@@ -15,6 +17,17 @@ export const metadata: Metadata = withSeo("/integrations", {
   alternates: { canonical: "https://titanos.tech/integrations" },
   robots: { index: true, follow: true },
 });
+
+const ITEMS: DirItem[] = CATALOGUE.map((e) => ({
+  slug: e.slug,
+  name: e.name,
+  group: e.group,
+  status: e.status,
+  statusLabel: STATUS_LABEL[e.status],
+  summary: e.summary,
+  region: e.region,
+  href: entryPath(e.slug),
+}));
 
 const KEYS: TaskKey[] = ["missed-call", "quote-follow-up", "reviews", "invoices"];
 
@@ -34,12 +47,44 @@ export default function IntegrationsHub() {
           <h1>{HUB.h1}</h1>
           <ByLine />
           <p>
+            {CATALOGUE.length} tools and standards, each with one honest status. Find the tool you use, see how it would connect, and see what works today and what does not. If a tool is missing, any tool that can receive a webhook or call an API can still connect once the integration layer launches.
+          </p>
+          <Disclaimer />
+          <div className="ig-banner">
+            <strong>How to read the status.</strong> Entries marked Via webhook, API, Zapier, Make, n8n or MCP are available when the integration layer launches. That layer is not live yet, so only entries marked Live work today. Planned entries are not built.
+          </div>
+          <ul className="ig-keylist">
+            <li><span className="ig-badge ig-badge--live">Live</span> Works today. {countsByStatus().LIVE} entries.</li>
+            <li><span className="ig-badge ig-badge--via">Via webhook, API, Zapier, Make, n8n or MCP</span> Connects through the generic layer when it launches. {CATALOGUE.length - countsByStatus().LIVE - countsByStatus().PLANNED} entries.</li>
+            <li><span className="ig-badge ig-badge--planned">Planned</span> Not built. {countsByStatus().PLANNED} entries.</li>
+          </ul>
+
+          <h2 id="directory">Every integration</h2>
+          <Directory items={ITEMS} groups={GROUPS} statusLabels={STATUS_LABEL} />
+
+          <h2 id="developers">Developer docs: connect anything</h2>
+          <p>
+            Every tool that can receive a webhook, or call an API, can connect. The generic layer has four parts, and none is live yet:
+          </p>
+          <ul className="ig-list">
+            <li><Link href={entryPath("generic-webhooks")}>Signed outbound webhooks</Link> on finding created, regressed, resolved and scan completed, so any URL can receive an event.</li>
+            <li><Link href={entryPath("generic-rest-api")}>A REST API</Link> with scoped keys to read domains, findings and reports, described by a published <Link href={entryPath("openapi")}>OpenAPI</Link> spec.</li>
+            <li><Link href={entryPath("mcp-agent-door")}>An MCP server</Link> so an AI agent can list domains, read findings and start a scan. Applying a fix by agent is planned, and fixes stay one tap in your account.</li>
+            <li><Link href={entryPath("zapier")}>Zapier</Link>, <Link href={entryPath("make")}>Make</Link>, <Link href={entryPath("n8n")}>n8n</Link> and <Link href={entryPath("power-automate")}>Power Automate</Link> reach every other tool through those webhooks.</li>
+          </ul>
+          <p>Each entry page lists the exact setup steps for its route. No credentials are ever shown on these pages.</p>
+
+          <h2 id="request">Do not see your tool? Ask for it</h2>
+          <p>Every tool that can receive a webhook or call an API can connect: see the <a href="#developers">developer docs</a>. If you want something built first, tell us which tool and what should happen. Requests decide what we build first.</p>
+          <RequestForm />
+
+          <h2 id="trades">{HUB.tradesH2}</h2>
+          <p>
             A small trades business loses work in four quiet places: the call nobody answered, the quote nobody chased, the happy customer nobody asked for a review, and the invoice nobody reminded. The job software you already pay for may do some of these itself. The rest usually needs a connector such as Zapier or Make, or the vendor&apos;s API.
           </p>
           <p>
             These five guides sort that out for ServiceM8, Tradify, simPRO, Fergus and Jobber. For each job they show what the software does natively, what needs Zapier, Make or the API, and the exact steps, with a link to the vendor&apos;s own page for every claim. Each also carries a worked example whose numbers are labelled as examples.
           </p>
-          <Disclaimer />
 
           <h2>The comparison, from the vendors&apos; own pages</h2>
           <div className="ig-table-wrap">

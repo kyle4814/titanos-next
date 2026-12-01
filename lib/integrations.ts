@@ -660,12 +660,34 @@ export function getGuide(slug: string): Guide {
 }
 
 export const HUB = {
-  metaTitle: "Trade Software Automation: ServiceM8, Tradify, simPRO",
-  metaDescription: "Compare how ServiceM8, Tradify, simPRO, Fergus and Jobber handle missed-call texts, quote follow-up, reviews and invoice reminders, from vendor documentation.",
-  h1: "Trade Software Automation Guides: ServiceM8, Tradify, simPRO, Fergus and Jobber",
+  metaTitle: "Integrations Directory: Connect Any Tool to TITANOS",
+  metaDescription: "Search the TITANOS integrations directory: PSA, RMM, DNS, SIEM, chat and more, each with an honest status, plus how any webhook or API tool can connect.",
+  h1: "TITANOS Integrations Directory",
+  tradesH2: "Trade software guides: ServiceM8, Tradify, simPRO, Fergus and Jobber",
   faq: [
+    { q: "Does every tool in the directory work today?", a: "No. Each entry carries one status. Live means the code is in the product today. Via webhook, API, Zapier, Make, n8n or MCP means it connects through the generic integration layer, which has not launched yet. Planned means it is not built. We never show a planned entry as working." },
+    { q: "My tool is not listed. Can it still connect?", a: "Any tool that can receive a webhook, or call an API, can connect through the generic layer once it launches. Use the request form on this page and tell us which tool you need first." },
     { q: "Which trade software has the most built-in follow-up automation?", a: `From the vendor pages we read as at ${AS_AT}, Jobber and ServiceM8 document built-in quote, invoice and review follow-ups. Tradify documents quote and invoice reminders. simPRO uses Notifications. Fergus relies on Zapier.` },
     { q: "Have you tested these integrations?", a: "No. Every guide is based on the vendor's own documentation, API reference and marketplace pages, and says so. Treat any Zapier, Make or API route as a plan to trial before you rely on it." },
     { q: "Can I text customers automatically in Australia?", a: "Commercial messages are covered by the Spam Act 2003. Read the ACMA guidance on consent and identification before you automate anything beyond replying to someone who has just contacted you. This is general information, not legal advice." },
   ],
 };
+
+// The full directory (438 tools): typed data, status rules and counts live in lib/integrations/catalogue.ts.
+// Re-exported here so one import path covers both the five trade guides above and the directory.
+export {
+  CATALOGUE,
+  CATALOGUE_REVIEWED,
+  CATALOGUE_REVIEWED_LABEL,
+  DIRECTORY_PAGE_SLUGS,
+  GROUPS,
+  STATUS_LABEL,
+  STATUS_NOTE,
+  LAYER_NOTE,
+  countsByGroup,
+  countsByStatus,
+  entryPath,
+  getEntry,
+  type CatalogueEntry,
+  type IntegrationStatus,
+} from "./integrations/catalogue";

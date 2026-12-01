@@ -7,6 +7,7 @@ import { SITE } from "@/lib/seo";
 import { offerIndexable, SECTOR_PAGES_INDEXABLE } from "@/lib/seo-indexing";
 import { POSTS } from "@/lib/blog";
 import { GUIDES } from "@/lib/guides";
+import { CATALOGUE, CATALOGUE_REVIEWED, DIRECTORY_PAGE_SLUGS } from "@/lib/integrations/catalogue";
 import { GLOSSARY_PAGES, GLOSSARY_REVIEWED } from "@/lib/glossaryPages";
 import { ALL_OFFERS } from "@/lib/offers";
 import { CASES } from "@/lib/caseStudies";
@@ -115,6 +116,8 @@ export function indexableRoutes(): SiteRoute[] {
   for (const o of ALL_OFFERS.filter(offerIndexable)) out.push(mk(`/offers/${o.slug}`, "lib/offers", { priority: 0.7 }));
   for (const p of POSTS) out.push(mk(`/blog/${p.slug}`, undefined, { priority: 0.6, lastModified: new Date(p.updated || p.date) }));
   for (const g of GUIDES) out.push(mk(`/guides/${g.slug}`, undefined, { priority: 0.8, lastModified: new Date(g.updated) }));
+  // Integrations directory: one page per entry (the five trade guides are real app/ folders and are already listed by walk()).
+  for (const slug of DIRECTORY_PAGE_SLUGS) out.push(mk(`/integrations/${slug}`, undefined, { priority: CATALOGUE.find((e) => e.slug === slug)!.priority >= 4 ? 0.6 : 0.5, lastModified: new Date(CATALOGUE_REVIEWED) }));
   for (const g of GLOSSARY_PAGES) out.push(mk(`/glossary/${g.entry.id}`, undefined, { priority: 0.6, lastModified: new Date(GLOSSARY_REVIEWED) }));
   for (const c of CASES) out.push(mk(`/case-studies/${c.slug}`, "lib/caseStudies.ts", { priority: 0.7 }));
   for (const p of PRODUCTS) out.push(mk(`/products/${p.slug}`, "lib/products", { priority: 0.6 }));
