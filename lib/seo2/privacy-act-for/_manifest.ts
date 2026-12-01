@@ -30,3 +30,11 @@ export { default as itManagedServiceProviders } from "@/lib/seo2/privacy-act-for
 export { default as marketingAgencies } from "@/lib/seo2/privacy-act-for/marketing-agencies";
 export { default as recruitmentAgencies } from "@/lib/seo2/privacy-act-for/recruitment-agencies";
 export { default as trainingOrganisationsRtos } from "@/lib/seo2/privacy-act-for/training-organisations-rtos";
+export { default as carDealerships } from "@/lib/seo2/privacy-act-for/car-dealerships";
+export { default as chiropractorsAndOsteopaths } from "@/lib/seo2/privacy-act-for/chiropractors-and-osteopaths";
+export { default as funeralDirectors } from "@/lib/seo2/privacy-act-for/funeral-directors";
+export { default as migrationAgents } from "@/lib/seo2/privacy-act-for/migration-agents";
+export { default as optometrists } from "@/lib/seo2/privacy-act-for/optometrists";
+export { default as securityAndInvestigationFirms } from "@/lib/seo2/privacy-act-for/security-and-investigation-firms";
+export { default as selfStorageOperators } from "@/lib/seo2/privacy-act-for/self-storage-operators";
+export { default as travelAgencies } from "@/lib/seo2/privacy-act-for/travel-agencies";
