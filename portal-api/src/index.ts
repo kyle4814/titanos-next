@@ -18,6 +18,7 @@ import { traceKeyPrefix, isOperator } from "./agent/keytrace.ts";
 import { agentCard } from "./agent/files.ts";
 import { json, text, empty } from "./http.ts";
 import { entRoute } from "./enterprise/routes.ts";
+import { psaRoute } from "./psa/routes.ts";
 import { workerScheduled } from "./owner/cron.ts";
 import { drainTickScheduled, isDrainTick, type DrainTickOpts } from "./shop/drain_tick_worker.ts";
 import { Throttle, ThrottledError, throttleKey } from "./throttle.ts";
@@ -118,7 +119,7 @@ async function handleInner(req: Request, env: Env, deps?: Deps): Promise<Respons
   if (req.method === "OPTIONS") return empty(204);
   if (!deps) return json({ error: "store_unavailable" }, 503);
   try {
-    return await route(req, pathname, deps);
+    return await route(req, pathname, deps, env);
   } catch (e) {
     if (e instanceof ThrottledError) { const r = json({ error: e.code }, 429); r.headers.set("retry-after", String(e.retryAfterSec)); return r; }
     if (e instanceof HttpError) return json({ error: e.code }, e.status);
@@ -128,7 +129,7 @@ async function handleInner(req: Request, env: Env, deps?: Deps): Promise<Respons
   }
 }
 
-async function route(req: Request, path: string, d: Deps): Promise<Response> {
+async function route(req: Request, path: string, d: Deps, env: Env): Promise<Response> {
   const m = req.method;
   const seg = path.split("/").filter(Boolean);
   if (path === "/v1/subscribe") {   // public mailing-list capture (declaration page). Capture only: no mail is ever sent from here.
@@ -229,6 +230,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (nr) return nr;
   const sr = await siemRoute(req, path, d, (scope, who) => counted(d, req, scope, who)); if (sr) return sr;   // SIEM export (src/siem)
   const a = await svc.authenticate(d, req.headers.get("authorization"));
+  if (seg[0] === "psa") return psaRoute(req, path, d, env, a);   // PSA ticket push (lane psa): src/psa/routes.ts
   if (seg[0] === "market" || seg[0] === "pro") {
     if (path === "/market/jobs" && m === "POST") return json(await mkt.createJob(d, a, await body(req)), 201);
     if (path === "/market/jobs" && m === "GET") return json(await mkt.myJobs(d, a));
