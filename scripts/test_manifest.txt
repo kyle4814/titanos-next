@@ -13,6 +13,7 @@ node scripts/test_billing_page.mjs
 node --experimental-strip-types scripts/test_plan_names.mjs
 node scripts/test_payment_return.mjs
 node scripts/test_hire_page.mjs
+node --experimental-strip-types --no-warnings scripts/test_schedule_page.mjs out
 node scripts/test_concierge_button.mjs
 node --experimental-strip-types scripts/test_connect.mjs
 node scripts/test_estate_cards.mjs
