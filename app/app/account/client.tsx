@@ -16,7 +16,7 @@ import s from "./account.module.css";
 export const ICONS: Record<MoreKey, typeof KeyRound> = {
   findings: ScanSearch, quests: ListChecks, reports: FileText, autofix: Wrench, scans: History, hire: LifeBuoy, billing: CreditCard, keys: KeyRound, partner: Handshake,
   team: Users, notifications: Bell, schedule: CalendarClock, export: Download, clients: Briefcase, "status-page": Globe, search: Search, "agent-tools": Bot,
-  activity: Activity, audit: ClipboardList, "key-usage": BarChart3, changelog: Megaphone, "level-history": TrendingUp, "hours-ledger": Hourglass, "pro-board": LifeBuoy,
+  activity: Activity, "audit-log": ClipboardList, "key-usage": BarChart3, changelog: Megaphone, "level-history": TrendingUp, "hours-ledger": Hourglass, "pro-board": LifeBuoy,
 };
 
 const DELETE_ERRORS: Record<string, string> = {

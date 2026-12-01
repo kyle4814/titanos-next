@@ -33,7 +33,7 @@ eq(welcomeName(null, null), null, "welcome null when nothing known");
 
 
 // saas-06: the fifteen new routes, groups tools and insight, side:false by default, Back to Account rule.
-const NEW = ["team", "notifications", "schedule", "export", "activity", "audit", "key-usage", "clients", "status-page", "changelog", "search", "level-history", "hours-ledger", "pro-board", "agent-tools"];
+const NEW = ["team", "notifications", "schedule", "export", "activity", "audit-log", "key-usage", "clients", "status-page", "changelog", "search", "level-history", "hours-ledger", "pro-board", "agent-tools"];
 for (const k of NEW) {
   const m = MORE_LINKS.find((x) => x.key === k);
   ok(!!m, `${k} is a More link`);
@@ -61,5 +61,8 @@ ok(/AppShell/.test(read("app/app/layout.tsx")), "app/app/layout.tsx renders AppS
 { const ac = read("app/app/account/client.tsx");
   ok(/MORE_LINKS/.test(ac), "account hub renders every More link (phone route to the plan pages)");
   ok(["keys", "partner", "findings", "quests", "reports", "autofix", "scans", "hire", "billing"].every((k) => MORE_LINKS.some((m) => m.key === k)), "hub covers keys, partner, billing and all plan pages"); }
+// Regression: the audit log page lives at app/app/audit-log (saas-15). A link to /app/audit would 404.
+eq(MORE_LINKS.find((m) => m.key === "audit-log")?.href, "/app/audit-log", "audit log links to the real route /app/audit-log");
+ok(!MORE_LINKS.some((m) => m.href === "/app/audit"), "no link to the non-existent /app/audit");
 console.log(fail ? `FAIL ${fail}` : "ALL PASS");
 process.exit(fail ? 1 : 0);

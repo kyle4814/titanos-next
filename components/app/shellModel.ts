@@ -2,12 +2,12 @@
 export type TabKey = "home" | "domains" | "shop" | "connect" | "account";
 export type MoreKey = "findings" | "quests" | "reports" | "autofix" | "scans" | "hire" | "billing" | "keys" | "partner"
   | "team" | "notifications" | "schedule" | "export" | "clients" | "status-page" | "search" | "agent-tools"
-  | "activity" | "audit" | "key-usage" | "changelog" | "level-history" | "hours-ledger" | "pro-board";
+  | "activity" | "audit-log" | "key-usage" | "changelog" | "level-history" | "hours-ledger" | "pro-board";
 export type MoreGroup = "plan" | "account" | "tools" | "insight";
 export interface Tab { key: TabKey; label: string; href: string; /** extra path prefixes that keep this tab highlighted */ also?: string[] }
 
 // Routes added after the first nine More links; the Account tab stays highlighted on each (also derived in activeTab from MORE_LINKS).
-const NEW_ROUTES = ["team", "notifications", "schedule", "export", "clients", "status-page", "search", "agent-tools", "activity", "audit", "key-usage", "changelog", "level-history", "hours-ledger", "pro-board"].map((k) => "/app/" + k);
+const NEW_ROUTES = ["team", "notifications", "schedule", "export", "clients", "status-page", "search", "agent-tools", "activity", "audit-log", "key-usage", "changelog", "level-history", "hours-ledger", "pro-board"].map((k) => "/app/" + k);
 
 export const TABS: Tab[] = [
   { key: "home", label: "Home", href: "/app" },
@@ -38,12 +38,12 @@ export const MORE_LINKS: MoreLink[] = [
   { key: "search", label: "Search", href: "/app/search", group: "tools", blurb: "Find a finding, quest, report or domain.", side: false },
   { key: "agent-tools", label: "Agent tools", href: "/app/agent-tools", group: "tools", blurb: "The tools your connected AI agents can call.", side: false },
   { key: "activity", label: "Activity", href: "/app/activity", group: "insight", blurb: "What happened on your account, newest first.", side: false },
-  { key: "audit", label: "Audit log", href: "/app/audit", group: "insight", blurb: "Who changed what, and when.", side: false },
+  { key: "audit-log", label: "Audit log", href: "/app/audit-log", group: "insight", blurb: "Keys, domains, payments and hire requests, newest first.", side: false },
   { key: "key-usage", label: "Key usage", href: "/app/key-usage", group: "insight", blurb: "How each API key has been used.", side: false },
   { key: "changelog", label: "Changelog", href: "/app/changelog", group: "insight", blurb: "What has changed in TITANOS lately.", side: false },
   { key: "level-history", label: "Level history", href: "/app/level-history", group: "insight", blurb: "How your Business Level moved over time.", side: false },
   { key: "hours-ledger", label: "Hours ledger", href: "/app/hours-ledger", group: "insight", blurb: "The hours given back, line by line (modelled).", side: false },
-  { key: "pro-board", label: "Pro board", href: "/app/pro-board", group: "insight", blurb: "Jobs you have asked a pro to do and where they stand.", side: false },
+  { key: "pro-board", label: "Pro board", href: "/app/pro-board", group: "insight", blurb: "For pro seats: open jobs you can claim, your rank and payouts.", side: false },
 ];
 
 /** Which MORE_LINKS entry (if any) the path sits under. */
