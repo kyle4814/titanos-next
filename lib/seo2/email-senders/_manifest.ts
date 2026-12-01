@@ -12,3 +12,11 @@ export { default as microsoft365ThirdPartySenders } from "@/lib/seo2/email-sende
 export { default as myobAndServicem8EmailsFromYourDomain } from "@/lib/seo2/email-senders/myob-and-servicem8-emails-from-your-domain";
 export { default as sendgridDomainAuthentication } from "@/lib/seo2/email-senders/sendgrid-domain-authentication";
 export { default as wordpressWoocommerceSmtpAuthentication } from "@/lib/seo2/email-senders/wordpress-woocommerce-smtp-authentication";
+export { default as activecampaignDomainAuthentication } from "@/lib/seo2/email-senders/activecampaign-domain-authentication";
+export { default as constantContactDomainAuthentication } from "@/lib/seo2/email-senders/constant-contact-domain-authentication";
+export { default as brevoSpfDkimDmarc } from "@/lib/seo2/email-senders/brevo-spf-dkim-dmarc";
+export { default as mailerliteDomainAuthentication } from "@/lib/seo2/email-senders/mailerlite-domain-authentication";
+export { default as mailgunDomainAuthentication } from "@/lib/seo2/email-senders/mailgun-domain-authentication";
+export { default as postmarkDkimAndReturnPath } from "@/lib/seo2/email-senders/postmark-dkim-and-return-path";
+export { default as zendeskSupportEmailAuthentication } from "@/lib/seo2/email-senders/zendesk-support-email-authentication";
+export { default as salesforceEmailAuthentication } from "@/lib/seo2/email-senders/salesforce-email-authentication";
