@@ -7,6 +7,7 @@ import { PRODUCTS } from "./catalogue.ts";
 import * as own from "./owner/service.ts";
 import * as ownp from "./owner/pages.ts";
 import * as sched from "./schedule.ts";
+import { auditView } from "./auditview.ts";
 import * as mkt from "./market/service.ts";
 import { authenticateKey, handleMcp } from "./agent/mcp.ts";
 import { startTopup, handleCreditEvent, CREDIT_PACKS } from "./agent/credits.ts";
@@ -241,6 +242,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (path === "/domains" && m === "POST") return json(await svc.addDomain(d, a, (await body(req)).domain), 201);
   if (path === "/domains" && m === "GET") return json({ domains: (await d.store.domainsFor(a.id)).map((x) => ({ id: x.id, domain: x.domain, verified: !!x.verifiedAt })) });
   if (seg[0] === "domains" && seg[2] === "verify" && m === "POST") return json(await throttled(d, req, "dnsverify", a.id, () => svc.verifyDomain(d, a, seg[1])));
+  if (path === "/app/audit-log" && m === "GET") return json(await auditView(d, a, new URL(req.url).searchParams.get("limit")));
   if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "findings") return json(await ownp.listFindings(d, a));
   if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "quests") return json(await ownp.listQuests(d, a));
   if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "reports") return json(await ownp.listReports(d, a));
