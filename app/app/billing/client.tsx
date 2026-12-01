@@ -8,6 +8,8 @@ import { browserApi, call, errorText, signOut, signedIn } from "@/lib/portal";
 import { PENDING_RETRY_LABEL, PENDING_STILL_TEXT, submitRefund } from "@/lib/refund";
 import { planLabel } from "@/lib/planNames";
 import { ManageSubscription, RefundPolicyCard, RefundRequest } from "./manage";
+import PaymentReturn from "@/components/app/PaymentReturn";
+import { POLL_MS, parseReturn, returnState } from "@/components/app/paymentReturn";
 import { PRODUCT_INFO, currentPlan, dateAu, money, priceLine, productName, subState, type Purchase, type Sub } from "./catalogue";
 
 const esc = (x: string) => x.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c] as string));
@@ -22,7 +24,20 @@ export default function BillingClient() {
     try { const [b, i] = await Promise.all([call(browserApi(), "GET", "/billing"), call(browserApi(), "GET", "/invoices")]); setData(b); setInvoices(i.invoices); }
     catch (e) { setMsg(errorText(e)); }
   }, []);
-  useEffect(() => { if (signedIn(browserApi())) load(); else setMsg("Sign in from any order page to see your billing."); }, [load]);
+  const [ret, setRet] = useState<{ done?: string; cancelled: boolean }>({ cancelled: false });
+  const [attempts, setAttempts] = useState(0);
+  const read = useCallback(async () => { await load(); setAttempts((n) => n + 1); }, [load]);
+  useEffect(() => { setRet(parseReturn(window.location.search)); }, []);
+  useEffect(() => { if (signedIn(browserApi())) read(); else setMsg("Sign in from any order page to see your billing."); }, [read]);
+  const retState = !data && msg ? ({ kind: "none" } as const) : returnState(ret, data ? data.purchases ?? [] : null, attempts);
+  // Poll while the webhook lands: a few reads, then say "processing" honestly.
+  useEffect(() => {
+    if (retState.kind !== "processing" || !retState.waiting || attempts === 0) return;
+    const t = setTimeout(() => { read(); }, POLL_MS);
+    return () => clearTimeout(t);
+  }, [retState.kind, retState.kind === "processing" && retState.waiting, attempts, read]);
+  const dismissReturn = () => { setRet({ cancelled: false }); try { window.history.replaceState(null, "", window.location.pathname); } catch { /* ignore */ } };
+  const recheck = () => { setAttempts(0); read(); };
 
   const act = async (fn: () => Promise<string>) => { try { setMsg(await fn()); await load(); } catch (e) { setMsg(errorText(e)); } };
   const cancel = (id: string) => act(async () => { const r = await call(browserApi(), "POST", `/subscriptions/${id}/cancel`); return `Cancellation scheduled. Service ends ${new Date(r.effectiveAt).toLocaleDateString("en-AU")}.`; });
@@ -47,6 +62,7 @@ export default function BillingClient() {
   return (
     <main className="pp-main pp-main--narrow">
       <h1>Billing</h1>
+      <PaymentReturn state={retState} onRefresh={recheck} onDismiss={dismissReturn} />
       {msg && <p role="status" className={s.status}>{msg}</p>}
       {pending && (
         <div role="status" data-testid="refund-pending" className={`${s.card} ${s.plan}`}>
