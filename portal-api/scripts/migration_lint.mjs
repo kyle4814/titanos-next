@@ -26,6 +26,9 @@ export const PAIRS = [
   { name: "notifier kinds", ts: { file: "src/notify/types.ts", type: "NotifierKind" }, sql: { table: "notifier_channel", column: "kind" } },
   { name: "notifier channel states", ts: { file: "src/notify/types.ts", type: "ChannelStatus" }, sql: { table: "notifier_channel", column: "status" } },
   { name: "notifier outbox states", ts: { file: "src/notify/types.ts", type: "OutboxState" }, sql: { table: "notifier_outbox", column: "state" } },
+  { name: "siem destination kinds", ts: { file: "src/siem/types.ts", type: "DestKind" }, sql: { table: "siem_destination", column: "kind" } },
+  { name: "siem destination states", ts: { file: "src/siem/types.ts", type: "DestStatus" }, sql: { table: "siem_destination", column: "status" } },
+  { name: "siem destination formats", ts: { file: "src/siem/types.ts", type: "FormatKind" }, sql: { table: "siem_destination", column: "format" } },
 ];
 
 const strLits = (s) => [...s.matchAll(/"([^"\\]*)"|'([^'\\]*)'/g)].map((m) => m[1] ?? m[2]);

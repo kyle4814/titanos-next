@@ -1,4 +1,5 @@
 import { emitBilling } from "./events/emit.ts";
+import { siemRoute } from "./siem/routes.ts";
 import type { Env } from "./env.ts";
 import { unmount } from "./mount.ts";
 import * as svc from "./service.ts";
@@ -226,6 +227,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (er) return er;
   const nr = await notifyRoute(req, path, d, { auth: () => svc.authenticate(d, req.headers.get("authorization")), limit: (scope, who) => counted(d, req, scope, who) });   // native notifiers (lane ntf): Slack, Teams, Discord, Telegram, email
   if (nr) return nr;
+  const sr = await siemRoute(req, path, d, (scope, who) => counted(d, req, scope, who)); if (sr) return sr;   // SIEM export (src/siem)
   const a = await svc.authenticate(d, req.headers.get("authorization"));
   if (seg[0] === "market" || seg[0] === "pro") {
     if (path === "/market/jobs" && m === "POST") return json(await mkt.createJob(d, a, await body(req)), 201);
