@@ -6,6 +6,7 @@ import s from "./billing.module.css";
 import { useCallback, useEffect, useState } from "react";
 import { browserApi, call, errorText, signOut, signedIn } from "@/lib/portal";
 import { PENDING_RETRY_LABEL, PENDING_STILL_TEXT, submitRefund } from "@/lib/refund";
+import { ManageSubscription, RefundPolicyCard, RefundRequest } from "./manage";
 import { PRODUCT_INFO, currentPlan, dateAu, money, priceLine, productName, subState, type Purchase, type Sub } from "./catalogue";
 
 const esc = (x: string) => x.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c] as string));
@@ -62,19 +63,17 @@ export default function BillingClient() {
               <p className={s.price}>{priceLine(planPurchase?.amountCents ?? PRODUCT_INFO[plan.productId]?.amountCents ?? 0, plan.productId)}</p>
               <span className={`${s.pill} ${planState === "active" ? s.pillOk : s.pillWarn}`}>{planState === "active" ? "Active" : `Ends ${dateAu(plan.cancelAt as number)}`}</span>
               <p className={s.meta}>Started {dateAu(plan.startedAt)}.</p>
-              <div className={s.actions}>
-                {planState === "active" && <button className={BTN} onClick={() => cancel(plan.id)}>Cancel plan</button>}
-                {data.portalUrl && <a className={BTN} href={data.portalUrl}>Update your card on Stripe</a>}
-              </div>
+              {planState === "active" && <div className={s.actions}><button className={BTN} onClick={() => cancel(plan.id)}>Cancel plan</button></div>}
             </>) : (<>
               <h2 id="bl-plan" className={s.title}>No active plan</h2>
               <p className={s.meta}>You have no subscription running. The free scan costs nothing, and plans are listed on the pricing page.</p>
               <div className={s.actions}>
                 <a className={BTN} href="/pricing">See plans</a>
-                {data.portalUrl && <a className={BTN} href={data.portalUrl}>Update your card on Stripe</a>}
               </div>
             </>)}
           </section>
+
+          <ManageSubscription portalUrl={data.portalUrl} />
 
           <section className={s.card} aria-labelledby="bl-buy">
             <h2 id="bl-buy" className={s.title}>Purchases</h2>
@@ -86,16 +85,18 @@ export default function BillingClient() {
                   <div className={s.itemHead}><span className={s.itemName}>{productName(p.productId)}</span><span className={s.itemAmt}>{money(p.amountCents)}</span></div>
                   <span className={`${s.pill} ${p.status === "paid" ? s.pillOk : s.pillDim}`}>{p.status}</span>
                   {p.paidAt && <p className={s.meta}>Paid {dateAu(p.paidAt)}{sub?.cancelAt ? `. Ends ${dateAu(sub.cancelAt)}` : ""}</p>}
-                  {(sub && !sub.cancelAt && !sub.cancelledAt || p.status === "paid") && (
+                  {(sub && !sub.cancelAt && !sub.cancelledAt) && (
                     <div className={s.actions}>
                       {sub && !sub.cancelAt && !sub.cancelledAt && <button className={BTN} onClick={() => cancel(sub.id)}>Cancel</button>}
-                      {p.status === "paid" && <button className={BTN} onClick={() => refund(p.id)}>Request refund</button>}
                     </div>
                   )}
+                  {p.status === "paid" && <RefundRequest purchaseId={p.id} productId={p.productId} productLabel={productName(p.productId)} onRequest={(id) => refund(id)} />}
                 </div>
               );
             })}
           </section>
+
+          <RefundPolicyCard />
 
           <section className={s.card} aria-labelledby="bl-inv">
             <h2 id="bl-inv" className={s.title}>Invoices</h2>
