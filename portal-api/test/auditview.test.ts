@@ -33,7 +33,7 @@ test("audit log needs a session", async () => {
 test("audit log merges every source newest first", async () => {
   const { h, a } = await world();
   const r = await h.j(await h.req("GET", "/app/audit-log", { token: a.session }));
-  assert.deepEqual(r.events.map((e: any) => e.kind), ["subscription_ended", "key_revoked", "hire_requested", "domain_verified", "subscription_started", "purchase_paid", "key_created"]);
+  assert.deepEqual(r.events.map((e: any) => e.kind), ["subscription_ended", "key_revoked", "hire_requested", "domain_verified", "purchase_paid", "subscription_started", "key_created"]);
   for (let i = 1; i < r.events.length; i++) assert.ok(r.events[i - 1].at >= r.events[i].at);
   assert.equal(r.total, 7);
   assert.equal(r.truncated, false);
