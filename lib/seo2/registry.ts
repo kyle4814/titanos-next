@@ -9,6 +9,12 @@ import { ENTRIES as TEMPLATES } from "@/lib/seo2/templates";
 import { ENTRIES as COMPARE } from "@/lib/seo2/compare";
 import { ENTRIES as QUESTIONS } from "@/lib/seo2/questions";
 import { ENTRIES as PRIVACY_REFORM } from "@/lib/seo2/privacy-reform";
+import { ENTRIES as EMAIL_SENDERS } from "@/lib/seo2/email-senders";
+import { ENTRIES as EMAIL_ERRORS } from "@/lib/seo2/email-errors";
+import { ENTRIES as SPAM_ACT } from "@/lib/seo2/spam-act";
+import { ENTRIES as CYBER_INSURANCE } from "@/lib/seo2/cyber-insurance";
+import { ENTRIES as BREACH_SCENARIOS } from "@/lib/seo2/breach-scenarios";
+import { ENTRIES as ESSENTIAL_EIGHT_CONTROLS } from "@/lib/seo2/essential-eight-controls";
 
 export const REGISTRY: Record<Seo2FamilyKey, Seo2Entry[]> = {
   "privacy-act-for": PRIVACY_ACT_FOR,
@@ -18,6 +24,12 @@ export const REGISTRY: Record<Seo2FamilyKey, Seo2Entry[]> = {
   compare: COMPARE,
   questions: QUESTIONS,
   "privacy-reform": PRIVACY_REFORM,
+  "email-senders": EMAIL_SENDERS,
+  "email-errors": EMAIL_ERRORS,
+  "spam-act": SPAM_ACT,
+  "cyber-insurance": CYBER_INSURANCE,
+  "breach-scenarios": BREACH_SCENARIOS,
+  "essential-eight-controls": ESSENTIAL_EIGHT_CONTROLS,
 };
 
 export function entriesOf(key: Seo2FamilyKey): Seo2Entry[] {

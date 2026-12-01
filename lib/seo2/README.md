@@ -1,6 +1,6 @@
 # seo2 content: how to add a page
 
-Seven route families, one folder each under `lib/seo2/`:
+Thirteen route families, one folder each under `lib/seo2/`:
 
 | Folder | Route | Param |
 | --- | --- | --- |
@@ -11,6 +11,12 @@ Seven route families, one folder each under `lib/seo2/`:
 | `compare` | `/compare/<slug>` | slug |
 | `questions` | `/questions/<slug>` | slug |
 | `privacy-reform` | `/privacy-reform/<slug>` | slug |
+| `email-senders` | `/email-security/senders/<slug>` | slug |
+| `email-errors` | `/email-security/errors/<slug>` | slug |
+| `spam-act` | `/spam-act/<slug>` | slug |
+| `cyber-insurance` | `/cyber-insurance/<slug>` | slug |
+| `breach-scenarios` | `/data-breach/<slug>` | slug |
+| `essential-eight-controls` | `/essential-eight/controls/<slug>` | slug |
 
 To add a page:
 
