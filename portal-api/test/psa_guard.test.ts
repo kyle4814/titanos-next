@@ -19,6 +19,7 @@ test("ordinary vendor hosts pass, port 8443 allowed, trailing slash trimmed, uni
 });
 test("blocked IP ranges, every family", () => {
   for (const a of ["0.0.0.1", "10.1.2.3", "100.64.0.1", "127.0.0.1", "169.254.169.254", "172.16.0.1", "172.31.255.255", "192.0.2.5", "192.168.0.1", "198.18.0.1", "198.51.100.1", "203.0.113.9", "224.0.0.1", "255.255.255.255", "::", "::1", "fc00::1", "fd12::1", "fe80::1", "ff02::1", "2001:db8::1", "::ffff:10.0.0.1", "64:ff9b::7f00:1", "2002::1", "garbage"]) assert.equal(isBlockedIp(a), true, a);
+  for (const a of ["::7f00:1", "::a00:1", "::ffff:7f00:1"]) assert.equal(isBlockedIp(a), true, a);   // rev-sec: IPv4-compatible and hex-mapped loopback
   for (const a of ["8.8.8.8", "1.1.1.1", "203.0.114.1", "172.32.0.1", "2606:4700:4700::1111"]) assert.equal(isBlockedIp(a), false, a);
 });
 test("a host whose DNS answers a private address, or fails, is refused before any request", async () => {
@@ -50,4 +51,12 @@ test("source scan: only the guard may touch the network, and nothing logs", () =
     assert.equal(fetches.length, 0, `${f} calls fetch directly`);
   }
   assert.match(readFileSync(new URL("../src/index.ts", import.meta.url), "utf8"), /if \(seg\[0\] === "psa"\) return psaRoute\(req, path, d, env, a\);/);
+});
+
+test("rev-sec: a PSA host that streams without end is cut off at the read cap", async () => {
+  let pulled = 0, cancelled = false;
+  const body = new ReadableStream<Uint8Array>({ pull(c) { pulled++; c.enqueue(new Uint8Array(16 * 1024).fill(120)); if (pulled > 10_000) c.close(); }, cancel() { cancelled = true; } });
+  const f: typeof fetch = async () => new Response(body, { status: 200 });
+  const r = await makeCall(f)({ method: "GET", url: "https://psa.msp.example/x", headers: {} });
+  assert.equal(r.status, 200); assert.ok(cancelled, "stream cancelled"); assert.ok(pulled <= 8, `read ${pulled} chunks`);
 });

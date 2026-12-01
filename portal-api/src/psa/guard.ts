@@ -45,7 +45,7 @@ export function isBlockedIp(addr: string): boolean {
   if (!a.includes(":")) return true;                       // not an address at all: refuse
   const mapped = /^(?:::ffff:|64:ff9b::)(\d+\.\d+\.\d+\.\d+)$/.exec(a);
   if (mapped) return isBlockedIp(mapped[1]);
-  if (a === "::" || a === "::1" || a.startsWith("fc") || a.startsWith("fd") || /^fe[89ab]/.test(a) || a.startsWith("ff") || a.startsWith("2001:db8") || a.startsWith("2002:") || a.startsWith("2001:0:") || a.startsWith("::ffff:") || a.startsWith("64:ff9b:")) return true;
+  if (a === "::" || a.startsWith("::") || a.startsWith("fc") || a.startsWith("fd") || /^fe[89ab]/.test(a) || a.startsWith("ff") || a.startsWith("2001:db8") || a.startsWith("2002:") || a.startsWith("2001:0:") || a.startsWith("::ffff:") || a.startsWith("64:ff9b:")) return true;
   return false;
 }
 
@@ -76,6 +76,17 @@ export async function vetHost(url: URL, resolve?: Resolve): Promise<string | nul
 const SECRET_RE = /(authorization|secret|password|token|api[_-]?key|private[_-]?key|clientsecret)("?\s*[:=]\s*"?)(?:(?:Bearer|Basic)\s+)?[^"\s,}&]+/gi;
 export const redact = (s: string) => s.replace(SECRET_RE, "$1$2[redacted]").slice(0, 512);
 
+// Reads at most `cap` bytes of the body and then cancels the stream, so a hostile PSA host cannot stream gigabytes into the Worker (rev-sec).
+async function readCapped(r: Response, cap: number): Promise<string> {
+  if (!r.body) return "";
+  const rd = r.body.getReader(), chunks: Uint8Array[] = []; let n = 0;
+  try { while (n < cap) { const { done, value } = await rd.read(); if (done || !value) break; chunks.push(value); n += value.length; } }
+  finally { try { await rd.cancel(); } catch { /* already closed */ } }
+  const all = new Uint8Array(Math.min(n, cap)); let o = 0;
+  for (const c of chunks) { const take = c.subarray(0, Math.max(0, all.length - o)); all.set(take, o); o += take.length; }
+  return new TextDecoder().decode(all);
+}
+
 // The ONLY place the psa layer touches the network. `fetchFn` is injected (tests pass a fake PSA server).
 export function makeCall(fetchFn: typeof fetch, resolve?: Resolve, timeoutMs = 10_000): Call {
   return async (req): Promise<PsaHttpResult> => {
@@ -86,7 +97,7 @@ export function makeCall(fetchFn: typeof fetch, resolve?: Resolve, timeoutMs = 1
     try {
       const r = await fetchFn(req.url, { method: req.method, headers: { ...req.headers, "user-agent": UA }, body: req.body, redirect: "manual", signal: AbortSignal.timeout(timeoutMs) });
       let txt = "";
-      try { txt = (await r.text()).slice(0, 65536); } catch { /* unreadable body */ }
+      try { txt = await readCapped(r, 65536); } catch { /* unreadable body */ }
       let json: any; try { json = txt ? JSON.parse(txt) : undefined; } catch { /* not json */ }
       const ra = Number(r.headers.get("retry-after"));
       const redirected = r.status >= 300 && r.status < 400;
