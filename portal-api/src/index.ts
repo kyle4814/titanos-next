@@ -1,3 +1,4 @@
+import { siemRoute } from "./siem/routes.ts";
 import type { Env } from "./env.ts";
 import { unmount } from "./mount.ts";
 import * as svc from "./service.ts";
@@ -214,6 +215,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   }
   const er = await entRoute(req, path, d);
   if (er) return er;
+  const sr = await siemRoute(req, path, d, (scope, who) => counted(d, req, scope, who)); if (sr) return sr;   // SIEM export (src/siem)
   const a = await svc.authenticate(d, req.headers.get("authorization"));
   if (seg[0] === "market" || seg[0] === "pro") {
     if (path === "/market/jobs" && m === "POST") return json(await mkt.createJob(d, a, await body(req)), 201);

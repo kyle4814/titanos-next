@@ -20,6 +20,9 @@ export const PAIRS = [
   { name: "card kinds", ts: { file: "src/market/store.ts", iface: "MarketCard", prop: "kind" }, sql: { table: "market_cards", column: "kind" } },
   { name: "ledger kinds", ts: { file: "src/enterprise/types.ts", type: "LedgerKind" }, sql: { table: "partner_ledger", column: "kind" } },
   { name: "tenant kinds", ts: { file: "src/enterprise/types.ts", type: "TenantKind" }, sql: { table: "tenants", column: "kind" } },
+  { name: "siem destination kinds", ts: { file: "src/siem/types.ts", type: "DestKind" }, sql: { table: "siem_destination", column: "kind" } },
+  { name: "siem destination states", ts: { file: "src/siem/types.ts", type: "DestStatus" }, sql: { table: "siem_destination", column: "status" } },
+  { name: "siem destination formats", ts: { file: "src/siem/types.ts", type: "FormatKind" }, sql: { table: "siem_destination", column: "format" } },
 ];
 
 const strLits = (s) => [...s.matchAll(/"([^"\\]*)"|'([^'\\]*)'/g)].map((m) => m[1] ?? m[2]);
