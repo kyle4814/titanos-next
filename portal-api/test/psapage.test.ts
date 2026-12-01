@@ -16,7 +16,7 @@ function viaRoutes(kind: "connectwise" | "autotask" | "halopsa", account = "acc_
   const call: CallFn = async (method, path, body) => {
     try {
       const r = await psaRoute(new Request("https://api.test" + path, { method, body: body ? JSON.stringify(body) : undefined }), path, {} as never, {} as never, { id: account, email: "a@x.example", seat: "owner", createdAt: 1 }, { deps });
-      return await r.json();
+      const j: any = await r.json(); if (!r.ok) throw Object.assign(new Error(j?.error), { status: r.status, code: j?.error }); return j;
     } catch (e: any) { throw Object.assign(new Error(e.code), { status: e.status, code: e.code }); }
   };
   return { call, fake, store };
