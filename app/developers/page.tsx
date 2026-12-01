@@ -58,7 +58,7 @@ export default function DevelopersPage() {
             <li><strong>Retries.</strong> Every write accepts an <code>Idempotency-Key</code> header. The same key and request returns the first answer. The same key with a different request is a 422. Only a successful answer is kept, for 24 hours.</li>
             <li><strong>Limits.</strong> Per 60 second window: 600 reads, 60 writes, 10 scans. A 429 carries <code>Retry-After</code>, and every answer carries <code>RateLimit-Limit</code>, <code>RateLimit-Remaining</code> and <code>RateLimit-Reset</code>. The count is kept per server instance, so treat the numbers as a floor.</li>
             <li><strong>Safer keys.</strong> A key can expire, can be limited to some of your domains, and can be limited to certain caller addresses. Key creation and revoking need you signed in, never another key, so a leaked key cannot mint a stronger one.</li>
-            <li><strong>Changes.</strong> New fields and new endpoints are not breaking, so ignore fields you do not recognise. A breaking change would ship as a new version with at least 12 months of notice.</li>
+            <li><strong>Changes.</strong> New fields and new endpoints are not breaking, so ignore fields you do not recognise. A breaking change would ship as a new version, and the old version would stay available for a notice period that we would publish first.</li>
             <li><strong>Read only until you say so.</strong> TITANOS reads public DNS. A fix changes a record only through a DNS connection you have approved, and every fix can be undone.</li>
           </ul></div>
         </section>
