@@ -19,11 +19,11 @@ export interface ConsoleView { generatedAt: number; sections: ConsoleSection[]; 
 export const CONSOLE_PATH = "/app/integrations/console";
 const MAX_DELIVERIES = 500, MAX_ERRORS = 20, MAX_ITEMS = 100, MSG_MAX = 160;
 
-const META: Record<SectionId, { label: string; href: string; table: string | null; kind?: "webhook" | "notifier" | "psa"; note: string }> = {
+const META: Record<SectionId, { label: string; href: string; table: string | null; delivers?: boolean; note: string }> = {
   keys: { label: "API keys", href: "/app/keys", table: null, note: "Keys let software call TITANOS on your account." },
-  webhooks: { label: "Webhooks", href: "/app/integrations/webhooks", table: "webhook_endpoint", kind: "webhook", note: "Signed events sent to an address you choose." },
-  notifiers: { label: "Notifications", href: "/app/integrations/notifiers", table: "notifier_channel", kind: "notifier", note: "Alerts to chat and email." },
-  psa: { label: "PSA tickets", href: "/app/integrations/psa", table: "psa_connection", kind: "psa", note: "Tickets in your service desk tool." },
+  webhooks: { label: "Webhooks", href: "/app/integrations/webhooks", table: "webhook_endpoint", delivers: true, note: "Signed events sent to an address you choose." },
+  notifiers: { label: "Notifications", href: "/app/integrations/notifiers", table: "notifier_channel", delivers: true, note: "Alerts to chat and email." },
+  psa: { label: "PSA tickets", href: "/app/integrations/psa", table: "psa_connection", delivers: true, note: "Tickets in your service desk tool." },
   siem: { label: "SIEM", href: "/app/integrations/siem", table: "siem_destination", note: "Findings and events into your security log tool." },
   dns: { label: "DNS connections", href: "/app/integrations/dns", table: "dns_connection", note: "Let TITANOS apply a DNS fix you approve." },
   data: { label: "Import and export", href: "/app/integrations/data", table: "import_batch", note: "CSV and JSON in and out." },
