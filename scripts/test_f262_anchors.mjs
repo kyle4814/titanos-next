@@ -26,6 +26,14 @@ ok((comp.match(/id=\{r\.id\}/g) || []).length === 1, "component sets the section
   ok(/status: "live"/.test(a), "/enterprise#estate anchor is built (live)");
   ok(/<EstateView \/>/.test(comp), "/enterprise#estate section renders the EstateView component");
 }
+// Dashboard cleanup (w50): the /app anchor is customer-facing, with no developer wording, and the dashboard links to every plan page.
+{
+  const a = fs.readFileSync("app/app/anchors.ts", "utf8");
+  ok(/title: "One-tap fixes you can undo"/.test(a), "/app#auto-fix heading is customer-facing intent (one-tap, undoable)");
+  ok(!/Reversible auto-fix|MODELLED|plan line/i.test(fs.readFileSync("components/app/dash/Dash.tsx", "utf8") + a.replace(/plan: "[^"]*"/g, "")), "no developer wording rendered on /app");
+  const d = fs.readFileSync("components/app/dash/Dash.tsx", "utf8");
+  for (const h of ["/app/findings", "/app/reports", "/app/autofix", "/app/quests", "/app/hire", "/app/scans"]) ok(d.includes(`href="${h}"`), `dashboard links to ${h}`);
+}
 const builtIdx = process.argv.indexOf("--built");
 const out = builtIdx > 0 ? process.argv[builtIdx + 1] : null;
 const allText = [];

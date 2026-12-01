@@ -17,6 +17,10 @@ export function LevelCard({ o }: { o: OwnerOverview }) {
       <p className={s.sub}>{p.have} of {p.total} points. The rest are on your open quests.</p>
       {o.next && <p className={s.sub}>Next, Level {o.next.level} ({o.next.name}): {o.next.why}.</p>}
       <p className={s.sub}>{badgeLine(o)}.</p>
+      <div className={s.btns}>
+        <Link className="pe-btn pe-btn--dark pe-btn--sm" href="/app/quests">ALL QUESTS</Link>
+        <Link className="pe-btn pe-btn--dark pe-btn--sm" href="/app/findings">ALL FINDINGS</Link>
+      </div>
     </section>
   );
 }
@@ -32,6 +36,8 @@ export function HoursCard({ o, now, busy, onRescan, onReport }: { o: OwnerOvervi
       <div className={s.btns}>
         <button type="button" className="pe-btn pe-btn--gold pe-btn--sm" disabled={busy} onClick={onRescan}>RE-SCAN NOW</button>
         <button type="button" className="pe-btn pe-btn--dark pe-btn--sm" disabled={busy} onClick={onReport}>SHOW MY REPORT</button>
+        <Link className="pe-btn pe-btn--dark pe-btn--sm" href="/app/reports">ALL REPORTS</Link>
+        <Link className="pe-btn pe-btn--dark pe-btn--sm" href="/app/scans">SCAN HISTORY</Link>
       </div>
     </section>
   );
@@ -42,13 +48,14 @@ export function QuestCard({ q, busy, onFix, onHire }: { q: OwnerQuest; busy: boo
     <div className={s.card}>
       <h3 className={s.qTitle}>{q.title}</h3>
       <p className={s.sub}>{q.evidence}</p>
-      <p className={s.sub}>{q.severity === "FAIL" ? "Important" : "Improvement"}, +{q.xp} points, about {q.minutesWithPlan} min with our plan instead of {q.minutesByHand} by hand (MODELLED).</p>
+      <p className={s.sub}>{q.severity === "FAIL" ? "Important" : "Improvement"}, +{q.xp} points, about {q.minutesWithPlan} min with our plan instead of {q.minutesByHand} by hand (our estimate).</p>
       <div className={s.btns}>
         {q.kind === "auto"
           ? <button type="button" className="pe-btn pe-btn--gold pe-btn--sm" disabled={busy} onClick={onFix}>FIX IT, ONE TAP (UNDOABLE)</button>
           : <Link className="pe-btn pe-btn--dark pe-btn--sm" href="/scan">OPEN GUIDE</Link>}
         <button type="button" className="pe-btn pe-btn--dark pe-btn--sm" disabled={busy} onClick={onHire}>HIRE A PRO</button>
       </div>
+      <p className={s.sub}><Link href="/app/autofix">How one-tap fixes work</Link> · <Link href="/app/hire">Your hire requests</Link></p>
       <p className={s.sub}>{q.kind !== "auto" ? "Guided: we do not guess records only your provider knows. " : ""}A pro is paid only after our re-scan shows it fixed.</p>
     </div>
   );
@@ -73,6 +80,8 @@ export function PlanCard({ plan, monitor, events }: { plan: string; monitor: boo
       <p className={s.sub}>{monitor ? "Stays-fixed monitor is on. We re-scan every day and tell you the moment a fix stops holding." : "Stays-fixed monitor is off. You can re-scan by hand any time."}</p>
       <div className={s.btns}>
         <Link className="pe-btn pe-btn--dark pe-btn--sm" href="/app/billing">BILLING AND INVOICES</Link>
+        <Link className="pe-btn pe-btn--dark pe-btn--sm" href="/app/hire">HIRE A PRO</Link>
+        <Link className="pe-btn pe-btn--dark pe-btn--sm" href="/app/autofix">ONE-TAP FIXES</Link>
         {!monitor && <Link className="pe-btn pe-btn--gold pe-btn--sm" href="/order/monitor">TURN ON THE MONITOR</Link>}
       </div>
       {events.length > 0 && (
