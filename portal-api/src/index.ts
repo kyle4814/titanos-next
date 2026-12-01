@@ -27,6 +27,7 @@ import { bookingRoute, BOOKING_PATH } from "./booking/routes.ts";
 import * as pwd from "./password.ts";
 import { teamRoute } from "./team.ts";
 import * as prefs from "./prefs.ts";
+import * as sp from "./statuspage.ts";
 import { parseSubscribe, CONSENT_TEXT } from "./subscribe.ts";
 import { runPayoutTick, type TickResult } from "./enterprise/payout_tick.ts";
 
@@ -206,6 +207,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
     return bookingRoute(req, path, d, () => counted(d, req, "book"));
   }
   if (path === "/market/leaderboard" && m === "GET") return json(await mkt.leaderboard(d));   // public, pseudonymous, proven fixes only
+  if (seg[0] === "status" && seg.length === 2 && m === "GET") return json(await sp.publicStatus(d, seg[1]));   // public status page (0035): five fields, same 404 for off or unknown, never throttled (a shared link must not lock viewers out)
   if (seg[0] === "internal" && seg[1] === "keys" && seg[2] === "trace" && seg.length === 3 && m === "GET") { // operator abuse tracing: key prefix -> account -> recent calls
     if (!isOperator(d, req.headers.get("x-operator-secret"))) throw new HttpError(401, "unauthenticated");
     const u = new URL(req.url);
@@ -249,6 +251,8 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "quests") return json(await ownp.listQuests(d, a));
   if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "reports") return json(await ownp.listReports(d, a));
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "notify-prefs" && (m === "GET" || m === "PUT")) return json(m === "GET" ? await prefs.getPrefs(d, a) : await prefs.putPrefs(d, a, await body(req)));
+  if (seg[0] === "app" && seg.length === 2 && seg[1] === "status-page" && m === "GET") return json(await sp.listStatusPages(d, a));
+  if (seg[0] === "app" && seg.length === 2 && seg[1] === "status-page" && m === "PUT") return json(await sp.setStatusPage(d, a, await body(req)));
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "GET") return json(await ownp.listHires(d, a));
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "POST") { const b = await body(req); await counted(d, req, "hire"); await counted(d, req, "hire_acct", a.id); const r = await ownp.requestHire(d, a, b); return json(r, r.duplicate ? 200 : 201); }
   if (seg[0] === "app" && seg[1] === "team" && seg.length <= 3) return teamRoute(d, a, m, seg[2], () => body(req));

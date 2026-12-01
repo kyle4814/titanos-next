@@ -3,6 +3,7 @@ import { withSeo } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import { Panel, PanelList } from "@/components/panel/DataPanel";
 import status from "../../public/data/status.json";
+import OwnerStatusClient from "./client";
 
 // Data file: public/data/status.json, built by scripts/gen_status.mjs. UNKNOWN is never shown as UP; no samples renders "no data yet".
 const META_TITLE = "Status: what is up, what is down, what we do not know | TITANOS";
@@ -27,6 +28,9 @@ export default function Status() {
   const comps = status.components as Comp[];
   return (
     <>
+      {/* saas-18: with a slug in the query string the client shows one owner domain and hides the platform status below it. Without it nothing changes. */}
+      <OwnerStatusClient />
+      <div data-platform-status="true">
       <PageHero badge="STATUS" title="What is up, and what we do not know." tagline="Each component shows its state, the window, how many checks sit behind it and when it was last checked." />
       <PanelList>
       {status.synthetic && (
@@ -55,6 +59,7 @@ export default function Status() {
         <p>{status.monitorInput.present ? "Monitor output was merged into this build." : "No monitor output was available when this was built, so nothing here is a live reading."}</p>
       </Panel>
       </PanelList>
+      </div>
     </>
   );
 }
