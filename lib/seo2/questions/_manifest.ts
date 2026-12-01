@@ -15,3 +15,11 @@ export { default as howLongDoIHaveToNotifyADataBreach } from "@/lib/seo2/questio
 export { default as howLongToKeepCustomerRecordsAustralia } from "@/lib/seo2/questions/how-long-to-keep-customer-records-australia";
 export { default as isATaxFileNumberDifferentFromOtherPersonalInformation } from "@/lib/seo2/questions/is-a-tax-file-number-different-from-other-personal-information";
 export { default as whatIsANotifiableDataBreach } from "@/lib/seo2/questions/what-is-a-notifiable-data-breach";
+export { default as doIHaveToTellCustomersIfTheirDataIsLeaked } from "@/lib/seo2/questions/do-i-have-to-tell-customers-if-their-data-is-leaked";
+export { default as doSmallBusinessesHaveToReportADataBreach } from "@/lib/seo2/questions/do-small-businesses-have-to-report-a-data-breach";
+export { default as doesThePrivacyActApplyToMySoleTraderBusiness } from "@/lib/seo2/questions/does-the-privacy-act-apply-to-my-sole-trader-business";
+export { default as howLongDoIHaveToReportADataBreach } from "@/lib/seo2/questions/how-long-do-i-have-to-report-a-data-breach";
+export { default as whatAreTheAustralianPrivacyPrinciples } from "@/lib/seo2/questions/what-are-the-australian-privacy-principles";
+export { default as whatIsPersonalInformationUnderThePrivacyAct } from "@/lib/seo2/questions/what-is-personal-information-under-the-privacy-act";
+export { default as whatIsSensitiveInformationUnderThePrivacyAct } from "@/lib/seo2/questions/what-is-sensitive-information-under-the-privacy-act";
+export { default as whatIsThePenaltyForADataBreachInAustralia } from "@/lib/seo2/questions/what-is-the-penalty-for-a-data-breach-in-australia";
