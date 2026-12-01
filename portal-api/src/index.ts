@@ -9,6 +9,7 @@ import * as ownp from "./owner/pages.ts";
 import * as sched from "./schedule.ts";
 import { auditView } from "./auditview.ts";
 import { clientsRoute } from "./clients.ts";
+import { listActivity } from "./activity.ts";
 import * as mkt from "./market/service.ts";
 import { authenticateKey, handleMcp } from "./agent/mcp.ts";
 import { startTopup, handleCreditEvent, CREDIT_PACKS } from "./agent/credits.ts";
@@ -248,6 +249,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (seg[0] === "domains" && seg[2] === "verify" && m === "POST") return json(await throttled(d, req, "dnsverify", a.id, () => svc.verifyDomain(d, a, seg[1])));
   if (path === "/app/audit-log" && m === "GET") return json(await auditView(d, a, new URL(req.url).searchParams.get("limit")));
   if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "findings") return json(await ownp.listFindings(d, a));
+  if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "activity") return json(await listActivity(d, a, new URL(req.url).searchParams.get("limit")));
   if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "quests") return json(await ownp.listQuests(d, a));
   if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "reports") return json(await ownp.listReports(d, a));
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "notify-prefs" && (m === "GET" || m === "PUT")) return json(m === "GET" ? await prefs.getPrefs(d, a) : await prefs.putPrefs(d, a, await body(req)));
