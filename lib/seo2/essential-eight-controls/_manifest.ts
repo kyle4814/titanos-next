@@ -12,3 +12,11 @@ export { default as howAsdAssessesEssentialEightEvidence } from "@/lib/seo2/esse
 export { default as maturityLevelOneChecklist } from "@/lib/seo2/essential-eight-controls/maturity-level-one-checklist";
 export { default as movingFromMaturityLevelOneToTwo } from "@/lib/seo2/essential-eight-controls/moving-from-maturity-level-one-to-two";
 export { default as regularBackupsEssentialEight } from "@/lib/seo2/essential-eight-controls/regular-backups-essential-eight";
+export { default as essentialEightAndTheIsmHowTheyRelate } from "@/lib/seo2/essential-eight-controls/essential-eight-and-the-ism-how-they-relate";
+export { default as essentialEightCostForSmallBusiness } from "@/lib/seo2/essential-eight-controls/essential-eight-cost-for-small-business";
+export { default as essentialEightFirst90DaysRoadmap } from "@/lib/seo2/essential-eight-controls/essential-eight-first-90-days-roadmap";
+export { default as essentialEightForMacsAndMixedFleets } from "@/lib/seo2/essential-eight-controls/essential-eight-for-macs-and-mixed-fleets";
+export { default as essentialEightForRemoteAndHybridStaff } from "@/lib/seo2/essential-eight-controls/essential-eight-for-remote-and-hybrid-staff";
+export { default as essentialEightScopingYourEnvironment } from "@/lib/seo2/essential-eight-controls/essential-eight-scoping-your-environment";
+export { default as maturityLevelThreeOverview } from "@/lib/seo2/essential-eight-controls/maturity-level-three-overview";
+export { default as maturityLevelTwoChecklist } from "@/lib/seo2/essential-eight-controls/maturity-level-two-checklist";
