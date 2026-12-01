@@ -45,7 +45,7 @@ const entry: Seo2Entry = {
     {
       h2: "Decide on notification",
       body: [
-        "Under the Privacy Act, you must notify affected individuals and the Office of the Australian Information Commissioner (OAIC) when unauthorised access to personal information is likely to result in serious harm and you could not prevent that likelihood by remedial action. Forwarded identity documents or bank details usually weigh heavily.",
+        "Under the Privacy Act, you must notify affected individuals and the Office of the Australian Information Commissioner (OAIC) when unauthorised access to personal information is likely to result in serious harm and you could not prevent that likelihood by remedial action. Forwarded identity documents or bank details usually weigh heavily. This duty binds APP entities, which generally means businesses with annual turnover above AU$3 million, health service providers and a few other groups. A smaller business outside it still has the same exposure to its customers and insurer, so use the same steps.",
         "The steps and the 30 day assessment limit are set out in our [notifiable data breach explainer](/questions/what-is-a-notifiable-data-breach). Write the decision down, whichever way it goes.",
       ],
     },

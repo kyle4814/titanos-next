@@ -28,7 +28,7 @@ const entry: Seo2Entry = {
     {
       h2: "Which logs to check",
       body: [
-        "Each platform keeps a different record. Collect them early, because many keep data for a limited time.",
+        "Each platform keeps a different record. Collect them early, because many keep data for only a short period.",
       ],
       bullets: [
         "Identity provider or sign-in logs: time, address, location, device and result of each login.",
@@ -42,7 +42,7 @@ const entry: Seo2Entry = {
       h2: "Scope and decide",
       body: [
         "For each compromised account, list what it could open and what the logs show it did. A sign-in with no data viewed is different from a bulk export. If the logs cannot show what happened, the cautious position is to assume access to everything the account could reach.",
-        "Then apply the serious harm test from the Privacy Act. If harm is likely and cannot be removed, notify the affected people and the Office of the Australian Information Commissioner (OAIC). Our [notifiable data breach explainer](/questions/what-is-a-notifiable-data-breach) sets out the steps and the 30 day assessment period.",
+        "Then apply the serious harm test from the Privacy Act. If harm is likely and cannot be removed, notify the affected people and the Office of the Australian Information Commissioner (OAIC). Our [notifiable data breach explainer](/questions/what-is-a-notifiable-data-breach) sets out the steps and the 30 day assessment period. The notification duty binds APP entities, which generally means businesses with annual turnover above AU$3 million, health service providers and a few other groups. Smaller businesses outside it can still use the same test as a sound way to decide whether to tell their customers.",
       ],
     },
     {
@@ -72,7 +72,7 @@ const entry: Seo2Entry = {
     { q: "Where do I report it?", a: "Report through ReportCyber. Notify the OAIC and affected individuals if the breach is notifiable." },
   ],
   sources: [
-    { label: "ACSC, multi-factor authentication", url: "https://www.cyber.gov.au/resources-business-and-government/maintaining-devices-and-systems/system-hardening-and-administration/system-hardening/multi-factor-authentication" },
+    { label: "ACSC, multi-factor authentication", url: "https://www.cyber.gov.au/resources-business-and-government/maintaining-devices-and-systems/system-hardening-and-administration/system-hardening/implementing-multi-factor-authentication" },
     { label: "ACSC, report and recover: ReportCyber", url: "https://www.cyber.gov.au/report-and-recover/report" },
     { label: "OAIC, notifiable data breaches scheme", url: "https://www.oaic.gov.au/privacy/notifiable-data-breaches" },
     { label: "Privacy Act 1988, Part IIIC", url: "https://www.legislation.gov.au/C2004A03712/latest/text" },

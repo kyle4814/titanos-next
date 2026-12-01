@@ -45,14 +45,14 @@ const entry: Seo2Entry = {
     {
       h2: "Privacy Act notification",
       body: [
-        "If personal information may have been accessed, you must carry out a reasonable and expeditious assessment and take reasonable steps to finish it within 30 days. Where serious harm is likely, notify the affected people and the Office of the Australian Information Commissioner (OAIC). Begin the assessment in the first week even if you cannot finish it.",
+        "If personal information may have been accessed, you must carry out a reasonable and expeditious assessment and take reasonable steps to finish it within 30 days. Where serious harm is likely, notify the affected people and the Office of the Australian Information Commissioner (OAIC). Begin the assessment in the first week even if you cannot finish it. These duties bind APP entities, which generally means businesses with annual turnover above AU$3 million, health service providers and some other groups, so check whether they cover you.",
       ],
     },
     {
       h2: "Ransomware payment reporting",
       body: [
-        "The Cyber Security Act 2024 introduced a requirement for certain businesses to report to the Australian Signals Directorate when they make a ransomware or cyber extortion payment. The Act sets a short reporting deadline after payment and applies by reference to the size of the business.",
-        "We could not verify the current turnover threshold and deadline against legislation.gov.au and cyber.gov.au while preparing this page, so do not rely on our summary. Check the Act and the ACSC guidance before you decide whether a payment would trigger the duty. Paying is a business decision with legal, insurance and practical risks, and it does not guarantee your data back.",
+        "The Cyber Security Act 2024 introduced a requirement for certain businesses to report to the Australian Signals Directorate when they make a ransomware or cyber extortion payment. The report is due within 72 hours of making the payment or becoming aware that it was made. The duty applies to a business carrying on business in Australia with annual turnover above AU$3 million, and to responsible entities for certain critical infrastructure assets.",
+        "The Cyber Security (Ransomware Payment Reporting) Rules 2025 set the AU$3 million turnover threshold, and failing to report is a civil penalty matter of 60 penalty units. Check the current Act and the ASD guidance on cyber.gov.au before you decide whether a payment would trigger the duty. Paying is a business decision with legal, insurance and practical risks, and it does not ensure your data comes back.",
       ],
     },
     {
@@ -77,8 +77,8 @@ const entry: Seo2Entry = {
     "Rebuild from clean systems, then hold a review and update the response plan.",
   ],
   faqs: [
-    { q: "Should I pay the ransom?", a: "That is a decision for your business with your insurer and advisers. The government discourages payment because it does not guarantee data is returned or deleted, and it may fund further crime. If you do pay, check the reporting duty under the Cyber Security Act 2024 first." },
-    { q: "Do I have to report a ransomware payment to the government?", a: "The Cyber Security Act 2024 requires some businesses to report payments. We could not verify the current thresholds and deadline, so check the Act on legislation.gov.au and the guidance on cyber.gov.au for your situation." },
+    { q: "Should I pay the ransom?", a: "That is a decision for your business with your insurer and advisers. The government discourages payment because it does not ensure data is returned or deleted, and it may fund further crime. If you do pay, check the reporting duty under the Cyber Security Act 2024 first." },
+    { q: "Do I have to report a ransomware payment to the government?", a: "The Cyber Security Act 2024 requires some businesses to report payments: those with annual turnover above AU$3 million and responsible entities for certain critical infrastructure assets. The report is due within 72 hours of making the payment or becoming aware it was made. Check the Act on legislation.gov.au before relying on this summary." },
     { q: "Is every ransomware attack a notifiable data breach?", a: "No. It depends on whether personal information was accessed or disclosed and whether serious harm is likely. Because data theft is common, assume access until your investigation says otherwise." },
     { q: "Who do I call at 2am?", a: "The ACSC hotline on 1300 292 371 runs 24 hours. Your insurer's claims line is usually the next call, as many policies include an incident response service." },
   ],

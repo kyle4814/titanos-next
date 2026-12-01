@@ -15,7 +15,7 @@ const entry: Seo2Entry = {
       h2: "Why employee records are different",
       body: [
         "The employee records exemption in the Privacy Act covers how an employer handles a current or former employee's records in relation to the employment. It does not remove the notification duty for tax file numbers, and it does not stop an attack on your systems from being a breach of the scheme for other reasons.",
-        "TFN recipients are covered by the notifiable data breaches scheme even when they would otherwise sit under the AU$3 million small business threshold. The OAIC treats TFN information as high risk, and the Privacy (Tax File Number) Rule 2015 sets handling requirements for it.",
+        "TFN recipients are covered by the notifiable data breaches scheme even when they would otherwise sit under the AU$3 million small business threshold. The OAIC treats TFN information as high risk, and the Privacy (Tax File Number) Rule 2015 sets handling requirements for it. For other personal information the scheme binds APP entities, which generally excludes businesses under that threshold unless an exception applies, so check where you stand.",
       ],
     },
     {

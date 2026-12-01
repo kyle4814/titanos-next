@@ -39,7 +39,7 @@ const entry: Seo2Entry = {
       h2: "Apply the serious harm test",
       body: [
         "Weigh the sensitivity of the information, the number of people, how the drive was lost and who might hold it. A drive left in a locked office is different from one dropped on a train. Sensitive information such as health records, identity documents and tax file numbers raises the weight.",
-        "If harm is likely and you cannot remove the likelihood, notify the affected people and the OAIC as soon as practicable. Our guide to [what makes a breach notifiable](/questions/what-is-a-notifiable-data-breach) sets out the content of the statement.",
+        "If harm is likely and you cannot remove the likelihood, notify the affected people and the OAIC as soon as practicable. Our guide to [what makes a breach notifiable](/questions/what-is-a-notifiable-data-breach) sets out the content of the statement. These duties bind APP entities, which generally means businesses with annual turnover above AU$3 million, health service providers and some other groups. A smaller business outside the scheme still gains from the same record, because clients and insurers may ask for it.",
       ],
     },
     {

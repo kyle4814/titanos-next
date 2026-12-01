@@ -45,7 +45,7 @@ const entry: Seo2Entry = {
     {
       h2: "Decide on notification",
       body: [
-        "If personal information was accessed and serious harm is likely, notify the affected people and the Office of the Australian Information Commissioner (OAIC) as soon as practicable. If you are unsure, begin the assessment straight away: you have 30 days to finish it, but delay makes harm more likely.",
+        "If personal information was accessed and serious harm is likely, notify the affected people and the Office of the Australian Information Commissioner (OAIC) as soon as practicable. If you are unsure, begin the assessment straight away: you have 30 days to finish it, but delay makes harm more likely. The scheme binds APP entities, which generally means businesses with annual turnover above AU$3 million, health service providers and a few other groups, so check whether it covers you. If it does not, telling affected customers is still a sensible step.",
         "Read our [notifiable data breach explainer](/questions/what-is-a-notifiable-data-breach) for the test, and record your decision in the breach register whichever way it falls.",
       ],
     },
@@ -77,7 +77,7 @@ const entry: Seo2Entry = {
   ],
   sources: [
     { label: "ACSC, report and recover: ReportCyber", url: "https://www.cyber.gov.au/report-and-recover/report" },
-    { label: "ACSC, securing your website", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/small-business-cyber-security" },
+    { label: "ACSC, securing your website", url: "https://www.cyber.gov.au/small-business-hub" },
     { label: "OAIC, notifiable data breaches scheme", url: "https://www.oaic.gov.au/privacy/notifiable-data-breaches" },
     { label: "Privacy Act 1988, Part IIIC", url: "https://www.legislation.gov.au/C2004A03712/latest/text" },
   ],

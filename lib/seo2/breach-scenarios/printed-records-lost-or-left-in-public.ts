@@ -38,7 +38,7 @@ const entry: Seo2Entry = {
     {
       h2: "Apply the serious harm test",
       body: [
-        "Under Part IIIC of the Privacy Act you must notify affected people and the Office of the Australian Information Commissioner (OAIC) if a reasonable person would conclude that serious harm is likely and you could not prevent that likelihood through remedial action. Recovery counts as remedial action: if the papers come back and you have good reason to believe they were not read or copied, harm may no longer be likely.",
+        "Under Part IIIC of the Privacy Act you must notify affected people and the Office of the Australian Information Commissioner (OAIC) if a reasonable person would conclude that serious harm is likely and you could not prevent that likelihood through remedial action. Recovery counts as remedial action: if the papers come back and you have good reason to believe they were not read or copied, harm may no longer be likely. Part IIIC binds APP entities, which generally means businesses with annual turnover above AU$3 million, health service providers and some other groups. If you sit outside it, a lost folder is still worth the same recovery effort, and your contracts may set their own duty to tell clients.",
         "If you cannot find the papers and they held sensitive or identifying information, plan for notification. Our [notifiable data breach explainer](/questions/what-is-a-notifiable-data-breach) sets out what to say, and our [notification checklist](/templates/ndb-notification-checklist) helps you draft it.",
       ],
     },

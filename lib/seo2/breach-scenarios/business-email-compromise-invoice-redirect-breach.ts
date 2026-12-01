@@ -28,7 +28,7 @@ const entry: Seo2Entry = {
     {
       h2: "Is it a notifiable data breach?",
       body: [
-        "The Privacy Act notification scheme applies to unauthorised access to or disclosure of personal information, where serious harm to an individual is likely. A fake request from outside, with no access to your systems, is a fraud against your business but may not involve personal information being accessed at all.",
+        "The Privacy Act notification scheme applies to unauthorised access to or disclosure of personal information, where serious harm to an individual is likely. A fake request from outside, with no access to your systems, is a fraud against your business but may not involve personal information being accessed at all. That scheme binds APP entities, which generally means businesses with annual turnover above AU$3 million, health service providers and a few other groups. A smaller business outside it should still treat a mailbox takeover seriously, because contracts, insurers and customers may expect the same steps.",
         "If a mailbox was taken over, the fraudster could read everything in it. Work out whether that included customer or staff details such as identity documents, bank details or health information. If it did, follow the assessment steps in our guide to [what makes a data breach notifiable](/questions/what-is-a-notifiable-data-breach).",
       ],
       table: {
@@ -69,14 +69,14 @@ const entry: Seo2Entry = {
     "Add a call-back rule and a second approver for bank detail changes.",
   ],
   faqs: [
-    { q: "Can I get the money back?", a: "Sometimes. A prompt call to your bank gives the best chance, because funds may still be held in the receiving account. There is no guarantee, so report to ReportCyber and your bank straight away and keep the evidence." },
+    { q: "Can I get the money back?", a: "Sometimes. A prompt call to your bank gives the best chance, because funds may still be held in the receiving account. Recovery is not certain, so report to ReportCyber and your bank straight away and keep the evidence." },
     { q: "Is paying a fake invoice a data breach on its own?", a: "Not necessarily. It is a fraud loss. It becomes a data breach question if the fraudster accessed personal information, for example through a compromised mailbox. Assess that part separately and record the outcome." },
     { q: "Do I have to tell the OAIC about the payment loss?", a: "No. The notification scheme covers eligible data breaches involving personal information. A payment lost to fraud, with no personal information accessed, is reported to the bank and ReportCyber instead." },
     { q: "Who should I contact first, the bank or the police?", a: "Your bank, first, because timing matters most for recall. Then lodge a ReportCyber report, which is the national channel and can be passed to the relevant police service." },
   ],
   sources: [
     { label: "ReportCyber, Australian Signals Directorate", url: "https://www.cyber.gov.au/report-and-recover/report" },
-    { label: "Australian Cyber Security Centre, business email compromise", url: "https://www.cyber.gov.au/threats/types-threats/business-email-compromise" },
+    { label: "Australian Cyber Security Centre, business email compromise", url: "https://www.cyber.gov.au/publication/protecting-against-business-email-compromise" },
     { label: "OAIC, notifiable data breaches scheme", url: "https://www.oaic.gov.au/privacy/notifiable-data-breaches" },
     { label: "Scamwatch, business email compromise and invoice scams", url: "https://www.scamwatch.gov.au/types-of-scams/attempts-to-gain-your-personal-information/false-billing" },
     { label: "Privacy Act 1988, Part IIIC", url: "https://www.legislation.gov.au/C2004A03712/latest/text" },
