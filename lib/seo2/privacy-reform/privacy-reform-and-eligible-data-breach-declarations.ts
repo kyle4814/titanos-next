@@ -20,7 +20,8 @@ const entry: Seo2Entry = {
     {
       "h2": "What it must say (commenced)",
       "body": [
-        "Subsection 26X(2) requires the declaration to specify the kinds of personal information, the entities that may collect, use or disclose it, the entities it may be disclosed to, and one or more permitted purposes. A permitted purpose must be directly related to preventing or reducing harm to individuals at risk. Examples listed include preventing or responding to a cyber security incident, fraud, scams or identity theft. Recipients may include a State or Territory authority but not a media organisation, the ABC or the SBS."
+        "Subsection 26X(2) requires the declaration to specify the kinds of personal information, the entities that may collect, use or disclose it, the entities it may be disclosed to, and one or more permitted purposes. A permitted purpose must be directly related to preventing or reducing harm to individuals at risk. Examples listed include preventing or responding to a cyber security incident, fraud, scams or identity theft. Recipients may include a State or Territory authority but not a media organisation, the ABC or the SBS.",
+        "Because the instrument is written for one breach, two declarations can differ a great deal. Read the one in force rather than relying on a summary of an earlier one."
       ]
     },
     {
@@ -57,7 +58,8 @@ const entry: Seo2Entry = {
     {
       "h2": "What an entity may then do (commenced)",
       "body": [
-        "Section 26XB authorises collection, use and disclosure only where the entity reasonably believes the individual may be at risk, and the purpose, information, discloser and recipient all match the declaration and its conditions. Within that authority an entity does not breach an APP and is not liable for breach of a duty of confidence. Section 26XD says the Division does not require anyone to collect, use or disclose."
+        "Section 26XB authorises collection, use and disclosure only where the entity reasonably believes the individual may be at risk, and the purpose, information, discloser and recipient all match the declaration and its conditions. Within that authority an entity does not breach an APP and is not liable for breach of a duty of confidence. Section 26XD says the Division does not require anyone to collect, use or disclose.",
+        "A declaration is narrower than it may sound. It does not open a general channel for sharing data. An entity can act only on the information kinds, purposes and recipients named in the instrument, and only for people it reasonably believes are at risk, so a record of that belief should sit beside each disclosure."
       ]
     },
     {
