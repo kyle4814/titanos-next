@@ -16,7 +16,7 @@ export const metadata: Metadata = withSeo("/integrations/siem", {
   title: TITLE,
   description: DESC,
   alternates: { canonical: "https://titanos.tech/integrations/siem" },
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: true },
 });
 
 const STATUS: { route: string; how: string; status: string; note: string }[] = [
