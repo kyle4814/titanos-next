@@ -58,7 +58,7 @@ export default function A11y() {
       restore.push(() => {
         outer.id = "main";
         outer.removeAttribute("role");
-        document.querySelectorAll<HTMLElement>("main[tabindex="-1"]").forEach((el) => { if (el.id === "main") { el.removeAttribute("id"); el.removeAttribute("tabindex"); } });
+        document.querySelectorAll<HTMLElement>("main[tabindex=\"-1\"]").forEach((el) => { if (el.id === "main") { el.removeAttribute("id"); el.removeAttribute("tabindex"); } });
       });
     }
     const root = document.querySelector(".ap-body, .ap-auth__body");
