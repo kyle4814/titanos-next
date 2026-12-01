@@ -5,6 +5,7 @@ import styles from "./connect.module.css";
 import { useEffect, useState } from "react";
 import { browserApi, call, signedIn, errorText } from "@/lib/portal";
 import { SITE } from "@/lib/config";
+import { EmptyState, ErrorState, Skeleton } from "@/components/app/ui";
 import { CONNECTORS, connectorState, requestMailto } from "./connectors";
 
 type Status = "loading" | "signedout" | "ready" | "error";
@@ -13,21 +14,23 @@ export default function ConnectClient() {
   const [status, setStatus] = useState<Status>("loading");
   const [verified, setVerified] = useState<string[]>([]);
   const [err, setErr] = useState("");
-  useEffect(() => {
+  const load = () => {
     const api = browserApi();
+    setStatus("loading");
     if (!signedIn(api)) { setStatus("signedout"); return; }
     call(api, "GET", "/domains")
       .then((r: { domains: { domain: string; verified: boolean }[] }) => { setVerified(r.domains.filter((d) => d.verified).map((d) => d.domain)); setStatus("ready"); })
       .catch((e) => { setErr(errorText(e)); setStatus("error"); });
-  }, []);
+  };
+  useEffect(load, []);
 
   return (
     <main className="pp-main pp-main--narrow">
       <h1>Connectors</h1>
       <p>One place for the tools you already use. Only connections that are really working are marked Connected. For the rest, tell us you want it and we will tell you when it is ready.</p>
-      {status === "loading" && <p role="status">Loading your connections.</p>}
-      {status === "signedout" && <p>Sign in to see your connections. <a href="/app/login">Log in or create your account</a>.</p>}
-      {status === "error" && <p role="alert" className="pp-bad">{err || "We could not load your connections."}</p>}
+      {status === "loading" && <Skeleton count={3} height={110} />}
+      {status === "signedout" && <EmptyState title="Sign in to see your connections" body="Your connections show here once you are signed in." action={<a className="pe-btn pe-btn--gold pe-btn--sm" href="/app/login">Log in or create your account</a>} />}
+      {status === "error" && <ErrorState message={err || "We could not load your connections."} onRetry={load} />}
       {status === "ready" && (
         <ul className={styles.list}>
           {CONNECTORS.map((c) => {
