@@ -15,7 +15,7 @@ const entry: Seo2Entry = {
       h2: "What makes a recruiter's email commercial",
       body: [
         "Section 6 of the Act treats a message as commercial when its purpose, or one of its purposes, is to offer, advertise or promote goods or services, or the supplier of them. Recruitment is a service. A message that pitches your agency to a hiring manager promotes that service, so it needs the same consent and sender details as any other marketing email.",
-        "Messages that give information the person asked for, complete a transaction they began or provide facts about an existing arrangement can fall outside the definition or into the factual exceptions in Schedule 2. The test turns on purpose, so read the whole email as the recipient would.",
+        "Messages that give information the person asked for, complete a transaction they began or provide facts about an existing arrangement can fall outside the definition in section 6 or into the factual information rule in clause 2 of Schedule 1. The test turns on purpose, so read the whole email as the recipient would.",
       ],
     },
     {

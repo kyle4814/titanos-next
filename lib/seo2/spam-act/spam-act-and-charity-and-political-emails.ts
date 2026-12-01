@@ -7,8 +7,8 @@ const entry: Seo2Entry = {
   metaDescription: "Schedule 1 of the Spam Act 2003 exempts designated commercial electronic messages. Who qualifies, what they must still do and where charities get caught out.",
   h1: "Charity and political emails: the designated message exemptions in Schedule 1",
   intro: [
-    "Some senders get a partial exemption. Schedule 1 of the Spam Act 2003 lists designated commercial electronic messages, which are not subject to the consent rule or the unsubscribe rule. They include factual messages and messages from government bodies, registered political parties, religious organisations, charities and educational institutions, in the circumstances the Schedule sets out. They must still identify the sender accurately.",
-    "The exemption is narrower than many organisations assume. This page explains who qualifies, what the exemption leaves in place, and where a charity or club that sells goods, runs a raffle or sends for a corporate sponsor can lose it. It is general information, not legal advice.",
+    "Some senders get a partial exemption. Schedule 1 of the Spam Act 2003 lists designated commercial electronic messages, which are not subject to the consent rule or the unsubscribe rule. They include factual messages, and messages authorised by a government body, a registered political party or a registered charity, or by an educational institution writing to its students, where the message relates to goods or services the body supplies. They must still identify the sender accurately.",
+    "The exemption is narrower than many organisations assume. This page explains who qualifies, what the exemption leaves in place, and where an unregistered group, or a message that promotes someone else's goods or services, falls outside it. It is general information, not legal advice.",
   ],
   sections: [
     {
@@ -21,25 +21,25 @@ const entry: Seo2Entry = {
     {
       h2: "The categories",
       body: [
-        "The Schedule covers messages from government bodies, registered political parties, religious organisations and charities or charitable institutions, in each case where the message relates to the body's functions and the Schedule's conditions are met. Educational institutions are covered when the message goes to current or former students or their households and relates to the goods or services the institution provides.",
-        "Messages that only give factual information about goods or services, with no promotion, are also designated in certain cases where they carry the sender's details. Those rules are technical, so test your message against the wording.",
+        "Clause 3 of Schedule 1 covers messages authorised by a government body, a registered political party or a registered charity. The message must relate to goods or services, and the body must be the supplier or prospective supplier of them. Registered charity means an entity registered with the Australian Charities and Not-for-profits Commission. Religious organisations are not listed as a separate category. Clause 4 covers an educational institution writing to current or former students, or members of their households, about goods or services the institution supplies.",
+        "Clause 2 separately covers messages that consist only of factual information, with the sender's name, logo and contact details, where the message would not be commercial without those details. Those rules are technical, so test your message against the wording.",
       ],
       table: {
         caption: "Designated message categories and what still applies",
         head: ["Sender", "Consent rule", "Sender identification"],
         rows: [
-          ["Government body, message about its functions", "Not required", "Required"],
-          ["Registered political party, message about its work", "Not required", "Required"],
-          ["Registered charity, message about its charitable work", "Not required", "Required"],
-          ["Educational institution, message to its students", "Not required", "Required"],
-          ["Charity selling goods for profit", "Check the Schedule carefully", "Required"],
+          ["Government body, message about goods or services it supplies", "Not required", "Required"],
+          ["Registered political party, message about goods or services it supplies", "Not required", "Required"],
+          ["Registered charity, message about goods or services it supplies", "Not required", "Required"],
+          ["Educational institution, message to students or their households about its services", "Not required", "Required"],
+          ["Unregistered charity, club or political group", "Ordinary consent rules apply", "Required"],
         ],
       },
     },
     {
       h2: "Where organisations get caught out",
       body: [
-        "A charity that emails supporters about its programs is within the designated category. A charity that sells merchandise, runs a commercial raffle or promotes a for profit sponsor in the message is sending something else. The exemption attaches to messages relating to the body's charitable purpose, not to every message from a charity.",
+        "A registered charity that emails supporters about goods or services it supplies, such as its programs, events or its own merchandise, is within the designated category. A message that promotes a for profit sponsor's offer or a commercial partner's product is not, because the charity is not the supplier of those goods or services. A pure donation appeal needs a closer look at whether it relates to goods or services at all, so read clause 3 against the message.",
         "Registration also matters. An organisation that describes itself as a charity but is not registered as one, or a political group that is not a registered party, does not qualify. Sports clubs and community groups are not automatically exempt, so they follow the ordinary rules unless they fit a category.",
       ],
     },
@@ -61,7 +61,7 @@ const entry: Seo2Entry = {
   checklist: [
     "Identify your organisation type and confirm any charity or party registration.",
     "Read Schedule 1 on the Federal Register of Legislation against each message type.",
-    "Separate programme updates from sales, raffles and sponsor promotions.",
+    "Separate messages about your own goods and services from sponsor and partner promotions.",
     "Apply the ordinary consent rules to any message that does not fit the Schedule.",
     "Name your organisation and give accurate contact details in every message.",
     "Offer an opt out and honour requests promptly.",
@@ -70,7 +70,7 @@ const entry: Seo2Entry = {
     "Review privacy obligations separately from the Spam Act.",
   ],
   faqs: [
-    { q: "Are all charities exempt from the Spam Act?", a: "No. The exemption covers designated messages related to the body's functions. Commercial messages outside the Schedule follow the ordinary rules." },
+    { q: "Are all charities exempt from the Spam Act?", a: "No. The exemption covers messages from registered charities, registered political parties, government bodies and educational institutions about goods or services they supply. Other commercial messages follow the ordinary rules." },
     { q: "Do political emails need an unsubscribe link?", a: "Designated political messages are not subject to the unsubscribe rule, but they must identify the sender. Many parties include an opt out as good practice." },
     { q: "Does a school fall under Schedule 1?", a: "An educational institution is covered for messages to students and their households about its services, under the conditions in the Schedule." },
     { q: "Does the exemption cover the Privacy Act?", a: "No. Privacy law applies separately where it covers your organisation." },
