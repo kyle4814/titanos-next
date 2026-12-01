@@ -1,0 +1,41 @@
+/* Dashboard tokens (--db-*). Spec: docs/DASHBOARD_DESIGN.md section 1. They alias the --pe-* site tokens, so a theme change is this one file. */
+:root {
+  /* surfaces */
+  --db-page:        var(--pe-bg);
+  --db-card:        var(--pe-card2);
+  --db-card-quiet:  var(--pe-card);
+  --db-line:        var(--pe-line);
+  --db-line-gold:   var(--pe-line-gold);
+  --db-focus:       var(--pe-gold-hi);
+  /* text */
+  --db-ink:         var(--pe-text);
+  --db-ink-2:       var(--pe-mute);
+  --db-ink-3:       var(--pe-faint);
+  --db-ink-strong:  #ffffff;
+  --db-accent:      var(--pe-gold);
+  --db-accent-ink:  #0a0b0d;
+  /* state colours (text and border; fill is the same colour at 10%) */
+  --db-st-proven:   #4ade80;
+  --db-st-returned: #f87171;
+  --db-st-watch:    var(--pe-gold);
+  --db-st-open:     #fbbf24;
+  --db-st-unknown:  var(--pe-mute);
+  /* layout */
+  --db-gutter:      16px;
+  --db-gap:         12px;
+  --db-pad:         16px;
+  --db-measure:     960px;
+  --db-measure-wide: 1120px;
+  --db-radius:      var(--pe-r-card);
+  --db-tap:         44px;
+}
+@media (min-width: 900px) {
+  :root { --db-gutter: 32px; --db-gap: 16px; --db-pad: 20px; }
+}
+:root[data-app-theme="light"] {
+  --db-page: #f6f4ee; --db-card: #ffffff; --db-card-quiet: #fbfaf6;
+  --db-line: rgba(10, 11, 13, 0.14); --db-line-gold: rgba(138, 109, 31, 0.5);
+  --db-ink: #15161a; --db-ink-2: #44464d; --db-ink-3: #5c5f68; --db-ink-strong: #000000;
+  --db-accent: #8a6d1f; --db-accent-ink: #ffffff; --db-focus: #5b4510;
+  --db-st-proven: #14702f; --db-st-returned: #b42323; --db-st-watch: #7a5c10; --db-st-open: #8a5a00; --db-st-unknown: #44464d;
+}
