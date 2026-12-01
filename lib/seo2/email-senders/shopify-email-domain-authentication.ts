@@ -52,7 +52,7 @@ const entry: Seo2Entry = {
     "Confirm your plan supports authenticating a third-party domain.",
     "Open Settings and Notifications and start domain authentication.",
     "Use automatic setup if your domain is at Cloudflare, GoDaddy or IONOS, otherwise copy each CNAME record exactly.",
-    "Enter only the host part if your DNS screen appends the domain.",
+    "Type just the host label when your DNS screen already adds the domain name.",
     "Click I updated DNS records and allow up to 48 hours.",
     "Check you publish exactly one DMARC record and keep any stricter policy you have.",
     "Avoid a no-reply sender address, because some mail hosts reject them.",
