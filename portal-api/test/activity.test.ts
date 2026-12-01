@@ -10,6 +10,7 @@ async function rig() {
   const h = make();
   const domain = "acme.com.au", domain2 = "bolt.com.au";
   const zone = new MemoryZone(healthy(domain));
+  zone.world.txt![domain] = ["v=spf1 include:_spf.google.com ~all"];
   h.deps.owner = { store: new MemoryOwnerStore(), doh: () => zone.doh, zones: { zoneFor: (x) => (x === domain ? zone : undefined) } };
   const me = await h.login("owner@acme.com.au");
   const a = (await h.verifiedDomain(me.session, domain)).d.id as string;
