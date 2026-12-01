@@ -47,6 +47,7 @@ npm --prefix portal-api test
 node scripts/test_owner_seat.mjs
 node scripts/test_autofix_page.mjs
 node scripts/test_findings_page.mjs
+node --experimental-strip-types scripts/test_scans_history.mjs
 node scripts/test_pro_seat.mjs
 node scripts/build_shop.mjs --check
 node scripts/test_shop.mjs
