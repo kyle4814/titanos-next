@@ -25,11 +25,11 @@
 .mark { background: rgba(212, 175, 55, 0.25); color: inherit; border-radius: 3px; padding: 0 1px; }
 .pill { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; min-height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
-.tPROVEN_FIXED { color: #4ade80; border-color: rgba(74, 222, 128, 0.5); background: rgba(74, 222, 128, 0.1); }
+.tPROVEN_FIXED { color: var(--db-st-proven, #4ade80); border-color: rgba(74, 222, 128, 0.5); background: rgba(74, 222, 128, 0.1); }
 .tPROVEN_FIXED .dot { border-radius: 2px; }
-.tREGRESSED { color: #f87171; border-color: rgba(248, 113, 113, 0.5); background: rgba(248, 113, 113, 0.1); }
+.tREGRESSED { color: var(--db-st-returned, #f87171); border-color: rgba(248, 113, 113, 0.5); background: rgba(248, 113, 113, 0.1); }
 .tREGRESSED .dot { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.tOPEN { color: #fbbf24; border-color: rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.1); }
+.tOPEN { color: var(--db-st-open, #fbbf24); border-color: rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.1); }
 .tMONITORING { color: var(--pe-gold); border-color: rgba(212, 175, 55, 0.5); background: rgba(212, 175, 55, 0.1); }
 .tMONITORING .dot { background: transparent; border: 2px solid currentColor; box-sizing: border-box; }
 .tUNKNOWN, .tNEUTRAL { color: var(--pe-mute); border-color: var(--pe-line-strong, rgba(255, 255, 255, 0.2)); }

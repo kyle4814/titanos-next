@@ -10,7 +10,7 @@
 .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: 1px solid var(--pe-mute); border-radius: var(--pe-r-pill); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; color: var(--pe-mute); }
 .pill[data-sev="FAIL"] { color: var(--pe-warn); border-color: var(--pe-warn); background: rgba(248, 113, 113, 0.1); }
-.pill[data-sev="WARN"] { color: #fbbf24; border-color: #fbbf24; background: rgba(251, 191, 36, 0.1); }
+.pill[data-sev="WARN"] { color: var(--db-st-open, #fbbf24); border-color: var(--db-st-open, #fbbf24); background: rgba(251, 191, 36, 0.1); }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px 16px; margin: 0; }
 .facts dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pe-faint); }
 .facts dd { margin: 2px 0 0; font-variant-numeric: tabular-nums; }

@@ -7,7 +7,7 @@
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .note { font-size: 14px; color: var(--pe-mute); }
 .doc { border: 1px solid var(--pe-line); border-radius: 16px; background: var(--pe-bg2); padding: 18px 16px; overflow-wrap: anywhere; line-height: 1.6; }
-.doc h1, .doc h2, .doc h3, .doc h4 { color: #fff; margin: 1.2em 0 0.5em; line-height: 1.25; }
+.doc h1, .doc h2, .doc h3, .doc h4 { color: var(--db-ink-strong, #fff); margin: 1.2em 0 0.5em; line-height: 1.25; }
 .doc h1 { font-size: 22px; margin-top: 0; }
 .doc h2 { font-size: 19px; }
 .doc h3, .doc h4 { font-size: 16px; }

@@ -94,7 +94,7 @@ export default function SearchClient() {
               <li key={item.id} className={s.card}>
                 <StatePill pill={item.pill} />
                 <p className={s.dom}><Marked text={item.domain} q={q} /></p>
-                <h3 className={s.title}><Link href={g.href}><Marked text={item.title} q={q} /></Link></h3>
+                <h3 className={s.title}><Link href={g.href} aria-label={item.title}><Marked text={item.title} q={q} /></Link></h3>
                 {item.detail && <p className={s.sub}><Marked text={item.detail} q={q} /></p>}
               </li>
             ))}

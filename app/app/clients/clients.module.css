@@ -12,7 +12,7 @@
 .head h2 { margin: 0; font-size: 1.2rem; line-height: 1.2; overflow-wrap: anywhere; }
 .roll { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .roll li { border: 1px solid var(--pe-line); border-radius: var(--pe-r-md); padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.rollVal { font-size: 1.15rem; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rollVal { font-size: 1.15rem; font-weight: 700; color: var(--db-ink-strong, #fff); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .rollLab { font: 600 11px/1.2 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pe-faint); }
 .warnVal { color: var(--pe-warn); }
 .segs { display: flex; gap: 3px; }
@@ -22,13 +22,13 @@
 .row { border-top: 1px solid var(--pe-line); padding: 12px 0; display: flex; flex-direction: column; gap: 8px; }
 .row:first-child { border-top: 0; }
 .rowTop { display: flex; flex-direction: column; gap: 4px; }
-.dom { color: #fff; font-weight: 600; overflow-wrap: anywhere; }
+.dom { color: var(--db-ink-strong, #fff); font-weight: 600; overflow-wrap: anywhere; }
 .meta { color: var(--pe-mute); font-size: 0.9375rem; margin: 0; }
 .fault { color: var(--pe-warn); font-weight: 600; }
 .actions { display: flex; flex-direction: column; gap: 8px; }
 .actions > * { width: 100%; text-align: center; justify-content: center; min-height: 44px; }
 .edit { display: flex; flex-direction: column; gap: 6px; }
-.edit label { color: #fff; font-weight: 600; }
+.edit label { color: var(--db-ink-strong, #fff); font-weight: 600; }
 .edit input { width: 100%; min-height: 44px; border: 1px solid var(--pe-line-strong); border-radius: 10px; background: var(--pe-card2); color: var(--pe-text); padding: 10px 12px; font: inherit; font-size: 16px; }
 .edit input:focus-visible { outline: 2px solid var(--pe-gold-hi); outline-offset: 2px; }
 .help { color: var(--pe-faint); font-size: 13px; margin: 0; }

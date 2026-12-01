@@ -13,7 +13,7 @@
 .pillOn { color: var(--pe-gold); border-color: var(--pe-line-gold); background: rgba(212, 175, 55, 0.1); }
 .pillOff { color: var(--pe-mute); }
 .field { display: flex; flex-direction: column; gap: 6px; }
-.field label { color: #fff; font-weight: 600; }
+.field label { color: var(--db-ink-strong, #fff); font-weight: 600; }
 .field input { width: 100%; min-height: 44px; border: 1px solid var(--pe-line); border-radius: 10px; background: var(--pe-card); color: var(--pe-text); padding: 10px 12px; font: inherit; font-size: 16px; }
 .field input:focus-visible, .back:focus-visible { outline: 2px solid var(--pe-gold-hi); outline-offset: 2px; }
 .actions { display: flex; flex-direction: column; gap: 10px; }

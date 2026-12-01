@@ -119,7 +119,7 @@ ok(!/outline:\s*none/.test(css.replace(/:global\(#main:focus\)[^}]*\}/, "")), "n
 // aria-current on the shell nav (read-only audit of AppShell)
 const shell = read("components/app/AppShell.tsx");
 ok((shell.match(/aria-current=\{/g) || []).length >= 2, "AppShell marks the active tab and More link with aria-current");
-ok(/<nav className="ap-nav" aria-label="Your account">/.test(shell), "AppShell nav has an aria-label");
+ok(/<nav className="ap-nav" aria-label="Your account"[^>]*>/.test(shell), "AppShell nav has an aria-label");
 ok(!/aria-current="page"[^>]*aria-current/.test(shell), "AppShell never sets aria-current twice on one link");
 // theme toggle
 const tt = read("components/app/ThemeToggle.tsx");

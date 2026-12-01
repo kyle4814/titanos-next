@@ -255,3 +255,30 @@ node scripts/test_overview_layout.mjs
 node --no-warnings scripts/test_audit_page.mjs out
 node scripts/test_key_usage_page.mjs
 node --experimental-strip-types scripts/test_clients_page.mjs
+node --experimental-strip-types --no-warnings scripts/test_a11y_app.mjs
+node --experimental-strip-types --no-warnings scripts/test_account_hub.mjs
+node --experimental-strip-types --no-warnings scripts/test_activity_page.mjs
+node --experimental-strip-types --no-warnings scripts/test_agent_tools_page.mjs
+node --experimental-strip-types --no-warnings scripts/test_auth_design.mjs
+node --experimental-strip-types --no-warnings scripts/test_billing_design.mjs
+node --experimental-strip-types --no-warnings scripts/test_changelog.mjs
+node --experimental-strip-types --no-warnings scripts/test_estate_design.mjs
+node --experimental-strip-types --no-warnings scripts/test_findings_export.mjs
+node --experimental-strip-types --no-warnings scripts/test_hours_ledger_page.mjs
+node --experimental-strip-types --no-warnings scripts/test_level_history.mjs
+node --experimental-strip-types --no-warnings scripts/test_notify_prefs_page.mjs
+node --experimental-strip-types --no-warnings scripts/test_pro_board_page.mjs
+node --experimental-strip-types --no-warnings scripts/test_search.mjs
+node --experimental-strip-types --no-warnings scripts/test_seo2_fact_seo01.mjs
+node --experimental-strip-types --no-warnings scripts/test_seo2_fact_seo07.mjs
+node --experimental-strip-types --no-warnings scripts/test_seo2_fact_seo10.mjs
+node --experimental-strip-types --no-warnings scripts/test_seo2_fact_seo13.mjs
+node --experimental-strip-types --no-warnings scripts/test_seo2_fact_seo16.mjs
+node --experimental-strip-types --no-warnings scripts/test_seo2_fact_seo25.mjs
+node --experimental-strip-types --no-warnings scripts/test_seo2_facts_w4_seo06.mjs
+node --experimental-strip-types --no-warnings scripts/test_seo2_facts_w4_seo12.mjs
+node --experimental-strip-types --no-warnings scripts/test_seo2_facts_w4_seo18.mjs
+node --experimental-strip-types --no-warnings scripts/test_seo2_facts_w4_seo24.mjs
+node --experimental-strip-types --no-warnings scripts/test_shell_responsive.mjs
+node --experimental-strip-types --no-warnings scripts/test_states_pass.mjs
+node --experimental-strip-types --no-warnings scripts/test_status_page.mjs

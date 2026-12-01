@@ -7,7 +7,7 @@
 .status { padding: 12px 14px; border: 1px solid var(--pe-line-gold); border-radius: var(--pe-r-card); background: var(--pe-card2); margin: 0; }
 .err { border-left: 3px solid var(--pe-warn); }
 .field { display: flex; flex-direction: column; gap: 6px; }
-.field label { color: #fff; font-weight: 600; }
+.field label { color: var(--db-ink-strong, #fff); font-weight: 600; }
 .field input, .field select { width: 100%; min-height: 44px; border: 1px solid var(--pe-line-strong); border-radius: var(--pe-r-md); background: var(--pe-card); color: var(--pe-text); padding: 10px 12px; font: inherit; font-size: 16px; }
 .field input:focus-visible, .field select:focus-visible, .btnRow button:focus-visible, .copy:focus-visible { outline: 2px solid var(--pe-gold-hi); outline-offset: 2px; }
 .fieldErr { color: var(--pe-warn); font-size: 13px; margin: 0; }
@@ -15,7 +15,7 @@
 .item { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--pe-line); padding: 12px 0; }
 .item:first-child { border-top: 0; padding-top: 0; }
 .itemHead { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
-.email { color: #fff; font-weight: 600; overflow-wrap: anywhere; }
+.email { color: var(--db-ink-strong, #fff); font-weight: 600; overflow-wrap: anywhere; }
 .pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: 1px solid var(--pe-line-strong); border-radius: var(--pe-r-pill); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; color: var(--pe-mute); }
 .pillOwner { color: var(--pe-gold); border-color: var(--pe-line-gold); }
 .pillWait { color: var(--pe-text); }
