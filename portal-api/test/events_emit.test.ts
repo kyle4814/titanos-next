@@ -76,6 +76,7 @@ test("a rejected request (guided fix, unknown fix id, scan too soon) writes no o
 
 test("monitor tick: a returning fault emits scan.completed (monitor) and finding.regressed", async () => {
   const r = await rig(); const { h, me, id, zone, domain } = r;
+  await h.req("POST", `/app/domains/${id}/scan`, { token: me.session });
   const f = await h.j(await h.req("POST", `/app/domains/${id}/fix`, { token: me.session, body: { check: "SPF" } })); assert.equal(f.result, "proven");
   await h.req("POST", "/checkout", { token: me.session, body: { product: "monitor_monthly", domain } }); await h.pay("monitor_monthly");
   await h.req("GET", `/app/domains/${id}`, { token: me.session });
