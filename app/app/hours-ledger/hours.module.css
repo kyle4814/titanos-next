@@ -1,0 +1,47 @@
+.head { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font: 600 12px/1 var(--font-mono), monospace; letter-spacing: 0.08em; color: var(--pe-gold); text-transform: uppercase; }
+.title { margin: 0; }
+.lede { margin: 0; color: var(--pe-mute); max-width: 68ch; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 900px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+.tile { border: 1px solid var(--pe-line-gold, var(--pe-line)); border-radius: var(--pe-r-card, 12px); background: var(--pe-card2); padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tileWide { grid-column: 1 / -1; }
+@media (min-width: 900px) { .tileWide { grid-column: span 2; } }
+.label { font: 600 11px/1.2 var(--font-mono), monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pe-mute); }
+.big { font-size: clamp(1.9rem, 9vw, 2.6rem); font-weight: 800; line-height: 1; color: var(--pe-gold); font-variant-numeric: tabular-nums; }
+.sub { font-size: 0.9375rem; line-height: 1.45; color: var(--pe-mute); margin: 0; }
+.cap { font: 600 11px/1 var(--font-mono), monospace; letter-spacing: 0.1em; color: var(--pe-faint); text-transform: uppercase; }
+.h2 { margin: 12px 0 0; font-size: 1.2rem; }
+.card { border: 1px solid var(--pe-line-gold, var(--pe-line)); border-radius: var(--pe-r-card, 12px); background: var(--pe-card2); padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card > * { margin: 0; }
+.quiet { border-color: var(--pe-line); background: var(--pe-card); }
+.dashed { border-style: dashed; border-color: var(--pe-line); background: transparent; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.dom { font: 600 12px/1.2 var(--font-mono), monospace; letter-spacing: 0.1em; color: var(--pe-mute); overflow-wrap: anywhere; }
+.name { font-size: 1.05rem; font-weight: 700; line-height: 1.25; color: var(--pe-text); }
+.fig { font: 700 1.1rem/1 var(--font-mono), monospace; color: var(--pe-gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.figOff { color: var(--pe-faint); text-decoration: line-through; }
+.pill { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
+.pProven { color: #4ade80; border-color: rgba(74, 222, 128, 0.5); }
+.pReturned { color: #f87171; border-color: rgba(248, 113, 113, 0.5); }
+.pReversed { color: var(--pe-mute); border-color: var(--pe-line-strong, var(--pe-line)); }
+.list { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 0; margin: 0; list-style: none; }
+@media (min-width: 760px) { .list { grid-template-columns: 1fr 1fr; gap: 16px; } }
+.rev { border-left: 3px solid #f87171; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--pe-line); background: transparent; color: var(--pe-mute); font: inherit; font-size: 14px; cursor: pointer; }
+.chip[aria-pressed="true"] { color: var(--pe-gold); border-color: var(--pe-gold); }
+.chip:focus-visible, .retry:focus-visible { outline: 2px solid var(--pe-gold-hi, var(--pe-gold)); outline-offset: 2px; }
+.err { border-left: 3px solid #f87171; }
+.retry { min-height: 44px; align-self: flex-start; }
+.skel { height: 120px; border-radius: var(--pe-r-card, 12px); border: 1px solid var(--pe-line); background: var(--pe-card2); }
+@media (prefers-reduced-motion: no-preference) { .skel { animation: pulse 1.4s linear infinite; } }
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.55; } 100% { opacity: 1; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.foot { font-size: 13px; color: var(--pe-faint); margin: 8px 0 0; max-width: 68ch; }
+.tablewrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.table th, .table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--pe-line); overflow-wrap: anywhere; }
+.table th { font: 600 11px/1.2 var(--font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pe-mute); }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; }
