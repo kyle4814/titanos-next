@@ -1,20 +1,27 @@
-// One line per entry file in this folder, sorted by file name. Add yours here (merge=union keeps merges trivial).
+
 export { default as acceptableUsePolicyTemplate } from "@/lib/seo2/templates/acceptable-use-policy-template";
 export { default as businessEmailCompromiseResponseChecklist } from "@/lib/seo2/templates/business-email-compromise-response-checklist";
+export { default as accessAndCorrectionRequestProcedureTemplate } from "@/lib/seo2/templates/access-and-correction-request-procedure-template";
+export { default as backupAndRestoreTestLogTemplate } from "@/lib/seo2/templates/backup-and-restore-test-log-template";
 export { default as byodPolicyTemplate } from "@/lib/seo2/templates/byod-policy-template";
 export { default as collectionNoticeTemplate } from "@/lib/seo2/templates/collection-notice-template";
+export { default as cyberInsuranceEvidencePackChecklist } from "@/lib/seo2/templates/cyber-insurance-evidence-pack-checklist";
+export { default as cyberSecurityPolicyForSmallBusinessTemplate } from "@/lib/seo2/templates/cyber-security-policy-for-small-business-template";
+export { default as dataBreachCustomerNotificationLetterTemplate } from "@/lib/seo2/templates/data-breach-customer-notification-letter-template";
 export { default as dataBreachResponsePlanTemplate } from "@/lib/seo2/templates/data-breach-response-plan-template";
 export { default as dataRetentionAndDestructionScheduleTemplate } from "@/lib/seo2/templates/data-retention-and-destruction-schedule-template";
 export { default as dmarcMonitoringReviewLogTemplate } from "@/lib/seo2/templates/dmarc-monitoring-review-log-template";
 export { default as domainAndDnsOwnershipRegisterTemplate } from "@/lib/seo2/templates/domain-and-dns-ownership-register-template";
 export { default as emailAuthenticationRolloutPlanTemplate } from "@/lib/seo2/templates/email-authentication-rollout-plan-template";
 export { default as emailSendingSourcesInventoryTemplate } from "@/lib/seo2/templates/email-sending-sources-inventory-template";
+export { default as essentialEightEvidenceRegisterTemplate } from "@/lib/seo2/templates/essential-eight-evidence-register-template";
 export { default as essentialEightSelfAssessmentChecklist } from "@/lib/seo2/templates/essential-eight-self-assessment-checklist";
 export { default as incidentResponsePlanTemplate } from "@/lib/seo2/templates/incident-response-plan-template";
 export { default as ndbNotificationChecklist } from "@/lib/seo2/templates/ndb-notification-checklist";
 export { default as newStarterAndLeaverAccessChecklist } from "@/lib/seo2/templates/new-starter-and-leaver-access-checklist";
 export { default as passwordAndMfaPolicyTemplate } from "@/lib/seo2/templates/password-and-mfa-policy-template";
 export { default as phishingReportAndTriageProcedureTemplate } from "@/lib/seo2/templates/phishing-report-and-triage-procedure-template";
+export { default as privacyComplaintHandlingProcedureTemplate } from "@/lib/seo2/templates/privacy-complaint-handling-procedure-template";
 export { default as privacyImpactAssessmentTemplate } from "@/lib/seo2/templates/privacy-impact-assessment-template";
 export { default as privacyPolicyChecklist } from "@/lib/seo2/templates/privacy-policy-checklist";
 export { default as remoteWorkSecurityPolicyTemplate } from "@/lib/seo2/templates/remote-work-security-policy-template";
@@ -22,3 +29,4 @@ export { default as spoofedDomainNotificationChecklist } from "@/lib/seo2/templa
 export { default as staffCyberSecurityTrainingChecklist } from "@/lib/seo2/templates/staff-cyber-security-training-checklist";
 export { default as supplierPaymentChangeVerificationProcedureTemplate } from "@/lib/seo2/templates/supplier-payment-change-verification-procedure-template";
 export { default as supplierSecurityQuestionnaire } from "@/lib/seo2/templates/supplier-security-questionnaire";
+export { default as vendorDataProcessingAgreementChecklist } from "@/lib/seo2/templates/vendor-data-processing-agreement-checklist";
