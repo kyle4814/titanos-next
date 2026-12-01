@@ -21,8 +21,8 @@ const MAX_DELIVERIES = 500, MAX_ERRORS = 20, MAX_ITEMS = 100, MSG_MAX = 160;
 
 const META: Record<SectionId, { label: string; href: string; table: string | null; delivers?: boolean; note: string }> = {
   keys: { label: "API keys", href: "/app/keys", table: null, note: "Keys let software call TITANOS on your account." },
-  webhooks: { label: "Webhooks", href: "/app/integrations/webhooks", table: "webhook_endpoint", delivers: true, note: "Signed events sent to an address you choose." },
-  notifiers: { label: "Notifications", href: "/app/integrations/notifiers", table: "notifier_channel", delivers: true, note: "Alerts to chat and email." },
+  webhooks: { label: "Webhooks", href: "/app/webhooks", table: "webhook_endpoint", delivers: true, note: "Signed events sent to an address you choose." },
+  notifiers: { label: "Notifications", href: "/app/notifications", table: "notifier_channel", delivers: true, note: "Alerts to chat and email." },
   psa: { label: "PSA tickets", href: "/app/integrations/psa", table: "psa_connection", delivers: true, note: "Tickets in your service desk tool." },
   siem: { label: "SIEM", href: "/app/integrations/siem", table: "siem_destination", note: "Findings and events into your security log tool." },
   dns: { label: "DNS connections", href: "/app/integrations/dns", table: "dns_connection", note: "Let TITANOS apply a DNS fix you approve." },

@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { browserApi, call, signedIn } from "@/lib/portal";
 import { SITE } from "@/lib/config";
-import { ConsoleController, HEALTH_LABEL, lastDeliveryText, type Item, type Section } from "@/lib/integrationsConsole";
+import { ConsoleController, HEALTH_LABEL, MANAGE_PAGES, lastDeliveryText, type Item, type Section } from "@/lib/integrationsConsole";
 
 const PILL: Record<Item["status"], string> = { healthy: css.pillOn, failing: css.pillBad, paused: css.pillOff, disabled: css.pillOff, idle: css.pillOff };
 const when = (t: number) => new Date(t).toLocaleString("en-AU", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC", timeZoneName: "short" });
@@ -75,7 +75,7 @@ function AreaCard({ x }: { x: Section }) {
         <span className={`${css.pill} ${x.available ? (x.failing > 0 ? css.pillBad : css.pillOn) : css.pillOff}`}>{x.available ? (x.failing > 0 ? `${x.failing} failing` : `${x.connected} connected`) : "Not open yet"}</span>
       </div>
       <p className={css.meta}>{x.note}</p>
-      {x.available && <Link href={x.href} className="pe-btn pe-btn--dark pe-btn--sm">Manage</Link>}
+      {x.available && MANAGE_PAGES.includes(x.href) && <Link href={x.href} className="pe-btn pe-btn--dark pe-btn--sm">Manage</Link>}
     </div>
   );
 }

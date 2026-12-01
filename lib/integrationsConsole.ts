@@ -30,6 +30,9 @@ const isSignedOut = (e: unknown) => (e as { status?: number })?.status === 401;
 const n = (v: unknown, d = 0) => (typeof v === "number" && Number.isFinite(v) ? v : d);
 const s = (v: unknown) => (typeof v === "string" ? v : "");
 
+// Pages that exist to manage an area. A section whose own page is not built shows no Manage link rather than a 404.
+export const MANAGE_PAGES: readonly string[] = ["/app/keys", "/app/webhooks", "/app/notifications", "/app/integrations/psa"];
+
 // Only same-site paths are ever used as a link target, whatever the server sends.
 export const safeHref = (v: unknown): string => (typeof v === "string" && /^\/app\/[a-z0-9\-/]*$/.test(v) ? v : "/app/integrations");
 

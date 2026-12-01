@@ -25,7 +25,14 @@ t("uses the same portal call and session as the keys page", () => {
   const c = read("app/app/integrations/client.tsx"); assert.match(c, /from "@\/lib\/portal"/); assert.match(c, /browserApi\(\)/);
 });
 t("honest empty and closed states", () => {
-  const c = read("app/app/integrations/client.tsx"); assert.match(c, /status === "closed"/); assert.match(c, /Not open yet/); assert.match(c, /x\.available && <Link/);
+  const c = read("app/app/integrations/client.tsx"); assert.match(c, /status === "closed"/); assert.match(c, /Not open yet/); assert.match(c, /x\.available && MANAGE_PAGES\.includes\(x\.href\) && <Link/);
+});
+t("Manage links only point at pages that exist on their lanes (no /app/integrations/webhooks style 404s)", () => {
+  const api = read("portal-api/src/console.ts"), lib = read("lib/integrationsConsole.ts");
+  for (const bad of ["/app/integrations/webhooks", "/app/integrations/notifiers"]) assert.ok(!api.includes(bad), bad);
+  assert.match(api, /href: "\/app\/webhooks"/); assert.match(api, /href: "\/app\/notifications"/);
+  for (const ok of ["/app/webhooks", "/app/notifications", "/app/integrations/psa", "/app/keys"]) assert.ok(lib.includes(`"${ok}"`), ok);
+  for (const none of ["/app/integrations/siem", "/app/integrations/dns", "/app/integrations/data"]) assert.ok(!/MANAGE_PAGES[^;]*/.exec(lib)[0].includes(none), none);
 });
 t("the shell and account hub list the page", () => {
   assert.match(read("components/app/shellModel.ts"), /key: "integrations", label: "Integrations", href: "\/app\/integrations"/);
