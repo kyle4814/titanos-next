@@ -29,7 +29,9 @@ eq(welcomeName(null, null), null, "welcome null when nothing known");
 // Structural: marketing chrome is suppressed under /app, and the header no longer offers Log in when signed in.
 const read = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 for (const f of ["components/Nav.tsx", "components/Footer.tsx", "components/StickyMobileCta.tsx"]) ok(/isAppPath\(usePathname\(\)\)\) return null/.test(read(f)), `${f} returns null under /app`);
-ok(/\{!signedIn && <Link href="\/app\/login"/.test(read("components/home-redesign/HomeNav.tsx")), "HomeNav hides Log in when signed in");
+{ const hn = read("components/home-redesign/HomeNav.tsx");
+  ok(/signedIn\s*\?\s*<Link href="\/app" className="[^"]*pe-nav__login">Dashboard<\/Link>\s*:\s*<Link href="\/app\/login"[^>]*>Log in<\/Link>/.test(hn), "HomeNav: signed in shows Dashboard (/app), signed out shows Log in");
+  ok(!/\{!signedIn && <Link href="\/app\/login"/.test(hn), "HomeNav never leaves the phone header with no way into the app (regression 2026-12-01)"); }
 ok(/AppShell/.test(read("app/app/layout.tsx")), "app/app/layout.tsx renders AppShell");
 ok(/\/app\/keys/.test(read("app/app/account/client.tsx")) && /\/app\/partner/.test(read("app/app/account/client.tsx")), "account page links keys and partner");
 console.log(fail ? `FAIL ${fail}` : "ALL PASS");

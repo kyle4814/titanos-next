@@ -65,7 +65,7 @@ function Dropdown({ id, label, items, open, setOpen, btnRef, wide }: { wide?: bo
 }
 
 export default function HomeNav() {
-  const signedIn = useSignedIn(); // signed in: hide "Log in" (Enter TitanOS goes straight to the app)
+  const signedIn = useSignedIn(); // signed in: the Log in slot becomes Dashboard (on phones Enter TitanOS is hidden, so this is the only way in)
   const [menu, setMenu] = useState<null | "platform" | "products" | "more">(null);
   const [drawer, setDrawer] = useState(false);
   const burger = useRef<HTMLButtonElement>(null);
@@ -140,7 +140,9 @@ export default function HomeNav() {
             <Dropdown id="more" label="More" items={rest.map((l) => ({ label: l.label, href: l.href }))} open={menu === "more"} setOpen={(v) => setMenu(v ? "more" : null)} btnRef={(el) => { btns.current.more = el; }} wide />
           </ul>
         </nav>
-        {!signedIn && <Link href="/app/login" className="pe-btn pe-btn--ghost pe-nav__login">Log in</Link>}
+        {signedIn
+          ? <Link href="/app" className="pe-btn pe-btn--ghost pe-nav__login">Dashboard</Link>
+          : <Link href="/app/login" className="pe-btn pe-btn--ghost pe-nav__login">Log in</Link>}
         <Link href="/app" className="pe-btn pe-btn--gold pe-nav__cta">Enter TitanOS <ArrowRight size={16} strokeWidth={2} aria-hidden="true" /></Link>
         <button ref={burger} type="button" className="pe-nav__burger" aria-expanded={drawer} aria-controls={panelId} aria-label={drawer ? "Close menu" : "Open menu"} onClick={() => setDrawer((d) => !d)}>
           {drawer ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
