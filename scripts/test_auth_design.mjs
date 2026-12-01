@@ -1,0 +1,23 @@
+// Auth pages design rules (docs/DASHBOARD_DESIGN.md 5.8, 5.9, 10, 11). Static source checks, no browser.
+import fs from "node:fs";
+let fail = 0;
+const ok = (c, m) => { console.log(`${c ? "PASS" : "FAIL"} ${m}`); if (!c) fail++; };
+const rd = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+const kit = rd("app/app/login/authkit.tsx"), css = rd("app/app/login/auth.module.css");
+const pages = { login: rd("app/app/login/client.tsx"), signup: rd("app/app/signup/client.tsx"), forgot: rd("app/app/forgot/client.tsx"), reset: rd("app/app/reset/client.tsx") };
+const all = kit + css + Object.values(pages).join("");
+ok(/aria-describedby=\{described\}/.test(kit) && /aria-invalid/.test(kit), "fields carry aria-invalid and aria-describedby");
+ok(/id=\{`\$\{id\}-err`\}/.test(kit) || /\$\{id\}-err/.test(kit), "field error has an id the input points at");
+ok(/role="alert"/.test(kit) && /className=\{styles\.formErr\}/.test(kit), "form error is role=alert plain text");
+ok(/aria-busy/.test(pages.login) && /Logging in/.test(pages.login) && /Creating your account/.test(pages.signup) && /Sending reset link/.test(pages.forgot) && /Saving your password/.test(pages.reset), "busy verbs on all four buttons");
+ok(/showRules/.test(pages.signup) && /showRules/.test(pages.reset) && /MIN_PASSWORD/.test(kit), "password rules shown on signup and reset");
+ok(/data-met/.test(kit) && /not met yet/.test(kit), "rule state has a text label, not colour alone");
+ok(/ap-auth|pp-main--center/.test(pages.login) && Object.values(pages).every((s) => /pp-main pp-main--narrow pp-main--center/.test(s)), "centred auth layout kept");
+ok(!/style=\{\{/.test(Object.values(pages).join("") + kit), "no inline styles left");
+ok(!/#[0-9a-fA-F]{3,8}\b/.test(css), "css module uses tokens, no hex colours");
+ok(/font-size: 16px/.test(css) && /min-height: 48px/.test(css) && /focus-visible/.test(css), "16px inputs, 48px targets, focus ring");
+ok(/prefers-reduced-motion/.test(css), "reduced motion respected");
+ok(!/[–—]/.test(all), "no em or en dashes");
+ok(!/\b(leverage|robust|seamless|cutting-edge|unlock|delve|holistic|streamline|ecosystem)\b/i.test(all), "no banned words");
+ok(/loginPassword/.test(pages.login) && /signup\(/.test(pages.signup) && /forgotPassword/.test(pages.forgot) && /resetPassword/.test(pages.reset), "auth calls unchanged");
+console.log(fail ? `FAIL ${fail}` : "ALL PASS"); process.exit(fail ? 1 : 0);
