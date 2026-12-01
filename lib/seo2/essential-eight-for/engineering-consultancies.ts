@@ -51,7 +51,7 @@ const entry: Seo2Entry = {
     {
       h2: "The Privacy Act question",
       body: [
-        "A consultancy with annual turnover of three million dollars or less is usually outside the Privacy Act's small business exemption, but not always, and staff records, client contact details and site photographs that identify people can still matter. If the Act applies, Australian Privacy Principle 11 requires reasonable steps to protect personal information, and the notifiable data breaches scheme applies when a breach is likely to cause serious harm. The Office of the Australian Information Commissioner (OAIC) explains how to test whether you are covered.",
+        "A consultancy with annual turnover of three million dollars or less usually falls inside the Privacy Act's small business exemption and so outside the Australian Privacy Principles, but not always, and staff records, client contact details and site photographs that identify people can still matter. If the Act applies, Australian Privacy Principle 11 requires reasonable steps to protect personal information, and the notifiable data breaches scheme applies when a breach is likely to cause serious harm. The Office of the Australian Information Commissioner (OAIC) explains how to test whether you are covered.",
       ],
     },
   ],
