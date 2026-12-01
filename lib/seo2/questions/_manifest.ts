@@ -15,3 +15,11 @@ export { default as howLongDoIHaveToNotifyADataBreach } from "@/lib/seo2/questio
 export { default as howLongToKeepCustomerRecordsAustralia } from "@/lib/seo2/questions/how-long-to-keep-customer-records-australia";
 export { default as isATaxFileNumberDifferentFromOtherPersonalInformation } from "@/lib/seo2/questions/is-a-tax-file-number-different-from-other-personal-information";
 export { default as whatIsANotifiableDataBreach } from "@/lib/seo2/questions/what-is-a-notifiable-data-breach";
+export { default as canIBeFinedForPoorCyberSecurityInAustralia } from "@/lib/seo2/questions/can-i-be-fined-for-poor-cyber-security-in-australia";
+export { default as doINeedAnItSecurityPolicy } from "@/lib/seo2/questions/do-i-need-an-it-security-policy";
+export { default as howLongDoesEssentialEightTakeToImplement } from "@/lib/seo2/questions/how-long-does-essential-eight-take-to-implement";
+export { default as howOftenShouldStaffDoCyberSecurityTraining } from "@/lib/seo2/questions/how-often-should-staff-do-cyber-security-training";
+export { default as isEssentialEightMandatoryForPrivateBusiness } from "@/lib/seo2/questions/is-essential-eight-mandatory-for-private-business";
+export { default as whatIsACyberSecurityAuditForSmallBusiness } from "@/lib/seo2/questions/what-is-a-cyber-security-audit-for-small-business";
+export { default as whatIsEssentialEightMaturityLevelOne } from "@/lib/seo2/questions/what-is-essential-eight-maturity-level-one";
+export { default as whatIsTheCyberSecurityAct2024ForSmallBusiness } from "@/lib/seo2/questions/what-is-the-cyber-security-act-2024-for-small-business";
