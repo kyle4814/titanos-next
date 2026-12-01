@@ -12,3 +12,11 @@ export { default as emailForwardingBreaksSpf } from "@/lib/seo2/email-errors/ema
 export { default as gmailYahooBulkSenderRulesRejections } from "@/lib/seo2/email-errors/gmail-yahoo-bulk-sender-rules-rejections";
 export { default as nullSpfAndDmarcForParkedDomains } from "@/lib/seo2/email-errors/null-spf-and-dmarc-for-parked-domains";
 export { default as spfTooManyDnsLookups } from "@/lib/seo2/email-errors/spf-too-many-dns-lookups";
+export { default as dkim2048BitVs1024BitKeys } from "@/lib/seo2/email-errors/dkim-2048-bit-vs-1024-bit-keys";
+export { default as dkimBodyHashDidNotVerify } from "@/lib/seo2/email-errors/dkim-body-hash-did-not-verify";
+export { default as dkimRotatingKeysAndSelectors } from "@/lib/seo2/email-errors/dkim-rotating-keys-and-selectors";
+export { default as dkimSelectorNotFound } from "@/lib/seo2/email-errors/dkim-selector-not-found";
+export { default as spfFlatteningProsAndCons } from "@/lib/seo2/email-errors/spf-flattening-pros-and-cons";
+export { default as spfIp4VsIncludeVsAMxMechanisms } from "@/lib/seo2/email-errors/spf-ip4-vs-include-vs-a-mx-mechanisms";
+export { default as spfRecordSyntaxErrorsAndTypos } from "@/lib/seo2/email-errors/spf-record-syntax-errors-and-typos";
+export { default as spfVoidLookupLimitPermerror } from "@/lib/seo2/email-errors/spf-void-lookup-limit-permerror";
