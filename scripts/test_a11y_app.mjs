@@ -215,5 +215,21 @@ else {
     ok(errors.length === 0, "no uncaught page errors" + (errors.length ? ": " + errors[0] : ""));
   } finally { await browser.close(); srv.close(); }
 }
+// ---------- light theme: no fixed white text or fixed state colours in app CSS modules (design-fidelity review) ----------
+// A module that writes color: #fff is invisible on the white light-theme card, and a hard-coded #4ade80 / #f87171 / #fbbf24 state
+// colour fails 4.5:1 on white. Text and state colours go through --db-ink-strong and --db-st-* (docs/DASHBOARD_DESIGN.md section 1).
+{
+  const walk = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  const allow = new Set(["components/app/a11y.module.css", "components/app/ui/tokens.css", "app/app/portal.css"]);
+  const bad = [];
+  for (const f of [...walk("app/app"), ...walk("components/app")].filter((x) => x.endsWith(".css") && !allow.has(x))) {
+    read(f).split("\n").forEach((line, i) => {
+      if (/#000\b/.test(line) && /background/.test(line)) return; // a deliberately dark code box keeps white text
+      if (/(^|[^-\w])color:\s*#fff(fff)?\s*[;}]/i.test(line) || /(color|border-left|background):\s*#(4ade80|f87171|fbbf24|ff9b9b)\b/i.test(line)) bad.push(`${f}:${i + 1}`);
+    });
+  }
+  ok(bad.length === 0, "app CSS modules use --db-ink-strong and --db-st-* for text and state colours (light theme legible)" + (bad.length ? ": " + bad.slice(0, 6).join(", ") : ""));
+}
+
 console.log(`\n${passes} passed, ${fails} failed`);
 process.exit(fails ? 1 : 0);
