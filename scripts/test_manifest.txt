@@ -248,3 +248,4 @@ node --experimental-strip-types --no-warnings scripts/test_free_audit_form.mjs o
 node --no-warnings --import ./scripts/llms_loader.mjs --experimental-strip-types scripts/test_seo2.mjs
 node --no-warnings --import ./scripts/llms_loader.mjs --experimental-strip-types scripts/test_seo2.mjs --built out
 node scripts/test_app_ui.mjs
+node scripts/test_overview_layout.mjs
