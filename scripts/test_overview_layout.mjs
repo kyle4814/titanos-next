@@ -1,6 +1,6 @@
 // test_overview_layout.mjs - the /app overview follows docs/DASHBOARD_DESIGN.md section 8.
 // Static part (always): section order, StatePill for all five states, hours tile carries MODELLED, no zero for unknown, copy rules.
-// Browser part (only with `--built [out]`, run after `npm run build`; use scripts/cloud_check.sh <sha> build test:scripts/test_overview_layout.mjs):
+// Browser part (with `--built [out]`, or automatically when out/app/index.html exists after a build; use scripts/cloud_check.sh <sha> build test:scripts/test_overview_layout.mjs):
 // page.route mocks of portal-api shapes at 390px and 1440px.
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -40,10 +40,11 @@ t("copy: no em or en dashes, no banned words", () => {
 
 // Browser part
 const bi = process.argv.indexOf("--built");
-if (bi > 0) {
+const autoOut = bi < 0 && (await import("node:fs")).existsSync(new URL("../out/app/index.html", import.meta.url));
+if (bi > 0 || autoOut) {
   const http = await import("node:http"), fs = await import("node:fs"), path = await import("node:path");
   const { chromium } = await import("playwright");
-  const out = path.resolve(process.argv[bi + 1] && !process.argv[bi + 1].startsWith("--") ? process.argv[bi + 1] : "out");
+  const out = path.resolve(bi > 0 && process.argv[bi + 1] && !process.argv[bi + 1].startsWith("--") ? process.argv[bi + 1] : "out");
   const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json", ".woff2": "font/woff2" };
   const srv = http.createServer((q, r) => {
     let f = path.join(out, decodeURIComponent(q.url.split("?")[0]));
