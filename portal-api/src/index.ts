@@ -75,11 +75,11 @@ async function throttled<T>(d: Deps, req: Request, scope: string, who: string, f
   return out;
 }
 // Counts EVERY attempt against the caller's IP (no reset on success), for public routes that create rows. Same fail-closed rules as throttled().
-async function counted(d: Deps, req: Request, scope: string): Promise<void> {
+async function counted(d: Deps, req: Request, scope: string, who = ""): Promise<void> {
   const th = d.throttle;
   if (!th) return;
   try {
-    const r = await th.reserveAsync(await throttleKey(scope, "", clientIp(req)));
+    const r = await th.reserveAsync(await throttleKey(scope, who, clientIp(req)));
     if (!r.allowed) { th.note(`throttle block scope=${scope} retry_after=${r.retryAfterSec}`); throw new ThrottledError(r.retryAfterSec); }
   } catch (e) {
     if (e instanceof ThrottledError) throw e;
@@ -242,7 +242,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "quests") return json(await ownp.listQuests(d, a));
   if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "reports") return json(await ownp.listReports(d, a));
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "GET") return json(await ownp.listHires(d, a));
-  if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "POST") { const b = await body(req); const r = await throttled(d, req, "hire", a.id, () => ownp.requestHire(d, a, b)); return json(r, r.duplicate ? 200 : 201); }
+  if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "POST") { const b = await body(req); await counted(d, req, "hire"); await counted(d, req, "hire_acct", a.id); const r = await ownp.requestHire(d, a, b); return json(r, r.duplicate ? 200 : 201); }
   if (seg[0] === "app" && seg[1] === "domains") {
     if (seg.length === 4 && seg[3] === "scans" && m === "GET") return json(await ownp.scanHistory(d, a, seg[2]));
     if (seg.length === 2 && m === "GET") return json(await own.listDomains(d, a));

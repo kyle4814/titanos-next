@@ -147,3 +147,12 @@ test("hire store contract: D1 and memory agree on one-open-per-key, counts, orde
     await s.markNotified("h1", 99); assert.equal((await s.findOpen("acc1", "d1", "SPF"))?.notifiedAt, 99);
   }
 });
+test("hire: successful posts are rate limited per IP and per account (each Telegram alert costs Kyle attention)", async () => {
+  const { h, a, me } = await rig();
+  const { Throttle } = await import("../src/throttle.ts");
+  h.deps.throttle = new Throttle({ maxFailures: 5, windowMs: 900_000, lockoutMs: 900_000, now: () => Date.now() });
+  const codes: number[] = [];
+  for (let i = 0; i < 8; i++) codes.push((await h.req("POST", "/app/hire", { token: me.session, body: { domainId: a, check: `C${"ABCDEFGH"[i]}X` } })).status);
+  assert.deepEqual(codes.slice(0, 5), [201, 201, 201, 201, 201]);
+  assert.ok(codes.slice(5).every((c) => c === 429), String(codes));
+});
