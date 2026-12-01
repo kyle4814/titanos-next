@@ -6,6 +6,7 @@ import { PRODUCTS } from "../catalogue.ts";
 import { normaliseDomain, type TxtResolver } from "../dns.ts";
 import type { Account } from "../store.ts";
 import type { Deps } from "../service.ts";
+import type { McpScope } from "../mcp/scopes.ts";
 import { verifyWithRing, ringOf } from "./receipt.ts"; // own receipts only; a third party uses the public POST /agent/receipts/verify
 
 export interface ModelClient { complete(opts: { apiKey: string | "platform"; prompt: string }): Promise<string> }
@@ -14,7 +15,8 @@ export const SCOPES: readonly Scope[] = ["catalogue:read", "scan:read", "account
 
 export interface ToolCtx { d: Deps; account: Account; args: Record<string, any>; byokKey?: string }
 export interface ToolDef {
-  name: string; title: string; description: string; scope: Scope;
+  name: string; title: string; description: string; scope: Scope | McpScope;
+  annotations?: { readOnlyHint: boolean; destructiveHint: boolean; idempotentHint: boolean; openWorldHint: boolean }; // MCP tool annotations; omitted = the legacy read-only default
   credits: number;            // prepaid cost per call (1 credit = AU$0.01, EXAMPLE rate)
   modelBacked: boolean;       // true = may use a model; BYOK waives credits
   input: { required: string[]; properties: Record<string, { type: "string"; maxLength: number; enum?: string[]; description: string }> };
@@ -84,4 +86,4 @@ export const TOOLS: ToolDef[] = [
 ];
 export class ToolError extends Error { code: string; constructor(code: string) { super(code); this.code = code; } }
 export const toolByName = (n: string) => TOOLS.find((t) => t.name === n);
-export const publicTool = (t: ToolDef) => ({ name: t.name, title: t.title, description: t.description, scope: t.scope, credits: t.credits, modelBacked: t.modelBacked, inputSchema: { type: "object", required: t.input.required, properties: t.input.properties, additionalProperties: false } });
+export const publicTool = (t: ToolDef) => ({ name: t.name, title: t.title, description: t.description, scope: t.scope, credits: t.credits, modelBacked: t.modelBacked, ...(t.annotations ? { annotations: t.annotations } : {}), inputSchema: { type: "object", required: t.input.required, properties: t.input.properties, additionalProperties: false } });

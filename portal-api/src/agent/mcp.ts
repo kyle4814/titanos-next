@@ -6,7 +6,8 @@ import { sha256Hex, randomToken } from "../util.ts";
 import { ipAllowed } from "../api/ip.ts";
 import { capsOf, dayStartOf } from "./caps.ts";
 import { hashOf, newReceiptId, ringOf, signWithRing } from "./receipt.ts";
-import { TOOLS, toolByName, publicTool, ToolError, type ToolDef } from "./tools.ts";
+import { publicTool, ToolError, type ToolDef } from "./tools.ts";
+import { ALL_TOOLS, toolByNameAll, DEFAULT_ANNOTATIONS } from "../mcp/registry.ts";
 
 export const PROTOCOL_VERSION = "2025-03-26";
 export const RATE_LIMIT_PER_MIN = 60;
@@ -49,7 +50,7 @@ function validate(t: ToolDef, args: unknown): string | null {
 }
 
 export async function callTool(d: Deps, auth: AuthedKey, id: unknown, name: unknown, argsIn: unknown, hdr: { idem?: string | null; byok?: string | null }) {
-  const t = typeof name === "string" ? toolByName(name) : undefined;
+  const t = typeof name === "string" ? toolByNameAll(name) : undefined;
   if (!t) return err(id, -32602, "unknown_tool");
   if (!auth.key.scopes.includes(t.scope)) return toolText(id, { error: "scope_denied", needs: t.scope }, true);
   if (auth.key.domainIds) return toolText(id, { error: "domain_restricted_key", detail: "The agent door does not honour a domain allow-list yet, so a key that has one cannot call tools." }, true);   // rev-sec: fail closed
@@ -143,7 +144,7 @@ export async function handleMcp(d: Deps, auth: AuthedKey, msg: Rpc | Rpc[], hdr:
   switch (method) {
     case "initialize": return ok(id, { protocolVersion: PROTOCOL_VERSION, capabilities: { tools: { listChanged: false } }, serverInfo: { name: "titanos", version: "0.1.0" }, instructions: "TITANOS agent door. Passive, public-record checks only; every call returns a signed receipt." });
     case "ping": return ok(id, {});
-    case "tools/list": return ok(id, { tools: TOOLS.filter((t) => !auth.key.domainIds && auth.key.scopes.includes(t.scope)).map(({ name, title, description, scope, credits, modelBacked, input }) => ({ name, title, description, inputSchema: { type: "object", required: input.required, properties: input.properties, additionalProperties: false }, annotations: { readOnlyHint: true, openWorldHint: false }, _meta: { scope, credits, modelBacked } })) });
+    case "tools/list": return ok(id, { tools: ALL_TOOLS.filter((t) => !auth.key.domainIds && auth.key.scopes.includes(t.scope)).map(({ name, title, description, scope, credits, modelBacked, input, annotations }) => ({ name, title, description, inputSchema: { type: "object", required: input.required, properties: input.properties, additionalProperties: false }, annotations: annotations ?? DEFAULT_ANNOTATIONS, _meta: { scope, credits, modelBacked } })) });
     case "tools/call": return callTool(d, auth, id, params?.name, params?.arguments, hdr);
     default: return err(id, -32601, "method_not_found");
   }

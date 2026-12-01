@@ -10,6 +10,7 @@ import type { EntContext } from "./enterprise/service.ts";
 import * as entSvc from "./enterprise/service.ts";
 import { ALL_KEY_SCOPES, DOMAIN_SCOPABLE, MAX_KEY_SCOPES } from "./api/scopes.ts";
 import { validIpEntry } from "./api/ip.ts";
+import { MCP_SCOPES } from "./mcp/scopes.ts";
 import { isTier, periodFromStripe, initPlanFromStripe, observePeriod, type StripePeriod, type Tier } from "./plan_change.ts";
 import { changePlan } from "./plan_change_service.ts";
 import { receiptMail, welcomeMail } from "./mail_templates.ts";
@@ -537,6 +538,7 @@ export async function createKey(d: Deps, a: Account, scopesIn: unknown, caps: { 
   // Omitted or empty means a key with no scopes, as before. Allowed = the six agent-door scopes plus the REST v1 scopes (api/scopes.ts).
   if (scopesIn !== undefined && !Array.isArray(scopesIn)) throw new HttpError(400, "invalid_scope");
   const allowed: readonly string[] = ALL_KEY_SCOPES;
+  const allowed: readonly string[] = [...new Set([...ALL_KEY_SCOPES, ...MCP_SCOPES])];
   const asked = (scopesIn ?? []) as unknown[];
   if (asked.length > MAX_KEY_SCOPES || asked.some((s) => typeof s !== "string" || !allowed.includes(s))) throw new HttpError(400, "invalid_scope");
   const scopes = [...new Set(asked as string[])];

@@ -10,7 +10,8 @@ import * as ownp from "./owner/pages.ts";
 import * as mkt from "./market/service.ts";
 import { authenticateKey, handleMcp } from "./agent/mcp.ts";
 import { startTopup, handleCreditEvent, CREDIT_PACKS } from "./agent/credits.ts";
-import { TOOLS, publicTool } from "./agent/tools.ts";
+import { publicTool } from "./agent/tools.ts";
+import { ALL_TOOLS } from "./mcp/registry.ts";
 import { verifyWithRing, ringOf } from "./agent/receipt.ts";
 import { traceKeyPrefix, isOperator } from "./agent/keytrace.ts";
 import { agentCard } from "./agent/files.ts";
@@ -144,7 +145,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   }
   if (V1_PATH.test(path)) return v1Route(req, path, d);   // REST API v1 (src/api/*); /v1/subscribe above is untouched
   if (path === "/catalogue" && m === "GET") return json({ products: Object.values(PRODUCTS).map(({ id, name, amountCents, mode, interval, minMonths, needsVerifiedDomain }) => ({ id, name, amountCents, currency: "aud", mode, interval, minMonths, needsVerifiedDomain })) });
-  if (path === "/agent/tools" && m === "GET") return json({ tools: TOOLS.map(publicTool), creditPacks: Object.values(CREDIT_PACKS), creditRate: "1 credit = AU$0.01 (example rate)" });
+  if (path === "/agent/tools" && m === "GET") return json({ tools: ALL_TOOLS.map(publicTool), creditPacks: Object.values(CREDIT_PACKS), creditRate: "1 credit = AU$0.01 (example rate)" });
   if (path === "/.well-known/agent.json" && m === "GET") return json(agentCard(d.siteOrigin, apiOrigin(req)));
   if (path === "/agent/receipts/verify" && m === "POST") { // stateless: anyone holding a receipt can check it; nothing is looked up or revealed
     const r = (await body(req)).receipt as any;
