@@ -1,0 +1,5 @@
+{
+  "type": "instant_trigger",
+  "webhook": "integration_connection_failed",
+  "output": "{{body}}"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "evt_sample_fix_applied",
+  "type": "fix.applied",
+  "api_version": "2026-12-01",
+  "created": "2026-12-01T00:00:00.000Z",
+  "account_id": "acc_sample",
+  "domain": {
+    "id": "dom_sample",
+    "name": "example.com.au"
+  },
+  "data": {
+    "fix_id": "fix_sample",
+    "check": "SPF",
+    "edits": [
+      {
+        "name": "example.com.au",
+        "kind": "TXT",
+        "before": "v=spf1 +all",
+        "after": "v=spf1 include:_spf.google.com -all"
+      }
+    ],
+    "result": "applied"
+  },
+  "seq": 1
+}

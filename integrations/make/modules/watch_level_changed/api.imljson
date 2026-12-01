@@ -1,0 +1,5 @@
+{
+  "type": "instant_trigger",
+  "webhook": "level_changed",
+  "output": "{{body}}"
+}

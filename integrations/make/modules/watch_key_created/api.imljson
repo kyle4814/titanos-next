@@ -1,0 +1,5 @@
+{
+  "type": "instant_trigger",
+  "webhook": "key_created",
+  "output": "{{body}}"
+}

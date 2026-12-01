@@ -1,0 +1,23 @@
+{
+  "type": "web",
+  "event": "scan.completed",
+  "note": "A manual or monitor scan finished. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+  "attach": {
+    "url": "/ipaas/hooks",
+    "method": "POST",
+    "body": {
+      "target_url": "{{webhook.url}}",
+      "event": "scan.completed",
+      "platform": "make"
+    },
+    "response": {
+      "data": {
+        "id": "{{body.id}}"
+      }
+    }
+  },
+  "detach": {
+    "url": "/ipaas/hooks/{{webhook.data.id}}",
+    "method": "DELETE"
+  }
+}

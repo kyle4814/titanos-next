@@ -1,0 +1,7 @@
+{
+  "url": "/usage",
+  "method": "GET",
+  "response": {
+    "output": "{{body}}"
+  }
+}

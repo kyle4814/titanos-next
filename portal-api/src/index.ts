@@ -31,6 +31,7 @@ import { v1Route, V1_PATH } from "./api/router.ts";
 import { webhookRoute } from "./webhooks/routes.ts";
 import { webhookTick } from "./webhooks/service.ts";
 import { runPayoutTick, type TickResult } from "./enterprise/payout_tick.ts";
+import { ipaasRoute, IPAAS_PATH } from "./ipaas.ts";
 
 export const SERVICE = "titanos-portal-api";
 export const VERSION = "0.1.0";
@@ -132,6 +133,7 @@ async function handleInner(req: Request, env: Env, deps?: Deps): Promise<Respons
 async function route(req: Request, path: string, d: Deps, env: Env): Promise<Response> {
   const m = req.method;
   const seg = path.split("/").filter(Boolean);
+  if (IPAAS_PATH.test(path)) return ipaasRoute(req, path, d, (scope) => counted(d, req, scope));   // iPaaS subscribe door (src/ipaas.ts); must stay above any generic /v1 router line
   if (path === "/v1/subscribe") {   // public mailing-list capture (declaration page). Capture only: no mail is ever sent from here.
     if (m !== "POST") return json({ error: "method_not_allowed" }, 405);
     if (!d.subscribers) throw new HttpError(503, "subscribe_unavailable");

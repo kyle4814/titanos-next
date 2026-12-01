@@ -1,0 +1,26 @@
+[
+  {
+    "name": "account",
+    "label": "Account"
+  },
+  {
+    "name": "domains",
+    "label": "Domains"
+  },
+  {
+    "name": "scans",
+    "label": "Scans"
+  },
+  {
+    "name": "findings",
+    "label": "Findings"
+  },
+  {
+    "name": "reports",
+    "label": "Reports"
+  },
+  {
+    "name": "events",
+    "label": "Events"
+  }
+]

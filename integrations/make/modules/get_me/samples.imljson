@@ -1,0 +1,17 @@
+{
+  "id": "example",
+  "email": "example",
+  "seat": "example",
+  "auth": {
+    "via": "session",
+    "keyId": "example",
+    "keyName": "example",
+    "scopes": [
+      "example"
+    ],
+    "domainIds": [
+      "example"
+    ],
+    "expiresAt": 0
+  }
+}

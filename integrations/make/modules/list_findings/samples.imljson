@@ -1,0 +1,13 @@
+{
+  "domainId": "example",
+  "domain": "example",
+  "check": "example",
+  "state": "OPEN",
+  "status": "example",
+  "detail": "example",
+  "unreadable": false,
+  "firstSeenAt": 0,
+  "provenAt": 0,
+  "regressedAt": 0,
+  "proof": {}
+}

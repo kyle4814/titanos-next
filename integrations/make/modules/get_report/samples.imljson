@@ -1,0 +1,12 @@
+{
+  "domain": "example",
+  "date": "example",
+  "level": 0,
+  "levelName": "example",
+  "findings": [
+    null
+  ],
+  "fixes": [
+    null
+  ]
+}

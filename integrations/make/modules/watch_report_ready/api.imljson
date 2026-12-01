@@ -1,0 +1,5 @@
+{
+  "type": "instant_trigger",
+  "webhook": "report_ready",
+  "output": "{{body}}"
+}

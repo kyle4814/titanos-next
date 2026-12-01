@@ -1,0 +1,7 @@
+{
+  "url": "/domains/{{encodeURL(parameters.id)}}",
+  "method": "GET",
+  "response": {
+    "output": "{{body}}"
+  }
+}

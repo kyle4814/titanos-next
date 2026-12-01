@@ -1,0 +1,23 @@
+{
+  "properties": {
+    "connectionParameters": {
+      "api_key": {
+        "type": "securestring",
+        "uiDefinition": {
+          "displayName": "API key",
+          "description": "Type Bearer, a space, then your TITANOS key. Create the key on the TITANOS Keys page.",
+          "tooltip": "For example: Bearer tk_...",
+          "constraints": {
+            "tabIndex": 2,
+            "clearText": false,
+            "required": "true"
+          }
+        }
+      }
+    },
+    "iconBrandColor": "#0b1b2b",
+    "capabilities": [],
+    "publisher": "TITANOS",
+    "stackOwner": "TITANOS"
+  }
+}

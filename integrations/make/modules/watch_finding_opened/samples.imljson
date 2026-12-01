@@ -1,0 +1,21 @@
+{
+  "id": "evt_sample_finding_opened",
+  "type": "finding.opened",
+  "api_version": "2026-12-01",
+  "created": "2026-12-01T00:00:00.000Z",
+  "account_id": "acc_sample",
+  "domain": {
+    "id": "dom_sample",
+    "name": "example.com.au"
+  },
+  "data": {
+    "finding_id": "fnd_dom_sample_SPF",
+    "check": "SPF",
+    "severity": "high",
+    "detail": "The SPF record ends in +all, so anyone can send as this domain.",
+    "fix_available": true,
+    "fix_kind": "auto",
+    "proof_url": "https://titanos.tech/app/domains"
+  },
+  "seq": 1
+}

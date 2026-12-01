@@ -1,0 +1,26 @@
+[
+  {
+    "name": "id",
+    "label": "ID",
+    "type": "text",
+    "required": true,
+    "help": "The domain id, as returned by GET /v1/domains."
+  },
+  {
+    "name": "format",
+    "label": "Format",
+    "type": "select",
+    "required": false,
+    "help": "json (default) or md for the Markdown report. PDF is not offered.",
+    "options": [
+      {
+        "label": "json",
+        "value": "json"
+      },
+      {
+        "label": "md",
+        "value": "md"
+      }
+    ]
+  }
+]

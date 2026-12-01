@@ -1,0 +1,25 @@
+{
+  "domainId": "example",
+  "domain": "example",
+  "scannedAt": 0,
+  "grade": "example",
+  "score": 0,
+  "level": 0,
+  "levelName": "example",
+  "openFindings": 0,
+  "findings": [
+    {
+      "domainId": "example",
+      "domain": "example",
+      "check": "example",
+      "state": "OPEN",
+      "status": "example",
+      "detail": "example",
+      "unreadable": false,
+      "firstSeenAt": 0,
+      "provenAt": 0,
+      "regressedAt": 0,
+      "proof": {}
+    }
+  ]
+}

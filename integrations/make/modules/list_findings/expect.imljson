@@ -1,0 +1,23 @@
+[
+  {
+    "name": "state",
+    "label": "State",
+    "type": "text",
+    "required": false,
+    "help": "Comma separated proof states to keep: OPEN, PROVEN_FIXED, REGRESSED, UNKNOWN, MONITORING."
+  },
+  {
+    "name": "limit",
+    "label": "Limit",
+    "type": "number",
+    "required": false,
+    "help": "Page size, 1 to 100. Default 25."
+  },
+  {
+    "name": "cursor",
+    "label": "Cursor",
+    "type": "text",
+    "required": false,
+    "help": "Opaque cursor from the previous page's next_cursor."
+  }
+]

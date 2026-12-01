@@ -1,0 +1,15 @@
+{
+  "id": "evt_sample_key_created",
+  "type": "key.created",
+  "api_version": "2026-12-01",
+  "created": "2026-12-01T00:00:00.000Z",
+  "account_id": "acc_sample",
+  "data": {
+    "key_id": "key_sample",
+    "prefix": "tk_0a1b2c3d",
+    "scopes": [
+      "domains:read"
+    ]
+  },
+  "seq": 1
+}

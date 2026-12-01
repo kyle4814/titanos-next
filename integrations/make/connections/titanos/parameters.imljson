@@ -1,0 +1,9 @@
+[
+  {
+    "name": "apiKey",
+    "type": "password",
+    "label": "API key",
+    "required": true,
+    "help": "Create a key on the TITANOS Keys page (https://titanos.tech/app/keys). It starts with tk_. Create the key on the TITANOS Keys page with the scopes listed in this package README."
+  }
+]

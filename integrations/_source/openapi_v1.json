@@ -1,0 +1,2066 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "TITANOS API",
+    "version": "1.0.0",
+    "summary": "Read and act on your email security posture from your own tools.",
+    "description": "TITANOS scans a domain's public DNS (DMARC, SPF, DKIM), keeps every finding with the proof that moved it, and can apply one-tap fixes. This API is the same engine the app uses. Nothing here is a second implementation. Errors are RFC 9457 problem+json. Additive changes (new fields, new endpoints) are not breaking, so ignore fields you do not know. Rate limits per 60 second window: read 600, write 60, scan 10, export 6. Counted per Worker instance. Not in v1 yet: events and webhooks, notifiers, SIEM export, DNS connectors, exports and imports. Their scopes can be minted but no route accepts them until those layers ship.",
+    "contact": {
+      "name": "TITANOS",
+      "url": "https://titanos.tech/contact"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://titanos.tech/api/portal/v1",
+      "description": "Same origin as the site"
+    },
+    {
+      "url": "https://portal-api.titanos.tech/v1",
+      "description": "API host"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Account"
+    },
+    {
+      "name": "Domains"
+    },
+    {
+      "name": "Scans"
+    },
+    {
+      "name": "Findings"
+    },
+    {
+      "name": "Reports"
+    },
+    {
+      "name": "Meta"
+    }
+  ],
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/me": {
+      "get": {
+        "operationId": "getMe",
+        "tags": [
+          "Account"
+        ],
+        "summary": "Who this credential is",
+        "description": "Returns the account and how you are authenticated: session or key, the key's scopes, domain allow-list and expiry.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearer": [
+              "account:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "account:read"
+        ],
+        "x-rate-class": "read",
+        "x-plan": "free",
+        "x-mutates": false
+      }
+    },
+    "/usage": {
+      "get": {
+        "operationId": "getUsage",
+        "tags": [
+          "Account"
+        ],
+        "summary": "Your rate limit windows",
+        "description": "Shows the limit, what is left and when the current 60 second window resets, per rate class. The window is counted per Worker instance, so treat it as a floor, not a promise.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Usage"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearer": [
+              "account:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "account:read"
+        ],
+        "x-rate-class": "read",
+        "x-plan": "free",
+        "x-mutates": false
+      }
+    },
+    "/domains": {
+      "get": {
+        "operationId": "listDomains",
+        "tags": [
+          "Domains"
+        ],
+        "summary": "List domains",
+        "description": "Every domain on the account, newest last. A key with a domain allow-list sees only those domains.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Page size, 1 to 100. Default 25.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaque cursor from the previous page's next_cursor.",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainList"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearer": [
+              "domains:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "domains:read"
+        ],
+        "x-rate-class": "read",
+        "x-plan": "free",
+        "x-mutates": false
+      },
+      "post": {
+        "operationId": "addDomain",
+        "tags": [
+          "Domains"
+        ],
+        "summary": "Add a domain",
+        "description": "Adds a domain and returns the TXT record that proves you control it. The domain is not verified until that record is read from public DNS. A key with a domain allow-list cannot add domains.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Up to 64 characters of letters, digits, dot, dash or underscore. The same key with the same request returns the first answer (header Idempotent-Replayed: true); the same key with a different request is 422.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[\\w.-]{1,64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddDomainRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Domain"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/Unprocessable"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearer": [
+              "domains:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "domains:write"
+        ],
+        "x-rate-class": "write",
+        "x-plan": "free",
+        "x-mutates": true
+      }
+    },
+    "/domains/{id}": {
+      "get": {
+        "operationId": "getDomain",
+        "tags": [
+          "Domains"
+        ],
+        "summary": "Get a domain",
+        "description": "One domain with its verification record and, once verified and scanned, its level and open finding count.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Domain"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearer": [
+              "domains:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "domains:read"
+        ],
+        "x-rate-class": "read",
+        "x-plan": "free",
+        "x-mutates": false
+      }
+    },
+    "/domains/{id}/verify": {
+      "post": {
+        "operationId": "verifyDomain",
+        "tags": [
+          "Domains"
+        ],
+        "summary": "Check the verification record",
+        "description": "Looks up the TXT record in public DNS. 422 txt_record_not_found until it is there. A domain is never marked verified without that record.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Up to 64 characters of letters, digits, dot, dash or underscore. The same key with the same request returns the first answer (header Idempotent-Replayed: true); the same key with a different request is 422.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[\\w.-]{1,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Domain"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/Unprocessable"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGateway"
+          }
+        },
+        "security": [
+          {
+            "bearer": [
+              "domains:write"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "domains:write"
+        ],
+        "x-rate-class": "write",
+        "x-plan": "free",
+        "x-mutates": true
+      }
+    },
+    "/domains/{id}/scans": {
+      "post": {
+        "operationId": "runScan",
+        "tags": [
+          "Scans"
+        ],
+        "summary": "Run a scan now",
+        "description": "Reads public DNS for the domain and updates every finding. Synchronous. One manual scan per domain per minute (429 scan_too_soon). The domain must be verified.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Up to 64 characters of letters, digits, dot, dash or underscore. The same key with the same request returns the first answer (header Idempotent-Replayed: true); the same key with a different request is 422.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[\\w.-]{1,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scan"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearer": [
+              "scans:run"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "scans:run"
+        ],
+        "x-rate-class": "scan",
+        "x-plan": "free",
+        "x-mutates": true
+      },
+      "get": {
+        "operationId": "listScans",
+        "tags": [
+          "Scans"
+        ],
+        "summary": "Scan history",
+        "description": "The scans kept for the domain, newest first. The store keeps the latest events only, so very old scans may be absent.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Page size, 1 to 100. Default 25.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaque cursor from the previous page's next_cursor.",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScanSummaryList"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearer": [
+              "scans:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "scans:read"
+        ],
+        "x-rate-class": "read",
+        "x-plan": "free",
+        "x-mutates": false
+      }
+    },
+    "/domains/{id}/findings": {
+      "get": {
+        "operationId": "listDomainFindings",
+        "tags": [
+          "Findings"
+        ],
+        "summary": "Findings for one domain",
+        "description": "Every finding on the domain, worst first, with the proof that moved it between states.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "description": "Comma separated proof states to keep: OPEN, PROVEN_FIXED, REGRESSED, UNKNOWN, MONITORING.",
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Page size, 1 to 100. Default 25.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaque cursor from the previous page's next_cursor.",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FindingList"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearer": [
+              "findings:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "findings:read"
+        ],
+        "x-rate-class": "read",
+        "x-plan": "free",
+        "x-mutates": false
+      }
+    },
+    "/findings": {
+      "get": {
+        "operationId": "listFindings",
+        "tags": [
+          "Findings"
+        ],
+        "summary": "Findings across all domains",
+        "description": "Every finding on every verified domain the credential may see, worst first.",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "description": "Comma separated proof states to keep: OPEN, PROVEN_FIXED, REGRESSED, UNKNOWN, MONITORING.",
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Page size, 1 to 100. Default 25.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaque cursor from the previous page's next_cursor.",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FindingList"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearer": [
+              "findings:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "findings:read"
+        ],
+        "x-rate-class": "read",
+        "x-plan": "free",
+        "x-mutates": false
+      }
+    },
+    "/domains/{id}/findings/{check}/fix": {
+      "post": {
+        "operationId": "fixFinding",
+        "tags": [
+          "Findings"
+        ],
+        "summary": "Apply the fix for a finding",
+        "description": "Applies the one-tap fix through a DNS connector the owner has consented to, then re-scans to prove it. Destructive: it changes a DNS record. 409 no_zone (with the guided steps in `plan`) when no connector is connected, 409 finding_not_open when there is nothing to fix. Undo with the undo operation.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "check",
+            "in": "path",
+            "required": true,
+            "description": "The check id from a finding, for example SPF.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z-]{2,8}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Up to 64 characters of letters, digits, dot, dash or underscore. The same key with the same request returns the first answer (header Idempotent-Replayed: true); the same key with a different request is 422.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[\\w.-]{1,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearer": [
+              "fixes:apply"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "fixes:apply"
+        ],
+        "x-rate-class": "write",
+        "x-plan": "free",
+        "x-mutates": true
+      }
+    },
+    "/domains/{id}/fixes/{fixId}/undo": {
+      "post": {
+        "operationId": "undoFix",
+        "tags": [
+          "Findings"
+        ],
+        "summary": "Undo a fix",
+        "description": "Restores the record the fix replaced. The finding goes back to REGRESSED. 409 when it was already undone or the record changed since.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "fixId",
+            "in": "path",
+            "required": true,
+            "description": "The fixId returned by the fix operation.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Up to 64 characters of letters, digits, dot, dash or underscore. The same key with the same request returns the first answer (header Idempotent-Replayed: true); the same key with a different request is 422.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[\\w.-]{1,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "RateLimit-Limit": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UndoResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearer": [
+              "fixes:apply"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "fixes:apply"
+        ],
+        "x-rate-class": "write",
+        "x-plan": "free",
+        "x-mutates": true
+      }
+    },
+    "/domains/{id}/report": {
+      "get": {
+        "operationId": "getReport",
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Domain report",
+        "description": "The report the app shows, built from the latest scan: findings and their proof, fixes made, hours given back.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "description": "json (default) or md for the Markdown report. PDF is not offered.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "md"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK. JSON by default, Markdown with ?format=md.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportJson"
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "bearer": [
+              "reports:read"
+            ]
+          }
+        ],
+        "x-scopes": [
+          "reports:read"
+        ],
+        "x-rate-class": "read",
+        "x-plan": "free",
+        "x-mutates": false
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApi",
+        "tags": [
+          "Meta"
+        ],
+        "summary": "This document",
+        "description": "The OpenAPI 3.1 description of this API. Public, no credential.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1 document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "x-scopes": [],
+        "x-rate-class": "read",
+        "x-plan": "free"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "A key from the Keys page (tk_ followed by 48 hex characters), or a signed-in session token (ss_...). Keys carry scopes; sessions hold every REST scope on their own account."
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "description": "RFC 9457 problem details. `code` is the stable machine-readable error; `request_id` matches the x-request-id header.",
+        "type": "object",
+        "required": [
+          "type",
+          "title",
+          "status",
+          "code",
+          "detail",
+          "request_id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "needs": {
+            "type": "string",
+            "description": "On insufficient_scope: the scope the call requires."
+          },
+          "plan": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "VerificationRecord": {
+        "type": "object",
+        "required": [
+          "type",
+          "name",
+          "value"
+        ],
+        "properties": {
+          "type": {
+            "const": "TXT"
+          },
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "Domain": {
+        "description": "A domain on the account. level, levelName, lastScanAt and openFindings are null until the domain is verified and has been scanned.",
+        "type": "object",
+        "required": [
+          "id",
+          "domain",
+          "verified",
+          "verifiedAt",
+          "record",
+          "level",
+          "levelName",
+          "lastScanAt",
+          "openFindings"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "verifiedAt": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "record": {
+            "$ref": "#/components/schemas/VerificationRecord"
+          },
+          "level": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "levelName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastScanAt": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "openFindings": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "Finding": {
+        "description": "One check on one domain. `state` is the proof state: PROVEN_FIXED only after a re-scan read the corrected record.",
+        "type": "object",
+        "required": [
+          "domainId",
+          "domain",
+          "check",
+          "state",
+          "status",
+          "detail",
+          "unreadable",
+          "firstSeenAt",
+          "provenAt",
+          "regressedAt",
+          "proof"
+        ],
+        "properties": {
+          "domainId": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "check": {
+            "type": "string",
+            "description": "Check id, for example SPF, DMARC, DKIM."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "PROVEN_FIXED",
+              "REGRESSED",
+              "UNKNOWN",
+              "MONITORING"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "unreadable": {
+            "type": "boolean"
+          },
+          "firstSeenAt": {
+            "type": "integer"
+          },
+          "provenAt": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "regressedAt": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "proof": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      },
+      "Scan": {
+        "type": "object",
+        "required": [
+          "domainId",
+          "domain",
+          "scannedAt",
+          "grade",
+          "score",
+          "level",
+          "levelName",
+          "openFindings",
+          "findings"
+        ],
+        "properties": {
+          "domainId": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "scannedAt": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "grade": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "level": {
+            "type": "integer"
+          },
+          "levelName": {
+            "type": "string"
+          },
+          "openFindings": {
+            "type": "integer"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            }
+          }
+        }
+      },
+      "ScanSummary": {
+        "type": "object",
+        "required": [
+          "at",
+          "scanId",
+          "cause",
+          "grade",
+          "score",
+          "detail"
+        ],
+        "properties": {
+          "at": {
+            "type": "integer"
+          },
+          "scanId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cause": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "grade": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      },
+      "FixResult": {
+        "type": "object",
+        "required": [
+          "result",
+          "detail",
+          "fixId",
+          "plan",
+          "finding",
+          "level",
+          "levelName"
+        ],
+        "properties": {
+          "result": {
+            "type": "string",
+            "description": "proven, partial or guided. A refusal is a 409 problem instead."
+          },
+          "detail": {
+            "type": "string"
+          },
+          "fixId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "plan": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "finding": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The finding after the attempt (a Finding), or null."
+          },
+          "level": {
+            "type": "integer"
+          },
+          "levelName": {
+            "type": "string"
+          }
+        }
+      },
+      "UndoResult": {
+        "type": "object",
+        "required": [
+          "domainId",
+          "domain",
+          "level",
+          "levelName",
+          "findings"
+        ],
+        "properties": {
+          "domainId": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "levelName": {
+            "type": "string"
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            }
+          }
+        }
+      },
+      "ReportJson": {
+        "type": "object",
+        "description": "The same report model the app renders.",
+        "required": [
+          "domain",
+          "date",
+          "level",
+          "levelName",
+          "findings",
+          "fixes"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "levelName": {
+            "type": "string"
+          },
+          "findings": {
+            "type": "array"
+          },
+          "fixes": {
+            "type": "array"
+          }
+        }
+      },
+      "AuthInfo": {
+        "type": "object",
+        "required": [
+          "via",
+          "keyId",
+          "keyName",
+          "scopes",
+          "domainIds",
+          "expiresAt"
+        ],
+        "properties": {
+          "via": {
+            "type": "string",
+            "enum": [
+              "session",
+              "key"
+            ]
+          },
+          "keyId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keyName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "domainIds": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "expiresAt": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "Me": {
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "seat",
+          "auth"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "seat": {
+            "type": "string"
+          },
+          "auth": {
+            "$ref": "#/components/schemas/AuthInfo"
+          }
+        }
+      },
+      "RateWindow": {
+        "type": "object",
+        "required": [
+          "limit",
+          "remaining",
+          "resetSeconds"
+        ],
+        "properties": {
+          "limit": {
+            "type": "integer"
+          },
+          "remaining": {
+            "type": "integer"
+          },
+          "resetSeconds": {
+            "type": "integer"
+          }
+        }
+      },
+      "Usage": {
+        "type": "object",
+        "required": [
+          "window",
+          "rate"
+        ],
+        "properties": {
+          "window": {
+            "type": "string",
+            "description": "Fixed 60 second window, counted per Worker instance."
+          },
+          "rate": {
+            "type": "object",
+            "required": [
+              "read",
+              "write",
+              "scan",
+              "export"
+            ],
+            "properties": {
+              "read": {
+                "$ref": "#/components/schemas/RateWindow"
+              },
+              "write": {
+                "$ref": "#/components/schemas/RateWindow"
+              },
+              "scan": {
+                "$ref": "#/components/schemas/RateWindow"
+              },
+              "export": {
+                "$ref": "#/components/schemas/RateWindow"
+              }
+            }
+          }
+        }
+      },
+      "AddDomainRequest": {
+        "type": "object",
+        "required": [
+          "domain"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 253,
+            "description": "A registrable domain such as example.com.au."
+          }
+        }
+      },
+      "DomainList": {
+        "type": "object",
+        "required": [
+          "data",
+          "next_cursor"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Domain"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Opaque. Pass as ?cursor= to get the next page; null on the last page."
+          }
+        }
+      },
+      "FindingList": {
+        "type": "object",
+        "required": [
+          "data",
+          "next_cursor"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Opaque. Pass as ?cursor= to get the next page; null on the last page."
+          }
+        }
+      },
+      "ScanSummaryList": {
+        "type": "object",
+        "required": [
+          "data",
+          "next_cursor"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScanSummary"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Opaque. Pass as ?cursor= to get the next page; null on the last page."
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "The request is malformed. `code` says which part (invalid_request, invalid_limit, invalid_cursor, invalid_state, invalid_format, invalid_domain, invalid_idempotency_key, invalid_json, invalid_check).",
+        "headers": {
+          "x-request-id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Unauthenticated": {
+        "description": "No credential, or a bad, revoked or expired key, or a key used from an address outside its allow-list.",
+        "headers": {
+          "x-request-id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "The credential lacks the scope (insufficient_scope, with `needs`), the key may not touch this domain (domain_not_allowed), or the domain is not verified (domain_not_verified).",
+        "headers": {
+          "x-request-id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "No such resource on this account.",
+        "headers": {
+          "x-request-id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "The request is valid but the current state refuses it.",
+        "headers": {
+          "x-request-id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Unprocessable": {
+        "description": "The request was understood but cannot be done (txt_record_not_found, idempotency_key_reuse).",
+        "headers": {
+          "x-request-id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "TooManyRequests": {
+        "description": "A rate limit was reached. Wait Retry-After seconds.",
+        "headers": {
+          "x-request-id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "BadGateway": {
+        "description": "A DNS lookup failed upstream. Safe to retry.",
+        "headers": {
+          "x-request-id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-scopes-defined": [
+    "domains:read",
+    "domains:write",
+    "scans:read",
+    "scans:run",
+    "findings:read",
+    "fixes:apply",
+    "reports:read",
+    "events:read",
+    "webhooks:manage",
+    "integrations:manage",
+    "siem:read",
+    "siem:manage",
+    "dns:manage",
+    "exports:read",
+    "imports:write",
+    "billing:read",
+    "tenant:read"
+  ],
+  "x-agent-scopes": [
+    "catalogue:read",
+    "scan:read",
+    "account:read",
+    "credits:read",
+    "explain:model",
+    "receipt:verify"
+  ]
+}

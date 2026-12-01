@@ -1,0 +1,10 @@
+{
+  "note": "API key connection. Requests are authorised by the Authorization header in base.imljson, and the connection is checked with the call below.",
+  "check": {
+    "url": "/me",
+    "method": "GET",
+    "response": {
+      "valid": "{{statusCode = 200}}"
+    }
+  }
+}

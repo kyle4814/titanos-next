@@ -1,0 +1,25 @@
+{
+  "window": "example",
+  "rate": {
+    "read": {
+      "limit": 0,
+      "remaining": 0,
+      "resetSeconds": 0
+    },
+    "write": {
+      "limit": 0,
+      "remaining": 0,
+      "resetSeconds": 0
+    },
+    "scan": {
+      "limit": 0,
+      "remaining": 0,
+      "resetSeconds": 0
+    },
+    "export": {
+      "limit": 0,
+      "remaining": 0,
+      "resetSeconds": 0
+    }
+  }
+}

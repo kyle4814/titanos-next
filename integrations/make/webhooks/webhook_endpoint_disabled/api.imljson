@@ -1,0 +1,23 @@
+{
+  "type": "web",
+  "event": "webhook.endpoint.disabled",
+  "note": "One of your webhook endpoints was switched off after five days of failures or a 410 Gone answer.",
+  "attach": {
+    "url": "/ipaas/hooks",
+    "method": "POST",
+    "body": {
+      "target_url": "{{webhook.url}}",
+      "event": "webhook.endpoint.disabled",
+      "platform": "make"
+    },
+    "response": {
+      "data": {
+        "id": "{{body.id}}"
+      }
+    }
+  },
+  "detach": {
+    "url": "/ipaas/hooks/{{webhook.data.id}}",
+    "method": "DELETE"
+  }
+}

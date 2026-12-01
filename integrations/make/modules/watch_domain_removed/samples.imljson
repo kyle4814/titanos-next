@@ -1,0 +1,15 @@
+{
+  "id": "evt_sample_domain_removed",
+  "type": "domain.removed",
+  "api_version": "2026-12-01",
+  "created": "2026-12-01T00:00:00.000Z",
+  "account_id": "acc_sample",
+  "domain": {
+    "id": "dom_sample",
+    "name": "example.com.au"
+  },
+  "data": {
+    "domain": "example.com.au"
+  },
+  "seq": 1
+}

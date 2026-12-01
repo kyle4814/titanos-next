@@ -1,0 +1,15 @@
+{
+  "id": "example",
+  "domain": "example",
+  "verified": false,
+  "verifiedAt": 0,
+  "record": {
+    "type": "example",
+    "name": "example",
+    "value": "example"
+  },
+  "level": 0,
+  "levelName": "example",
+  "lastScanAt": 0,
+  "openFindings": 0
+}

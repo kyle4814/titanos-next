@@ -1,0 +1,13 @@
+{
+  "url": "/domains",
+  "method": "POST",
+  "headers": {
+    "Idempotency-Key": "{{parameters.idempotency_key}}"
+  },
+  "body": {
+    "domain": "{{parameters.domain}}"
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

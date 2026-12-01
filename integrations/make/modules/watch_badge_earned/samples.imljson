@@ -1,0 +1,17 @@
+{
+  "id": "evt_sample_badge_earned",
+  "type": "badge.earned",
+  "api_version": "2026-12-01",
+  "created": "2026-12-01T00:00:00.000Z",
+  "account_id": "acc_sample",
+  "domain": {
+    "id": "dom_sample",
+    "name": "example.com.au"
+  },
+  "data": {
+    "level": 2,
+    "name": "Locked Down",
+    "reason": "DMARC enforced"
+  },
+  "seq": 1
+}

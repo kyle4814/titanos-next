@@ -1,0 +1,13 @@
+{
+  "id": "evt_sample_billing_subscription_created",
+  "type": "billing.subscription.created",
+  "api_version": "2026-12-01",
+  "created": "2026-12-01T00:00:00.000Z",
+  "account_id": "acc_sample",
+  "data": {
+    "subscription_id": "sub_sample",
+    "product": "monitor_monthly",
+    "amount_cents": 14900
+  },
+  "seq": 1
+}

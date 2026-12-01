@@ -1,0 +1,22 @@
+{
+  "id": "evt_sample_finding_fixed",
+  "type": "finding.fixed",
+  "api_version": "2026-12-01",
+  "created": "2026-12-01T00:00:00.000Z",
+  "account_id": "acc_sample",
+  "domain": {
+    "id": "dom_sample",
+    "name": "example.com.au"
+  },
+  "data": {
+    "finding_id": "fnd_dom_sample_SPF",
+    "check": "SPF",
+    "proof": {
+      "scan_id": "scn_sample",
+      "at": "2026-12-01T00:00:00.000Z",
+      "detail": "SPF now ends in -all."
+    },
+    "minutes_given_back": 45
+  },
+  "seq": 1
+}
