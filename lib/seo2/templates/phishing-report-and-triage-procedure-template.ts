@@ -100,7 +100,7 @@ const entry: Seo2Entry = {
   sources: [
     { label: "ASD: Report cyber crime and incidents, ReportCyber (cyber.gov.au)", url: "https://www.cyber.gov.au/report-and-recover/report" },
     { label: "ACCC Scamwatch: Report a scam (scamwatch.gov.au)", url: "https://www.scamwatch.gov.au/report-a-scam" },
-    { label: "ASD: Cyber security guidance for small business (cyber.gov.au)", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/small-and-medium-business" },
+    { label: "ASD: Small Business Cyber Security Handbook (cyber.gov.au)", url: "https://www.cyber.gov.au/publication/small-business-cyber-security-handbook" },
   ],
   related: ["/templates/incident-response-plan-template", "/templates/staff-cyber-security-training-checklist", "/templates/ndb-notification-checklist", "/templates/spoofed-domain-notification-checklist", "/free-audit", "/book"],
   updated: "2026-12-01",

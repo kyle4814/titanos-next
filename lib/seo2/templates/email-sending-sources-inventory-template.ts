@@ -87,7 +87,7 @@ const entry: Seo2Entry = {
     { label: "RFC 7208: Sender Policy Framework (SPF), authorised sending hosts and lookup limits", url: "https://www.rfc-editor.org/rfc/rfc7208" },
     { label: "RFC 6376: DomainKeys Identified Mail (DKIM) Signatures", url: "https://www.rfc-editor.org/rfc/rfc6376" },
     { label: "RFC 7489: DMARC aggregate reports", url: "https://www.rfc-editor.org/rfc/rfc7489" },
-    { label: "ASD: Cyber security guidance for small business (cyber.gov.au)", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/small-and-medium-business" },
+    { label: "ASD: Small Business Cyber Security Handbook (cyber.gov.au)", url: "https://www.cyber.gov.au/publication/small-business-cyber-security-handbook" },
   ],
   related: ["/templates/email-authentication-rollout-plan-template", "/templates/dmarc-monitoring-review-log-template", "/email-security/errors/spf-too-many-dns-lookups", "/email-security/errors/multiple-spf-records-permerror", "/free-audit", "/book"],
   updated: "2026-12-01",

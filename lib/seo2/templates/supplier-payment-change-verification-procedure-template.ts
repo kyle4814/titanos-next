@@ -91,9 +91,9 @@ const entry: Seo2Entry = {
     },
   ],
   sources: [
-    { label: "ACCC Scamwatch: Business email compromise and false billing scams (scamwatch.gov.au)", url: "https://www.scamwatch.gov.au/types-of-scams/attempts-to-gain-your-personal-information/business-email-compromise-scams" },
+    { label: "ACCC Scamwatch: Business email compromise scams (scamwatch.gov.au)", url: "https://www.scamwatch.gov.au/types-of-scams/business-email-compromise-scams" },
     { label: "ASD: Report cyber crime and incidents, ReportCyber (cyber.gov.au)", url: "https://www.cyber.gov.au/report-and-recover/report" },
-    { label: "ASD: Cyber security guidance for small business (cyber.gov.au)", url: "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/small-and-medium-business" },
+    { label: "ASD: Small Business Cyber Security Handbook (cyber.gov.au)", url: "https://www.cyber.gov.au/publication/small-business-cyber-security-handbook" },
   ],
   related: ["/templates/business-email-compromise-response-checklist", "/templates/phishing-report-and-triage-procedure-template", "/templates/staff-cyber-security-training-checklist", "/templates/supplier-security-questionnaire", "/free-audit", "/book"],
   updated: "2026-12-01",
