@@ -282,3 +282,31 @@ test("paid event matches by metadata purchase_id when the session link never lan
   const p = await store.purchaseById("pur_m1");
   assert.equal(p?.status, "paid"); assert.equal(p?.checkoutId, "cs_live_M");
 });
+
+// ---- shared Stripe account: foreign events (vault, old monitor checkout) must never be claimed, held or 503'd ----
+test("foreign paid event (no source marker, no purchase_id, no row): 200 ignored_foreign, not claimed, no hold; also over HTTP", async () => {
+  const store = new MemoryStore(), d = mk(new MockBilling(), store);
+  const ev = { id: "evt_f", type: "checkout.session.completed", data: { object: { id: "cs_live_VAULT", payment_status: "paid", payment_intent: "pi_v", metadata: { source: "vault" } } } };
+  assert.equal(await handleStripeEvent(d, ev), "ignored_foreign");
+  assert.equal(await handleStripeEvent(d, { ...ev, data: { object: { id: "cs_live_OLD", payment_status: "paid" } } }), "ignored_foreign");
+  assert.equal(await store.claimEvent("evt_f"), true, "never claimed");
+  assert.deepEqual(await store.takeFacts("unmatched:cs_live_VAULT"), []); assert.deepEqual(await store.takeFacts("unmatched:cs_live_OLD"), []);
+  const { signStripePayload } = await import("../src/stripe.ts");
+  const w = createWorker(), e = { ...env(), ...LIVE }, raw = JSON.stringify({ ...ev, id: "evt_f2", livemode: true });
+  const r = await w.fetch(new Request("https://api.test/stripe/webhook", { method: "POST", headers: { "stripe-signature": await signStripePayload(raw, LIVE.STRIPE_WEBHOOK_SECRET, Math.floor(Date.now() / 1000)) }, body: raw }), e);
+  assert.equal(r.status, 200); assert.deepEqual(await r.json(), { result: "ignored_foreign" });
+});
+test("our-marker unmatched (source=titanos-portal, no row): 503 with exactly one hold across retries", async () => {
+  const store = new MemoryStore(), d = mk(new MockBilling(), store);
+  const ev = { id: "evt_o", type: "checkout.session.async_payment_succeeded", data: { object: { id: "cs_live_OURS", payment_status: "paid", payment_intent: "pi_o", metadata: { source: "titanos-portal" } } } };
+  for (let i = 0; i < 3; i++) await assert.rejects(handleStripeEvent(d, ev), (e: any) => e.status === 503 && e.code === "purchase_unmatched");
+  assert.equal((await store.takeFacts("unmatched:cs_live_OURS")).length, 1);
+});
+test("every session we create carries metadata[source]=titanos-portal on session, subscription and payment intent", async () => {
+  for (const [product, key] of [["ai_growth", "subscription_data[metadata][source]"], ["leads_starter", "payment_intent_data[metadata][source]"]] as const) {
+    const calls: URLSearchParams[] = [];
+    const fetchFn = (async (_u: any, init: any) => { calls.push(new URLSearchParams(init.body)); return new Response(JSON.stringify({ id: "cs_live_S", url: "https://checkout.stripe.com/s" })); }) as typeof fetch;
+    await startCheckout(mk(new StripeHttpBilling("rk_live_KEY", "live", fetchFn)), acct, product, undefined);
+    assert.equal(calls[0].get("metadata[source]"), "titanos-portal"); assert.equal(calls[0].get(key), "titanos-portal");
+  }
+});

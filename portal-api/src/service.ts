@@ -1,7 +1,7 @@
 import { PRODUCTS, refundVerdict, type Product } from "./catalogue.ts";
 import { buildRefundCard, applyRefundDecision, type RefundCase, type RefundCard, type RefundDecision } from "./refund_card.ts";
 import { normaliseDomain, verifyRecordName, verifyRecordValue, type TxtResolver } from "./dns.ts";
-import type { BillingProvider } from "./stripe.ts";
+import { PORTAL_SOURCE, type BillingProvider } from "./stripe.ts";
 import type { Store, Account, Purchase, Invoice, Subscription, ApiKey } from "./store.ts";
 import { capsOf, dayStartOf, DEFAULT_KEY_CAP_DAILY, DEFAULT_KEY_CAP_TOTAL, MAX_KEY_CAP_DAILY, MAX_KEY_CAP_TOTAL } from "./agent/caps.ts";
 import { normaliseEmail, randomToken, sha256Hex } from "./util.ts";
@@ -121,7 +121,7 @@ export async function startCheckout(d: Deps, a: Account, productId: unknown, dom
 }
 
 // Stripe webhook. Signature is checked by the caller; this handles the verified event, once per event id.
-export async function handleStripeEvent(d: Deps, ev: { id: string; type: string; data: { object: Record<string, any> } }): Promise<"handled" | "duplicate" | "ignored"> {
+export async function handleStripeEvent(d: Deps, ev: { id: string; type: string; data: { object: Record<string, any> } }): Promise<"handled" | "duplicate" | "ignored" | "ignored_foreign"> {
   const o = ev.data.object;
   const checkoutDone = ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded";
   if (checkoutDone && o.payment_status === "unpaid") return "ignored";   // F-C2: an unpaid event must not burn its id; the async success arrives under another id
@@ -129,6 +129,7 @@ export async function handleStripeEvent(d: Deps, ev: { id: string; type: string;
     // Match by session id, else by the metadata purchase_id we wrote BEFORE the session existed. Matching happens BEFORE the event is claimed.
     const mid = typeof o.metadata?.purchase_id === "string" ? o.metadata.purchase_id : undefined;
     let pur = await d.store.purchaseByCheckout(String(o.id)) ?? (mid ? await d.store.purchaseById(mid) : undefined);
+    if (!pur && mid === undefined && o.metadata?.source !== PORTAL_SOURCE) return "ignored_foreign";   // another system's checkout on the shared Stripe account (vault, old monitor): 200, never claimed, never held
     if (!pur) {   // PAID with no purchase: never claim, never ignore. Park it for reconciliation and answer non-2xx so Stripe retries.
       if (await d.store.claimEvent(`unmatched:${ev.id}`)) await d.store.holdFact(`unmatched:${String(o.id)}`, { kind: "unmatched_paid", eventId: ev.id, session: String(o.id), purchaseId: mid ?? null, paymentIntent: o.payment_intent ? String(o.payment_intent) : null, amountTotal: typeof o.amount_total === "number" ? o.amount_total : null, at: d.now() });
       d.log?.(`webhook paid event ${ev.id} has no purchase (session ${String(o.id)}): held as unmatched, answering 503`);

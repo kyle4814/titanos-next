@@ -63,6 +63,8 @@ export class RefusingBilling implements BillingProvider {
   async portalUrl(): Promise<string> { return this.no(); }
 }
 
+export const PORTAL_SOURCE = "titanos-portal";
+
 // Real Stripe over fetch (form-encoded). Refuses a key that does not match the declared mode, so a live key
 // can never be used while STRIPE_MODE says test. Never used by tests except with an injected fake fetch.
 export class StripeHttpBilling implements BillingProvider {
@@ -98,6 +100,8 @@ export class StripeHttpBilling implements BillingProvider {
       "line_items[0][quantity]": "1", "line_items[0][price_data][currency]": "aud",
       "line_items[0][price_data][unit_amount]": String(r.amountCents), "line_items[0][price_data][product_data][name]": r.name,
     };
+    b["metadata[source]"] = PORTAL_SOURCE;   // marks our sessions (and their subscription / payment intent) so the webhook can tell foreign events on a shared Stripe account from ours
+    b[r.mode === "subscription" ? "subscription_data[metadata][source]" : "payment_intent_data[metadata][source]"] = PORTAL_SOURCE;
     if (r.purchaseId) {   // the pre-written purchase row id rides on the session AND its subscription / payment intent, so any paid event can be matched back
       b["metadata[purchase_id]"] = r.purchaseId;
       b[r.mode === "subscription" ? "subscription_data[metadata][purchase_id]" : "payment_intent_data[metadata][purchase_id]"] = r.purchaseId;
