@@ -3,6 +3,7 @@
 // response shapes (portal-api/src/statuspage.ts). Usage: node scripts/test_status_page.mjs [out]   (run `npm run build` first)
 import http from "node:http"; import fs from "node:fs"; import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 import { chromium } from "playwright";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
@@ -25,6 +26,12 @@ ok(/does not show findings, evidence/.test(owner), "owner page tells the owner e
 ok(/PUT/.test(lib) && /enabled/.test(lib), "owner page uses the PUT switch");
 const mig = read("portal-api/migrations/0035_status_pages.sql");
 ok(/slug TEXT PRIMARY KEY/.test(mig) && /enabled INTEGER NOT NULL DEFAULT 0/.test(mig), "migration: slug PK and enabled defaults to off");
+
+// ---- Part 1b: the portal-api suite for this feature (runs alone, so a lint or gate elsewhere in portal-api cannot hide it) ----
+const api = spawnSync(process.execPath, ["--test", "--experimental-strip-types", "portal-api/test/statuspage.test.ts"], { cwd: ROOT, encoding: "utf8" });
+const tail = (api.stdout + api.stderr).split("\n").filter((l) => /^# (tests|pass|fail)|^not ok|error:/i.test(l) || /^\s+(error|message):/.test(l)).join("\n");
+console.log(tail);
+ok(api.status === 0, "portal-api/test/statuspage.test.ts passes (node --test)");
 
 // ---- Part 2: browser ----
 const out = path.resolve(process.argv[2] || "out");
