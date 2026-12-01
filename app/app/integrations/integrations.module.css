@@ -1,0 +1,15 @@
+.stack { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+.card { border: 1px solid var(--pe-line); border-radius: 16px; background: var(--pe-card2); padding: 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.card > * { margin: 0; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; width: 100%; }
+.name { word-break: break-word; }
+.pill { font: 600 12px/1 var(--font-mono), monospace; letter-spacing: 0.06em; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--pe-line); color: var(--pe-mute); }
+.pillOn { color: var(--pe-ok, #4ade80); border-color: rgba(74, 222, 128, 0.4); }
+.pillOff { color: var(--pe-mute); }
+.pillBad { color: #ff9b9b; border-color: rgba(255, 107, 107, 0.4); }
+.meta { font-size: 14px; color: var(--pe-mute); }
+.err { font-size: 14px; color: #ff9b9b; word-break: break-word; }
+.summary { font-weight: 600; margin-top: 16px; }
+.note { font-size: 13px; color: var(--pe-mute); margin-top: 16px; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }

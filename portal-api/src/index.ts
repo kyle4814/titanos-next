@@ -24,6 +24,7 @@ import { workerScheduled } from "./owner/cron.ts";
 import { drainTickScheduled, isDrainTick, type DrainTickOpts } from "./shop/drain_tick_worker.ts";
 import { Throttle, ThrottledError, throttleKey } from "./throttle.ts";
 import { buildDeps as defaultBuildDeps, BuildDepsError, billingStatus, throttleFor, THROTTLE_LIMITS as LIMITS } from "./build_deps.ts";
+import { CONSOLE_PATH, consoleRoute } from "./console.ts";
 import { bookingRoute, BOOKING_PATH } from "./booking/routes.ts";
 import { notifyRoute } from "./notify/routes.ts";
 import * as pwd from "./password.ts";
@@ -285,6 +286,7 @@ async function route(req: Request, path: string, d: Deps, env: Env): Promise<Res
   }
   if (seg[0] === "subscriptions" && seg[2] === "cancel" && m === "POST") return json(await svc.cancelSubscription(d, a, seg[1]));
   if (path === "/refunds" && m === "POST") return json(await svc.requestRefund(d, a, String((await body(req)).purchaseId ?? "")));
+  if (path === CONSOLE_PATH) return consoleRoute(d, a, env?.DB, m);   // w52/console: read-only integrations overview
   if (path === "/keys" && m === "POST") { const b = await body(req); return json(await svc.createKey(d, a, b.scopes, { capDaily: b.capDaily, capTotal: b.capTotal }, { name: b.name, expiresInDays: b.expiresInDays, domainIds: b.domainIds, ipAllow: b.ipAllow }), 201); }
   if (path === "/keys" && m === "GET") return json({ keys: await svc.listKeys(d, a) });
   if (seg[0] === "keys" && seg.length === 2 && m === "PATCH") { const b = await body(req); return json(await svc.setKeyCaps(d, a, seg[1], { capDaily: b.capDaily, capTotal: b.capTotal })); }
