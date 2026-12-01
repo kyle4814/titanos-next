@@ -18,7 +18,7 @@ export async function signStripePayload(payload: string, secret: string, t: numb
 // ---- provider interface: the portal talks to this, never to Stripe directly ----
 export interface CheckoutRequest {
   email: string; mode: "payment" | "subscription"; name: string; amountCents: number; interval?: "month" | "year";
-  accountId: string; productId: string; successUrl: string; cancelUrl: string; idempotencyKey: string;
+  accountId: string; productId: string; purchaseId?: string; successUrl: string; cancelUrl: string; idempotencyKey: string;
 }
 // f210: what the portal needs from a Checkout Session to decide a stuck purchase. status: open (customer can still pay), complete (finished; check paymentStatus), expired (can never be paid).
 export interface SessionInfo {
@@ -98,6 +98,10 @@ export class StripeHttpBilling implements BillingProvider {
       "line_items[0][quantity]": "1", "line_items[0][price_data][currency]": "aud",
       "line_items[0][price_data][unit_amount]": String(r.amountCents), "line_items[0][price_data][product_data][name]": r.name,
     };
+    if (r.purchaseId) {   // the pre-written purchase row id rides on the session AND its subscription / payment intent, so any paid event can be matched back
+      b["metadata[purchase_id]"] = r.purchaseId;
+      b[r.mode === "subscription" ? "subscription_data[metadata][purchase_id]" : "payment_intent_data[metadata][purchase_id]"] = r.purchaseId;
+    }
     if (r.mode === "subscription") { b["line_items[0][price_data][recurring][interval]"] = r.interval ?? "month"; b["subscription_data[metadata][account_id]"] = r.accountId; b["subscription_data[metadata][product_id]"] = r.productId; }
     else b["payment_intent_data[metadata][account_id]"] = r.accountId;
     const j = await this.post("checkout/sessions", b, r.idempotencyKey);

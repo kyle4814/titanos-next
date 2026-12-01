@@ -6,7 +6,7 @@
 //   provider error      -> row stays pending, counted in errors, retried next sweep
 // Pure over (Deps, clock): d.now() is the clock, d.billing the provider. NOT wired to any cron or route (a later, gated step). Real Stripe lookup = PENDING LIVE (GATE2).
 import type { Deps } from "./service.ts";
-import { markPaid } from "./service.ts";
+import { markPaid, PENDING_CHECKOUT } from "./service.ts";
 
 export interface PendingReport { scanned: number; recovered: number; abandoned: number; stillOpen: number; skipped: number; errors: number; errorDetails: string[]; storeAbandoned: number; storeCancelled: number }
 export const pendingReconcileEventId = (purchaseId: string) => `pendrecon:${purchaseId}`;
@@ -20,6 +20,10 @@ export async function reconcilePending(d: Deps, graceMs: number, abandonAfterMs 
   for (const p of await d.store.pendingPurchasesBefore(now - grace)) {
     rep.scanned++;
     try {
+      if (p.checkoutId.startsWith(PENDING_CHECKOUT)) {   // no session id was ever linked: there is nothing to look up. Abandon once past the window; a late paid webhook matches by purchase_id and reopens it.
+        if (now - (p.createdAt ?? 0) >= abandonAfterMs && (await d.store.casPurchase({ ...p, status: "abandoned" }, "pending"))) rep.abandoned++; else rep.stillOpen++;
+        continue;
+      }
       const s = await d.billing.retrieveSession(p.checkoutId);
       const fresh = await d.store.purchaseById(p.id); // a late webhook may have finished it while we were asking
       if (!fresh || fresh.status !== "pending") { rep.skipped++; continue; }

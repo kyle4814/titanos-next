@@ -239,3 +239,46 @@ test("live webhook: a signed livemode:false event is ignored, never applied; a l
   const bad = await w.fetch(new Request("https://api.test/stripe/webhook", { method: "POST", headers: { "stripe-signature": "t=1,v1=00" }, body: "{}" }), e);
   assert.equal(bad.status, 400);
 });
+
+// ---- 2026-12-01 money we cannot match must be impossible: purchase row first, session second, unmatched paid events parked + 503 ----
+import { startCheckout, handleStripeEvent } from "../src/service.ts";
+const mk = (billing: any, store = new MemoryStore()) => ({ store, billing, dns: { txt: async () => [] }, mailer: { send: async () => {} }, now: () => 1_000, siteOrigin: ORIGIN, log: () => {} }) as any;
+const acct = { id: "acc_1", email: "b@example.invalid" } as any;
+test("save fails: no Stripe session is ever created", async () => {
+  const billing = new MockBilling(), store = new MemoryStore();
+  store.putPurchase = async () => { throw new Error("db_down"); };
+  await assert.rejects(startCheckout(mk(billing, store), acct, "ai_growth", undefined), /db_down/);
+  assert.equal(billing.calls.length, 0);
+});
+test("session fails: the pending row is marked abandoned, error surfaces, row written BEFORE the session call", async () => {
+  const store = new MemoryStore(); let seenAtCall: string | undefined;
+  const billing = { createCheckout: async (r: any) => { seenAtCall = (await store.purchaseById(r.purchaseId))?.status; assert.equal(r.idempotencyKey, r.purchaseId); throw new Error("stripe_500"); } };
+  await assert.rejects(startCheckout(mk(billing, store), acct, "ai_growth", undefined), /stripe_500/);
+  assert.equal(seenAtCall, "pending");
+  assert.equal(await store.countByStatus("abandoned"), 1); assert.equal(await store.countByStatus("pending"), 0);
+});
+test("session ok: row links the real session id; purchase_id travels as metadata on the Stripe request", async () => {
+  const store = new MemoryStore(), calls: any[] = [];
+  const fetchFn = (async (_u: any, init: any) => { calls.push(new URLSearchParams(init.body)); return new Response(JSON.stringify({ id: "cs_live_A", url: "https://checkout.stripe.com/x" })); }) as typeof fetch;
+  const out = await startCheckout(mk(new StripeHttpBilling("rk_live_KEY", "live", fetchFn), store), acct, "ai_growth", undefined);
+  assert.equal((await store.purchaseByCheckout("cs_live_A"))?.id, out.purchaseId);
+  assert.equal(calls[0].get("metadata[purchase_id]"), out.purchaseId); assert.equal(calls[0].get("subscription_data[metadata][purchase_id]"), out.purchaseId);
+});
+test("paid event with an unknown id: NOT claimed, parked as unmatched, 503 so Stripe retries; a retry does not pile up holds", async () => {
+  const store = new MemoryStore(), d = mk(new MockBilling(), store);
+  const ev = { id: "evt_x", type: "checkout.session.completed", data: { object: { id: "cs_live_ZZ", payment_status: "paid", payment_intent: "pi_1", amount_total: 150000, metadata: { purchase_id: "pur_nope" } } } };
+  for (let i = 0; i < 3; i++) await assert.rejects(handleStripeEvent(d, ev), (e: any) => e.status === 503 && e.code === "purchase_unmatched");
+  assert.equal(await store.claimEvent("evt_x"), true, "the real event id was never claimed");
+  const held = await store.takeFacts("unmatched:cs_live_ZZ");
+  assert.equal(held.length, 1); assert.equal(held[0].kind, "unmatched_paid"); assert.equal(held[0].paymentIntent, "pi_1");
+});
+test("paid event matches by metadata purchase_id when the session link never landed, and an abandoned row is reopened and paid", async () => {
+  const store = new MemoryStore(), d = mk(new MockBilling(), store);
+  await store.putAccount({ id: "acc_1", email: "b@example.invalid", seat: "owner", createdAt: 1 });
+  const row = { id: "pur_m1", accountId: "acc_1", productId: "leads_starter", checkoutId: "pending:pur_m1", amountCents: 49700, deliverableIssued: false, refundedCents: 0, status: "abandoned", createdAt: 1 } as any;
+  await store.putPurchase(row);
+  const r = await handleStripeEvent(d, { id: "evt_m1", type: "checkout.session.completed", data: { object: { id: "cs_live_M", payment_status: "paid", payment_intent: "pi_m", metadata: { purchase_id: "pur_m1" } } } });
+  assert.equal(r, "handled");
+  const p = await store.purchaseById("pur_m1");
+  assert.equal(p?.status, "paid"); assert.equal(p?.checkoutId, "cs_live_M");
+});

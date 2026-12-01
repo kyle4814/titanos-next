@@ -89,6 +89,7 @@ export async function verifyDomain(d: Deps, a: Account, id: string) {
   return present(row);
 }
 
+export const PENDING_CHECKOUT = "pending:";   // placeholder checkout_id (UNIQUE NOT NULL) until the session exists
 // 3 BUY: Stripe checkout (mock in tests). Domain-bound products need a domain this account has verified.
 export async function startCheckout(d: Deps, a: Account, productId: unknown, domainIn: unknown) {
   const p: Product | undefined = typeof productId === "string" ? PRODUCTS[productId] : undefined;
@@ -99,12 +100,23 @@ export async function startCheckout(d: Deps, a: Account, productId: unknown, dom
     const ok = domain && (await d.store.domainsFor(a.id)).some((x) => x.domain === domain && x.verifiedAt);
     if (!ok) throw new HttpError(403, "verified_domain_required");
   }
+  // Money we cannot match must be impossible: the purchase row is written FIRST (pending, placeholder checkout id), so no session exists
+  // before its row does. A failed save throws here with no session created. The id rides on the session as metadata[purchase_id].
   const purchaseId = randomToken("pur", 8);
-  const cs = await d.billing.createCheckout({
-    email: a.email, mode: p.mode, name: p.name, amountCents: p.amountCents, interval: p.interval, accountId: a.id, productId: p.id,
-    successUrl: `${d.siteOrigin}/app/billing?done=${purchaseId}`, cancelUrl: `${d.siteOrigin}/app/billing?cancelled=1`, idempotencyKey: purchaseId,
-  });
-  await d.store.putPurchase({ id: purchaseId, accountId: a.id, productId: p.id, domain, checkoutId: cs.id, amountCents: p.amountCents, deliverableIssued: false, refundedCents: 0, status: "pending", createdAt: d.now() });
+  const row: Purchase = { id: purchaseId, accountId: a.id, productId: p.id, domain, checkoutId: PENDING_CHECKOUT + purchaseId, amountCents: p.amountCents, deliverableIssued: false, refundedCents: 0, status: "pending", createdAt: d.now() };
+  await d.store.putPurchase(row);
+  let cs: { id: string; url: string };
+  try {
+    cs = await d.billing.createCheckout({
+      email: a.email, mode: p.mode, name: p.name, amountCents: p.amountCents, interval: p.interval, accountId: a.id, productId: p.id, purchaseId,
+      successUrl: `${d.siteOrigin}/app/billing?done=${purchaseId}`, cancelUrl: `${d.siteOrigin}/app/billing?cancelled=1`, idempotencyKey: purchaseId,
+    });
+  } catch (e) {
+    try { await d.store.casPurchase({ ...row, status: "abandoned" }, "pending"); } catch { /* the row stays pending; the f210 sweep abandons it. A late paid event still matches by id */ }
+    throw e;
+  }
+  // Best effort: swap the placeholder for the real session id. If this fails the row still matches by metadata purchase_id on the webhook.
+  try { await d.store.casPurchase({ ...row, checkoutId: cs.id }, "pending"); } catch { d.log?.(`checkout id link failed for ${purchaseId}; webhook matches by purchase_id`); }
   return { purchaseId, checkoutUrl: cs.url };
 }
 
@@ -113,13 +125,24 @@ export async function handleStripeEvent(d: Deps, ev: { id: string; type: string;
   const o = ev.data.object;
   const checkoutDone = ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded";
   if (checkoutDone && o.payment_status === "unpaid") return "ignored";   // F-C2: an unpaid event must not burn its id; the async success arrives under another id
-  if (!(await d.store.claimEvent(ev.id))) return "duplicate";
-  if (checkoutDone) {
-    const pur = await d.store.purchaseByCheckout(String(o.id));
-    if (!pur || o.payment_status !== "paid") return "ignored"; // unpaid (async method) waits for async_payment_succeeded
+  if (checkoutDone && o.payment_status === "paid") {
+    // Match by session id, else by the metadata purchase_id we wrote BEFORE the session existed. Matching happens BEFORE the event is claimed.
+    const mid = typeof o.metadata?.purchase_id === "string" ? o.metadata.purchase_id : undefined;
+    let pur = await d.store.purchaseByCheckout(String(o.id)) ?? (mid ? await d.store.purchaseById(mid) : undefined);
+    if (!pur) {   // PAID with no purchase: never claim, never ignore. Park it for reconciliation and answer non-2xx so Stripe retries.
+      if (await d.store.claimEvent(`unmatched:${ev.id}`)) await d.store.holdFact(`unmatched:${String(o.id)}`, { kind: "unmatched_paid", eventId: ev.id, session: String(o.id), purchaseId: mid ?? null, paymentIntent: o.payment_intent ? String(o.payment_intent) : null, amountTotal: typeof o.amount_total === "number" ? o.amount_total : null, at: d.now() });
+      d.log?.(`webhook paid event ${ev.id} has no purchase (session ${String(o.id)}): held as unmatched, answering 503`);
+      throw new HttpError(503, "purchase_unmatched");
+    }
+    if (!(await d.store.claimEvent(ev.id))) return "duplicate";
+    // An abandoned row whose session was NEVER linked (checkout id still the placeholder: createCheckout failed or timed out yet Stripe made the session) got paid: reopen it so the money lands.
+    // A row abandoned with a REAL session id means Stripe said that session expired (f234): a late paid event there stays ignored.
+    if (pur.status === "abandoned" && pur.checkoutId.startsWith(PENDING_CHECKOUT) && (await d.store.casPurchase({ ...pur, status: "pending" }, "abandoned"))) pur = (await d.store.purchaseById(pur.id)) ?? pur;
     if (pur.status === "pending") await markPaid(d, pur, o, ev.id); // a second paid signal for the same session never funds or invoices again
     return "handled";
   }
+  if (!(await d.store.claimEvent(ev.id))) return "duplicate";
+  if (checkoutDone) return "ignored"; // unpaid (async method) waits for async_payment_succeeded
   if (ev.type === "charge.refunded") {
     const pi = String(o.payment_intent ?? ""), pur = pi ? await d.store.purchaseByPaymentIntent(pi) : undefined;
     if (!pi) return "ignored";
@@ -195,7 +218,7 @@ export async function markPaid(d: Deps, pur: Purchase, o: Record<string, any>, e
   // f242: the lease is taken BEFORE the claim, so no sweep can see this purchase paid without also seeing the lease. A caller that cannot get it lost to a live winner.
   if (!(await d.store.acquireLease(leaseKey(pur.id), owner, now, LEASE_MS))) return { won: false, purchase: (await d.store.purchaseById(pur.id)) ?? pur };
   try {
-    const claim: Purchase = { ...pur, status: "paid", paidAt: now, paymentIntent: o.payment_intent ? String(o.payment_intent) : pur.paymentIntent };
+    const claim: Purchase = { ...pur, checkoutId: pur.checkoutId.startsWith(PENDING_CHECKOUT) && o.id ? String(o.id) : pur.checkoutId, status: "paid", paidAt: now, paymentIntent: o.payment_intent ? String(o.payment_intent) : pur.paymentIntent };
     if (o.subscription) claim.subscriptionId = String(typeof o.subscription === "object" ? o.subscription.id : o.subscription); // id, or expanded (f101)
     if (!(await d.store.casPurchase(claim, "pending"))) return { won: false, purchase: (await d.store.purchaseById(pur.id)) ?? pur }; // lost the race: the winner does the work
     Object.assign(pur, claim);
