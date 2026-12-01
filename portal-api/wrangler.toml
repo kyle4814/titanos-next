@@ -1,4 +1,4 @@
-# DEPLOYED 2026-11-10 to workers.dev only (titanos-portal-api.<subdomain>.workers.dev), TEST MODE (STRIPE_MODE="test", no live Stripe key). No route/custom domain: api.titanos.tech still belongs to titanos-api.
+# LIVE since 2026-12-01 (card stripe-live-0d01-054d): STRIPE_MODE="live", restricted live key + webhook secret are worker SECRETS. Roll back: set STRIPE_MODE="test" and redeploy.
 name = "titanos-portal-api"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
@@ -11,7 +11,7 @@ routes = [
 ]
 
 [vars]
-STRIPE_MODE = "test"
+STRIPE_MODE = "live"
 TITANOS_SITE_ORIGIN = "https://titanos.tech"
 # DEV_OUTBOX removed 2026-11-30: login mail is live through Resend (RESEND_API_KEY secret).
 
