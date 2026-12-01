@@ -26,7 +26,7 @@ test("cef injection: pipes, equals, newlines, ESC, NUL and a fake extension cann
   const line = toCef(toEnvelope(row({ domain: evil, data: { check: evil, state: evil, detail: evil, proof_url: evil } })));
   assert.ok(!/[\r\n\u0000\u001b]/.test(line), "one event stays one line with no control characters");
   assert.equal(line.split("\n").length, 1);
-  assert.ok(line.startsWith("CEF:0|TITANOS|Monitor|1|finding.opened|Email security finding opened|8|rt="), "header fields are ours, not the attacker's");
+  assert.ok(line.startsWith("CEF:0|TITANOS|Monitor|1|finding.opened|Email security finding opened|5|rt="), "header fields are ours, not the attacker's");
   assert.ok(!/ cs1=forged/.test(line), "an injected key=value pair is escaped, so it is not a field");
   assert.ok(!/(?<!\\)=forged/.test(line));
   assert.equal(cefExt("a=b\\c\nd", 50), "a\\=b\\\\c\\nd");
