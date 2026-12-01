@@ -4,6 +4,7 @@ import "@/app/app/portal.css";
 import s from "@/app/app/dashboard.module.css";
 import { FindingCard, HoursCard, LevelCard, PlanCard, QuestCard } from "@/components/app/dash/Dash";
 import { planName } from "@/components/app/dash/helpers";
+import Notices from "@/components/app/Notices";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -56,6 +57,7 @@ export default function OwnerClient() {
       {msg && <p role="status" className={s.status}>{msg}</p>}
       {!o && !msg && <div className={s.skeleton} aria-busy="true" />}
       {o && (<>
+        <Notices events={o.events} billing={billing} />
         <div className={s.top}>
           <LevelCard o={o} />
           <HoursCard o={o} now={now} busy={busy} onRescan={() => run(async () => setO(await rescan(browserApi(), id)))} onReport={() => run(async () => setReport(await reportMarkdown(browserApi(), id)))} />
