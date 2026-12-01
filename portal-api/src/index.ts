@@ -10,6 +10,7 @@ import * as sched from "./schedule.ts";
 import { auditView } from "./auditview.ts";
 import { clientsRoute } from "./clients.ts";
 import { listActivity } from "./activity.ts";
+import { levelHistory } from "./levelhistory.ts";
 import * as mkt from "./market/service.ts";
 import { authenticateKey, handleMcp } from "./agent/mcp.ts";
 import { startTopup, handleCreditEvent, CREDIT_PACKS } from "./agent/credits.ts";
@@ -262,6 +263,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (seg[0] === "app" && seg[1] === "clients") { const r = await clientsRoute(d, a, m, seg, () => body(req)); if (r) return json(r); }
   if (seg[0] === "app" && seg[1] === "domains") {
     if (seg.length === 4 && seg[3] === "scans" && m === "GET") return json(await ownp.scanHistory(d, a, seg[2]));
+    if (seg.length === 4 && seg[3] === "level-history" && m === "GET") return json(await levelHistory(d, a, seg[2]));
     if (seg.length === 2 && m === "GET") return json(await own.listDomains(d, a));
     const id = seg[2];
     if (seg.length === 3 && m === "GET") return json(await own.getOverview(d, a, id));

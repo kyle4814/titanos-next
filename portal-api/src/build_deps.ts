@@ -35,6 +35,7 @@ import { D1PrefsStore } from "./prefs.ts";
 import { D1ScheduleStore } from "./schedule.ts";
 import { D1ClientStore } from "./clients.ts";
 import { D1StatusPageStore } from "./statuspage.ts";
+import { D1LevelStore } from "./levelhistory.ts";
 import type { PayoutProvider } from "./enterprise/types.ts";
 import { D1SubscriberStore } from "./subscribe.ts";
 import { D1PasswordStore } from "./password.ts";
@@ -192,6 +193,7 @@ export function buildDeps(env: Env, opts: BuildOpts = {}): Deps {
     schedule: { store: new D1ScheduleStore(db) },
     clients: { store: new D1ClientStore(db) },
     statusPages: { store: new D1StatusPageStore(db) },
+    levels: { store: new D1LevelStore(db) },
   };
 }
 
