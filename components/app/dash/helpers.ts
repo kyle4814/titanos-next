@@ -1,5 +1,6 @@
 // Pure view helpers for the owner dashboard. Everything is computed from the real overview; nothing is invented.
 import type { OwnerOverview, ProofState } from "@/lib/owner";
+import { planLabel } from "@/lib/planNames";
 
 export const when = (t: number) => new Date(t).toISOString().slice(0, 16).replace("T", " ") + " UTC";
 
@@ -27,7 +28,7 @@ export const PILL: Record<ProofState, { text: string; cls: string }> = {
 // Plan tier from the existing /billing response: the live subscription's product id, or the free scan.
 export function planName(billing: { subscriptions?: { productId?: string; cancelledAt?: number }[] } | null, monitorActive: boolean): string {
   const live = billing?.subscriptions?.find((s) => s.productId && !s.cancelledAt);
-  if (live?.productId) return live.productId.replace(/[_-]+/g, " ").replace(/^./, (c) => c.toUpperCase());
+  if (live?.productId) return planLabel(live.productId);
   if (!billing) return monitorActive ? "Stays-fixed monitor" : "Free scan";
   return "Free scan";
 }
