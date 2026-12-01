@@ -7,7 +7,7 @@ import { NextStep, jsonLd } from "@/components/SiteBlocks";
 import Concierge from "@/components/Concierge";
 
 export const metadata: Metadata = withSeo("/faq", {
-  title: "FAQ · TITANOS",
+  title: "FAQ: Who We Are, What We Touch and What It Costs",
   description: "Straight answers: who we are, what we touch, what it costs, and who stays in charge.",
   alternates: { canonical: "https://titanos.tech/faq" },
   robots: { index: true, follow: true },
