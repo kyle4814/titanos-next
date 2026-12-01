@@ -19,6 +19,9 @@ export const PAIRS = [
   { name: "seat states", ts: { file: "src/market/entitlements.ts", type: "SubStatus" }, sql: { table: "seat_subscriptions", column: "status" } },
   { name: "card kinds", ts: { file: "src/market/store.ts", iface: "MarketCard", prop: "kind" }, sql: { table: "market_cards", column: "kind" } },
   { name: "ledger kinds", ts: { file: "src/enterprise/types.ts", type: "LedgerKind" }, sql: { table: "partner_ledger", column: "kind" } },
+  { name: "psa kinds", ts: { file: "src/psa/types.ts", type: "PsaKind" }, sql: { table: "psa_connection", column: "kind" } },
+  { name: "psa connection states", ts: { file: "src/psa/types.ts", type: "PsaStatus" }, sql: { table: "psa_connection", column: "status" } },
+  { name: "psa link states", ts: { file: "src/psa/types.ts", type: "LinkState" }, sql: { table: "psa_ticket_link", column: "last_known_state" } },
   { name: "tenant kinds", ts: { file: "src/enterprise/types.ts", type: "TenantKind" }, sql: { table: "tenants", column: "kind" } },
 ];
 
