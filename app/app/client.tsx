@@ -3,6 +3,7 @@
 import "@/app/app/portal.css";
 import s from "@/app/app/dashboard.module.css";
 import { FindingCard, HoursCard, LevelCard, PlanCard, QuestCard } from "@/components/app/dash/Dash";
+import Onboarding from "@/components/app/Onboarding";
 import { planName } from "@/components/app/dash/helpers";
 
 import { useCallback, useEffect, useState } from "react";
@@ -39,7 +40,7 @@ export default function OwnerClient() {
   useEffect(() => { if (id) run(async () => setO(await getOverview(browserApi(), id))); }, [id, run]);
 
   if (authed === false) return <main className="pp-main pp-main--narrow"><h1>My Level</h1><p><Link href="/app/login">Sign in</Link> to see your Business Level, findings and fixes.</p></main>;
-  if (domains && !domains.length) return <main className="pp-main pp-main--narrow"><h1>My Level</h1><p>No verified domain yet. <Link href="/order/monitor">Verify your domain</Link> to start. Verifying proves the site is yours, so nobody else can look at it as you.</p></main>;
+  if (domains && !domains.length) return <Onboarding />;
 
   const fix = (check: string) => run(async () => { const r = await oneTapFix(browserApi(), id, check); setO(r.overview); setLastFix(r.fixId && (r.result === "proven" || r.result === "partial") ? r.fixId : null); setMsg(FIX_RESULT_TEXT[r.result] ?? r.detail); });
   const hire = (check: string) => run(async () => { const r = await hireAPro(browserApi(), id, check); setMsg(`Job raised at ${aud(r.job.priceCents)}, paid out to the pro only after our re-scan shows it fixed. Opening payment.`); window.location.href = r.payUrl; });
