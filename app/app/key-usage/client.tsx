@@ -104,7 +104,7 @@ function Usage({ u }: { u: KeyUsage }) {
   return (
     <>
       <div className={css.head}>
-        <h2 className={css.code}>{keyName(u)}</h2>
+        <h2 className={css.code}>{keyName({ prefix: u.prefix, id: u.keyId })}</h2>
         <span className={`${css.pill} ${u.revoked ? css.pillOff : css.pillOn}`}>{u.revoked ? "REVOKED" : "ACTIVE"}</span>
       </div>
       <div className={css.tiles}>
