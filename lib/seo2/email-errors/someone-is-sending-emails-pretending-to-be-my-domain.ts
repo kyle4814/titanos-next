@@ -4,7 +4,7 @@ const entry: Seo2Entry = {
   slug: "someone-is-sending-emails-pretending-to-be-my-domain",
   label: "Someone is sending email as my domain",
   title: "Someone Is Sending Emails Pretending to Be My Domain",
-  metaDescription: "What to do today if someone is sending email that looks like it comes from your domain: confirm it, report it, tighten SPF, DKIM and DMARC, and tell your clients.",
+  metaDescription: "What to do today if someone sends email that looks like it comes from your domain: confirm it, report it, tighten SPF, DKIM and DMARC, and tell clients.",
   h1: "Someone is sending emails pretending to be my domain: what to do today",
   intro: [
     "If a customer, supplier or staff member tells you they received an email from your address that you never sent, the most likely cause is spoofing. The sender has typed your domain into the From line of a message that came from somewhere else. This is different from your mailbox being hacked, and the two need different responses.",
