@@ -2,6 +2,7 @@
 import { HttpError, type Deps } from "../service.ts";
 import type { Account } from "../store.ts";
 import { PRODUCTS } from "../catalogue.ts";
+import { emitOwnerState, emitReportReady, snapshotEpisodes } from "../events/emit.ts";
 import { autoFix, loadOrInit, monitorTick, overview, report, scanNow, setMonitor, undoFix, casTx, OwnerConflictError, type Ctx, type DomainState } from "./engine.ts";
 
 const MIN_MANUAL_SCAN_GAP_MS = 60_000; // abuse guard: one manual scan per domain per minute
@@ -40,12 +41,17 @@ export async function listDomains(d: Deps, a: Account) {
   }
   return { domains: out };
 }
-export async function getOverview(d: Deps, a: Account, id: string) { const { c, s } = await open(d, a, id); await c.store.put(s); return overview(s, d.now()); }
+export async function getOverview(d: Deps, a: Account, id: string) { const since = d.now(); const { c, s } = await open(d, a, id); await c.store.put(s); await emitOwnerState(d, s, { since, before: snapshotEpisodes(s) }); return overview(s, d.now()); }
 // F185: every mutation is load, mutate, compare-and-set on the store's per-domain revision (casTx); a lost race re-runs on a fresh load.
 // f368: `rejected(out)` is true when the body refused the request BEFORE mutating anything (undoFix and autoFix return ok:false first); that outcome is
 // not written, so a rejected request leaves the rev and every row as it found them.
 async function tx<T>(d: Deps, a: Account, id: string, f: (c: Ctx, s: DomainState) => Promise<T>, rejected: (out: T) => boolean = () => false) {
-  try { const r = await casTx(ctxOf(d), async () => { const { c, s } = await open(d, a, id); const out = await f(c, s); return { s, out, write: !rejected(out) }; }); return { s: r.s, out: r.out }; }
+  const since = d.now(); let before: Record<string, number> = {}; // event emission: the outbox rows are written AFTER the commit, from the committed state (src/events/emit.ts)
+  try {
+    const r = await casTx(ctxOf(d), async () => { const { c, s } = await open(d, a, id); before = snapshotEpisodes(s); const out = await f(c, s); return { s, out, write: !rejected(out) }; });
+    if (!rejected(r.out)) await emitOwnerState(d, r.s, { since, before });
+    return { s: r.s, out: r.out };
+  }
   catch (e) { if (e instanceof OwnerConflictError) throw new HttpError(409, "state_conflict_retry"); throw e; }
 }
 export async function scan(d: Deps, a: Account, id: string) {
@@ -67,10 +73,10 @@ export async function undo(d: Deps, a: Account, id: string, fixId: string) {
   if (!r.ok) throw new HttpError(r.reason === "no_such_fix" ? 404 : 409, r.reason!);
   return overview(s, d.now());
 }
-export async function getReport(d: Deps, a: Account, id: string) { const { s } = await open(d, a, id); return report(s, d.now()); }
+export async function getReport(d: Deps, a: Account, id: string) { const { s } = await open(d, a, id); await emitReportReady(d, s, d.siteOrigin); return report(s, d.now()); }
 // Run by the scheduler (a Worker cron trigger, owner-approved deploy). Mails the owner on a fault returning.
 export async function runMonitor(d: Deps) {
-  const c = ctxOf(d); const t = await monitorTick(c);
+  const c = ctxOf(d); const t = await monitorTick(c, (s, before, since) => emitOwnerState(d, s, { since, before }).then(() => undefined));
   for (const al of t.alerts) {
     const acct = await d.store.accountById(al.accountId);
     if (acct && !acct.deletedAt) await d.mailer.send(acct.email, `${al.domain}: ${al.kind === "badge_lost" ? "a fault returned and your badge was lost" : "a fixed problem has returned"}`, `${al.detail}\n\nOpen ${d.siteOrigin}/app to see the proof and the one-tap fix. You can undo anything we change.`);

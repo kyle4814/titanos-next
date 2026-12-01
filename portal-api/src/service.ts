@@ -1,3 +1,4 @@
+import { emitDomain } from "./events/emit.ts";
 import { PRODUCTS, refundVerdict, type Product } from "./catalogue.ts";
 import { buildRefundCard, applyRefundDecision, type RefundCase, type RefundCard, type RefundDecision } from "./refund_card.ts";
 import { normaliseDomain, verifyRecordName, verifyRecordValue, type TxtResolver } from "./dns.ts";
@@ -23,7 +24,7 @@ import type { OwnerStore, ZoneProvider } from "./owner/engine.ts";
 import type { DohFetch } from "../../lib/guestscan/scan.ts";
 export interface OwnerDeps { store: OwnerStore; doh: (domain: string) => DohFetch; zones: ZoneProvider }
 import { marketExport, hasActiveMarketJobs, type MarketDeps } from "./market/service.ts";
-export interface Deps { passwords?: import("./password_types.ts").PasswordStore; subscribers?: import("./subscribe.ts").SubscriberStore; owner?: OwnerDeps; market?: MarketDeps; store: Store; billing: BillingProvider; dns: TxtResolver; mailer: Mailer; now: () => number; siteOrigin: string; webhookSecret?: string; stripeMode?: "test" | "live"; receiptSecret?: string; receiptKeyring?: import("./agent/receipt.ts").ReceiptKeyring; operatorSecret?: string; log?: (line: string) => void; model?: import("./agent/tools.ts").ModelClient; ent?: EntContext; throttle?: import("./throttle.ts").Throttle; booking?: import("./booking/types.ts").BookingDeps; hire?: import("./owner/hire.ts").HireDeps }
+export interface Deps { passwords?: import("./password_types.ts").PasswordStore; subscribers?: import("./subscribe.ts").SubscriberStore; owner?: OwnerDeps; market?: MarketDeps; store: Store; billing: BillingProvider; dns: TxtResolver; mailer: Mailer; now: () => number; siteOrigin: string; webhookSecret?: string; stripeMode?: "test" | "live"; receiptSecret?: string; receiptKeyring?: import("./agent/receipt.ts").ReceiptKeyring; operatorSecret?: string; log?: (line: string) => void; model?: import("./agent/tools.ts").ModelClient; ent?: EntContext; throttle?: import("./throttle.ts").Throttle; booking?: import("./booking/types.ts").BookingDeps; hire?: import("./owner/hire.ts").HireDeps; events?: import("./events/store.ts").EventStore }
 // f181: HttpError lives in util.ts (service.ts <-> plan_change_service.ts was a runtime import cycle); re-exported so every caller keeps working.
 export { HttpError } from "./util.ts";
 import { HttpError } from "./util.ts";
@@ -72,6 +73,7 @@ export async function addDomain(d: Deps, a: Account, domainIn: unknown) {
   if (owner) throw new HttpError(409, "domain_already_verified_by_another_account");
   const row = { id: randomToken("dom", 8), accountId: a.id, domain, token: randomToken("v", 16) };
   await d.store.putDomain(row);
+  await emitDomain(d, "domain.added", row);
   return present(row);
 }
 const present = (r: { id: string; domain: string; token: string; verifiedAt?: number }) =>
@@ -87,6 +89,7 @@ export async function verifyDomain(d: Deps, a: Account, id: string) {
   if (!values.includes(verifyRecordValue(row.token))) throw new HttpError(422, "txt_record_not_found");
   row.verifiedAt = d.now();
   await d.store.putDomain(row);
+  await emitDomain(d, "domain.verified", row);
   return present(row);
 }
 

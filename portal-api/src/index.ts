@@ -1,3 +1,4 @@
+import { emitBilling } from "./events/emit.ts";
 import type { Env } from "./env.ts";
 import { unmount } from "./mount.ts";
 import * as svc from "./service.ts";
@@ -194,7 +195,10 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
       return json({ result: await mkt.confirmFunded(d, { jobId: mj, checkoutId: String(o.id), paymentIntent: o.payment_intent ? String(o.payment_intent) : undefined, amountTotal: typeof o.amount_total === "number" ? o.amount_total : undefined }) });
     }
     const credit = await handleCreditEvent(d, ev);
-    return json({ result: credit ?? (await svc.handleStripeEvent(d, ev)) });
+    if (credit) return json({ result: credit });
+    const result = await svc.handleStripeEvent(d, ev);
+    await emitBilling(d, ev, result);   // outbox rows for billing.* (best effort, never fails the webhook; ids derive from the purchase, invoice or subscription so a retry is a no-op)
+    return json({ result });
   }
   if (BOOKING_PATH.test(path)) {   // 2026-11-12 own booking system: public, no account; the origin guard and the per-IP count live in booking/routes.ts + counted()
     return bookingRoute(req, path, d, () => counted(d, req, "book"));
