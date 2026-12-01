@@ -33,6 +33,7 @@ import { D1HireStore } from "./owner/hire.ts";
 import { D1TeamStore } from "./team.ts";
 import { D1PrefsStore } from "./prefs.ts";
 import { D1ScheduleStore } from "./schedule.ts";
+import { D1ClientStore } from "./clients.ts";
 import type { PayoutProvider } from "./enterprise/types.ts";
 import { D1SubscriberStore } from "./subscribe.ts";
 import { D1PasswordStore } from "./password.ts";
@@ -188,6 +189,7 @@ export function buildDeps(env: Env, opts: BuildOpts = {}): Deps {
     team: { store: new D1TeamStore(db) },
     prefs: new D1PrefsStore(db),
     schedule: { store: new D1ScheduleStore(db) },
+    clients: { store: new D1ClientStore(db) },
   };
 }
 

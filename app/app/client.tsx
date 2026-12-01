@@ -37,7 +37,7 @@ export default function OwnerClient() {
     const ok = signedIn(browserApi()); setAuthed(ok);
     setNow(Date.now());
     if (ok) call(browserApi(), "GET", "/billing").then(setBilling).catch(() => setBilling(null));
-    if (ok) run(async () => { const r = await listOwnerDomains(browserApi()); setDomains(r.domains); if (r.domains[0]) setId(r.domains[0].id); });
+    if (ok) run(async () => { const r = await listOwnerDomains(browserApi()); setDomains(r.domains); const want = new URLSearchParams(window.location.search).get("d"); const pick = r.domains.find((x) => x.id === want) ?? r.domains[0]; if (pick) setId(pick.id); });
   }, [run]);
   const load = useCallback(() => { if (!id) return; setLoadErr(""); run(async () => { try { setO(await getOverview(browserApi(), id)); } catch (e) { setLoadErr(msgOf(e)); } }); }, [id, run]);
   useEffect(() => { load(); }, [load]);

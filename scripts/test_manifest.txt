@@ -254,3 +254,4 @@ node scripts/test_app_ui.mjs
 node scripts/test_overview_layout.mjs
 node --no-warnings scripts/test_audit_page.mjs out
 node scripts/test_key_usage_page.mjs
+node --experimental-strip-types scripts/test_clients_page.mjs
