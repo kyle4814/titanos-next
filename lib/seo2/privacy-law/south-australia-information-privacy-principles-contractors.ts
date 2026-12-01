@@ -83,7 +83,7 @@ const entry: Seo2Entry = {
     },
   ],
   sources: [
-    { label: "State Records of South Australia: privacy", url: "https://archives.sa.gov.au/managing-government-records/privacy-information" },
+    { label: "State Records of South Australia: contracted service providers and the IPPI", url: "https://archives.sa.gov.au/managing-information/privacy-in-south-australia/contracting-and-the-ippi" },
     { label: "SA Legislation", url: "https://www.legislation.sa.gov.au/" },
     { label: "OAIC: privacy for small business", url: "https://www.oaic.gov.au/privacy/privacy-for-organisations/small-business" },
   ],
