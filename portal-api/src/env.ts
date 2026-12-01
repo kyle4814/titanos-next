@@ -37,6 +37,7 @@ export interface Env {
   STRIPE_WEBHOOK_SECRET?: string;  // never echoed
   INTERNAL_API_SECRET?: string;    // never echoed
   SSO_SEAL_KEYS?: string;          // JSON keyring for sealing SSO client secrets (never echoed); absent = SSO config answers 503
+  INTEGRATION_SEAL_KEYS?: string;  // JSON keyring (same shape as SSO_SEAL_KEYS) sealing DNS connector tokens (never echoed); absent = connecting a DNS provider answers 503
   TELEGRAM_BOT_TOKEN?: string;     // worker secret, never echoed or logged; with TELEGRAM_CHAT_ID it turns on the booking alert to Kyle
   TELEGRAM_CHAT_ID?: string;       // worker secret (Kyle's own chat id); absent = bookings still work, no alert
   RESEND_API_KEY?: string;         // worker SECRET (wrangler secret put), never echoed or logged; set = login mail is sent via Resend

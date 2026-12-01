@@ -15,6 +15,7 @@ import { traceKeyPrefix, isOperator } from "./agent/keytrace.ts";
 import { agentCard } from "./agent/files.ts";
 import { json, text, empty } from "./http.ts";
 import { entRoute } from "./enterprise/routes.ts";
+import { dnsRoute } from "./dnsconn/routes.ts";
 import { workerScheduled } from "./owner/cron.ts";
 import { drainTickScheduled, isDrainTick, type DrainTickOpts } from "./shop/drain_tick_worker.ts";
 import { Throttle, ThrottledError, throttleKey } from "./throttle.ts";
@@ -215,6 +216,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   const er = await entRoute(req, path, d);
   if (er) return er;
   const a = await svc.authenticate(d, req.headers.get("authorization"));
+  const dnsr = await dnsRoute(req, path, d, a, (scope) => counted(d, req, scope, a.id)); if (dnsr) return dnsr;   // DNS connector (session only)
   if (seg[0] === "market" || seg[0] === "pro") {
     if (path === "/market/jobs" && m === "POST") return json(await mkt.createJob(d, a, await body(req)), 201);
     if (path === "/market/jobs" && m === "GET") return json(await mkt.myJobs(d, a));
