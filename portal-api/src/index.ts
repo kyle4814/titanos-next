@@ -21,6 +21,7 @@ import { Throttle, ThrottledError, throttleKey } from "./throttle.ts";
 import { buildDeps as defaultBuildDeps, BuildDepsError, billingStatus, throttleFor, THROTTLE_LIMITS as LIMITS } from "./build_deps.ts";
 import { bookingRoute, BOOKING_PATH } from "./booking/routes.ts";
 import * as pwd from "./password.ts";
+import { teamRoute } from "./team.ts";
 import { parseSubscribe, CONSENT_TEXT } from "./subscribe.ts";
 import { runPayoutTick, type TickResult } from "./enterprise/payout_tick.ts";
 
@@ -243,6 +244,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "reports") return json(await ownp.listReports(d, a));
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "GET") return json(await ownp.listHires(d, a));
   if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "POST") { const b = await body(req); await counted(d, req, "hire"); await counted(d, req, "hire_acct", a.id); const r = await ownp.requestHire(d, a, b); return json(r, r.duplicate ? 200 : 201); }
+  if (seg[0] === "app" && seg[1] === "team" && seg.length <= 3) return teamRoute(d, a, m, seg[2], () => body(req));
   if (seg[0] === "app" && seg[1] === "domains") {
     if (seg.length === 4 && seg[3] === "scans" && m === "GET") return json(await ownp.scanHistory(d, a, seg[2]));
     if (seg.length === 2 && m === "GET") return json(await own.listDomains(d, a));
