@@ -56,7 +56,13 @@ export type Seo2FamilyKey =
   | "templates"
   | "compare"
   | "questions"
-  | "privacy-reform";
+  | "privacy-reform"
+  | "email-senders"
+  | "email-errors"
+  | "spam-act"
+  | "cyber-insurance"
+  | "breach-scenarios"
+  | "essential-eight-controls";
 
 export type Seo2Family = {
   key: Seo2FamilyKey;
