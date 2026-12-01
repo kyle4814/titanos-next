@@ -6,6 +6,7 @@ import s from "./billing.module.css";
 import { useCallback, useEffect, useState } from "react";
 import { browserApi, call, errorText, signOut, signedIn } from "@/lib/portal";
 import { PENDING_RETRY_LABEL, PENDING_STILL_TEXT, submitRefund } from "@/lib/refund";
+import { planLabel } from "@/lib/planNames";
 import { ManageSubscription, RefundPolicyCard, RefundRequest } from "./manage";
 import { PRODUCT_INFO, currentPlan, dateAu, money, priceLine, productName, subState, type Purchase, type Sub } from "./catalogue";
 
@@ -59,7 +60,7 @@ export default function BillingClient() {
           <section className={`${s.card} ${s.plan}`} aria-labelledby="bl-plan" data-testid="plan-card">
             <span className={s.eyebrow}>Your plan</span>
             {plan ? (<>
-              <h2 id="bl-plan" className={s.title}>{productName(plan.productId)}</h2>
+              <h2 id="bl-plan" className={s.title}>{planLabel(plan.productId)}</h2>
               <p className={s.price}>{priceLine(planPurchase?.amountCents ?? PRODUCT_INFO[plan.productId]?.amountCents ?? 0, plan.productId)}</p>
               <span className={`${s.pill} ${planState === "active" ? s.pillOk : s.pillWarn}`}>{planState === "active" ? "Active" : `Ends ${dateAu(plan.cancelAt as number)}`}</span>
               <p className={s.meta}>Started {dateAu(plan.startedAt)}.</p>
@@ -82,7 +83,7 @@ export default function BillingClient() {
               const sub = subs.find((x) => x.purchaseId === p.id);
               return (
                 <div key={p.id} className={s.item}>
-                  <div className={s.itemHead}><span className={s.itemName}>{productName(p.productId)}</span><span className={s.itemAmt}>{money(p.amountCents)}</span></div>
+                  <div className={s.itemHead}><span className={s.itemName}>{planLabel(p.productId)}</span><span className={s.itemAmt}>{money(p.amountCents)}</span></div>
                   <span className={`${s.pill} ${p.status === "paid" ? s.pillOk : s.pillDim}`}>{p.status}</span>
                   {p.paidAt && <p className={s.meta}>Paid {dateAu(p.paidAt)}{sub?.cancelAt ? `. Ends ${dateAu(sub.cancelAt)}` : ""}</p>}
                   {(sub && !sub.cancelAt && !sub.cancelledAt) && (
@@ -104,7 +105,7 @@ export default function BillingClient() {
             {invoices.map((i) => (
               <div key={i.id} className={s.item}>
                 <div className={s.itemHead}><span className={s.itemName}>{i.number}</span><span className={s.itemAmt}>{money(i.amountCents)}</span></div>
-                {i.issuedAt && <p className={s.meta}>{productName(i.productId)}, issued {dateAu(i.issuedAt)}</p>}
+                {i.issuedAt && <p className={s.meta}>{planLabel(i.productId)}, issued {dateAu(i.issuedAt)}</p>}
                 <div className={s.actions}><button className={BTN} onClick={() => invoice(i.id)}>View invoice</button></div>
               </div>
             ))}
