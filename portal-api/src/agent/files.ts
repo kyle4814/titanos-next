@@ -1,7 +1,8 @@
 // Machine-readable descriptions of the agent door, all generated from the ONE tool list (tools.ts).
 // scripts/gen_agent_files.ts writes them into the site (public/.well-known/agent.json, lib/agentTools.generated.json);
 // a test fails if the committed copies drift from this output.
-import { TOOLS, publicTool } from "./tools.ts";
+import { publicTool } from "./tools.ts";
+import { ALL_TOOLS } from "../mcp/registry.ts";
 
 export const MCP_URL = "https://api.titanos.tech/mcp";
 export function agentCard(siteOrigin = "https://titanos.tech", apiOrigin = "https://api.titanos.tech") {
@@ -22,10 +23,10 @@ export function agentCard(siteOrigin = "https://titanos.tech", apiOrigin = "http
       prepaid: "Otherwise a call debits prepaid credits. TITANOS never runs a paid model call on credit it has not been paid for.",
     },
     guarantees: ["Passive public DNS only; no active scanning of any domain.", "Zero model calls except explain_finding.", "Each call returns a receipt (id, tool, input hash, output hash, credits, HMAC signature) you can verify.", "A failed call is not charged."],
-    tools: TOOLS.map(publicTool),
+    tools: ALL_TOOLS.map(publicTool),
     updatedFor: "2026-11-06",
   };
 }
 export function toolsJson() {
-  return { generatedFrom: "portal-api/src/agent/tools.ts", tools: TOOLS.map(publicTool) };
+  return { generatedFrom: "portal-api/src/agent/tools.ts and portal-api/src/mcp/tools_v1.ts", tools: ALL_TOOLS.map(publicTool) };
 }

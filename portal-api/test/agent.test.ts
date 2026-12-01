@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { make, RECEIPT_SECRET } from "./harness.ts";
 import { TOOLS, SCOPES } from "../src/agent/tools.ts";
+import { ALL_TOOLS } from "../src/mcp/registry.ts";
 import { verifyReceipt } from "../src/agent/receipt.ts";
 import { agentCard, toolsJson } from "../src/agent/files.ts";
 import { handle } from "../src/index.ts";
@@ -328,9 +329,9 @@ test("domain_check says so when DNS fails instead of reporting a clean A", async
 test("public machine door: /agent/tools and the Worker's agent card list exactly the tool set", async () => {
   const h = make();
   const t = await h.j(await h.req("GET", "/agent/tools"));
-  assert.deepEqual(t.tools.map((x: any) => x.name), TOOLS.map((x) => x.name));
+  assert.deepEqual(t.tools.map((x: any) => x.name), ALL_TOOLS.map((x) => x.name));
   const c = await h.j(await h.req("GET", "/.well-known/agent.json"));
-  assert.deepEqual(c.tools.map((x: any) => x.name), TOOLS.map((x) => x.name)); assert.equal(c.status, "preview");
+  assert.deepEqual(c.tools.map((x: any) => x.name), ALL_TOOLS.map((x) => x.name)); assert.equal(c.status, "preview");
 });
 test("site files are generated from the tool list and have not drifted (run scripts/gen_agent_files.ts to refresh)", () => {
   assert.equal(readFileSync(ROOT + "public/.well-known/agent.json", "utf8"), JSON.stringify(agentCard(), null, 2) + "\n");

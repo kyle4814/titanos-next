@@ -8,6 +8,7 @@ import { normaliseEmail, randomToken, sha256Hex } from "./util.ts";
 import type { EntContext } from "./enterprise/service.ts";
 import * as entSvc from "./enterprise/service.ts";
 import { SCOPES } from "./agent/tools.ts";
+import { MCP_SCOPES } from "./mcp/scopes.ts";
 import { isTier, periodFromStripe, initPlanFromStripe, observePeriod, type StripePeriod, type Tier } from "./plan_change.ts";
 import { changePlan } from "./plan_change_service.ts";
 import { receiptMail, welcomeMail } from "./mail_templates.ts";
@@ -530,7 +531,7 @@ export async function createKey(d: Deps, a: Account, scopesIn: unknown, caps: { 
   // F-C7: an allow-list, not a sanitiser. Any scope string the tool catalogue does not define (e.g. "admin") is a 400,
   // never stored. Omitted or empty means a key with no scopes, as before.
   if (scopesIn !== undefined && !Array.isArray(scopesIn)) throw new HttpError(400, "invalid_scope");
-  const allowed: readonly string[] = SCOPES;
+  const allowed: readonly string[] = [...SCOPES, ...MCP_SCOPES];
   const asked = (scopesIn ?? []) as unknown[];
   if (asked.length > 10 || asked.some((s) => typeof s !== "string" || !allowed.includes(s))) throw new HttpError(400, "invalid_scope");
   const scopes = [...new Set(asked as string[])];

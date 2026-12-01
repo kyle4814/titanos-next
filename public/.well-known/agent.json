@@ -171,6 +171,131 @@
         },
         "additionalProperties": false
       }
+    },
+    {
+      "name": "titanos_list_domains",
+      "title": "List my domains",
+      "description": "The verified domains on your account, each with its id, security level, open finding count and last scan time. Start here: the other tools take a domain id from this list.",
+      "scope": "domains:read",
+      "credits": 0,
+      "modelBacked": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "titanos_list_findings",
+      "title": "List findings for a domain",
+      "description": "The findings for one of your verified domains: each check, its proof state (OPEN, PROVEN_FIXED, REGRESSED, UNKNOWN or MONITORING), the evidence read from public DNS and the fix. Reads stored results; it does not scan.",
+      "scope": "findings:read",
+      "credits": 0,
+      "modelBacked": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "domain_id"
+        ],
+        "properties": {
+          "domain_id": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "A domain id from titanos_list_domains."
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 16,
+            "enum": [
+              "OPEN",
+              "PROVEN_FIXED",
+              "REGRESSED",
+              "UNKNOWN",
+              "MONITORING"
+            ],
+            "description": "Optional: only findings in this proof state."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "titanos_run_scan",
+      "title": "Start a scan",
+      "description": "Runs a fresh passive scan of one of your verified domains now (public DNS records only, nothing on your servers is touched) and returns the new findings. Limited to one scan per domain per minute; a second call inside that minute returns scan_too_soon.",
+      "scope": "scans:run",
+      "credits": 0,
+      "modelBacked": false,
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "domain_id"
+        ],
+        "properties": {
+          "domain_id": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "A domain id from titanos_list_domains."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "titanos_get_report",
+      "title": "Get the report",
+      "description": "The security report for one of your verified domains: findings with their proof, changes made, hours given back and the badge. Returns structured data and, with format markdown, the same report as text for a person to read.",
+      "scope": "reports:read",
+      "credits": 0,
+      "modelBacked": false,
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "domain_id"
+        ],
+        "properties": {
+          "domain_id": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "A domain id from titanos_list_domains."
+          },
+          "format": {
+            "type": "string",
+            "maxLength": 10,
+            "enum": [
+              "json",
+              "markdown"
+            ],
+            "description": "json (default) or markdown."
+          }
+        },
+        "additionalProperties": false
+      }
     }
   ],
   "updatedFor": "2026-11-06"

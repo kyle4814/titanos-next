@@ -34,6 +34,7 @@ export default function AgentsPage() {
             <li>Metered credits: 1 credit = AU$0.01 (example rate). The one model-backed tool runs on your own model key (sent per call, never stored) or on credits you have prepaid. We never run a paid model call on credit we have not been paid for.</li>
             <li>Receipts: every call returns an id, the tool, a hash of the input and output, the credits used and a signature you can check. A failed call is not charged.</li>
             <li>Passive only: public DNS records, nothing is probed or touched.</li>
+            <li>Setting up an assistant or an editor? See <a href="/agents/connect">how to connect an AI client</a>.</li>
           </ul></div>
         </section>
         <section className="pe-section" aria-labelledby="agents-tools">
