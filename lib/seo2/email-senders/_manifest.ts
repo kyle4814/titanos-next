@@ -20,3 +20,11 @@ export { default as mailgunDomainAuthentication } from "@/lib/seo2/email-senders
 export { default as postmarkDkimAndReturnPath } from "@/lib/seo2/email-senders/postmark-dkim-and-return-path";
 export { default as zendeskSupportEmailAuthentication } from "@/lib/seo2/email-senders/zendesk-support-email-authentication";
 export { default as salesforceEmailAuthentication } from "@/lib/seo2/email-senders/salesforce-email-authentication";
+export { default as cloudflareDnsEmailSecurityRecords } from "@/lib/seo2/email-senders/cloudflare-dns-email-security-records";
+export { default as crazyDomainDnsEmailSecurityRecords } from "@/lib/seo2/email-senders/crazy-domain-dns-email-security-records";
+export { default as godaddyDnsEmailSecurityRecords } from "@/lib/seo2/email-senders/godaddy-dns-email-security-records";
+export { default as namecheapDnsEmailSecurityRecords } from "@/lib/seo2/email-senders/namecheap-dns-email-security-records";
+export { default as netregistryDnsEmailSecurityRecords } from "@/lib/seo2/email-senders/netregistry-dns-email-security-records";
+export { default as squarespaceDomainEmailAuthentication } from "@/lib/seo2/email-senders/squarespace-domain-email-authentication";
+export { default as ventraipDnsEmailSecurityRecords } from "@/lib/seo2/email-senders/ventraip-dns-email-security-records";
+export { default as wixDomainEmailAuthentication } from "@/lib/seo2/email-senders/wix-domain-email-authentication";
