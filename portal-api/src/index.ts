@@ -91,7 +91,7 @@ function cors(res: Response, env: Env): Response {
   const o = env.TITANOS_SITE_ORIGIN?.trim();
   // F363: a wildcard or "null" origin is a misconfiguration, never echoed (fail closed: no CORS header). The request Origin is never read.
   if (o && o !== "*" && o !== "null") {
-    res.headers.set("access-control-allow-origin", o); res.headers.set("access-control-allow-headers", "authorization, content-type"); res.headers.set("access-control-allow-methods", "GET, POST, PATCH, DELETE, OPTIONS");
+    res.headers.set("access-control-allow-origin", o); res.headers.set("access-control-allow-headers", "authorization, content-type"); res.headers.set("access-control-allow-methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
     const v = res.headers.get("vary");   // append, never overwrite (an invoice already says vary: accept)
     if (!v || !/(^|,)\s*(origin|\*)\s*(,|$)/i.test(v)) res.headers.set("vary", v ? `${v}, origin` : "origin");
   }

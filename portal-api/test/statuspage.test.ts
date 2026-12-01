@@ -149,3 +149,8 @@ test("status page: memory store follows the same contract as D1 (re-key on re-en
     assert.equal(await s.bySlug("aaaaaaaaaaaaaaaa"), null, "old slug is gone");
   }
 });
+test("statuspage: CORS preflight allows PUT (the page calls PUT /app/status-page cross-origin, a missing PUT blocks it in the browser)", async () => {
+  const h = make();
+  const r = await (await import("../src/index.ts")).handle(new Request("https://api.test/app/status-page", { method: "OPTIONS", headers: { origin: "https://titanos.tech" } }), { TITANOS_SITE_ORIGIN: "https://titanos.tech" }, h.deps);
+  assert.match(r.headers.get("access-control-allow-methods") ?? "", /\bPUT\b/);
+});
