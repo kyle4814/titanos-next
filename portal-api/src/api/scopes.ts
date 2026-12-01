@@ -19,3 +19,8 @@ export const KEY_PRESETS: Record<string, readonly string[]> = {
   automation: ["account:read", "domains:read", "domains:write", "scans:read", "scans:run", "findings:read", "fixes:apply", "reports:read", "events:read", "webhooks:manage", "integrations:manage"],
   full: [...API_SCOPES, "account:read"],
 };
+
+// A key with a domain allow-list may hold ONLY these scopes: the ones whose /v1 routes check the allow-list (api/ops.ts, api/router.ts authorize()).
+// Every other surface (SIEM feed, webhooks, iPaaS hooks, exports, DNS, the agent door) reads the whole account and does not look at domainIds, so
+// minting a restricted key with such a scope would hand over every domain (rev-sec P1). createKey refuses the mix; the MCP door also refuses a restricted key.
+export const DOMAIN_SCOPABLE: readonly string[] = ["account:read", "domains:read", "scans:read", "scans:run", "findings:read", "fixes:apply", "reports:read"];

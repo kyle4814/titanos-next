@@ -7,7 +7,7 @@ import { capsOf, dayStartOf, DEFAULT_KEY_CAP_DAILY, DEFAULT_KEY_CAP_TOTAL, MAX_K
 import { normaliseEmail, randomToken, sha256Hex } from "./util.ts";
 import type { EntContext } from "./enterprise/service.ts";
 import * as entSvc from "./enterprise/service.ts";
-import { ALL_KEY_SCOPES, MAX_KEY_SCOPES } from "./api/scopes.ts";
+import { ALL_KEY_SCOPES, DOMAIN_SCOPABLE, MAX_KEY_SCOPES } from "./api/scopes.ts";
 import { validIpEntry } from "./api/ip.ts";
 import { isTier, periodFromStripe, initPlanFromStripe, observePeriod, type StripePeriod, type Tier } from "./plan_change.ts";
 import { changePlan } from "./plan_change_service.ts";
@@ -550,6 +550,7 @@ export async function createKey(d: Deps, a: Account, scopesIn: unknown, caps: { 
     const mine = new Set((await d.store.domainsFor(a.id)).map((x) => x.id));
     domainIds = [...new Set(opts.domainIds as string[])];
     if (domainIds.some((x) => !mine.has(x))) throw new HttpError(400, "invalid_domain_ids");
+    if (scopes.some((x) => !DOMAIN_SCOPABLE.includes(x))) throw new HttpError(400, "scope_not_domain_scopable");   // rev-sec: a restricted key never holds a scope whose route ignores the allow-list
   }
   let ipAllow: string[] | undefined;
   if (opts.ipAllow !== undefined) {

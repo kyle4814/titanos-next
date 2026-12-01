@@ -12,7 +12,7 @@ import { OPS } from "../src/api/ops.ts";
 import { SCHEMAS } from "../src/api/schemas.ts";
 import { validate } from "../src/api/validate.ts";
 import { buildSpec, specJson } from "../src/api/spec.ts";
-import { ALL_KEY_SCOPES, API_SCOPES, KEY_PRESETS } from "../src/api/scopes.ts";
+import { ALL_KEY_SCOPES, API_SCOPES, DOMAIN_SCOPABLE, KEY_PRESETS } from "../src/api/scopes.ts";
 import { resetRateLimits, take, RATE_LIMITS } from "../src/api/ratelimit.ts";
 import { ipAllowed, validIpEntry } from "../src/api/ip.ts";
 import { paginate } from "../src/api/ops.ts";
@@ -249,7 +249,7 @@ test("keys v2: an IP allow-list is enforced on REST and MCP; no address header f
 test("keys v2: a domain allow-list narrows lists, hides other domains and forbids adding domains", async () => {
   const { h, me, id } = await rig();
   const extra = await h.j(await h.req("POST", "/domains", { token: me.session, body: { domain: "second.example.com.au" } }));
-  const k = await mint(h, me.session, FULL, { domainIds: [id] });
+  const k = await mint(h, me.session, FULL.filter((x) => DOMAIN_SCOPABLE.includes(x)), { domainIds: [id] });
   const l = await h.j(await v1(h, k.key, "GET", "/domains")); assert.deepEqual(l.data.map((x: any) => x.id), [id]);
   const r = await v1(h, k.key, "GET", `/domains/${extra.id}`); assert.equal(r.status, 403); assert.equal((await h.j(r)).code, "domain_not_allowed");
   assert.equal((await v1(h, k.key, "POST", `/domains/${extra.id}/verify`)).status, 403);
@@ -257,6 +257,25 @@ test("keys v2: a domain allow-list narrows lists, hides other domains and forbid
   assert.equal((await v1(h, k.key, "GET", `/domains/${id}`)).status, 200);
   const unrestricted = await mint(h, me.session, FULL);
   assert.equal((await h.j(await v1(h, unrestricted.key, "GET", "/domains"))).data.length, 2);
+});
+
+test("rev-sec: a key with a domain allow-list can hold only scopes whose routes enforce it, and cannot call the agent door", async () => {
+  const { h, me, id } = await rig();
+  for (const scope of ["siem:read", "siem:manage", "webhooks:manage", "integrations:manage", "dns:manage", "exports:read", "imports:write", "events:read", "billing:read", "tenant:read", "catalogue:read", "scan:read"]) {
+    const r = await mint(h, me.session, ["domains:read", scope], { domainIds: [id] });
+    assert.equal(r.status, 400, scope); assert.equal(r.error, "scope_not_domain_scopable", scope);
+  }
+  assert.equal((await mint(h, me.session, FULL, { domainIds: [id] })).status, 400, "the full preset is not a restricted key");
+  assert.equal((await mint(h, me.session, ["domains:read", "findings:read"], { domainIds: [id] })).status, 201);
+  // the same scopes without an allow-list are unchanged
+  assert.equal((await mint(h, me.session, ["siem:read", "webhooks:manage"])).status, 201);
+  // belt and braces: a restricted key (forged straight into the store) is refused by the agent door and lists no tools
+  const k = await mint(h, me.session, ["catalogue:read"]);
+  const agent = (h.store as any).agent; const row = await agent.keyById(k.id); await agent.putKey({ ...row, domainIds: [id] });
+  const call = await h.j(await h.req("POST", "/mcp", { token: k.key, body: { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "catalogue_list", arguments: {} } } }));
+  assert.equal(call.result.structuredContent.error, "domain_restricted_key");
+  const list = await h.j(await h.req("POST", "/mcp", { token: k.key, body: { jsonrpc: "2.0", id: 2, method: "tools/list" } }));
+  assert.deepEqual(list.result.tools, []);
 });
 
 // ---------- protocol behaviour ----------
