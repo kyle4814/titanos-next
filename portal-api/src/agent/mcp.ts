@@ -3,6 +3,7 @@
 import { HttpError, type Deps } from "../service.ts";
 import type { Account, ApiKey } from "../store.ts";
 import { sha256Hex, randomToken } from "../util.ts";
+import { ipAllowed } from "../api/ip.ts";
 import { capsOf, dayStartOf } from "./caps.ts";
 import { hashOf, newReceiptId, ringOf, signWithRing } from "./receipt.ts";
 import { TOOLS, toolByName, publicTool, ToolError, type ToolDef } from "./tools.ts";
@@ -14,11 +15,14 @@ export const idemTiming = { waitMs: 5_000, pollMs: 5 }; // how long a loser wait
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export interface AuthedKey { key: ApiKey; account: Account }
-export async function authenticateKey(d: Deps, bearer: string | null): Promise<AuthedKey | null> {
+// A key is refused when revoked, past its expiry (keys v2), on a deleted account, or, when it carries an IP allow-list, called from an address outside it.
+export async function authenticateKey(d: Deps, bearer: string | null, ip?: string): Promise<AuthedKey | null> {
   const m = bearer?.match(/^Bearer (tk_[0-9a-f]{48})$/);
   if (!m) return null;
   const key = await d.store.keyByHash(await sha256Hex(m[1]));
   if (!key || key.revokedAt) return null;
+  if (key.expiresAt !== undefined && key.expiresAt <= d.now()) return null;
+  if (key.ipAllow && !ipAllowed(ip, key.ipAllow)) return null;
   const account = await d.store.accountById(key.accountId);
   if (!account || account.deletedAt) return null;
   return { key, account };

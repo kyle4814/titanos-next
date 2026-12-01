@@ -22,6 +22,7 @@ import { buildDeps as defaultBuildDeps, BuildDepsError, billingStatus, throttleF
 import { bookingRoute, BOOKING_PATH } from "./booking/routes.ts";
 import * as pwd from "./password.ts";
 import { parseSubscribe, CONSENT_TEXT } from "./subscribe.ts";
+import { v1Route, V1_PATH } from "./api/router.ts";
 import { runPayoutTick, type TickResult } from "./enterprise/payout_tick.ts";
 
 export const SERVICE = "titanos-portal-api";
@@ -138,6 +139,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
     const out = await d.subscribers.upsert(p.email, p.tags, CONSENT_TEXT, p.source, d.now());
     return json({ ok: true, created: out.created }, out.created ? 201 : 200);
   }
+  if (V1_PATH.test(path)) return v1Route(req, path, d);   // REST API v1 (src/api/*); /v1/subscribe above is untouched
   if (path === "/catalogue" && m === "GET") return json({ products: Object.values(PRODUCTS).map(({ id, name, amountCents, mode, interval, minMonths, needsVerifiedDomain }) => ({ id, name, amountCents, currency: "aud", mode, interval, minMonths, needsVerifiedDomain })) });
   if (path === "/agent/tools" && m === "GET") return json({ tools: TOOLS.map(publicTool), creditPacks: Object.values(CREDIT_PACKS), creditRate: "1 credit = AU$0.01 (example rate)" });
   if (path === "/.well-known/agent.json" && m === "GET") return json(agentCard(d.siteOrigin, apiOrigin(req)));
@@ -149,7 +151,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (path === "/mcp") {
     if (m === "GET") return json({ error: "use_post", hint: "MCP over HTTP: POST JSON-RPC 2.0 with Authorization: Bearer tk_..." }, 405);
     if (m !== "POST") return json({ error: "method_not_allowed" }, 405);
-    const auth = await authenticateKey(d, req.headers.get("authorization"));
+    const auth = await authenticateKey(d, req.headers.get("authorization"), clientIp(req) === "noip" ? undefined : clientIp(req));
     if (!auth) { const res = json({ jsonrpc: "2.0", id: null, error: { code: -32001, message: "unauthenticated" } }, 401); res.headers.set("www-authenticate", 'Bearer realm="titanos-mcp"'); return res; }
     // F43: every pre-parse rejection on /mcp (wrong content-type 415, oversize 413, unparseable 400) is a JSON-RPC 2.0 error with id null and the same HTTP status. REST routes keep plain {error}.
     const rpcFail = (status: number, code: number, message: string) => json({ jsonrpc: "2.0", id: null, error: { code, message, data: { status, error: message } } }, status);
@@ -263,7 +265,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   }
   if (seg[0] === "subscriptions" && seg[2] === "cancel" && m === "POST") return json(await svc.cancelSubscription(d, a, seg[1]));
   if (path === "/refunds" && m === "POST") return json(await svc.requestRefund(d, a, String((await body(req)).purchaseId ?? "")));
-  if (path === "/keys" && m === "POST") { const b = await body(req); return json(await svc.createKey(d, a, b.scopes, { capDaily: b.capDaily, capTotal: b.capTotal }), 201); }
+  if (path === "/keys" && m === "POST") { const b = await body(req); return json(await svc.createKey(d, a, b.scopes, { capDaily: b.capDaily, capTotal: b.capTotal }, { name: b.name, expiresInDays: b.expiresInDays, domainIds: b.domainIds, ipAllow: b.ipAllow }), 201); }
   if (path === "/keys" && m === "GET") return json({ keys: await svc.listKeys(d, a) });
   if (seg[0] === "keys" && seg.length === 2 && m === "PATCH") { const b = await body(req); return json(await svc.setKeyCaps(d, a, seg[1], { capDaily: b.capDaily, capTotal: b.capTotal })); }
   if (seg[0] === "keys" && seg.length === 2 && m === "DELETE") { await svc.revokeKey(d, a, seg[1]); return json({ ok: true }); }

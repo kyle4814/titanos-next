@@ -7,7 +7,8 @@ import { capsOf, dayStartOf, DEFAULT_KEY_CAP_DAILY, DEFAULT_KEY_CAP_TOTAL, MAX_K
 import { normaliseEmail, randomToken, sha256Hex } from "./util.ts";
 import type { EntContext } from "./enterprise/service.ts";
 import * as entSvc from "./enterprise/service.ts";
-import { SCOPES } from "./agent/tools.ts";
+import { ALL_KEY_SCOPES, MAX_KEY_SCOPES } from "./api/scopes.ts";
+import { validIpEntry } from "./api/ip.ts";
 import { isTier, periodFromStripe, initPlanFromStripe, observePeriod, type StripePeriod, type Tier } from "./plan_change.ts";
 import { changePlan } from "./plan_change_service.ts";
 import { receiptMail, welcomeMail } from "./mail_templates.ts";
@@ -526,26 +527,46 @@ export function parseCap(v: unknown, max: number, name: string): number | undefi
   if (typeof v !== "number" || !Number.isInteger(v) || v < 0 || v > max) throw new HttpError(400, `invalid_${name}`);
   return v;
 }
-export async function createKey(d: Deps, a: Account, scopesIn: unknown, caps: { capDaily?: unknown; capTotal?: unknown } = {}) {
-  // F-C7: an allow-list, not a sanitiser. Any scope string the tool catalogue does not define (e.g. "admin") is a 400,
-  // never stored. Omitted or empty means a key with no scopes, as before.
+export interface KeyOpts { name?: unknown; expiresInDays?: unknown; domainIds?: unknown; ipAllow?: unknown }
+const KEY_NAME_RE = /^[\p{L}\p{N} ._:@()\/-]{1,60}$/u;
+export async function createKey(d: Deps, a: Account, scopesIn: unknown, caps: { capDaily?: unknown; capTotal?: unknown } = {}, opts: KeyOpts = {}) {
+  // F-C7: an allow-list, not a sanitiser. Any scope string the catalogue does not define (e.g. "admin") is a 400, never stored.
+  // Omitted or empty means a key with no scopes, as before. Allowed = the six agent-door scopes plus the REST v1 scopes (api/scopes.ts).
   if (scopesIn !== undefined && !Array.isArray(scopesIn)) throw new HttpError(400, "invalid_scope");
-  const allowed: readonly string[] = SCOPES;
+  const allowed: readonly string[] = ALL_KEY_SCOPES;
   const asked = (scopesIn ?? []) as unknown[];
-  if (asked.length > 10 || asked.some((s) => typeof s !== "string" || !allowed.includes(s))) throw new HttpError(400, "invalid_scope");
+  if (asked.length > MAX_KEY_SCOPES || asked.some((s) => typeof s !== "string" || !allowed.includes(s))) throw new HttpError(400, "invalid_scope");
   const scopes = [...new Set(asked as string[])];
   const capDaily = parseCap(caps.capDaily, MAX_KEY_CAP_DAILY, "capDaily") ?? DEFAULT_KEY_CAP_DAILY;
   const capTotal = parseCap(caps.capTotal, MAX_KEY_CAP_TOTAL, "capTotal") ?? DEFAULT_KEY_CAP_TOTAL;
+  // keys v2: a label, an expiry, a domain allow-list and an IP allow-list. Each is optional; absent means unrestricted, as before.
+  if (opts.name !== undefined && (typeof opts.name !== "string" || !KEY_NAME_RE.test(opts.name.trim()))) throw new HttpError(400, "invalid_name");
+  const name = typeof opts.name === "string" ? opts.name.trim() : undefined;
+  if (opts.expiresInDays !== undefined && (typeof opts.expiresInDays !== "number" || !Number.isInteger(opts.expiresInDays) || opts.expiresInDays < 1 || opts.expiresInDays > 730)) throw new HttpError(400, "invalid_expiry");
+  const expiresAt = opts.expiresInDays === undefined ? undefined : d.now() + (opts.expiresInDays as number) * 86_400_000;
+  let domainIds: string[] | undefined;
+  if (opts.domainIds !== undefined) {
+    if (!Array.isArray(opts.domainIds) || opts.domainIds.length < 1 || opts.domainIds.length > 50 || opts.domainIds.some((x) => typeof x !== "string")) throw new HttpError(400, "invalid_domain_ids");
+    const mine = new Set((await d.store.domainsFor(a.id)).map((x) => x.id));
+    domainIds = [...new Set(opts.domainIds as string[])];
+    if (domainIds.some((x) => !mine.has(x))) throw new HttpError(400, "invalid_domain_ids");
+  }
+  let ipAllow: string[] | undefined;
+  if (opts.ipAllow !== undefined) {
+    if (!Array.isArray(opts.ipAllow) || opts.ipAllow.length < 1 || opts.ipAllow.length > 10 || opts.ipAllow.some((x) => typeof x !== "string" || !validIpEntry(x))) throw new HttpError(400, "invalid_ip_allow");
+    ipAllow = [...new Set(opts.ipAllow as string[])];
+  }
   if ((await d.store.keysFor(a.id)).filter((k) => !k.revokedAt).length >= 10) throw new HttpError(409, "key_limit");
   const key = randomToken("tk", 24);
   const prefix = key.slice(0, 11); // "tk_" + 8 hex: non-secret handle shown in the keys list (the id-based keytrace prefix is separate)
-  const row = { id: randomToken("key", 6), accountId: a.id, hash: await sha256Hex(key), prefix, scopes, createdAt: d.now(), capDaily, capTotal };
+  const row = { id: randomToken("key", 6), accountId: a.id, hash: await sha256Hex(key), prefix, scopes, createdAt: d.now(), capDaily, capTotal, ...(name ? { name } : {}), ...(expiresAt !== undefined ? { expiresAt } : {}), ...(domainIds ? { domainIds } : {}), ...(ipAllow ? { ipAllow } : {}) };
   await d.store.putKey(row);
-  return { id: row.id, key, prefix, scopes, capDaily, capTotal, note: "Shown once. Store it now." };
+  return { id: row.id, key, prefix, scopes, capDaily, capTotal, name: name ?? null, expiresAt: expiresAt ?? null, domainIds: domainIds ?? null, ipAllow: ipAllow ?? null, note: "Shown once. Store it now." };
 }
 const keyView = async (d: Deps, k: ApiKey) => {
   const sp = await d.store.keySpend(k.id, dayStartOf(d.now()), k.accountId);
-  return { id: k.id, prefix: k.prefix ?? null, scopes: k.scopes, createdAt: k.createdAt, revoked: !!k.revokedAt, ...capsOf(k), spentToday: sp.day, spentTotal: sp.total };
+  return { id: k.id, prefix: k.prefix ?? null, scopes: k.scopes, createdAt: k.createdAt, revoked: !!k.revokedAt, ...capsOf(k), spentToday: sp.day, spentTotal: sp.total,
+    name: k.name ?? null, expiresAt: k.expiresAt ?? null, expired: k.expiresAt !== undefined && k.expiresAt <= d.now(), lastUsedAt: k.lastUsedAt ?? null, domainIds: k.domainIds ?? null, ipAllow: k.ipAllow ?? null };
 };
 export async function listKeys(d: Deps, a: Account) { return Promise.all((await d.store.keysFor(a.id)).map((k) => keyView(d, k))); }
 // Owner-only (session auth, never an agent key, so a leaked key cannot raise its own cap).

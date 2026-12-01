@@ -22,6 +22,7 @@ export class D1ShadowStore extends MemoryStore {
   async keysFor(id: string) { return this.agent.keysFor(id); }
   async keyById(id: string, accountId?: string) { return this.agent.keyById(id, accountId); }
   async keyByHash(h: string) { return this.agent.keyByHash(h); }
+  async touchKey(id: string, at: number, gap: number) { await this.agent.touchKey(id, at, gap); await super.touchKey(id, at, gap); }
   async keysByPrefix(p: string, accountId?: string) { return this.agent.keysByPrefix(p, accountId); }
   // credits
   async creditBalance(id: string) { return this.agent.creditBalance(id); }
