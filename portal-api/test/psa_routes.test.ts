@@ -18,8 +18,8 @@ for (const [sname, mk] of stores) {
     const deps: PsaDeps = { store, sealKeys: ring, call: makeCall(fake.fetchFn), now: () => clock.t };
     const call = async (a: string, method: string, path: string, body?: unknown) => {
       const r = await psaRoute(new Request("https://api.test" + path, { method, body: body === undefined ? undefined : JSON.stringify(body) }), path, {} as never, {} as never, acct(a), { deps }).catch((e) => new Response(JSON.stringify({ error: e.code }), { status: e.status }));
-      const text = await r.text(); let body: any = null; try { body = JSON.parse(text); } catch { /* not json */ }
-      return { status: r.status, body, text };
+      const text = await r.text(); let parsed: any = null; try { parsed = JSON.parse(text); } catch { /* not json */ }
+      return { status: r.status, body: parsed, text };
     };
     return { fake, store, deps, call, kind };
   };
