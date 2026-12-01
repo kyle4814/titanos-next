@@ -5,7 +5,6 @@ export { default as canIUseCctvInMyBusiness } from "@/lib/seo2/questions/can-i-u
 export { default as canIUseCustomerEmailsForMarketing } from "@/lib/seo2/questions/can-i-use-customer-emails-for-marketing";
 export { default as doINeedAPrivacyOfficerInAustralia } from "@/lib/seo2/questions/do-i-need-a-privacy-officer-in-australia";
 export { default as canIPutClientDataIntoChatgptOrAiTools } from "@/lib/seo2/questions/can-i-put-client-data-into-chatgpt-or-ai-tools";
-export { default as canIUseCustomerEmailsForMarketing } from "@/lib/seo2/questions/can-i-use-customer-emails-for-marketing";
 export { default as doINeedADataBreachRegister } from "@/lib/seo2/questions/do-i-need-a-data-breach-register";
 export { default as doINeedAPrivacyPolicy } from "@/lib/seo2/questions/do-i-need-a-privacy-policy";
 export { default as doINeedConsentToCollectHealthInformation } from "@/lib/seo2/questions/do-i-need-consent-to-collect-health-information";
