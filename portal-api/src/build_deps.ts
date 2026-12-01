@@ -29,6 +29,7 @@ import { makeBookFacts } from "./enterprise/book_facts.ts";
 import { parseSealKeys, type SealKeyring } from "./enterprise/seal.ts";
 import { D1BookingStore } from "./booking/store.ts";
 import { telegramNotifier } from "./booking/telegram.ts";
+import { D1HireStore } from "./owner/hire.ts";
 import type { PayoutProvider } from "./enterprise/types.ts";
 import { D1SubscriberStore } from "./subscribe.ts";
 import { D1PasswordStore } from "./password.ts";
@@ -180,6 +181,7 @@ export function buildDeps(env: Env, opts: BuildOpts = {}): Deps {
     mailer: opts.mailer ?? mailerFor(env, now, opts.fetchFn), now, siteOrigin,
     webhookSecret: env.STRIPE_WEBHOOK_SECRET || undefined, stripeMode: billingStatus(env).mode === "live" ? "live" : "test",
     booking: { store: new D1BookingStore(db), notify: telegramNotifier(env, opts.fetchFn), log: (l) => console.log(l) },
+    hire: { store: new D1HireStore(db), notify: telegramNotifier(env, opts.fetchFn), log: (l) => console.log(l) },
   };
 }
 
