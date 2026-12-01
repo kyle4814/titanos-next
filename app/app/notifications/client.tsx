@@ -26,6 +26,7 @@ export default function NotificationsClient() {
     <main className="pp-main pp-main--narrow">
       <h1>Notifications</h1>
       <p>Send TITANOS security alerts where your team already works. Each channel is yours: you create the webhook or bot in your own Slack, Teams, Discord or Telegram, and TITANOS posts to it. Alerts say what changed, link to the proof, and carry no passwords or customer data.</p>
+      <p className={css.meta}>Status: you can add a channel and send a test message. Alerts from real scans are not switched on yet, because the event feed that triggers them is not connected. Nothing is sent to a channel until then except the test and the confirmation email.</p>
       {s.tokenMessage && <p role="status" className={css.banner}>{s.tokenMessage}</p>}
       {s.message && <p role="status">{s.message}</p>}
       {s.status === "loading" && <p role="status">Loading your channels.</p>}
