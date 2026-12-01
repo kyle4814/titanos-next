@@ -12,3 +12,11 @@ export { default as howToReadACyberInsuranceProposalForm } from "@/lib/seo2/cybe
 export { default as ransomwareCoverAndSublimits } from "@/lib/seo2/cyber-insurance/ransomware-cover-and-sublimits";
 export { default as socialEngineeringAndInvoiceFraudCover } from "@/lib/seo2/cyber-insurance/social-engineering-and-invoice-fraud-cover";
 export { default as whatDrivesCyberInsurancePremiums } from "@/lib/seo2/cyber-insurance/what-drives-cyber-insurance-premiums";
+export { default as cyberInsuranceAndEssentialEightAlignment } from "@/lib/seo2/cyber-insurance/cyber-insurance-and-essential-eight-alignment";
+export { default as cyberInsuranceAndExternalDomainScans } from "@/lib/seo2/cyber-insurance/cyber-insurance-and-external-domain-scans";
+export { default as cyberInsuranceBrokerVsDirectComparison } from "@/lib/seo2/cyber-insurance/cyber-insurance-broker-vs-direct-comparison";
+export { default as cyberInsuranceClaimDeniedCommonReasons } from "@/lib/seo2/cyber-insurance/cyber-insurance-claim-denied-common-reasons";
+export { default as cyberInsuranceForItProvidersAndMsps } from "@/lib/seo2/cyber-insurance/cyber-insurance-for-it-providers-and-msps";
+export { default as cyberInsuranceForMedicalAndAlliedHealthPractices } from "@/lib/seo2/cyber-insurance/cyber-insurance-for-medical-and-allied-health-practices";
+export { default as cyberInsuranceNotificationAndForensicCostsCover } from "@/lib/seo2/cyber-insurance/cyber-insurance-notification-and-forensic-costs-cover";
+export { default as cyberInsuranceRegulatoryFinesCoverAustralia } from "@/lib/seo2/cyber-insurance/cyber-insurance-regulatory-fines-cover-australia";
