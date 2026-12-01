@@ -129,6 +129,8 @@ export async function patchChannel(d: NotifyDeps, a: Pick<Account, "id">, id: st
     }
     patch.configSealed = await sealConfig(d, a.id, id, cfg);
   }
+  // rev-sec: a recipient who clicked unsubscribe has withdrawn consent. The owner cannot switch the channel back on (only a new address, which starts a fresh opt-in above, can).
+  if (ch.kind === "email" && ch.lastError === "unsubscribed" && patch.status !== undefined && patch.status !== "pending") throw new HttpError(409, "recipient_unsubscribed");
   if (confirm) { try { await sendConfirm(d, mailTo, patch.name ?? ch.name, confirm); } catch { throw new HttpError(503, "mailer_unavailable"); } }
   await d.store.updateChannel(a.id, id, patch, now);
   return view(d, await own(d, a, id));
@@ -185,6 +187,7 @@ async function deliver(d: NotifyDeps, ch: ChannelRow, events: NotifyEvent[], dig
 export async function testChannel(d: NotifyDeps, a: Pick<Account, "id">, id: string): Promise<{ ok: boolean; status: number; error?: string }> {
   const ch = await own(d, a, id);
   if (ch.status === "pending") throw new HttpError(409, "not_confirmed");
+  if (ch.kind === "email" && ch.lastError === "unsubscribed") throw new HttpError(409, "recipient_unsubscribed");   // rev-sec: no test mail to someone who unsubscribed
   const r = await deliver(d, ch, [testEvent(d.now())], false);
   if (r.ok) await d.store.updateChannel(a.id, id, { lastOkAt: d.now(), lastError: null, ...(ch.status === "failing" ? { status: "active" as const } : {}) }, d.now());
   else await d.store.updateChannel(a.id, id, { lastError: failText(r) }, d.now());

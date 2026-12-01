@@ -174,6 +174,26 @@ for (const kind of STORES) {
     assert.equal(c.h.mailer.outbox.length, before);
   });
 
+  T("email: after an unsubscribe the owner can neither switch the channel on nor send it a test mail (rev-sec)", async (c) => {
+    const { token } = await owner(c);
+    const r = await mk(c, token, "email", { to: "boss@example.com.au" });
+    await c.h.req("POST", "/notify/confirm", { body: { token: c.h.mailer.outbox.at(-1)!.text.match(/#confirm=(nc_[0-9a-f]{32})/)![1] } });
+    await c.h.req("POST", `/app/notifiers/${r.json.id}/test`, { token });
+    const unsub = c.h.mailer.outbox.at(-1)!.text.match(/#unsubscribe=(nu_[0-9a-f]{32})/)![1];
+    assert.equal((await c.h.req("POST", "/notify/unsubscribe", { body: { token: unsub } })).status, 200);
+    const before = c.h.mailer.outbox.length;
+    for (const body of [{ status: "active" }, { status: "active", config: { to: "boss@example.com.au" } }]) {
+      const p = await c.h.req("PATCH", `/app/notifiers/${r.json.id}`, { token, body });
+      assert.equal(p.status, 409); assert.equal(((await p.json()) as any).error, "recipient_unsubscribed");
+    }
+    assert.equal((await c.h.req("POST", `/app/notifiers/${r.json.id}/test`, { token })).status, 409, "no test mail to an unsubscribed address");
+    assert.equal(c.h.mailer.outbox.length, before, "nothing was mailed");
+    const g = await (await c.h.req("GET", `/app/notifiers/${r.json.id}`, { token })).json() as any; assert.equal(g.status, "paused");
+    // a new address is a new opt-in: it goes to pending and mails only a confirmation request
+    const n = await c.h.req("PATCH", `/app/notifiers/${r.json.id}`, { token, body: { config: { to: "other@example.com.au" } } });
+    assert.equal(n.status, 200); assert.equal(((await n.json()) as any).status, "pending");
+  });
+
   T("email: a mailer outage at creation leaves no channel behind", async (c) => {
     const { token, id } = await owner(c);
     c.h.deps.mailer = { async send() { throw new Error("down"); } };
