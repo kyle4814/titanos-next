@@ -30,6 +30,7 @@ import { parseSealKeys, type SealKeyring } from "./enterprise/seal.ts";
 import { D1BookingStore } from "./booking/store.ts";
 import { telegramNotifier } from "./booking/telegram.ts";
 import type { WebhookDeps } from "./webhooks/service.ts";
+import { D1EventStore } from "./events/store.ts";
 import { D1HireStore } from "./owner/hire.ts";
 import type { PayoutProvider } from "./enterprise/types.ts";
 import { D1SubscriberStore } from "./subscribe.ts";
@@ -191,6 +192,7 @@ export function buildDeps(env: Env, opts: BuildOpts = {}): Deps {
     mailer, now, siteOrigin,
     webhookSecret: env.STRIPE_WEBHOOK_SECRET || undefined, stripeMode: billingStatus(env).mode === "live" ? "live" : "test",
     booking: { store: new D1BookingStore(db), notify: telegramNotifier(env, opts.fetchFn), log: (l) => console.log(l) },
+    events: new D1EventStore(db),
     hire: { store: new D1HireStore(db), notify: telegramNotifier(env, opts.fetchFn), log: (l) => console.log(l) },
     ...(webhooks ? { webhooks } : {}),
   };

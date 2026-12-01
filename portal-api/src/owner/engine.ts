@@ -274,17 +274,20 @@ export function setMonitor(s: DomainState, active: boolean, now: number, interva
 }
 export interface Alert { domain: string; accountId: string; kind: "regressed" | "badge_lost"; detail: string }
 // One pass: every due domain is re-scanned once. Returns the alerts raised. Safe to run twice (idempotent per due time).
-export async function monitorTick(c: Ctx): Promise<{ scanned: number; alerts: Alert[] }> {
+// onCommit (optional, best effort, must not throw) is the event-outbox emit point: it gets the committed state, the episode counts taken before the scan, and the scan start.
+export async function monitorTick(c: Ctx, onCommit?: (s: DomainState, before: Record<string, number>, since: number) => Promise<void>): Promise<{ scanned: number; alerts: Alert[] }> {
   const alerts: Alert[] = []; let scanned = 0;
   for (const s0 of await c.store.all()) {
     if (!s0.monitor.active || s0.monitor.nextScanAt === undefined || s0.monitor.nextScanAt > c.now()) continue;
-    const mine: Alert[] = [];
-    await casTx(c, async () => {
+    const mine: Alert[] = []; const since = c.now(); let before: Record<string, number> = {};
+    const done = await casTx(c, async () => {
       const s = (await c.store.get(s0.domainId))!; const mark = s.events.length; mine.length = 0;
+      before = Object.fromEntries(Object.values(s.findings).map((f) => [f.check, f.episodes]));
       await scanNow(c, s, "monitor");
       for (const e of s.events.slice(mark)) if (e.kind === "regressed" || e.kind === "badge_lost") mine.push({ domain: s.domain, accountId: s.accountId, kind: e.kind, detail: e.detail });
       return { s, out: null };
     });
+    if (onCommit) { try { await onCommit(done.s, before, since); } catch { /* the outbox never fails the monitor */ } }
     scanned++; alerts.push(...mine);
   }
   return { scanned, alerts };
