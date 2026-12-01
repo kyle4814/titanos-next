@@ -5,11 +5,11 @@ import type { D1Like } from "./env.ts";
 import { HttpError } from "./util.ts";
 import type { Deps } from "./service.ts";
 
-export const KINDS = ["fault", "scan", "invoice", "weekly"] as const;
+export const TOPICS = ["fault", "scan", "invoice", "weekly"] as const;
 export const CHANNELS = ["email", "inapp"] as const;
-export type Kind = (typeof KINDS)[number];
+export type Topic = (typeof TOPICS)[number];
 export type Channel = (typeof CHANNELS)[number];
-export type Prefs = Record<Kind, Record<Channel, boolean>>;
+export type Prefs = Record<Topic, Record<Channel, boolean>>;
 
 export const DEFAULT_PREFS: Prefs = {
   fault: { email: true, inapp: true },
@@ -46,7 +46,7 @@ export class MemoryPrefsStore implements PrefsStore {
 // Reading is forgiving (a stored row from a later version with extra keys still loads); writing is strict.
 function mergeStored(raw: unknown): Prefs {
   const out = clonePrefs(DEFAULT_PREFS);
-  if (raw && typeof raw === "object") for (const k of KINDS) for (const c of CHANNELS) {
+  if (raw && typeof raw === "object") for (const k of TOPICS) for (const c of CHANNELS) {
     const v = (raw as any)?.[k]?.[c];
     if (typeof v === "boolean") out[k][c] = v;
   }
@@ -54,14 +54,14 @@ function mergeStored(raw: unknown): Prefs {
 }
 
 // Body: { prefs: { <kind>: { <channel>: boolean } } }. Partial is fine (unlisted choices keep their value); an unknown kind, channel or a non-boolean is a 400.
-export function validatePatch(body: unknown): Partial<Record<Kind, Partial<Record<Channel, boolean>>>> {
+export function validatePatch(body: unknown): Partial<Record<Topic, Partial<Record<Channel, boolean>>>> {
   const p = body && typeof body === "object" ? (body as Record<string, unknown>).prefs : undefined;
   if (!p || typeof p !== "object" || Array.isArray(p)) throw new HttpError(400, "invalid_prefs");
-  const out: Partial<Record<Kind, Partial<Record<Channel, boolean>>>> = {};
+  const out: Partial<Record<Topic, Partial<Record<Channel, boolean>>>> = {};
   const entries = Object.entries(p as Record<string, unknown>);
   if (entries.length === 0) throw new HttpError(400, "invalid_prefs");
   for (const [k, v] of entries) {
-    if (!(KINDS as readonly string[]).includes(k) || !v || typeof v !== "object" || Array.isArray(v)) throw new HttpError(400, "invalid_prefs");
+    if (!(TOPICS as readonly string[]).includes(k) || !v || typeof v !== "object" || Array.isArray(v)) throw new HttpError(400, "invalid_prefs");
     const ch: Partial<Record<Channel, boolean>> = {};
     const ce = Object.entries(v as Record<string, unknown>);
     if (ce.length === 0) throw new HttpError(400, "invalid_prefs");
@@ -69,7 +69,7 @@ export function validatePatch(body: unknown): Partial<Record<Kind, Partial<Recor
       if (!(CHANNELS as readonly string[]).includes(c) || typeof b !== "boolean") throw new HttpError(400, "invalid_prefs");
       ch[c as Channel] = b;
     }
-    out[k as Kind] = ch;
+    out[k as Topic] = ch;
   }
   return out;
 }
@@ -85,7 +85,7 @@ export async function putPrefs(d: Deps, a: { id: string }, body: unknown) {
   const store = need(d);
   const patch = validatePatch(body);
   const cur = (await store.get(a.id))?.prefs ?? clonePrefs(DEFAULT_PREFS);
-  for (const k of KINDS) if (patch[k]) Object.assign(cur[k], patch[k]);
+  for (const k of TOPICS) if (patch[k]) Object.assign(cur[k], patch[k]);
   const at = d.now();
   await store.put(a.id, cur, at);
   return view(cur, at);
