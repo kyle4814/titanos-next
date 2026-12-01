@@ -82,7 +82,7 @@ const entry: Seo2Entry = {
   faqs: [
     {
       q: "How many Australian Privacy Principles are there?",
-      a: "There are 13, set out in Schedule 1 of the Privacy Act 1988.",
+      a: "There are 13 principles, set out in Schedule 1 of the Privacy Act 1988 and covering collection, use, security, access and correction.",
     },
     {
       q: "Do the APPs apply to every business in Australia?",
