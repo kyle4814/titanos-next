@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "titanos-sdk"
+version = "0.1.0"
+description = "Python client for the TITANOS API (email security posture, findings, one-tap fixes). Generated from the OpenAPI file. Not yet published to PyPI."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[tool.setuptools]
+packages = ["titanos"]

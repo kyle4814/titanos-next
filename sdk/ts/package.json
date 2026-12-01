@@ -1,0 +1,16 @@
+{
+  "name": "@titanos/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript client for the TITANOS API (email security posture, findings, one-tap fixes). Generated from the OpenAPI file. Not yet published to npm.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "node --test --experimental-strip-types test/*.test.mjs"
+  }
+}
