@@ -19,3 +19,11 @@ export { default as spamActAndLinkedinOrSocialDirectMessages } from "@/lib/seo2/
 export { default as spamActAndSharingListsWithPartners } from "@/lib/seo2/spam-act/spam-act-and-sharing-lists-with-partners";
 export { default as spamActConsentRecordsWhatToKeep } from "@/lib/seo2/spam-act/spam-act-consent-records-what-to-keep";
 export { default as spamActForRecruitmentAndHrEmails } from "@/lib/seo2/spam-act/spam-act-for-recruitment-and-hr-emails";
+export { default as acmaFormalWarningsAndInfringementNotices } from "@/lib/seo2/spam-act/acma-formal-warnings-and-infringement-notices";
+export { default as acmaSpamComplaintWhatHappensNext } from "@/lib/seo2/spam-act/acma-spam-complaint-what-happens-next";
+export { default as spamActAndAbandonedCartEmails } from "@/lib/seo2/spam-act/spam-act-and-abandoned-cart-emails";
+export { default as spamActAndBrokenOrIgnoredUnsubscribeLinks } from "@/lib/seo2/spam-act/spam-act-and-broken-or-ignored-unsubscribe-links";
+export { default as spamActAndCompetitionEntriesAndPrizeDraws } from "@/lib/seo2/spam-act/spam-act-and-competition-entries-and-prize-draws";
+export { default as spamActAndCustomerReviewRequestEmails } from "@/lib/seo2/spam-act/spam-act-and-customer-review-request-emails";
+export { default as spamActAndFranchiseOrGroupCompanySending } from "@/lib/seo2/spam-act/spam-act-and-franchise-or-group-company-sending";
+export { default as spamActAndPreTickedNewsletterSignUpBoxes } from "@/lib/seo2/spam-act/spam-act-and-pre-ticked-newsletter-sign-up-boxes";
