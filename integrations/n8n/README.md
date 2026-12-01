@@ -4,6 +4,8 @@ An n8n community node package: a TITANOS Trigger node (instant, checks the signa
 
 ## What works today
 
+Nothing here reaches a live TITANOS API yet: the REST API and the webhook layer are built and tested but not deployed, so each route below works only once they are. Treat this section as what is supported by the code, not as what a customer can do today.
+
 - Without this package: n8n's built-in Webhook node can receive TITANOS signed webhooks and the HTTP Request node can call the REST API v1 with `Authorization: Bearer tk_...`. That needs no code from us.
 - With this package, once it is deployed on the TITANOS side and installed in an n8n instance: the TITANOS Trigger subscribes on activate and unsubscribes on deactivate, and verifies every delivery with the Standard Webhooks signature, the five minute tolerance and every secret it holds. Bad or stale calls get a 401 and start nothing.
 - Checked offline against the Standard Webhooks published test vector and against hand made signed, forged and stale requests.

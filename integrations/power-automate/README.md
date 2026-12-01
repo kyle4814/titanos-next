@@ -4,6 +4,8 @@ A custom connector definition in the Power Platform file layout: `apiDefinition.
 
 ## What works today
 
+Nothing here reaches a live TITANOS API yet: the REST API and the webhook layer are built and tested but not deployed, so each route below works only once they are. Treat this section as what is supported by the code, not as what a customer can do today.
+
 - Without this connector: Power Automate's "HTTP" action can call the REST API v1 with the header `Authorization: Bearer tk_...`, and a flow that starts with "When an HTTP request is received" can be the receiver of a TITANOS signed webhook. That needs no code from us.
 - With this connector, once it is deployed on the TITANOS side and imported as a private custom connector: webhook triggers (one per event) and one action per REST API v1 operation.
 - Checked offline: every operation is present with its method, path and operationId; every `$ref` resolves; every trigger carries the webhook markers Power Automate needs.

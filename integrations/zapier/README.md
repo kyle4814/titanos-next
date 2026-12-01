@@ -4,6 +4,8 @@ A Zapier Platform CLI app: instant triggers for TITANOS events and actions and s
 
 ## What works today
 
+Nothing here reaches a live TITANOS API yet: the REST API and the webhook layer are built and tested but not deployed, so each route below works only once they are. Treat this section as what is supported by the code, not as what a customer can do today.
+
 - Without this app: anyone can use "Webhooks by Zapier" (a catch hook) as the receiver of a TITANOS signed webhook (create the endpoint on the TITANOS Webhooks page) and the "Webhooks by Zapier" custom request action to call the REST API v1 with the header `Authorization: Bearer tk_...`. That route needs no code from us.
 - With this app, once it is deployed on the TITANOS side and loaded into a Zapier developer account: connect with an API key, subscribe a Zap to a TITANOS event, and use the actions below.
 - Checked offline: every API operation is present with the right method, URL and required inputs; every event has a hook trigger that subscribes and unsubscribes through `/v1/ipaas/hooks`.

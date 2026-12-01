@@ -4,6 +4,8 @@ A Make custom app definition: an API key connection, one dedicated webhook and o
 
 ## What works today
 
+Nothing here reaches a live TITANOS API yet: the REST API and the webhook layer are built and tested but not deployed, so each route below works only once they are. Treat this section as what is supported by the code, not as what a customer can do today.
+
 - Without this app: use Make's "Custom webhook" module as the receiver of a TITANOS signed webhook and the "HTTP" module's "Make a request" action against the REST API v1 with `Authorization: Bearer tk_...`. That needs no code from us.
 - With this app, once it is deployed on the TITANOS side and imported into a Make account: connect with an API key, watch an event, run the modules below.
 - Checked offline: every API operation has a module whose URL matches a path in the OpenAPI snapshot; every event has a webhook that attaches to and detaches from `/v1/ipaas/hooks`.
