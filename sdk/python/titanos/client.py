@@ -22,13 +22,24 @@ class _Response:
         self.status, self.headers, self.text = status, headers, text
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """The API never redirects. urllib would copy the Authorization header to whatever host a 3xx names, so a redirect is an error instead."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: D401
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+MAX_RESPONSE_BYTES = 32 * 1024 * 1024
+
+
 def _default_transport(method: str, url: str, headers: Dict[str, str], body: Optional[bytes], timeout: float) -> _Response:
     req = urllib.request.Request(url, data=body, method=method, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 (scheme is the caller's base_url)
-            return _Response(r.status, {k.lower(): v for k, v in r.headers.items()}, r.read().decode("utf-8", "replace"))
+        with _OPENER.open(req, timeout=timeout) as r:  # noqa: S310 (scheme is the caller's base_url)
+            return _Response(r.status, {k.lower(): v for k, v in r.headers.items()}, r.read(MAX_RESPONSE_BYTES).decode("utf-8", "replace"))
     except urllib.error.HTTPError as e:
-        return _Response(e.code, {k.lower(): v for k, v in e.headers.items()}, e.read().decode("utf-8", "replace"))
+        return _Response(e.code, {k.lower(): v for k, v in e.headers.items()}, e.read(MAX_RESPONSE_BYTES).decode("utf-8", "replace"))
 
 
 class TitanosClient(GeneratedClient):

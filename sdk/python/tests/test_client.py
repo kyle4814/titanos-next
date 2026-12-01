@@ -149,3 +149,36 @@ class ClientTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RedirectKeyLeakTest(unittest.TestCase):
+    """rev-sec: urllib forwards Authorization across a redirect. The default transport must refuse to follow one."""
+
+    def test_redirect_is_not_followed_and_key_is_not_forwarded(self):
+        import http.server, threading
+        seen = []
+
+        class Other(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                seen.append(self.headers.get("authorization"))
+                self.send_response(200); self.send_header("content-type", "application/json"); self.end_headers(); self.wfile.write(b"{}")
+            def log_message(self, *a): pass
+
+        other = http.server.HTTPServer(("127.0.0.1", 0), Other)
+        threading.Thread(target=other.serve_forever, daemon=True).start()
+
+        class Front(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(302); self.send_header("location", "http://localhost:%d/v1/me" % other.server_address[1]); self.end_headers()
+            def log_message(self, *a): pass
+
+        front = http.server.HTTPServer(("127.0.0.1", 0), Front)
+        threading.Thread(target=front.serve_forever, daemon=True).start()
+        try:
+            from titanos import TitanosClient, TitanosError
+            c = TitanosClient(api_key="tk_" + "ab" * 24, base_url="http://127.0.0.1:%d" % front.server_address[1], max_retries=0)
+            with self.assertRaises(TitanosError):
+                c.get_me()
+            self.assertEqual(seen, [])
+        finally:
+            front.shutdown(); other.shutdown()
