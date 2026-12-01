@@ -17,7 +17,7 @@ The signed content is `<webhook-id>.<webhook-timestamp>.<raw body>`. The key is 
 ## Rules for your endpoint
 
 - HTTPS only, port 443 or 8443, a public hostname. No IP addresses, no `localhost`, no private or internal names, no redirects (a redirect counts as a failed delivery).
-- Answer with any 2xx within 10 seconds. Anything else is retried at 30 seconds, 5 minutes, 30 minutes, 2 hours, 6 hours, 12 hours and 24 hours (8 attempts over about 44.6 hours). A 410 switches the endpoint off. Five days of failures switches it off and emails you.
+- Answer with any 2xx within 10 seconds. Anything else is retried at 30 seconds, 5 minutes, 30 minutes, 2 hours, 6 hours, 12 hours and 24 hours (8 attempts over about 44.6 hours). Retries and the five day switch-off run from a scheduled tick, and no cron trigger is registered yet, so until one is, a failed delivery is retried only when something calls the tick. A 410 switches the endpoint off. Five days of failures switches it off and emails you.
 - Delivery is at least once and order is not guaranteed. Use `webhook-id` to ignore repeats and `seq` (when present) to order.
 
 ## Reference code
