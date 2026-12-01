@@ -4,7 +4,7 @@ import "@/app/app/portal.css";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CreditCard, FileText, Globe, Handshake, History, Home, LifeBuoy, ListChecks, LogOut, Plug, ScanSearch, ShoppingBag, UserRound, Wrench } from "lucide-react";
+import { ArrowLeft, CreditCard, FileText, Globe, Handshake, History, Home, LifeBuoy, ListChecks, LogOut, Plug, ScanSearch, ShoppingBag, UserRound, Wrench } from "lucide-react";
 import { browserApi, call, signOut } from "@/lib/portal";
 import { listOwnerDomains } from "@/lib/owner";
 import { MORE_LINKS, TABS, activeMore, activeTab, isAuthPath, welcomeName, type MoreKey, type TabKey } from "./shellModel";
@@ -73,7 +73,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           : <Link href="/app/login" className="ap-top__out ap-top__out--gold">Log in</Link>}
       </header>
       {signedIn && (
-        <nav className="ap-nav" aria-label="Your account">
+        <nav className="ap-nav" aria-label="Your account" data-testid="ap-nav">
           <ul>
             {TABS.map((t) => {
               const Icon = ICONS[t.key];
@@ -107,7 +107,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </ul>
         </nav>
       )}
-      <div className="ap-body">{children}</div>
+      <div className="ap-body">
+        {signedIn && more && <Link href="/app/account" className="ap-back" data-testid="ap-back"><ArrowLeft size={18} aria-hidden="true" /><span>Back to Account</span></Link>}
+        {children}
+      </div>
       {signedIn && <ConciergeButton />}
     </div>
   );

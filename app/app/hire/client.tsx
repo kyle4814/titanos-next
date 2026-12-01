@@ -57,12 +57,15 @@ export default function HireClient() {
 
   return (
     <main className="pp-main pp-main--narrow">
-      <h1>Have TITANOS do it</h1>
+      <header className={css.head1}>
+        <p className={css.eyebrowTop}>Your plan</p>
+        <h1>Have TITANOS do it</h1>
+      </header>
       <p>Pick a finding you want us to fix, or describe a job. This is an ask only. No price is agreed, nothing is charged and nothing on your domain changes until you say yes to a quote.</p>
-      {msg && <p role="status" className={css.status}>{msg}</p>}
-      {phase === "loading" && <p role="status">Loading.</p>}
-      {phase === "signedout" && <p>Sign in from any <a href="/app/login">login page</a> to ask for help.</p>}
-      {phase === "ready" && domains.length === 0 && !msg && <p data-testid="no-domains">Add and verify a domain first. Requests are always about a domain you have proven you own. <a href="/app/estate">Go to your domains</a>.</p>}
+      {msg && <div role="alert" className={`${css.card} ${css.err}`} data-testid="hire-error"><h2 className={css.h3}>We could not load this</h2><p className={css.meta}>{msg}</p></div>}
+      {phase === "loading" && <div className={`${css.card} ${css.skel}`} role="status" data-testid="hire-loading"><span className={css.srOnly}>Loading</span><span className={css.bar} aria-hidden="true" /><span className={css.bar} aria-hidden="true" /></div>}
+      {phase === "signedout" && <div className={`${css.card} ${css.empty}`} data-testid="hire-signedout"><h2 className={css.h3}>Sign in to ask for help</h2><p className={css.meta}>Requests are saved on your account.</p><div className={css.actions}><a className="pe-btn pe-btn--gold pe-btn--sm" href="/app/login">Log in</a></div></div>}
+      {phase === "ready" && domains.length === 0 && !msg && <div className={`${css.card} ${css.empty}`} data-testid="no-domains"><h2 className={css.h3}>No verified domain yet</h2><p className={css.meta}>Add and verify a domain first. Requests are always about a domain you have proven you own.</p><div className={css.actions}><a className="pe-btn pe-btn--gold pe-btn--sm" href="/app/estate">Go to your domains</a></div></div>}
       {phase === "ready" && domains.length > 0 && (
         <div className={css.wrap}>
           <section className={css.card} aria-labelledby="hr-form">
@@ -125,7 +128,7 @@ export default function HireClient() {
 
           <section className={css.card} aria-labelledby="hr-list">
             <h2 id="hr-list" style={{ margin: 0 }}>Your requests</h2>
-            {requests.length === 0 && <p className={css.meta}>No requests yet.</p>}
+            {requests.length === 0 && <div className={css.empty} data-testid="no-requests"><h3 className={css.h3}>No requests yet</h3><p className={css.meta}>A request you send appears here with its status.</p></div>}
             {requests.map((r) => (
               <div key={r.id} className={css.item} data-request-id={r.id}>
                 <div className={css.itemHead}>
