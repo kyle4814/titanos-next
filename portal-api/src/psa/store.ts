@@ -40,7 +40,8 @@ const linkRow = (r: any): TicketLink => ({ connectionId: r.connection_id, accoun
 const changes = (r: unknown) => Number((r as { meta?: { changes?: number } })?.meta?.changes ?? 0);
 
 export class D1PsaStore implements PsaStore {
-  constructor(private db: D1Like) {}
+  private db: D1Like;
+  constructor(db: D1Like) { this.db = db; }
   async listConnections(a: string) { return (await this.db.prepare("SELECT * FROM psa_connection WHERE account_id = ? ORDER BY created_at").bind(a).all<any>()).results.map(connRow); }
   async getConnection(a: string, id: string) { const r = await this.db.prepare("SELECT * FROM psa_connection WHERE account_id = ? AND id = ?").bind(a, id).first<any>(); return r ? connRow(r) : null; }
   async putConnection(c: PsaConnection) {

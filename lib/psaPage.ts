@@ -89,7 +89,8 @@ const toRow = (c: any): ConnRow => ({ id: String(c.id), kind: c.kind, name: Stri
 export class PsaController {
   state: PsaState = { status: "idle", connections: [], message: "", preview: null, tickets: [] };
   private subs = new Set<() => void>();
-  constructor(private call: CallFn, private email: string, private signedIn: () => boolean) {}
+  private call: CallFn; private email: string; private signedIn: () => boolean;
+  constructor(call: CallFn, email: string, signedIn: () => boolean) { this.call = call; this.email = email; this.signedIn = signedIn; }
   subscribe = (fn: () => void) => { this.subs.add(fn); return () => { this.subs.delete(fn); }; };
   getState = () => this.state;
   private set(p: Partial<PsaState>) { this.state = { ...this.state, ...p }; this.subs.forEach((f) => f()); }
