@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "titanos-cli"
+version = "0.1.0"
+description = "The titanos command line: titanos scan example.com. Uses the titanos-sdk package. Not yet published to PyPI."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["titanos-sdk>=0.1.0"]
+
+[project.scripts]
+titanos = "titanos_cli:main"
+
+[tool.setuptools]
+py-modules = ["titanos_cli"]
