@@ -125,3 +125,8 @@ test("schedule: migration is additive, the CHECK rejects an unknown cadence, and
   assert.doesNotMatch(sql, /\b(DROP|ALTER|DELETE)\b/i);
   assert.doesNotMatch(readFileSync(new URL("../src/owner/cron.ts", import.meta.url), "utf8"), /scan_schedule|schedule\.ts/);
 });
+test("schedule: CORS preflight allows PUT (the page calls PUT /app/schedule cross-origin, a missing PUT blocks it in the browser)", async () => {
+  const h = make();
+  const r = await (await import("../src/index.ts")).handle(new Request("https://api.test/app/schedule", { method: "OPTIONS", headers: { origin: "https://titanos.tech" } }), { TITANOS_SITE_ORIGIN: "https://titanos.tech" }, h.deps);
+  assert.match(r.headers.get("access-control-allow-methods") ?? "", /\bPUT\b/);
+});
