@@ -1,0 +1,5 @@
+{
+  "type": "instant_trigger",
+  "webhook": "billing_refund_issued",
+  "output": "{{body}}"
+}

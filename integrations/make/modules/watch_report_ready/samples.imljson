@@ -1,0 +1,21 @@
+{
+  "id": "evt_sample_report_ready",
+  "type": "report.ready",
+  "api_version": "2026-12-01",
+  "created": "2026-12-01T00:00:00.000Z",
+  "account_id": "acc_sample",
+  "domain": {
+    "id": "dom_sample",
+    "name": "example.com.au"
+  },
+  "data": {
+    "report_id": "rpt_sample",
+    "formats": [
+      "json",
+      "md"
+    ],
+    "url": "https://titanos.tech/app/reports",
+    "grade": "B"
+  },
+  "seq": 1
+}

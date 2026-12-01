@@ -1,0 +1,5 @@
+{
+  "type": "instant_trigger",
+  "webhook": "badge_lost",
+  "output": "{{body}}"
+}

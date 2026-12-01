@@ -1,0 +1,10 @@
+{
+  "url": "/domains/{{encodeURL(parameters.id)}}/scans",
+  "method": "POST",
+  "headers": {
+    "Idempotency-Key": "{{parameters.idempotency_key}}"
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

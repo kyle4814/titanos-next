@@ -1,0 +1,5 @@
+{
+  "type": "instant_trigger",
+  "webhook": "fix_rolled_back",
+  "output": "{{body}}"
+}

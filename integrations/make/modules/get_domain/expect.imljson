@@ -1,0 +1,9 @@
+[
+  {
+    "name": "id",
+    "label": "ID",
+    "type": "text",
+    "required": true,
+    "help": "The domain id, as returned by GET /v1/domains."
+  }
+]

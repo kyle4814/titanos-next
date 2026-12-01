@@ -1,0 +1,12 @@
+{
+  "url": "/domains/{{encodeURL(parameters.id)}}/scans",
+  "method": "GET",
+  "qs": {
+    "limit": "{{parameters.limit}}",
+    "cursor": "{{parameters.cursor}}"
+  },
+  "response": {
+    "output": "{{body.data}}",
+    "iterate": "{{body.data}}"
+  }
+}

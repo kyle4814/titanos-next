@@ -1,0 +1,3173 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "TITANOS",
+    "description": "Read and act on your email security posture from Power Automate. Triggers start a flow when TITANOS raises an event; actions call the TITANOS REST API v1. Third-party names belong to their owners. API version 1.0.0.",
+    "version": "0.1.0",
+    "contact": {
+      "name": "TITANOS",
+      "url": "https://titanos.tech/contact"
+    }
+  },
+  "host": "titanos.tech",
+  "basePath": "/api/portal",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/v1/me": {
+      "get": {
+        "operationId": "getMe",
+        "summary": "Who this credential is",
+        "description": "Returns the account and how you are authenticated: session or key, the key's scopes, domain allow-list and expiry. Needs the account:read scope.",
+        "tags": [
+          "Account"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/Me"
+            }
+          },
+          "default": {
+            "description": "A problem+json error. The code field says which.",
+            "schema": {
+              "$ref": "#/definitions/Problem"
+            }
+          }
+        }
+      }
+    },
+    "/v1/usage": {
+      "get": {
+        "operationId": "getUsage",
+        "summary": "Your rate limit windows",
+        "description": "Shows the limit, what is left and when the current 60 second window resets, per rate class. The window is counted per Worker instance, so treat it as a floor, not a promise. Needs the account:read scope.",
+        "tags": [
+          "Account"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/Usage"
+            }
+          },
+          "default": {
+            "description": "A problem+json error. The code field says which.",
+            "schema": {
+              "$ref": "#/definitions/Problem"
+            }
+          }
+        }
+      }
+    },
+    "/v1/domains": {
+      "get": {
+        "operationId": "listDomains",
+        "summary": "List domains",
+        "description": "Every domain on the account, newest last. A key with a domain allow-list sees only those domains. Needs the domains:read scope.",
+        "tags": [
+          "Domains"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Page size, 1 to 100. Default 25.",
+            "x-ms-summary": "Limit",
+            "x-ms-visibility": "advanced"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Opaque cursor from the previous page's next_cursor.",
+            "x-ms-summary": "Cursor",
+            "x-ms-visibility": "advanced"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/DomainList"
+            }
+          },
+          "default": {
+            "description": "A problem+json error. The code field says which.",
+            "schema": {
+              "$ref": "#/definitions/Problem"
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "addDomain",
+        "summary": "Add a domain",
+        "description": "Adds a domain and returns the TXT record that proves you control it. The domain is not verified until that record is read from public DNS. A key with a domain allow-list cannot add domains. Needs the domains:write scope.",
+        "tags": [
+          "Domains"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "type": "string",
+            "required": false,
+            "description": "Up to 64 characters of letters, digits, dot, dash or underscore. The same key with the same request returns the first answer (header Idempotent-Replayed: true); the same key with a different request is 422.",
+            "x-ms-summary": "Idempotency key",
+            "x-ms-visibility": "advanced"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AddDomainRequest"
+            },
+            "x-ms-summary": "Request body"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/Domain"
+            }
+          },
+          "default": {
+            "description": "A problem+json error. The code field says which.",
+            "schema": {
+              "$ref": "#/definitions/Problem"
+            }
+          }
+        }
+      }
+    },
+    "/v1/domains/{id}": {
+      "get": {
+        "operationId": "getDomain",
+        "summary": "Get a domain",
+        "description": "One domain with its verification record and, once verified and scanned, its level and open finding count. Needs the domains:read scope.",
+        "tags": [
+          "Domains"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "x-ms-summary": "ID",
+            "x-ms-visibility": "important"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/Domain"
+            }
+          },
+          "default": {
+            "description": "A problem+json error. The code field says which.",
+            "schema": {
+              "$ref": "#/definitions/Problem"
+            }
+          }
+        }
+      }
+    },
+    "/v1/domains/{id}/verify": {
+      "post": {
+        "operationId": "verifyDomain",
+        "summary": "Check the verification record",
+        "description": "Looks up the TXT record in public DNS. 422 txt_record_not_found until it is there. A domain is never marked verified without that record. Needs the domains:write scope.",
+        "tags": [
+          "Domains"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "x-ms-summary": "ID",
+            "x-ms-visibility": "important"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "type": "string",
+            "required": false,
+            "description": "Up to 64 characters of letters, digits, dot, dash or underscore. The same key with the same request returns the first answer (header Idempotent-Replayed: true); the same key with a different request is 422.",
+            "x-ms-summary": "Idempotency key",
+            "x-ms-visibility": "advanced"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/Domain"
+            }
+          },
+          "default": {
+            "description": "A problem+json error. The code field says which.",
+            "schema": {
+              "$ref": "#/definitions/Problem"
+            }
+          }
+        }
+      }
+    },
+    "/v1/domains/{id}/scans": {
+      "post": {
+        "operationId": "runScan",
+        "summary": "Run a scan now",
+        "description": "Reads public DNS for the domain and updates every finding. Synchronous. One manual scan per domain per minute (429 scan_too_soon). The domain must be verified. Needs the scans:run scope.",
+        "tags": [
+          "Scans"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "x-ms-summary": "ID",
+            "x-ms-visibility": "important"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "type": "string",
+            "required": false,
+            "description": "Up to 64 characters of letters, digits, dot, dash or underscore. The same key with the same request returns the first answer (header Idempotent-Replayed: true); the same key with a different request is 422.",
+            "x-ms-summary": "Idempotency key",
+            "x-ms-visibility": "advanced"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/Scan"
+            }
+          },
+          "default": {
+            "description": "A problem+json error. The code field says which.",
+            "schema": {
+              "$ref": "#/definitions/Problem"
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listScans",
+        "summary": "Scan history",
+        "description": "The scans kept for the domain, newest first. The store keeps the latest events only, so very old scans may be absent. Needs the scans:read scope.",
+        "tags": [
+          "Scans"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "x-ms-summary": "ID",
+            "x-ms-visibility": "important"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Page size, 1 to 100. Default 25.",
+            "x-ms-summary": "Limit",
+            "x-ms-visibility": "advanced"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Opaque cursor from the previous page's next_cursor.",
+            "x-ms-summary": "Cursor",
+            "x-ms-visibility": "advanced"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/ScanSummaryList"
+            }
+          },
+          "default": {
+            "description": "A problem+json error. The code field says which.",
+            "schema": {
+              "$ref": "#/definitions/Problem"
+            }
+          }
+        }
+      }
+    },
+    "/v1/domains/{id}/findings": {
+      "get": {
+        "operationId": "listDomainFindings",
+        "summary": "Findings for one domain",
+        "description": "Every finding on the domain, worst first, with the proof that moved it between states. Needs the findings:read scope.",
+        "tags": [
+          "Findings"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "x-ms-summary": "ID",
+            "x-ms-visibility": "important"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Comma separated proof states to keep: OPEN, PROVEN_FIXED, REGRESSED, UNKNOWN, MONITORING.",
+            "x-ms-summary": "State",
+            "x-ms-visibility": "advanced"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Page size, 1 to 100. Default 25.",
+            "x-ms-summary": "Limit",
+            "x-ms-visibility": "advanced"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Opaque cursor from the previous page's next_cursor.",
+            "x-ms-summary": "Cursor",
+            "x-ms-visibility": "advanced"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/FindingList"
+            }
+          },
+          "default": {
+            "description": "A problem+json error. The code field says which.",
+            "schema": {
+              "$ref": "#/definitions/Problem"
+            }
+          }
+        }
+      }
+    },
+    "/v1/findings": {
+      "get": {
+        "operationId": "listFindings",
+        "summary": "Findings across all domains",
+        "description": "Every finding on every verified domain the credential may see, worst first. Needs the findings:read scope.",
+        "tags": [
+          "Findings"
+        ],
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Comma separated proof states to keep: OPEN, PROVEN_FIXED, REGRESSED, UNKNOWN, MONITORING.",
+            "x-ms-summary": "State",
+            "x-ms-visibility": "advanced"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Page size, 1 to 100. Default 25.",
+            "x-ms-summary": "Limit",
+            "x-ms-visibility": "advanced"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Opaque cursor from the previous page's next_cursor.",
+            "x-ms-summary": "Cursor",
+            "x-ms-visibility": "advanced"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/FindingList"
+            }
+          },
+          "default": {
+            "description": "A problem+json error. The code field says which.",
+            "schema": {
+              "$ref": "#/definitions/Problem"
+            }
+          }
+        }
+      }
+    },
+    "/v1/domains/{id}/findings/{check}/fix": {
+      "post": {
+        "operationId": "fixFinding",
+        "summary": "Apply the fix for a finding",
+        "description": "Applies the one-tap fix through a DNS connector the owner has consented to, then re-scans to prove it. Destructive: it changes a DNS record. 409 no_zone (with the guided steps in `plan`) when no connector is connected, 409 finding_not_open when there is nothing to fix. Undo with the undo operation. Needs the fixes:apply scope.",
+        "tags": [
+          "Findings"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "x-ms-summary": "ID",
+            "x-ms-visibility": "important"
+          },
+          {
+            "name": "check",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The check id from a finding, for example SPF.",
+            "x-ms-summary": "Check",
+            "x-ms-visibility": "important"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "type": "string",
+            "required": false,
+            "description": "Up to 64 characters of letters, digits, dot, dash or underscore. The same key with the same request returns the first answer (header Idempotent-Replayed: true); the same key with a different request is 422.",
+            "x-ms-summary": "Idempotency key",
+            "x-ms-visibility": "advanced"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/FixResult"
+            }
+          },
+          "default": {
+            "description": "A problem+json error. The code field says which.",
+            "schema": {
+              "$ref": "#/definitions/Problem"
+            }
+          }
+        }
+      }
+    },
+    "/v1/domains/{id}/fixes/{fixId}/undo": {
+      "post": {
+        "operationId": "undoFix",
+        "summary": "Undo a fix",
+        "description": "Restores the record the fix replaced. The finding goes back to REGRESSED. 409 when it was already undone or the record changed since. Needs the fixes:apply scope.",
+        "tags": [
+          "Findings"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "x-ms-summary": "ID",
+            "x-ms-visibility": "important"
+          },
+          {
+            "name": "fixId",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The fixId returned by the fix operation.",
+            "x-ms-summary": "Fix Id",
+            "x-ms-visibility": "important"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "type": "string",
+            "required": false,
+            "description": "Up to 64 characters of letters, digits, dot, dash or underscore. The same key with the same request returns the first answer (header Idempotent-Replayed: true); the same key with a different request is 422.",
+            "x-ms-summary": "Idempotency key",
+            "x-ms-visibility": "advanced"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/UndoResult"
+            }
+          },
+          "default": {
+            "description": "A problem+json error. The code field says which.",
+            "schema": {
+              "$ref": "#/definitions/Problem"
+            }
+          }
+        }
+      }
+    },
+    "/v1/domains/{id}/report": {
+      "get": {
+        "operationId": "getReport",
+        "summary": "Domain report",
+        "description": "The report the app shows, built from the latest scan: findings and their proof, fixes made, hours given back. Needs the reports:read scope.",
+        "tags": [
+          "Reports"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The domain id, as returned by GET /v1/domains.",
+            "x-ms-summary": "ID",
+            "x-ms-visibility": "important"
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "json (default) or md for the Markdown report. PDF is not offered.",
+            "x-ms-summary": "Format",
+            "x-ms-visibility": "advanced",
+            "enum": [
+              "json",
+              "md"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "$ref": "#/definitions/ReportJson"
+            }
+          },
+          "default": {
+            "description": "A problem+json error. The code field says which.",
+            "schema": {
+              "$ref": "#/definitions/Problem"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/domain.added": {
+      "x-ms-notification-content": {
+        "description": "The domain.added event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnDomainAdded",
+        "summary": "When domain added",
+        "description": "A domain was added to the account. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/domain.verified": {
+      "x-ms-notification-content": {
+        "description": "The domain.verified event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnDomainVerified",
+        "summary": "When domain verified",
+        "description": "DNS ownership of a domain was proven. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/domain.removed": {
+      "x-ms-notification-content": {
+        "description": "The domain.removed event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnDomainRemoved",
+        "summary": "When domain removed",
+        "description": "A domain was removed. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/scan.completed": {
+      "x-ms-notification-content": {
+        "description": "The scan.completed event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnScanCompleted",
+        "summary": "When scan completed",
+        "description": "A manual or monitor scan finished. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/scan.failed": {
+      "x-ms-notification-content": {
+        "description": "The scan.failed event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnScanFailed",
+        "summary": "When scan failed",
+        "description": "A scan could not read DNS. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/finding.opened": {
+      "x-ms-notification-content": {
+        "description": "The finding.opened event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnFindingOpened",
+        "summary": "When finding opened",
+        "description": "A check turned FAIL or WARN with no open episode. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/finding.fixed": {
+      "x-ms-notification-content": {
+        "description": "The finding.fixed event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnFindingFixed",
+        "summary": "When finding fixed",
+        "description": "A re-scan shows PASS after being open. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/finding.regressed": {
+      "x-ms-notification-content": {
+        "description": "The finding.regressed event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnFindingRegressed",
+        "summary": "When finding regressed",
+        "description": "A proven finding failed again. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/fix.applied": {
+      "x-ms-notification-content": {
+        "description": "The fix.applied event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnFixApplied",
+        "summary": "When fix applied",
+        "description": "A one-tap fix was applied. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/fix.rolled_back": {
+      "x-ms-notification-content": {
+        "description": "The fix.rolled_back event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnFixRolledBack",
+        "summary": "When fix rolled back",
+        "description": "A fix was rolled back automatically. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/fix.undone": {
+      "x-ms-notification-content": {
+        "description": "The fix.undone event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnFixUndone",
+        "summary": "When fix undone",
+        "description": "A fix was undone by the owner. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/fix.refused": {
+      "x-ms-notification-content": {
+        "description": "The fix.refused event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnFixRefused",
+        "summary": "When fix refused",
+        "description": "A fix was refused before any change was made. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/report.ready": {
+      "x-ms-notification-content": {
+        "description": "The report.ready event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnReportReady",
+        "summary": "When report ready",
+        "description": "A report was generated. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/badge.earned": {
+      "x-ms-notification-content": {
+        "description": "The badge.earned event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnBadgeEarned",
+        "summary": "When badge earned",
+        "description": "A domain earned a badge. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/badge.lost": {
+      "x-ms-notification-content": {
+        "description": "The badge.lost event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnBadgeLost",
+        "summary": "When badge lost",
+        "description": "A domain lost a badge. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/level.changed": {
+      "x-ms-notification-content": {
+        "description": "The level.changed event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnLevelChanged",
+        "summary": "When level changed",
+        "description": "A domain level moved. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/monitor.enabled": {
+      "x-ms-notification-content": {
+        "description": "The monitor.enabled event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnMonitorEnabled",
+        "summary": "When monitor enabled",
+        "description": "Monitoring was switched on. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/monitor.disabled": {
+      "x-ms-notification-content": {
+        "description": "The monitor.disabled event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnMonitorDisabled",
+        "summary": "When monitor disabled",
+        "description": "Monitoring was switched off. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/dns.change.proposed": {
+      "x-ms-notification-content": {
+        "description": "The dns.change.proposed event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnDnsChangeProposed",
+        "summary": "When dns change proposed",
+        "description": "A DNS change was proposed. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/dns.change.applied": {
+      "x-ms-notification-content": {
+        "description": "The dns.change.applied event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnDnsChangeApplied",
+        "summary": "When dns change applied",
+        "description": "A DNS change was applied. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/dns.change.reverted": {
+      "x-ms-notification-content": {
+        "description": "The dns.change.reverted event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnDnsChangeReverted",
+        "summary": "When dns change reverted",
+        "description": "A DNS change was reverted. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/billing.subscription.created": {
+      "x-ms-notification-content": {
+        "description": "The billing.subscription.created event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnBillingSubscriptionCreated",
+        "summary": "When billing subscription created",
+        "description": "A subscription started. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/billing.subscription.cancelled": {
+      "x-ms-notification-content": {
+        "description": "The billing.subscription.cancelled event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnBillingSubscriptionCancelled",
+        "summary": "When billing subscription cancelled",
+        "description": "A subscription was cancelled. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/billing.payment.succeeded": {
+      "x-ms-notification-content": {
+        "description": "The billing.payment.succeeded event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnBillingPaymentSucceeded",
+        "summary": "When billing payment succeeded",
+        "description": "A payment succeeded (AUD cents). Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/billing.payment.failed": {
+      "x-ms-notification-content": {
+        "description": "The billing.payment.failed event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnBillingPaymentFailed",
+        "summary": "When billing payment failed",
+        "description": "A payment failed (AUD cents). Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/billing.invoice.created": {
+      "x-ms-notification-content": {
+        "description": "The billing.invoice.created event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnBillingInvoiceCreated",
+        "summary": "When billing invoice created",
+        "description": "An invoice was created (AUD cents). Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/billing.refund.issued": {
+      "x-ms-notification-content": {
+        "description": "The billing.refund.issued event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnBillingRefundIssued",
+        "summary": "When billing refund issued",
+        "description": "A refund was issued (AUD cents). Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/key.created": {
+      "x-ms-notification-content": {
+        "description": "The key.created event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnKeyCreated",
+        "summary": "When key created",
+        "description": "An API key was created (id only, never the secret). Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/key.revoked": {
+      "x-ms-notification-content": {
+        "description": "The key.revoked event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnKeyRevoked",
+        "summary": "When key revoked",
+        "description": "An API key was revoked. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/webhook.endpoint.disabled": {
+      "x-ms-notification-content": {
+        "description": "The webhook.endpoint.disabled event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnWebhookEndpointDisabled",
+        "summary": "When webhook endpoint disabled",
+        "description": "One of your webhook endpoints was switched off after five days of failures or a 410 Gone answer.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/integration.connection.failed": {
+      "x-ms-notification-content": {
+        "description": "The integration.connection.failed event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnIntegrationConnectionFailed",
+        "summary": "When integration connection failed",
+        "description": "An integration connection failed its health check. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/import.completed": {
+      "x-ms-notification-content": {
+        "description": "The import.completed event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnImportCompleted",
+        "summary": "When import completed",
+        "description": "A data import finished. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    },
+    "/v1/ipaas/hooks/export.ready": {
+      "x-ms-notification-content": {
+        "description": "The export.ready event",
+        "schema": {
+          "$ref": "#/definitions/TitanosEvent"
+        }
+      },
+      "post": {
+        "operationId": "OnExportReady",
+        "summary": "When export ready",
+        "description": "A data export is ready. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+        "tags": [
+          "Triggers"
+        ],
+        "x-ms-trigger": "single",
+        "x-ms-visibility": "internal",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "target_url"
+              ],
+              "properties": {
+                "target_url": {
+                  "type": "string",
+                  "x-ms-notification-url": true,
+                  "x-ms-visibility": "internal",
+                  "description": "Filled in by Power Automate."
+                },
+                "platform": {
+                  "type": "string",
+                  "default": "power-automate",
+                  "x-ms-visibility": "internal"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Subscribed. Power Automate removes the subscription through the Location header.",
+            "headers": {
+              "Location": {
+                "type": "string",
+                "description": "The URL Power Automate calls with DELETE to unsubscribe."
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/HookCreated"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Problem": {
+      "description": "RFC 9457 problem details. `code` is the stable machine-readable error; `request_id` matches the x-request-id header.",
+      "type": "object",
+      "required": [
+        "type",
+        "title",
+        "status",
+        "code",
+        "detail",
+        "request_id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "code": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "needs": {
+          "type": "string",
+          "description": "On insufficient_scope: the scope the call requires."
+        },
+        "plan": {
+          "type": "object",
+          "x-nullable": true
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "VerificationRecord": {
+      "type": "object",
+      "required": [
+        "type",
+        "name",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "TXT"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      }
+    },
+    "Domain": {
+      "description": "A domain on the account. level, levelName, lastScanAt and openFindings are null until the domain is verified and has been scanned.",
+      "type": "object",
+      "required": [
+        "id",
+        "domain",
+        "verified",
+        "verifiedAt",
+        "record",
+        "level",
+        "levelName",
+        "lastScanAt",
+        "openFindings"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "verifiedAt": {
+          "type": "integer",
+          "x-nullable": true
+        },
+        "record": {
+          "$ref": "#/definitions/VerificationRecord"
+        },
+        "level": {
+          "type": "integer",
+          "x-nullable": true
+        },
+        "levelName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "lastScanAt": {
+          "type": "integer",
+          "x-nullable": true
+        },
+        "openFindings": {
+          "type": "integer",
+          "x-nullable": true
+        }
+      }
+    },
+    "Finding": {
+      "description": "One check on one domain. `state` is the proof state: PROVEN_FIXED only after a re-scan read the corrected record.",
+      "type": "object",
+      "required": [
+        "domainId",
+        "domain",
+        "check",
+        "state",
+        "status",
+        "detail",
+        "unreadable",
+        "firstSeenAt",
+        "provenAt",
+        "regressedAt",
+        "proof"
+      ],
+      "properties": {
+        "domainId": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string",
+          "description": "Check id, for example SPF, DMARC, DKIM."
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "OPEN",
+            "PROVEN_FIXED",
+            "REGRESSED",
+            "UNKNOWN",
+            "MONITORING"
+          ]
+        },
+        "status": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "unreadable": {
+          "type": "boolean"
+        },
+        "firstSeenAt": {
+          "type": "integer"
+        },
+        "provenAt": {
+          "type": "integer",
+          "x-nullable": true
+        },
+        "regressedAt": {
+          "type": "integer",
+          "x-nullable": true
+        },
+        "proof": {
+          "type": "object",
+          "x-nullable": true
+        }
+      }
+    },
+    "Scan": {
+      "type": "object",
+      "required": [
+        "domainId",
+        "domain",
+        "scannedAt",
+        "grade",
+        "score",
+        "level",
+        "levelName",
+        "openFindings",
+        "findings"
+      ],
+      "properties": {
+        "domainId": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "scannedAt": {
+          "type": "integer",
+          "x-nullable": true
+        },
+        "grade": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "score": {
+          "type": "number",
+          "x-nullable": true
+        },
+        "level": {
+          "type": "integer"
+        },
+        "levelName": {
+          "type": "string"
+        },
+        "openFindings": {
+          "type": "integer"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Finding"
+          }
+        }
+      }
+    },
+    "ScanSummary": {
+      "type": "object",
+      "required": [
+        "at",
+        "scanId",
+        "cause",
+        "grade",
+        "score",
+        "detail"
+      ],
+      "properties": {
+        "at": {
+          "type": "integer"
+        },
+        "scanId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "cause": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "grade": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "score": {
+          "type": "number",
+          "x-nullable": true
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "FixResult": {
+      "type": "object",
+      "required": [
+        "result",
+        "detail",
+        "fixId",
+        "plan",
+        "finding",
+        "level",
+        "levelName"
+      ],
+      "properties": {
+        "result": {
+          "type": "string",
+          "description": "proven, partial or guided. A refusal is a 409 problem instead."
+        },
+        "detail": {
+          "type": "string"
+        },
+        "fixId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "plan": {
+          "type": "object",
+          "x-nullable": true
+        },
+        "finding": {
+          "type": "object",
+          "x-nullable": true,
+          "description": "The finding after the attempt (a Finding), or null."
+        },
+        "level": {
+          "type": "integer"
+        },
+        "levelName": {
+          "type": "string"
+        }
+      }
+    },
+    "UndoResult": {
+      "type": "object",
+      "required": [
+        "domainId",
+        "domain",
+        "level",
+        "levelName",
+        "findings"
+      ],
+      "properties": {
+        "domainId": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "levelName": {
+          "type": "string"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Finding"
+          }
+        }
+      }
+    },
+    "ReportJson": {
+      "type": "object",
+      "description": "The same report model the app renders.",
+      "required": [
+        "domain",
+        "date",
+        "level",
+        "levelName",
+        "findings",
+        "fixes"
+      ],
+      "properties": {
+        "domain": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "levelName": {
+          "type": "string"
+        },
+        "findings": {
+          "type": "array"
+        },
+        "fixes": {
+          "type": "array"
+        }
+      }
+    },
+    "AuthInfo": {
+      "type": "object",
+      "required": [
+        "via",
+        "keyId",
+        "keyName",
+        "scopes",
+        "domainIds",
+        "expiresAt"
+      ],
+      "properties": {
+        "via": {
+          "type": "string",
+          "enum": [
+            "session",
+            "key"
+          ]
+        },
+        "keyId": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "keyName": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "domainIds": {
+          "type": "array",
+          "x-nullable": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "expiresAt": {
+          "type": "integer",
+          "x-nullable": true
+        }
+      }
+    },
+    "Me": {
+      "type": "object",
+      "required": [
+        "id",
+        "email",
+        "seat",
+        "auth"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "seat": {
+          "type": "string"
+        },
+        "auth": {
+          "$ref": "#/definitions/AuthInfo"
+        }
+      }
+    },
+    "RateWindow": {
+      "type": "object",
+      "required": [
+        "limit",
+        "remaining",
+        "resetSeconds"
+      ],
+      "properties": {
+        "limit": {
+          "type": "integer"
+        },
+        "remaining": {
+          "type": "integer"
+        },
+        "resetSeconds": {
+          "type": "integer"
+        }
+      }
+    },
+    "Usage": {
+      "type": "object",
+      "required": [
+        "window",
+        "rate"
+      ],
+      "properties": {
+        "window": {
+          "type": "string",
+          "description": "Fixed 60 second window, counted per Worker instance."
+        },
+        "rate": {
+          "type": "object",
+          "required": [
+            "read",
+            "write",
+            "scan",
+            "export"
+          ],
+          "properties": {
+            "read": {
+              "$ref": "#/definitions/RateWindow"
+            },
+            "write": {
+              "$ref": "#/definitions/RateWindow"
+            },
+            "scan": {
+              "$ref": "#/definitions/RateWindow"
+            },
+            "export": {
+              "$ref": "#/definitions/RateWindow"
+            }
+          }
+        }
+      }
+    },
+    "AddDomainRequest": {
+      "type": "object",
+      "required": [
+        "domain"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 253,
+          "description": "A registrable domain such as example.com.au."
+        }
+      }
+    },
+    "DomainList": {
+      "type": "object",
+      "required": [
+        "data",
+        "next_cursor"
+      ],
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Domain"
+          }
+        },
+        "next_cursor": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "Opaque. Pass as ?cursor= to get the next page; null on the last page."
+        }
+      }
+    },
+    "FindingList": {
+      "type": "object",
+      "required": [
+        "data",
+        "next_cursor"
+      ],
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Finding"
+          }
+        },
+        "next_cursor": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "Opaque. Pass as ?cursor= to get the next page; null on the last page."
+        }
+      }
+    },
+    "ScanSummaryList": {
+      "type": "object",
+      "required": [
+        "data",
+        "next_cursor"
+      ],
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ScanSummary"
+          }
+        },
+        "next_cursor": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "Opaque. Pass as ?cursor= to get the next page; null on the last page."
+        }
+      }
+    },
+    "TitanosEvent": {
+      "type": "object",
+      "description": "A TITANOS event envelope.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "api_version": {
+          "type": "string"
+        },
+        "created": {
+          "type": "string"
+        },
+        "account_id": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "seq": {
+          "type": "integer"
+        }
+      }
+    },
+    "HookCreated": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "event": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "secret": {
+          "type": "string",
+          "x-ms-visibility": "internal"
+        }
+      }
+    }
+  },
+  "securityDefinitions": {
+    "api_key": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "Authorization",
+      "description": "Type Bearer, a space, then your TITANOS key (it starts with tk_)."
+    }
+  },
+  "security": [
+    {
+      "api_key": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Account"
+    },
+    {
+      "name": "Domains"
+    },
+    {
+      "name": "Scans"
+    },
+    {
+      "name": "Findings"
+    },
+    {
+      "name": "Reports"
+    },
+    {
+      "name": "Triggers"
+    }
+  ],
+  "x-generated": "GENERATED by scripts/ipaas_gen.mjs from integrations/_source. Do not edit by hand; change the source and run the generator."
+}

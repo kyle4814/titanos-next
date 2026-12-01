@@ -1,0 +1,13 @@
+{
+  "url": "/domains/{{encodeURL(parameters.id)}}/findings",
+  "method": "GET",
+  "qs": {
+    "state": "{{parameters.state}}",
+    "limit": "{{parameters.limit}}",
+    "cursor": "{{parameters.cursor}}"
+  },
+  "response": {
+    "output": "{{body.data}}",
+    "iterate": "{{body.data}}"
+  }
+}

@@ -1,0 +1,389 @@
+{
+  "apiVersion": "2026-12-01",
+  "events": [
+    {
+      "type": "domain.added",
+      "summary": "A domain was added to the account.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "domain": "example.com.au",
+        "verified_at": null
+      }
+    },
+    {
+      "type": "domain.verified",
+      "summary": "DNS ownership of a domain was proven.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "domain": "example.com.au",
+        "verified_at": "2026-12-01T00:00:00.000Z"
+      }
+    },
+    {
+      "type": "domain.removed",
+      "summary": "A domain was removed.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "domain": "example.com.au"
+      }
+    },
+    {
+      "type": "scan.completed",
+      "summary": "A manual or monitor scan finished.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "scan_id": "scn_sample",
+        "cause": "monitor",
+        "grade": "B",
+        "score": 82,
+        "counts": {
+          "OPEN": 2,
+          "PROVEN_FIXED": 5,
+          "REGRESSED": 0
+        },
+        "duration_ms": 640
+      }
+    },
+    {
+      "type": "scan.failed",
+      "summary": "A scan could not read DNS.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "scan_id": "scn_sample",
+        "cause": "monitor",
+        "reason": "dns_lookup_failed"
+      }
+    },
+    {
+      "type": "finding.opened",
+      "summary": "A check turned FAIL or WARN with no open episode.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "finding_id": "fnd_dom_sample_SPF",
+        "check": "SPF",
+        "severity": "high",
+        "detail": "The SPF record ends in +all, so anyone can send as this domain.",
+        "fix_available": true,
+        "fix_kind": "auto",
+        "proof_url": "https://titanos.tech/app/domains"
+      }
+    },
+    {
+      "type": "finding.fixed",
+      "summary": "A re-scan shows PASS after being open.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "finding_id": "fnd_dom_sample_SPF",
+        "check": "SPF",
+        "proof": {
+          "scan_id": "scn_sample",
+          "at": "2026-12-01T00:00:00.000Z",
+          "detail": "SPF now ends in -all."
+        },
+        "minutes_given_back": 45
+      }
+    },
+    {
+      "type": "finding.regressed",
+      "summary": "A proven finding failed again.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "finding_id": "fnd_dom_sample_SPF",
+        "check": "SPF",
+        "detail": "The SPF record changed to ~all.",
+        "episodes": 2
+      }
+    },
+    {
+      "type": "fix.applied",
+      "summary": "A one-tap fix was applied.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "fix_id": "fix_sample",
+        "check": "SPF",
+        "edits": [
+          {
+            "name": "example.com.au",
+            "kind": "TXT",
+            "before": "v=spf1 +all",
+            "after": "v=spf1 include:_spf.google.com -all"
+          }
+        ],
+        "result": "applied"
+      }
+    },
+    {
+      "type": "fix.rolled_back",
+      "summary": "A fix was rolled back automatically.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "fix_id": "fix_sample",
+        "check": "SPF",
+        "result": "rolled_back"
+      }
+    },
+    {
+      "type": "fix.undone",
+      "summary": "A fix was undone by the owner.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "fix_id": "fix_sample",
+        "check": "SPF",
+        "result": "undone"
+      }
+    },
+    {
+      "type": "fix.refused",
+      "summary": "A fix was refused before any change was made.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "fix_id": "fix_sample",
+        "check": "SPF",
+        "reason": "no_zone"
+      }
+    },
+    {
+      "type": "report.ready",
+      "summary": "A report was generated.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "report_id": "rpt_sample",
+        "formats": [
+          "json",
+          "md"
+        ],
+        "url": "https://titanos.tech/app/reports",
+        "grade": "B"
+      }
+    },
+    {
+      "type": "badge.earned",
+      "summary": "A domain earned a badge.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "level": 2,
+        "name": "Locked Down",
+        "reason": "DMARC enforced"
+      }
+    },
+    {
+      "type": "badge.lost",
+      "summary": "A domain lost a badge.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "level": 2,
+        "name": "Locked Down",
+        "reason": "DMARC policy relaxed"
+      }
+    },
+    {
+      "type": "level.changed",
+      "summary": "A domain level moved.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "level": 3,
+        "name": "Watched",
+        "reason": "Monitoring switched on"
+      }
+    },
+    {
+      "type": "monitor.enabled",
+      "summary": "Monitoring was switched on.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "interval_ms": 86400000
+      }
+    },
+    {
+      "type": "monitor.disabled",
+      "summary": "Monitoring was switched off.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "interval_ms": 86400000
+      }
+    },
+    {
+      "type": "dns.change.proposed",
+      "summary": "A DNS change was proposed.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "plan_hash": "sha256:sample",
+        "names": [
+          "example.com.au"
+        ],
+        "provider": "cloudflare"
+      }
+    },
+    {
+      "type": "dns.change.applied",
+      "summary": "A DNS change was applied.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "plan_hash": "sha256:sample",
+        "names": [
+          "example.com.au"
+        ],
+        "provider": "cloudflare"
+      }
+    },
+    {
+      "type": "dns.change.reverted",
+      "summary": "A DNS change was reverted.",
+      "emitted": false,
+      "scope": "domain",
+      "data": {
+        "plan_hash": "sha256:sample",
+        "names": [
+          "example.com.au"
+        ],
+        "provider": "cloudflare"
+      }
+    },
+    {
+      "type": "billing.subscription.created",
+      "summary": "A subscription started.",
+      "emitted": false,
+      "scope": "account",
+      "data": {
+        "subscription_id": "sub_sample",
+        "product": "monitor_monthly",
+        "amount_cents": 14900
+      }
+    },
+    {
+      "type": "billing.subscription.cancelled",
+      "summary": "A subscription was cancelled.",
+      "emitted": false,
+      "scope": "account",
+      "data": {
+        "subscription_id": "sub_sample",
+        "product": "monitor_monthly"
+      }
+    },
+    {
+      "type": "billing.payment.succeeded",
+      "summary": "A payment succeeded (AUD cents).",
+      "emitted": false,
+      "scope": "account",
+      "data": {
+        "payment_id": "pay_sample",
+        "amount_cents": 14900
+      }
+    },
+    {
+      "type": "billing.payment.failed",
+      "summary": "A payment failed (AUD cents).",
+      "emitted": false,
+      "scope": "account",
+      "data": {
+        "payment_id": "pay_sample",
+        "amount_cents": 14900
+      }
+    },
+    {
+      "type": "billing.invoice.created",
+      "summary": "An invoice was created (AUD cents).",
+      "emitted": false,
+      "scope": "account",
+      "data": {
+        "invoice_id": "inv_sample",
+        "amount_cents": 14900
+      }
+    },
+    {
+      "type": "billing.refund.issued",
+      "summary": "A refund was issued (AUD cents).",
+      "emitted": false,
+      "scope": "account",
+      "data": {
+        "refund_id": "ref_sample",
+        "amount_cents": 14900
+      }
+    },
+    {
+      "type": "key.created",
+      "summary": "An API key was created (id only, never the secret).",
+      "emitted": false,
+      "scope": "account",
+      "data": {
+        "key_id": "key_sample",
+        "prefix": "tk_0a1b2c3d",
+        "scopes": [
+          "domains:read"
+        ]
+      }
+    },
+    {
+      "type": "key.revoked",
+      "summary": "An API key was revoked.",
+      "emitted": false,
+      "scope": "account",
+      "data": {
+        "key_id": "key_sample"
+      }
+    },
+    {
+      "type": "webhook.endpoint.disabled",
+      "summary": "One of your webhook endpoints was switched off after five days of failures or a 410 Gone answer.",
+      "emitted": true,
+      "scope": "account",
+      "data": {
+        "endpoint_id": "whe_sample",
+        "reason": "gone_410"
+      }
+    },
+    {
+      "type": "integration.connection.failed",
+      "summary": "An integration connection failed its health check.",
+      "emitted": false,
+      "scope": "account",
+      "data": {
+        "connection_id": "con_sample",
+        "kind": "webhook",
+        "reason": "timeout"
+      }
+    },
+    {
+      "type": "import.completed",
+      "summary": "A data import finished.",
+      "emitted": false,
+      "scope": "account",
+      "data": {
+        "import_id": "imp_sample",
+        "counts": {
+          "added": 3,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "type": "export.ready",
+      "summary": "A data export is ready.",
+      "emitted": false,
+      "scope": "account",
+      "data": {
+        "export_id": "exp_sample"
+      }
+    }
+  ]
+}

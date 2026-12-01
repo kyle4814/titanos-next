@@ -1,0 +1,16 @@
+[
+  {
+    "name": "id",
+    "label": "ID",
+    "type": "text",
+    "required": true,
+    "help": "The domain id, as returned by GET /v1/domains."
+  },
+  {
+    "name": "idempotency_key",
+    "label": "Idempotency key",
+    "type": "text",
+    "required": false,
+    "help": "Up to 64 characters of letters, digits, dot, dash or underscore. The same key with the same request returns the first answer (header Idempotent-Replayed: true); the same key with a different request is 422."
+  }
+]

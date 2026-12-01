@@ -1,0 +1,5 @@
+{
+  "type": "instant_trigger",
+  "webhook": "finding_fixed",
+  "output": "{{body}}"
+}

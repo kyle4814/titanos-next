@@ -1,0 +1,23 @@
+{
+  "type": "web",
+  "event": "finding.fixed",
+  "note": "A re-scan shows PASS after being open. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+  "attach": {
+    "url": "/ipaas/hooks",
+    "method": "POST",
+    "body": {
+      "target_url": "{{webhook.url}}",
+      "event": "finding.fixed",
+      "platform": "make"
+    },
+    "response": {
+      "data": {
+        "id": "{{body.id}}"
+      }
+    }
+  },
+  "detach": {
+    "url": "/ipaas/hooks/{{webhook.data.id}}",
+    "method": "DELETE"
+  }
+}

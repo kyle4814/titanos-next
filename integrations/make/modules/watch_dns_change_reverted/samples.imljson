@@ -1,0 +1,19 @@
+{
+  "id": "evt_sample_dns_change_reverted",
+  "type": "dns.change.reverted",
+  "api_version": "2026-12-01",
+  "created": "2026-12-01T00:00:00.000Z",
+  "account_id": "acc_sample",
+  "domain": {
+    "id": "dom_sample",
+    "name": "example.com.au"
+  },
+  "data": {
+    "plan_hash": "sha256:sample",
+    "names": [
+      "example.com.au"
+    ],
+    "provider": "cloudflare"
+  },
+  "seq": 1
+}

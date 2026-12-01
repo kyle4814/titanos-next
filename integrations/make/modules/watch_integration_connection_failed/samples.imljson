@@ -1,0 +1,13 @@
+{
+  "id": "evt_sample_integration_connection_failed",
+  "type": "integration.connection.failed",
+  "api_version": "2026-12-01",
+  "created": "2026-12-01T00:00:00.000Z",
+  "account_id": "acc_sample",
+  "data": {
+    "connection_id": "con_sample",
+    "kind": "webhook",
+    "reason": "timeout"
+  },
+  "seq": 1
+}

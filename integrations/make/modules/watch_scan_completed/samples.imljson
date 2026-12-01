@@ -1,0 +1,24 @@
+{
+  "id": "evt_sample_scan_completed",
+  "type": "scan.completed",
+  "api_version": "2026-12-01",
+  "created": "2026-12-01T00:00:00.000Z",
+  "account_id": "acc_sample",
+  "domain": {
+    "id": "dom_sample",
+    "name": "example.com.au"
+  },
+  "data": {
+    "scan_id": "scn_sample",
+    "cause": "monitor",
+    "grade": "B",
+    "score": 82,
+    "counts": {
+      "OPEN": 2,
+      "PROVEN_FIXED": 5,
+      "REGRESSED": 0
+    },
+    "duration_ms": 640
+  },
+  "seq": 1
+}

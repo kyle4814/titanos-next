@@ -1,0 +1,23 @@
+{
+  "type": "web",
+  "event": "import.completed",
+  "note": "A data import finished. Not firing yet: no part of TITANOS raises this event today, so this trigger will not receive anything until the event spine is deployed.",
+  "attach": {
+    "url": "/ipaas/hooks",
+    "method": "POST",
+    "body": {
+      "target_url": "{{webhook.url}}",
+      "event": "import.completed",
+      "platform": "make"
+    },
+    "response": {
+      "data": {
+        "id": "{{body.id}}"
+      }
+    }
+  },
+  "detach": {
+    "url": "/ipaas/hooks/{{webhook.data.id}}",
+    "method": "DELETE"
+  }
+}
