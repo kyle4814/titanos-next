@@ -5,7 +5,7 @@
 .meta { color: var(--pe-mute); font-size: 14px; margin: 0; }
 .status { padding: 12px 14px; border: 1px solid var(--pe-line-gold); border-radius: var(--pe-r-card); background: var(--pe-card2); margin: 0; }
 .field { display: flex; flex-direction: column; gap: 6px; }
-.field label { color: #fff; font-weight: 600; }
+.field label { color: var(--db-ink-strong, #fff); font-weight: 600; }
 .field select, .field textarea { width: 100%; border: 1px solid var(--pe-line); border-radius: 10px; background: var(--pe-card2); color: var(--pe-text); padding: 10px 12px; font: inherit; font-size: 16px; }
 .field textarea { min-height: 120px; resize: vertical; }
 .price { color: var(--pe-gold); font-weight: 600; margin: 0; }
@@ -16,7 +16,7 @@
 .item { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--pe-line); padding-top: 12px; }
 .item:first-of-type { border-top: 0; padding-top: 0; }
 .itemHead { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
-.itemName { color: #fff; font-weight: 600; overflow-wrap: anywhere; }
+.itemName { color: var(--db-ink-strong, #fff); font-weight: 600; overflow-wrap: anywhere; }
 .count { text-align: right; }
 .actions { display: flex; flex-direction: column; gap: 10px; }
 .actions > * { width: 100%; text-align: center; justify-content: center; }
