@@ -24,6 +24,20 @@ function live(key: string): number {
   if (key.startsWith("LEADS.")) return (LEADS as Record<string, { price: number }>)[key.slice(6)].price;
   return (PRICING as Record<string, number | string>)[key] as number;
 }
+// Where each row is bought. Self-serve rows go to the portal checkout (catalogue id in portal-api/src/catalogue.ts); enterprise is scoped on a call.
+const ORDER: Record<string, { href: string; label: string }> = {
+  "retainer-growth": { href: "/order/ai?tier=growth", label: "Start Growth" },
+  "retainer-ops": { href: "/order/ai?tier=ops", label: "Start Ops" },
+  "retainer-embedded": { href: "/order/ai?tier=embedded", label: "Start Embedded" },
+  pack: { href: "/order/compliance", label: "Order the pack" },
+  monitor: { href: "/order/monitor?plan=monthly", label: "Subscribe monthly" },
+  "monitor-annual": { href: "/order/monitor?plan=annual", label: "Subscribe annually" },
+  "leads-starter": { href: "/order/leads?tier=starter", label: "Order Starter" },
+  "leads-growth": { href: "/order/leads?tier=growth", label: "Order Growth" },
+  "leads-campaign": { href: "/order/leads?tier=campaign", label: "Order Campaign" },
+  "enterprise-low": { href: "/enterprise", label: "Scope it on a call" },
+  "enterprise-high": { href: "/enterprise", label: "Scope it on a call" },
+};
 const UNIT: Record<string, string> = { month: "a month", year: "a year", "one-off": "one-off" };
 
 export default function Pricing() {
@@ -48,10 +62,11 @@ export default function Pricing() {
                 <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                   {ids.map((id) => {
                     const r = byId.get(id)!;
+                    const buy = ORDER[id];
                     return (
                       <li key={id} data-price={id} style={{ padding: "10px 0", borderTop: "1px solid var(--pe-line)", display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
                         <span>{r.label}</span>
-                        <span><strong style={{ color: "var(--pe-gold-hi)" }}>{formatAUD(live(r.key))}</strong> {UNIT[r.unit]}</span>
+                        <span><strong style={{ color: "var(--pe-gold-hi)" }}>{formatAUD(live(r.key))}</strong> {UNIT[r.unit]}{buy && <> · <a href={buy.href} data-buy={id}>{buy.label}</a></>}</span>
                       </li>
                     );
                   })}

@@ -19,6 +19,7 @@ node scripts/test_finder.mjs
 node scripts/test_tix.mjs
 node scripts/test_tix_e2e.mjs
 node scripts/test_api_contracts.mjs
+node scripts/test_money_map.mjs
 bash scripts/test_ghpages_worktree.sh
 bash scripts/test_verify_live.sh
 bash scripts/test_deploy_gate.sh

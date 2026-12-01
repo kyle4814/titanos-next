@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { pickProduct } from "@/lib/orderPick";
 import { addDomain, browserApi, errorText, requestLogin, signedIn, startCheckout, verifyDomain } from "@/lib/portal";
 
 export interface CheckoutProduct { id: string; label: string; needsDomain: boolean }
@@ -23,6 +24,8 @@ export default function PortalCheckout({ heading, products }: { heading: string;
   const blocked = chosen.needsDomain && !record?.verified;
 
   useEffect(() => { if (signedIn(browserApi())) setStep("buy"); }, []);
+  // Marketing links say which offer they mean (?tier=ops, ?plan=annual): preselect it, never silently default to the first.
+  useEffect(() => { setProduct(pickProduct(products.map((p) => p.id), window.location.search)); }, [products]);
 
   async function run(fn: () => Promise<void>) {
     if (busy) return;

@@ -97,7 +97,7 @@ correctly returns 0. Always audit live.
 |---|---|
 | HTTP 200 | MUST |
 | Monitor referenced in homepage nav | MUST |
-| Real `mailto:` links (outside `<noscript>` blocks, outside CSP allowlist) | MUST be 0 — subscribe buttons POST to `/checkout/monitor`, noscript-fallback mailto stays inside `<noscript>` per spec |
+| Real `mailto:` links (outside `<noscript>` blocks, outside CSP allowlist) | MUST be 0 — Monitor subscribe buttons are links to the portal checkout `/order/monitor?plan=`; the old `/checkout/monitor` POST is retired (see docs/MONEY_MAP.md) |
 
 When counting mailto on /monitor, always strip `<noscript>...</noscript>` blocks first:
 
