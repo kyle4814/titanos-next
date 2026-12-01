@@ -12,3 +12,11 @@ export { default as misconfiguredCloudStorageExposedFiles } from "@/lib/seo2/bre
 export { default as supplierOrCloudProviderBreach } from "@/lib/seo2/breach-scenarios/supplier-or-cloud-provider-breach";
 export { default as websiteFormOrCheckoutSkimmingBreach } from "@/lib/seo2/breach-scenarios/website-form-or-checkout-skimming-breach";
 export { default as wrongPatientOrWrongClientDocumentSentByPostOrPortal } from "@/lib/seo2/breach-scenarios/wrong-patient-or-wrong-client-document-sent-by-post-or-portal";
+export { default as breachInvolvingDriverLicenceOrPassportDetails } from "@/lib/seo2/breach-scenarios/breach-involving-driver-licence-or-passport-details";
+export { default as breachInvolvingHealthRecordsAtASmallClinic } from "@/lib/seo2/breach-scenarios/breach-involving-health-records-at-a-small-clinic";
+export { default as breachInvolvingTaxFileNumbers } from "@/lib/seo2/breach-scenarios/breach-involving-tax-file-numbers";
+export { default as dataBreachWhenTheOaicContactsYou } from "@/lib/seo2/breach-scenarios/data-breach-when-the-oaic-contacts-you";
+export { default as notifyingAffectedIndividualsSampleWording } from "@/lib/seo2/breach-scenarios/notifying-affected-individuals-sample-wording";
+export { default as notifyingTheOaicStepByStep } from "@/lib/seo2/breach-scenarios/notifying-the-oaic-step-by-step";
+export { default as seriousHarmAssessmentWorkedExamples } from "@/lib/seo2/breach-scenarios/serious-harm-assessment-worked-examples";
+export { default as thirtyDayAssessmentPeriodForASuspectedBreach } from "@/lib/seo2/breach-scenarios/thirty-day-assessment-period-for-a-suspected-breach";
