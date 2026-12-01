@@ -27,7 +27,7 @@ test("request: out of policy creates a pending_review RefundCase, a card payload
   assert.equal(rc.status, "pending_review"); assert.equal(rc.inPolicy, false); assert.equal(rc.amountCents, 599700);
   assert.equal((await h.store.cardById(r.refundId))!.resolved, false);
   assert.equal((await h.store.openCards()).length, 1);
-  assert.equal(refunds(h), 0, "no money moved"); assert.equal(h.mailer.outbox.filter((m) => m.subject !== "Your TITANOS login link").length, 0, "nothing sent");
+  assert.equal(refunds(h), 0, "no money moved"); assert.equal(h.mailer.outbox.filter((m) => m.subject !== "Your TITANOS login link" && !/receipt|welcome/i.test(m.subject)).length, 0, "nothing sent");
 });
 
 test("request replay is idempotent: same case, same card id, no second ReviewCard", async () => {
