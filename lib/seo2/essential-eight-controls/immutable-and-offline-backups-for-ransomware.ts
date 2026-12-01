@@ -24,7 +24,7 @@ const entry: Seo2Entry = {
     {
       h2: "What the Essential Eight asks about access",
       body: [
-        "At level one the model asks that unprivileged accounts cannot access backups belonging to other accounts, or modify and delete backups. Level two extends the limit to privileged accounts apart from those used to administer the backup system. Level three adds that backups cannot be modified or deleted within their retention period, other than by break glass accounts.",
+        "At level one the model asks that unprivileged accounts cannot access backups belonging to other accounts, or modify and delete backups. Level two extends the limit to privileged accounts apart from those used to administer the backup system. Level three adds that backup administrator accounts are also prevented from modifying or deleting backups during their retention period.",
         "ASD's reasoning is that ransomware runs with the permissions of whoever it infects. If an ordinary staff login or an everyday administrator account can reach the backup, so can the attacker. A separate backup administrator account, used only for that job, removes the shortcut.",
       ],
     },

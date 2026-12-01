@@ -24,7 +24,7 @@ const entry: Seo2Entry = {
       h2: "The two clocks",
       body: [
         "The model does not give one deadline. It gives two, and the facts about the flaw decide which one starts. The 48 hour clock starts when the vendor assesses the vulnerability as critical, or when a working exploit exists, whichever is earlier. The two week clock applies to everything else. A flaw that the vendor calls moderate can still trigger the short clock if exploit code is published.",
-        "ASD points to its Known Exploited Vulnerabilities and vendor advisories as practical triggers, so a business needs a way to hear about them. The simplest is to subscribe to the vendor's security notices for every internet-facing product you own and to the alert service run by ASD's Australian Cyber Security Centre.",
+        "Vendor advisories and ASD's published alerts are the practical triggers, so a business needs a way to hear about them. The simplest is to subscribe to the vendor's security notices for every internet-facing product you own and to the alert service run by ASD's Australian Cyber Security Centre.",
       ],
       table: {
         caption: "Patch clocks for internet-facing systems, summarised from the ASD model (November 2023 edition)",
