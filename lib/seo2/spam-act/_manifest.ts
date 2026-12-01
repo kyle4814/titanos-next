@@ -7,7 +7,6 @@ export { default as smsMarketingAndTheSpamAct } from "@/lib/seo2/spam-act/sms-ma
 export { default as unsubscribeRequirementsFiveWorkingDays } from "@/lib/seo2/spam-act/unsubscribe-requirements-five-working-days";
 export { default as businessCardsAndTradeShowLeads } from "@/lib/seo2/spam-act/business-cards-and-trade-show-leads";
 export { default as doNotCallRegisterForSmallBusiness } from "@/lib/seo2/spam-act/do-not-call-register-for-small-business";
-export { default as expressVsInferredConsent } from "@/lib/seo2/spam-act/express-vs-inferred-consent";
 export { default as referralAndForwardToAFriendEmails } from "@/lib/seo2/spam-act/referral-and-forward-to-a-friend-emails";
 export { default as spamActPenaltiesAndAcmaEnforcement } from "@/lib/seo2/spam-act/spam-act-penalties-and-acma-enforcement";
 export { default as spamActVsPrivacyActDirectMarketing } from "@/lib/seo2/spam-act/spam-act-vs-privacy-act-direct-marketing";
