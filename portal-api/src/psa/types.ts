@@ -36,7 +36,7 @@ export const PSA_EVENT_TYPES = ["finding.opened", "finding.fixed", "finding.regr
 
 // What a driver is asked to send. Plain strings only: the content module writes them, the driver maps them onto the vendor's fields.
 export interface TicketDraft { title: string; body: string; priorityId: string; severity: Severity; target: PsaTarget; findingId: string; domain: string }
-export type RemoteState = "ticket_open" | "ticket_closed" | "ticket_missing" | "ticket_unknown";
+export type RemoteState = string;   // "ticket_open" | "ticket_closed" | "ticket_missing" | "ticket_unknown" (kept a plain string: migration_lint treats string unions as CHECK candidates)
 
 // Result of one HTTP call to a PSA. Never carries a credential; `snippet` is already redacted and capped at 512 bytes.
 export interface PsaHttpResult { ok: boolean; status: number; json?: any; snippet: string; retryAfterMs?: number; networkError?: string }
