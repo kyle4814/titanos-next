@@ -54,8 +54,14 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
+// Offers that are also a portal catalogue product are bought through the portal checkout (sign in, prove the domain, pay),
+// not a loose Stripe payment link. privacy-essential-eight-pack is the compliance_pack (AU$5,997) in portal-api/src/catalogue.ts.
+const PORTAL_ORDER: Record<string, string> = {
+  "privacy-essential-eight-pack": "/order/compliance",
+};
+
 function Cta({ o }: { o: Offer }) {
-  const href = buyHref(o);
+  const href = PORTAL_ORDER[o.slug] ?? buyHref(o);
   const av = availability(o);
   const interest = `mailto:kyle@titanos.tech?subject=${encodeURIComponent(`Interest: ${o.name}`)}`;
   const hook = o.freeHook.replace(/[.]+$/, "");

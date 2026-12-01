@@ -169,8 +169,8 @@ export default function MonitorPage() {
           ariaLabel={`Subscribe annually at ${DISPLAY.MONITOR_ANNUAL}`}
           variant="secondary"
         />
-        <AnimatedButton href="/order/monitor" variant="secondary" ariaLabel="Enquire about Monitor">
-          ENQUIRE FIRST →
+        <AnimatedButton href="/contact" variant="secondary" ariaLabel="Ask a question about Monitor first">
+          ASK A QUESTION FIRST →
         </AnimatedButton>
         <p style={{ fontSize: "var(--fs-sm)", color: "var(--dim)", marginTop: 12, maxWidth: "var(--maxw-micro)" }}>
           Cancel any time from the billing portal. One click, guilt-free. No email, no retention call.
@@ -330,8 +330,8 @@ export default function MonitorPage() {
                   label={`SUBSCRIBE ANNUAL · ${DISPLAY.MONITOR_ANNUAL}`}
                   variant="secondary"
                 />
-                <AnimatedButton href="/order/monitor" variant="secondary" ariaLabel="Enquire about Monitor">
-                  ENQUIRE FIRST →
+                <AnimatedButton href="/contact" variant="secondary" ariaLabel="Ask a question about Monitor first">
+                  ASK A QUESTION FIRST →
                 </AnimatedButton>
               </div>
             </article>
@@ -452,8 +452,8 @@ export default function MonitorPage() {
             label={`SUBSCRIBE · ${DISPLAY.MONITOR_MONTHLY}`}
             variant="primary"
           />
-          <AnimatedButton href="/order/monitor" variant="secondary" ariaLabel="Enquire about Monitor">
-            ENQUIRE FIRST →
+          <AnimatedButton href="/contact" variant="secondary" ariaLabel="Ask a question about Monitor first">
+            ASK A QUESTION FIRST →
           </AnimatedButton>
           <AnimatedButton href="/scan#request" variant="secondary">
             FREE SCAN FIRST

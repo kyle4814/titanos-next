@@ -11,8 +11,8 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 const CONTRACTS = [
-  { route: "/checkout/monitor", client: "components/MonitorCheckoutButton.tsx", required: ["plan", "domain"],
-    worker: "invalid_plan / invalid_domain at bundle :11593, :11597" },
+  // /checkout/monitor is no longer called from the site: the Monitor buttons are links to the portal checkout (/order/monitor).
+  // scripts/test_monitor_domain.mjs pins that. The body parser below keeps its regression for the pre-fix {plan} body.
   { route: "/order/submit", client: "components/OrderForm.tsx", required: ["order_type", "name", "email"],
     worker: "invalid_order_type / invalid_name / invalid_email at bundle :11839, :11849, :11851" },
   { route: "/scan/request", client: "components/ScanRequestForm.tsx", required: ["domain", "name", "email"],
