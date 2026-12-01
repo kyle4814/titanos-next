@@ -4,7 +4,7 @@ const entry: Seo2Entry = {
   slug: "cyber-security-audit-vs-essential-eight-assessment",
   label: "Cyber audit or Essential Eight assessment",
   title: "Cyber Security Audit vs Essential Eight Assessment",
-  metaDescription: "A cyber security audit is broad and set by its scope, an Essential Eight assessment tests eight named strategies against a maturity level. Compare what each covers.",
+  metaDescription: "A cyber security audit is broad and set by its scope, an Essential Eight assessment tests eight named strategies against a maturity level. See each scope.",
   h1: "Cyber security audit or Essential Eight assessment: how the scope differs",
   intro: [
     "An Essential Eight assessment tests eight named mitigation strategies against ASD's maturity model and reports a maturity level for each. A cyber security audit is wider and looser. Its scope is whatever you and the auditor agree, and it can cover policies, suppliers, staff practices and physical security as well as technical settings.",
@@ -44,13 +44,13 @@ const entry: Seo2Entry = {
     },
     {
       h2: "A pick by business type",
-      body: ["The right choice follows the request in front of you, and the budget you can commit."],
+      body: ["The right choice follows the request in front of you, and the budget you have."],
       bullets: [
         "A supplier answering a government tender: the assessment, at the level the tender names.",
         "A firm that has never been reviewed: a scoped audit first, since it shows which gaps matter most.",
         "A business renewing cyber insurance: an assessment or self-check of the controls the proposal form names, then an audit if the answers are unclear.",
         "A firm preparing for a merger or sale: an audit, because the other side will ask about people, process and data as well.",
-        "A small team with limited time: do a self-assessment against the Essential Eight, then buy an independent check of the result.",
+        "A small team with little time: do a self-assessment against the Essential Eight, then buy an independent check of the result.",
       ],
     },
   ],
