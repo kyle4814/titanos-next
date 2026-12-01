@@ -69,7 +69,7 @@ export default function IntegrationsHub() {
           <ul className="ig-list">
             <li><Link href={entryPath("generic-webhooks")}>Signed outbound webhooks</Link> on finding created, regressed, resolved and scan completed, so any URL can receive an event.</li>
             <li><Link href={entryPath("generic-rest-api")}>A REST API</Link> with scoped keys to read domains, findings and reports, described by a published <Link href={entryPath("openapi")}>OpenAPI</Link> spec.</li>
-            <li><Link href={entryPath("mcp-agent-door")}>An MCP server</Link> so an AI agent can read findings and ask for a fix. Changes still need the one-tap approval.</li>
+            <li><Link href={entryPath("mcp-agent-door")}>An MCP server</Link> so an AI agent can list domains, read findings and start a scan. Applying a fix by agent is planned, and fixes stay one tap in your account.</li>
             <li><Link href={entryPath("zapier")}>Zapier</Link>, <Link href={entryPath("make")}>Make</Link>, <Link href={entryPath("n8n")}>n8n</Link> and <Link href={entryPath("power-automate")}>Power Automate</Link> reach every other tool through those webhooks.</li>
           </ul>
           <p>Each entry page lists the exact setup steps for its route. No credentials are ever shown on these pages.</p>

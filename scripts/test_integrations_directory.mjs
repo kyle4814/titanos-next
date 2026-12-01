@@ -38,6 +38,12 @@ for (const r of rows) {
   ok(deriveStatus(r.slug, r.method, r.direction, r.source) === r.status, `${r.slug}: status is derived, not typed`);
   groupOf(r.category);
 }
+// No lane builds an inbound webhook route, so nothing that needs TITANOS to receive events may read as working through the layer.
+ok(!rows.some((r) => r.status === "VIA_WEBHOOK" && r.direction === "pull"), "no VIA_WEBHOOK entry that needs an inbound TITANOS route");
+// The MCP door has no fix tool: no entry may say an agent can request or apply a fix.
+ok(!rows.some((r) => /mcp/i.test(r.method) && /(request|apply|asks? for) a fix/i.test(r.summary.replace(/Applying a fix by agent is planned[^.]*\./, ""))), "no MCP entry claims an agent can request a fix");
+// Docs links confirmed dead on 2026-12-02 must not come back.
+for (const bad of ["developer.auvik.com", "developer.ns1.com", "developers.quoter.com", "level.io/docs/api", "mxtoolbox.com/api/", "insightvm/api-overview", "docs.cursor.com"]) ok(!RAW_ROWS.includes(bad), `dead docs link ${bad} is gone`);
 ok(Object.keys(LIVE_REFS).every((s) => rows.find((r) => r.slug === s)?.status === "LIVE"), "every LIVE_REFS entry is LIVE");
 ok(rows.filter((r) => r.status === "LIVE").length === Object.keys(LIVE_REFS).length, "no LIVE entry without LIVE_REFS");
 for (const f of ["lib/integrations/catalogue.ts", "lib/integrations/derive.mjs", "app/integrations/page.tsx", "app/integrations/[slug]/page.tsx", "components/integrations/Directory.tsx", "components/integrations/RequestForm.tsx"]) {

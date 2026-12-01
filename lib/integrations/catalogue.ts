@@ -174,8 +174,8 @@ function steps(e: { slug: string; name: string; status: IntegrationStatus; direc
     case "VIA_MCP":
       return [
         "When the TITANOS MCP server ships, add its address to the MCP settings of your client.",
-        "Start with read-only questions: posture, findings and proposed fixes.",
-        "Any change to DNS or a record still needs the one-tap approval in TITANOS. An agent asks, a person approves.",
+        "Start with read-only questions: your domains and their findings.",
+        "No MCP tool applies a fix. Any change to DNS or a record stays one tap in TITANOS, where a person approves the exact change.",
       ];
     default:
       return [
