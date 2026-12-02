@@ -21,6 +21,9 @@ import { healthy } from "./owner_harness.ts";
 import { faulty } from "./market_harness.ts";
 import { ownerRejectedPaths } from "./post_fuzz_lib.ts";
 import { buildOwnerRejectRig } from "./owner_reject_rig.ts";
+import { MemoryPrefsStore } from "../src/prefs.ts";
+import { MemoryScheduleStore } from "../src/schedule.ts";
+import { MemoryStatusPageStore } from "../src/statuspage.ts";
 import { enumerateRoutes, prng, structuralBodies, fieldBodies, fieldNames, snapshot, judge, WEIRD_IDS, CANARY, CANARY2, CAP, MUTATING, type Route, type BodyCase, type Observed } from "./post_fuzz_lib.ts";
 
 export const SEED = Number(process.env.FUZZ_SEED ?? 0x5eedf182) >>> 0;
@@ -48,6 +51,7 @@ async function buildRig() {
   h.deps.subscribers = new MemorySubscriberStore();   // release 2026-11-13: /v1/subscribe returns 503 without its store, which the fuzz judge rightly flags
   h.deps.owner = { store: ownerStore, doh: () => zone.doh, zones: { zoneFor: (x) => (x === domain ? zone : undefined) } };
   const hireStore = new MemoryHireStore(); h.deps.hire = { store: hireStore };   // w50 b-api: POST /app/hire returns 503 without its store, which the fuzz judge rightly flags
+  h.deps.prefs = new MemoryPrefsStore(); h.deps.schedule = { store: new MemoryScheduleStore() }; h.deps.statusPages = { store: new MemoryStatusPageStore() };   // w51: these PUT routes return 503 without their stores, which the fuzz judge rightly flags
   h.deps.ent = { ...ed.ent, payoutLookup: { async lookup() { return { found: false as const }; } } };   // f367: sweep route needs the provider lookup, else 503
   const a = await h.login("fuzz.a@example.com"), b = await h.login("fuzz.b@example.com"), p = await h.login("fuzz.p@example.com");
   const { d } = await h.verifiedDomain(a.session, domain);

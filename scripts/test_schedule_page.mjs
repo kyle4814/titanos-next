@@ -165,8 +165,8 @@ if (!existsSync(path.join(out, "app/schedule.html")) && !existsSync(path.join(ou
     });
     await t("browser: load failure shows the error state with Try again; empty shows the empty state", async () => {
       let o = await open("fail");
-      await o.pg.getByRole("alert").waitFor();
-      assert.match(await o.pg.getByRole("alert").innerText(), /We could not load this/);
+      await o.pg.locator('[role="alert"]', { hasText: "We could not load this" }).waitFor();
+      assert.match(await o.pg.locator('[role="alert"]', { hasText: "We could not load this" }).innerText(), /We could not load this/);
       assert.equal(await o.pg.getByRole("button", { name: "Try again" }).count(), 1);
       await o.ctx.close();
       o = await open("empty");
