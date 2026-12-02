@@ -82,7 +82,7 @@ try {
   await go("/app/signup");
   await pg.fill('input[name="name"]', "Sam Smith"); await pg.fill('input[name="email"]', "owner@smithplumbing.com.au");
   await pg.fill('input[name="password"]', "short"); await pg.click('button[type="submit"]');
-  ok(/at least 10/.test(await pg.locator('main p[role="alert"]').innerText()), "signup: short password refused client-side");
+  ok(/at least 10/.test(await pg.locator('main p[id$="-err"]').innerText()), "signup: short password refused client-side");
   await pg.fill('input[name="password"]', "correct horse battery"); await pg.click('button[type="submit"]');
   await pg.waitForSelector('main p[role="status"]');
   ok(/Check your inbox/.test(await pg.locator('main p[role="status"]').innerText()), "signup: 202 shows check-your-inbox");
