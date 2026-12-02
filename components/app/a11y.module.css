@@ -57,3 +57,4 @@
   .skip, .theme { transition: none; }
   :global(.ap-shell *), :global(.ap-auth *) { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+@media print { .skip, .theme { display: none !important; } }

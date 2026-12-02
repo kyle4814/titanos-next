@@ -128,7 +128,7 @@ else {
       await pg.waitForSelector('[data-testid="not-enforced"]');
       assert.match(await pg.locator('[data-testid="not-enforced"]').innerText(), /not yet enforced on other pages/);
       assert.match(await pg.locator('[data-testid="count"]').innerText(), /1 of 10 people/);
-      assert.match(await pg.locator("main").innerText(), /owner@acme\.com\.au \(you\)/);
+      assert.match(await pg.locator("main.pp-main").innerText(), /owner@acme\.com\.au \(you\)/);
       assert.equal(await pg.locator("h1").count(), 1);
       assert.ok(!(await pg.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)), "no sideways scroll at 390px");
     });
@@ -143,7 +143,7 @@ else {
       assert.match(await pg.locator('[data-testid="invite-link"] code').innerText(), /^https:\/\/titanos\.tech\/app\/login#team=tm_/);
       assert.match(await pg.locator('[data-testid="msg"]').innerText(), /No email was sent/);
       assert.match(await pg.locator('[data-testid="count"]').innerText(), /2 of 10 people/);
-      assert.match(await pg.locator("main").innerText(), /sam@acme\.com\.au/);
+      assert.match(await pg.locator("main.pp-main").innerText(), /sam@acme\.com\.au/);
     });
     await t("browser: the same email again says it is already on the team and shows no new link", async () => {
       await pg.fill("#tm-email", "sam@acme.com.au"); await pg.click("text=Record invite and get link");

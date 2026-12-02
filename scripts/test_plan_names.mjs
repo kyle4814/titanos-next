@@ -31,6 +31,6 @@ await t("unknown or empty ids get a tidied label and no invented price", () => {
 await t("render sites use the mapping, not raw ids", () => {
   assert.ok(/planLabel\(live\.productId\)/.test(read("components/app/dash/helpers.ts")));
   const b = read("app/app/billing/client.tsx");
-  assert.ok(!/productName\(/.test(b)); assert.equal((b.match(/planLabel\(/g) || []).length, 3);
+  assert.ok(!/productName\(/.test(b)); assert.equal((b.match(/planLabel\(/g) || []).length, 6);
 });
 process.exit(fail);

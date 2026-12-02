@@ -89,7 +89,7 @@ const entry: Seo2Entry = {
     { label: "Department of Home Affairs: ransomware payment reporting factsheet", url: "https://www.homeaffairs.gov.au/cyber-security-subsite/files/factsheet-ransomware-payment-reporting.pdf" },
     { label: "EU General Data Protection Regulation, Article 33 (EUR-Lex)", url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj" },
   ],
-  related: ["/questions/what-is-a-notifiable-data-breach", "/questions/should-i-pay-a-ransomware-demand", "/questions/do-i-need-a-data-breach-register", "/data-breach/email-sent-to-the-wrong-person", "/privacy-care", "/free-audit"],
+  related: ["/questions/what-is-a-notifiable-data-breach", "/questions/do-i-need-a-data-breach-register", "/data-breach/email-sent-to-the-wrong-person", "/privacy-care", "/free-audit"],
   updated: "2026-12-01",
   published: "2026-12-01",
 };

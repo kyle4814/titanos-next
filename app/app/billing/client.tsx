@@ -11,7 +11,7 @@ import { planLabel } from "@/lib/planNames";
 import { ManageSubscription, RefundPolicyCard, RefundRequest } from "./manage";
 import PaymentReturn from "@/components/app/PaymentReturn";
 import { POLL_MS, parseReturn, returnState } from "@/components/app/paymentReturn";
-import { PRODUCT_INFO, currentPlan, dateAu, money, priceLine, productName, subState, type Purchase, type Sub } from "./catalogue";
+import { PRODUCT_INFO, currentPlan, dateAu, money, priceLine, subState, type Purchase, type Sub } from "./catalogue";
 
 const esc = (x: string) => x.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c] as string));
 const BTN = "pe-btn pe-btn--dark pe-btn--sm";
@@ -134,7 +134,7 @@ export default function BillingClient() {
                   {(sub && !sub.cancelAt && !sub.cancelledAt) && (
                     <CancelControl name={planLabel(p.productId)} onConfirm={() => cancel(sub.id)} />
                   )}
-                  {p.status === "paid" && <RefundRequest purchaseId={p.id} productId={p.productId} productLabel={productName(p.productId)} onRequest={(id) => refund(id)} />}
+                  {p.status === "paid" && <RefundRequest purchaseId={p.id} productId={p.productId} productLabel={planLabel(p.productId)} onRequest={(id) => refund(id)} />}
                 </div>
               );
             })}

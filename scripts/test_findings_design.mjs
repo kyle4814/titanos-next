@@ -101,7 +101,7 @@ try {
   for (const [label, vp] of [["390px", PHONE], ["1440px", DESK]]) {
     // findings
     let { pg, ctx } = await visit("/app/findings", vp);
-    let body = await pg.locator("main").innerText();
+    let body = await pg.locator("main.pp-main").innerText();
     for (const t of ["PROVEN FIXED", "FAULT RETURNED", "NOT FIXED YET", "MONITORING", "COULD NOT BE READ"]) ok(body.includes(t), `findings ${label}: pill ${t}`);
     const order = await pg.locator("li [data-state]").evaluateAll((els) => els.map((e) => e.getAttribute("data-state")));
     ok(JSON.stringify(order) === JSON.stringify(["REGRESSED", "OPEN", "UNKNOWN", "MONITORING", "PROVEN_FIXED"]), `findings ${label}: cards in the order the API sent, worst first (${order})`);
@@ -112,31 +112,31 @@ try {
     ok((await overflow(pg)) <= 1, `findings ${label}: no horizontal scroll`);
     await ctx.close();
     ({ pg, ctx } = await visit("/app/findings", vp, "empty"));
-    ok(/No findings yet/.test(await pg.locator("main").innerText()), `findings ${label}: empty state`); await ctx.close();
+    ok(/No findings yet/.test(await pg.locator("main.pp-main").innerText()), `findings ${label}: empty state`); await ctx.close();
     ({ pg, ctx } = await visit("/app/findings", vp, "fail"));
-    ok((await pg.locator('[role="alert"]').count()) >= 1 && /Try again/.test(await pg.locator("main").innerText()), `findings ${label}: error state with Try again`); await ctx.close();
+    ok((await pg.locator('[role="alert"]').count()) >= 1 && /Try again/.test(await pg.locator("main.pp-main").innerText()), `findings ${label}: error state with Try again`); await ctx.close();
 
     // quests
     ({ pg, ctx } = await visit("/app/quests", vp));
-    body = await pg.locator("main").innerText();
+    body = await pg.locator("main.pp-main").innerText();
     ok(/FAULT RETURNED/.test(body) && /NOT FIXED YET/.test(body) && /PROVEN FIXED/.test(body), `quests ${label}: pills on open and done cards`);
     ok(/Open quests/.test(body) && /Completed/.test(body), `quests ${label}: open and completed sections`);
     await pg.locator("button", { hasText: /^Proven/ }).click();
-    ok(!/Open quests/.test(await pg.locator("main").innerText()), `quests ${label}: Proven chip hides the open list`);
+    ok(!/Open quests/.test(await pg.locator("main.pp-main").innerText()), `quests ${label}: Proven chip hides the open list`);
     ok((await overflow(pg)) <= 1, `quests ${label}: no horizontal scroll`); await ctx.close();
     ({ pg, ctx } = await visit("/app/quests", vp, "fail"));
     ok((await pg.locator('[role="alert"]').count()) >= 1, `quests ${label}: error state`); await ctx.close();
 
     // reports
     ({ pg, ctx } = await visit("/app/reports", vp));
-    body = await pg.locator("main").innerText();
+    body = await pg.locator("main.pp-main").innerText();
     ok(/smith\.com\.au/.test(body) && /new\.com\.au/.test(body) && /No scan yet/.test(body), `reports ${label}: both domains, unscanned says so`);
     ok((await pg.locator('[aria-label="Report counts"] dd').allInnerTexts()).join(",") === "2,1,1", `reports ${label}: counts row`);
     await pg.locator("button", { hasText: /^Not scanned yet/ }).click();
     ok((await pg.locator("[data-domain-id]").count()) === 1, `reports ${label}: Not scanned chip filters`);
     ok((await overflow(pg)) <= 1, `reports ${label}: no horizontal scroll`); await ctx.close();
     ({ pg, ctx } = await visit("/app/reports", vp, "empty"));
-    ok(/No reports yet/.test(await pg.locator("main").innerText()), `reports ${label}: empty state`); await ctx.close();
+    ok(/No reports yet/.test(await pg.locator("main.pp-main").innerText()), `reports ${label}: empty state`); await ctx.close();
   }
 } finally { await b.close(); srv.close(); }
 ok(errors.length === 0, `no page errors (${errors.slice(0, 2).join(" | ")})`);

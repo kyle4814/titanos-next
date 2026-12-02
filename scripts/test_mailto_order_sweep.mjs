@@ -84,7 +84,7 @@ try {
   ok(real.allow.length > 0 && real.allow.every((e) => e.id && e.reason && e.reason.length > 15), "allow-list: every real entry has an id and a reason");
 
   // ---- the live tree, measured (report mode); source always, built if out/ exists
-  const live = spawnSync("node", [SWEEP, "--report", "--json"], { encoding: "utf8" });
+  const live = spawnSync("node", [SWEEP, "--report", "--json"], { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
   let lj = null; try { lj = JSON.parse(live.stdout); } catch { /* */ }
   ok(live.status === 0 && lj !== null, "live: report mode runs on the real tree and emits JSON");
   ok(lj && lj.summary.source.total >= 1, `live: source scan found links (found ${lj?.summary.source.total}, remaining ${lj?.summary.remaining})`);
