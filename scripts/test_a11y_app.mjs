@@ -198,7 +198,7 @@ else {
       ok((await pg.evaluate(() => localStorage.getItem("titanos-app-theme"))) === "light", "choice is stored in localStorage");
       const bg = await pg.evaluate(() => getComputedStyle(document.body).backgroundColor);
       ok(bg === "rgb(246, 244, 238)", `light page background applies (${bg})`);
-      ok((await pg.evaluate(() => document.querySelector('[role="status"][aria-live="polite"]')?.textContent)) === "Light theme on", "live region announces the change");
+      ok(await pg.evaluate(() => [...document.querySelectorAll('[role="status"][aria-live="polite"]')].some((e) => e.textContent === "Light theme on")), "live region announces the change");
       await pg.reload({ waitUntil: "load" }); await pg.waitForTimeout(700);
       ok((await html()) === "light", "choice survives a reload");
       await pg.click('button[aria-label="Light theme"]');

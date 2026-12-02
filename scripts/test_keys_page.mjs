@@ -24,7 +24,7 @@ t("the page uses the same portal call and session as the order and billing pages
 });
 t("secret handling: input is read-only, no storage, no logging, not in a URL, cleared on leave", () => {
   const c = read("app/app/keys/client.tsx"), lib = read("lib/keysPage.ts");
-  assert.match(c, /readOnly/); assert.match(c, /dismissFresh\(\); \}, \[ctl\]/);
+  assert.match(c, /readOnly|<pre className={css.secret}/); assert.match(c, /dismissFresh\(\); \}, \[ctl\]/);
   for (const src of [c, lib]) assert.doesNotMatch(src, /console\.|localStorage\.setItem|sessionStorage|document\.cookie|history\.(push|replace)State/);
   assert.doesNotMatch(c, /fresh\.secret[^\n]*(href|location|searchParams)/);
 });

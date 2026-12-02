@@ -80,7 +80,7 @@ if (existsSync(new URL("../" + outDir + "/app/scans.html", import.meta.url)) || 
       const pg = await ctx.newPage();
       for (const route of ["/app/scans?d=d1", "/app/hire", "/app/autofix"]) {
         await pg.goto(base + route); await pg.waitForSelector("main h1", { timeout: 15000 }); await pg.waitForTimeout(600);
-        const m = await pg.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, small: [...document.querySelectorAll("a, button, select")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.height < 43.5) && getComputedStyle(e).visibility !== "hidden" && !e.closest("[hidden]") && !e.closest(".ap-nav__side"); }).map((e) => (e.textContent || e.tagName).trim().slice(0, 30)) }));
+        const m = await pg.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, small: [...document.querySelectorAll("a, button, select")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.height < 43.5) && getComputedStyle(e).visibility !== "hidden" && !e.closest("[hidden]") && !e.closest(".ap-nav__side") && !e.matches(".sr-only"); }).map((e) => (e.textContent || e.tagName).trim().slice(0, 30)) }));
         ok(m.sw <= m.cw + 1, `${label}px ${route}: no horizontal scroll (${m.sw} vs ${m.cw})`);
         ok(m.small.length === 0, `${label}px ${route}: tap targets 44px (${m.small.join(" | ") || "all ok"})`);
         const nav = await pg.locator('[data-testid="ap-nav"]').boundingBox();

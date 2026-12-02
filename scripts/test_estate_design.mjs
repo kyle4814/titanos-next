@@ -101,7 +101,7 @@ try {
   // add domain flow
   await pg.fill("#add-domain", "new.com.au"); await pg.click("text=Add domain >> nth=-1");
   await pg.waitForSelector("text=Publish a TXT record");
-  ok(/_titanos\.new\.com\.au/.test(await pg.locator("main").innerText()), "phone: add shows the TXT record to publish");
+  ok(/_titanos\.new\.com\.au/.test(await pg.locator("main.pp-main").innerText()), "phone: add shows the TXT record to publish");
   ok(scenario.hits.includes("POST /enterprise/t1/assets"), "phone: admin add uses the tenant assets endpoint");
   // table fallback
   await pg.click('button:has-text("Table")');
@@ -140,12 +140,12 @@ try {
   // 5 error then retry
   scenario.fail = true;
   ({ ctx, pg } = await open({ width: 390, height: 844 }));
-  await pg.waitForSelector('[role="alert"]');
-  ok(/We could not load this/.test(await pg.locator('[role="alert"]').innerText()), "error: plain error state");
+  await pg.waitForSelector('main.pp-main [role="alert"]');
+  ok(/We could not load this/.test(await pg.locator('main.pp-main [role="alert"]').innerText()), "error: plain error state");
   scenario.fail = false; scenario.tenants = [{ id: "t1", slug: "smith", name: "Smith Group", kind: "enterprise", role: "viewer" }]; scenario.estate = estateView; scenario.owner = ownerRows;
   await pg.click("text=Try again"); await pg.waitForSelector('ul[aria-label="Domains"]');
-  ok((await pg.locator('[role="alert"]').count()) === 0, "error: Try again recovers and the alert goes");
-  ok(/Only an admin/.test(await pg.locator("main").innerText()) && (await pg.locator("button", { hasText: /^Verify$/ }).count()) === 0, "viewer: no Verify buttons, add card explains");
+  ok((await pg.locator('main.pp-main [role="alert"]').count()) === 0, "error: Try again recovers and the alert goes");
+  ok(/Only an admin/.test(await pg.locator("main.pp-main").innerText()) && (await pg.locator("button", { hasText: /^Verify$/ }).count()) === 0, "viewer: no Verify buttons, add card explains");
   await ctx.close();
 
   // 6 signed out

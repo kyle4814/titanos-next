@@ -1,6 +1,7 @@
 // Business Level history: GET /app/domains/:id/level-history. The level is only known now, so each read records at most one snapshot for the
 // UTC day (an idempotent upsert) and returns the series so far. Nothing is back-filled. No scan runs here, no network call, no model call.
-import { HttpError, type Deps } from "./service.ts";
+import { HttpError } from "./util.ts";
+import type { Deps } from "./service.ts";
 import type { Account } from "./store.ts";
 import type { D1Like } from "./env.ts";
 import { loadOrInit, type Ctx } from "./owner/engine.ts";

@@ -1,7 +1,8 @@
 // Team members and roles. An owner records who is on the team and what role they hold. Nothing here sends email or enforces a role
 // on any other page: an invite returns a link the owner copies and passes on themselves. Every query is scoped to the account.
 import type { D1Like } from "./env.ts";
-import { HttpError, type Deps } from "./service.ts";
+import { HttpError } from "./util.ts";
+import type { Deps } from "./service.ts";
 import type { Account } from "./store.ts";
 import { json } from "./http.ts";
 import { normaliseEmail, randomToken, sha256Hex } from "./util.ts";

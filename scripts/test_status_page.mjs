@@ -126,7 +126,7 @@ try {
   // Server trouble is an error with a retry, not "not available".
   await fresh(); mode = "flaky"; flaky = 0;
   await go("/status?s=" + SLUG); await pg.waitForSelector('[data-testid="status-error"]');
-  ok(await pg.locator('[role="alert"]').count() === 1, "503: error state with role=alert");
+  ok(await pg.locator('main.pp-main [role="alert"]').count() === 1, "503: error state with role=alert");
   await pg.getByRole("button", { name: "Try again" }).click(); await pg.waitForSelector('[data-testid="status-ready"]');
   ok(true, "Try again loads the page");
 
@@ -136,7 +136,7 @@ try {
   await pg.waitForSelector("[data-domain-id]");
   const off = await pg.locator("[data-domain-id]").innerText();
   ok(/Public page off/.test(off) && /Turn on/.test(off) && !/status\?s=/.test(off), "owner: off by default, no link shown");
-  ok(/does not show findings, evidence/i.test(await pg.locator("main").innerText()), "owner: says plainly what is not shown");
+  ok(/does not show findings, evidence/i.test(await pg.locator("main.pp-main").innerText()), "owner: says plainly what is not shown");
   await pg.getByRole("button", { name: "Turn on", exact: true }).click(); await pg.waitForSelector('[data-state="on"]');
   ok(putCalls.length === 1 && putCalls[0].enabled === true && putCalls[0].domainId === "d1", "owner: Turn on sends PUT enabled true for that domain");
   ok((await pg.locator("input[readonly]").inputValue()) === `${base}/status?s=${SLUG}`, "owner: the share link is the API path on this site, slug untouched");
@@ -144,7 +144,7 @@ try {
   await pg.getByRole("button", { name: "Turn off", exact: true }).click(); await pg.waitForSelector('[data-state="off"]');
   ok(putCalls.length === 2 && putCalls[1].enabled === false && (await pg.locator("input[readonly]").count()) === 0, "owner: Turn off sends PUT enabled false and the link is gone");
   await fresh(); await go("/app/status-page");
-  ok(/Sign in/.test(await pg.locator("main").innerText()), "owner: signed out shows a sign-in prompt, no API call for pages");
+  ok(/Sign in/.test(await pg.locator("main.pp-main").innerText()), "owner: signed out shows a sign-in prompt, no API call for pages");
 
   ok(errors.length === 0, "no page errors" + (errors.length ? " :: " + errors[0] : ""));
 } finally { await b.close(); srv.close(); }

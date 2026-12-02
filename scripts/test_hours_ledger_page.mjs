@@ -103,7 +103,7 @@ else {
     await scenario("full", true, async (pg) => {
       await pg.goto(base + "/app/hours-ledger");
       await pg.waitForSelector("[data-entry-id]", { timeout: 15000 });
-      const text = await pg.locator("main").innerText();
+      const text = await pg.locator("main.pp-main").innerText();
       ok(await pg.locator("h1").count() === 1, "browser: one h1");
       ok(/1\.6 hours/.test(text), "browser: total hours shown");
       ok((await pg.locator("[data-kind=counted]").count()) === 1 && (await pg.locator("[data-kind=reversed]").count()) === 2, "browser: one counted and two reversed rows");
@@ -115,7 +115,7 @@ else {
       ok(sw <= 1, `browser: no horizontal scroll at 390px (overflow ${sw})`);
       await pg.getByRole("button", { name: "jones.example.com.au" }).click();
       await pg.waitForSelector("text=No hours counted yet");
-      ok(/0 hours/.test(await pg.locator("main").innerText()), "browser: domain filter shows that domain's own total");
+      ok(/0 hours/.test(await pg.locator("main.pp-main").innerText()), "browser: domain filter shows that domain's own total");
       await pg.getByRole("button", { name: "All domains" }).click();
       ok(await pg.locator("[data-kind=counted]").count() === 1, "browser: all domains restores the rows");
       await pg.locator("summary", { hasText: "Show the numbers" }).click();
@@ -124,7 +124,7 @@ else {
     await scenario("empty", true, async (pg) => {
       await pg.goto(base + "/app/hours-ledger");
       await pg.waitForSelector("text=No hours counted yet", { timeout: 15000 });
-      const t = await pg.locator("main").innerText();
+      const t = await pg.locator("main.pp-main").innerText();
       ok(/0 hours/.test(t) && /not a clean result/.test(t) && await pg.locator("[data-entry-id]").count() === 0, "browser: empty ledger shows zero, says so plainly, invents no rows");
     });
     await scenario("fail", true, async (pg) => {

@@ -73,7 +73,7 @@ try {
     const pg = await ctx.newPage(); const errs = []; pg.on("pageerror", (e) => errs.push(String(e)));
     await pg.goto(base + "/app/key-usage", { waitUntil: "load" });
     await pg.waitForSelector('[data-tile="calls"]');
-    const body = await pg.locator("main").innerText();
+    const body = await pg.locator("main.pp-main").innerText();
     ok(/11/.test(await pg.locator('[data-tile="calls"]').innerText()), `${label}: calls tile shows 11`);
     ok(/44/.test(await pg.locator('[data-tile="spent"]').innerText()) && /AU\$0\.44/.test(body), `${label}: credits spent 44 and AU$0.44 at the example rate`);
     ok(/85% used\. Close to the limit/.test(body), `${label}: daily bar 85 of 100 reads 85% and Close to the limit`);
@@ -88,7 +88,7 @@ try {
     await pg.click('[data-key-id="tk_bbbb2222"]');
     await pg.waitForFunction(() => /Not recorded/.test(document.querySelector('[data-tile="last"]')?.textContent ?? ""));
     ok(/Not recorded/.test(await pg.locator('[data-tile="last"]').innerText()), `${label}: a key with no calls says Not recorded for last used`);
-    ok(/No calls yet/.test(await pg.locator("main").innerText()), `${label}: no chart is drawn for zero calls`);
+    ok(/No calls yet/.test(await pg.locator("main.pp-main").innerText()), `${label}: no chart is drawn for zero calls`);
     ok(errs.length === 0, `${label}: no page errors ${errs.join("|")}`);
     await ctx.close();
   }

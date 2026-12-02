@@ -1,7 +1,8 @@
 // Partner and MSP multi-client view: group the account's VERIFIED domains under client names it chose, with a roll-up per client.
 // Everything is read from the stored scan state (the same state the owner pages use): no scan runs here, no network call, no model call.
 // A label is a name only. It never changes a domain, a plan or a charge.
-import { HttpError, type Deps } from "./service.ts";
+import { HttpError } from "./util.ts";
+import type { Deps } from "./service.ts";
 import type { Account } from "./store.ts";
 import type { D1Like } from "./env.ts";
 import { loadOrInit, questsOf, type Ctx, type DomainState } from "./owner/engine.ts";

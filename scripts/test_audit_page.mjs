@@ -100,7 +100,7 @@ try {
   ok((await pg.locator('[role="alert"]').count()) >= 1, "error: alert shown with retry");
   await ctx.close();
   ({ ctx, pg } = await shot("401"));
-  ok(/Sign in/.test(await pg.locator("main").innerText()), "401: asks to sign in");
+  ok(/Sign in/.test(await pg.locator("main.pp-main").innerText()), "401: asks to sign in");
   await ctx.close();
 } finally { await b.close(); srv.close(); }
 console.log(fails ? `${fails} FAILED` : "all passed"); process.exit(fails ? 1 : 0);

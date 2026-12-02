@@ -119,8 +119,8 @@ if (!existsSync(out + "app/level-history.html") && !existsSync(out + "app/level-
     let { ctx, pg } = await open("/app/level-history?d=d1");
     ok(await pg.locator("main h1").count() === 1, "d1: exactly one h1");
     ok(await pg.locator("svg[role=img]").count() === 1, "d1: 3 readings draw the chart");
-    ok(/went from L3 to L4|went from L3 to L4 since 12 Nov 2026/.test(await pg.locator("main").innerText()), "d1: title states the finding");
-    ok(/History starts on 12 Nov 2026/.test(await pg.locator("main").innerText()), "d1: says when history starts");
+    ok(/went from L3 to L4|went from L3 to L4 since 12 Nov 2026/.test(await pg.locator("main.pp-main").innerText()), "d1: title states the finding");
+    ok(/History starts on 12 Nov 2026/.test(await pg.locator("main.pp-main").innerText()), "d1: says when history starts");
     await pg.locator("summary", { hasText: "Show the numbers" }).click();
     ok(await pg.locator("table tbody tr").count() === 3, "d1: text twin table has 3 rows");
     ok(!(await pg.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)), "d1: no sideways scroll at 390px");
@@ -128,10 +128,10 @@ if (!existsSync(out + "app/level-history.html") && !existsSync(out + "app/level-
     ({ ctx, pg } = await open("/app/level-history?d=d2"));
     ok(await pg.locator("svg[role=img]").count() === 0, "d2: under 3 readings shows no chart");
     ok(await pg.locator("table tbody tr").count() === 2, "d2: numbers table shown open");
-    ok(/History starts on 19 Nov 2026/.test(await pg.locator("main").innerText()), "d2: says when history starts");
+    ok(/History starts on 19 Nov 2026/.test(await pg.locator("main.pp-main").innerText()), "d2: says when history starts");
     await ctx.close();
     ({ ctx, pg } = await open("/app/level-history?d=d3"));
-    ok(/not open yet/.test(await pg.locator("main").innerText()) && await pg.locator("table").count() === 0, "d3: 503 says so plainly, no invented data");
+    ok(/not open yet/.test(await pg.locator("main.pp-main").innerText()) && await pg.locator("table").count() === 0, "d3: 503 says so plainly, no invented data");
     await ctx.close();
     ({ ctx, pg } = await open("/app/level-history", 1440));
     ok(await pg.locator("a", { hasText: "acme.com.au" }).count() === 1, "no ?d: lists the verified domains");

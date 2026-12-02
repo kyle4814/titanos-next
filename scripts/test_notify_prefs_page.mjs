@@ -79,6 +79,7 @@ if (!existsSync(path.join(out, "app", "notifications.html")) && !existsSync(path
       for (const [k, v] of Object.entries(state.puts.at(-1).prefs)) Object.assign(state.prefs[k], v);
       state.at = 1234; return send(200, { prefs: state.prefs, updatedAt: state.at, isDefault: false });
     }
+    if (p === "/me" && m === "GET") return send(200, { id: "acc1", email: "owner@smithplumbing.com.au", seat: "owner" });   // the app shell checks the session
     state.other.push(`${m} ${p}`); return send(404, { error: "not_found" });
   };
   const b = await chromium.launch();
@@ -120,8 +121,8 @@ if (!existsSync(path.join(out, "app", "notifications.html")) && !existsSync(path
     await t("browser: a failed load shows the error state with Try again, then recovers", async () => {
       const state = { prefs: structuredClone(DEFAULTS), at: 5, gets: 0, puts: [], other: [], failGet: true };
       const { ctx, pg } = await open(state);
-      await pg.waitForSelector('[role="alert"]');
-      assert.match(await pg.locator('[role="alert"]').innerText(), /We could not load this/);
+      await pg.waitForSelector('main.pp-main [role="alert"]');
+      assert.match(await pg.locator('main.pp-main [role="alert"]').innerText(), /We could not load this/);
       state.failGet = false; await pg.click("text=Try again");
       await pg.waitForSelector("#np-fault-email");
       await ctx.close();

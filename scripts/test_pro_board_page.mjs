@@ -111,7 +111,7 @@ if (!existsSync(path.join(out, "app", "pro-board.html")) && !existsSync(path.joi
       });
       const pg = await ctx.newPage(); const errs = []; pg.on("pageerror", (e) => errs.push(String(e)));
       await pg.goto(base + "/app/pro-board", { waitUntil: "load" }); await pg.waitForTimeout(900);
-      const txt = await pg.locator("main").innerText(); const jobs = await pg.locator('[data-testid="job"]').count();
+      const txt = await pg.locator("main.pp-main").innerText(); const jobs = await pg.locator('[data-testid="job"]').count();
       const overflow = await pg.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
       const claimBtn = await pg.locator("main button", { hasText: /claim/i }).count();
       await ctx.close(); return { txt, jobs, seen, errs, overflow, claimBtn };

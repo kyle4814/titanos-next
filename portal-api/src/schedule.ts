@@ -1,6 +1,7 @@
 // Scheduled re-scan settings (saas-13). Stores the owner's CHOICE per verified domain: off, daily (monitor plan only) or weekly.
 // Nothing here runs a scan. The daily monitor cron (owner/cron.ts) is unchanged and does not read this table yet.
-import { HttpError, type Deps } from "./service.ts";
+import { HttpError } from "./util.ts";
+import type { Deps } from "./service.ts";
 import type { Account } from "./store.ts";
 import type { D1Like } from "./env.ts";
 import { monitorEntitled } from "./owner/service.ts";

@@ -3,7 +3,8 @@
 // no account id, no domain id. A disabled, unknown, malformed or no-longer-verified slug returns the same 404 (never says which).
 // Reads stored scan state only: no scan, no network call, no model call.
 import type { D1Like } from "./env.ts";
-import { HttpError, type Deps } from "./service.ts";
+import { HttpError } from "./util.ts";
+import type { Deps } from "./service.ts";
 import type { Account } from "./store.ts";
 
 export interface StatusPageRow { slug: string; domainId: string; accountId: string; enabled: boolean; createdAt: number }
