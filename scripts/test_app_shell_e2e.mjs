@@ -143,10 +143,10 @@ try {
   const nav = pg.locator("nav.ap-nav");
   ok(await nav.isVisible(), "tabs: bottom nav visible");
   const labels = (await nav.locator("a").allInnerTexts()).map((s) => s.trim());
-  ok(labels.join(",") === "Home,Domains,Shop,Connect,Billing,Account", `tabs: six labels in order (${labels.join(",")})`);
+  ok(labels.join(",") === "Home,Domains,Shop,Connect,Account", `tabs: five labels in order (${labels.join(",")})`);
   const pos = await nav.evaluate((n) => { const r = n.getBoundingClientRect(); return { bottom: Math.round(innerHeight - r.bottom), w: r.width }; });
   ok(pos.bottom <= 2 && pos.w >= 380, `tabs: pinned to the bottom edge full width (${JSON.stringify(pos)})`);
-  for (const [label, re, h1] of [["Domains", /\/app\/estate/, /./], ["Shop", /\/app\/shop/, /Shop/], ["Connect", /\/app\/connect/, /Connectors/], ["Billing", /\/app\/billing/, /Billing/], ["Account", /\/app\/account/, /Account/]]) {
+  for (const [label, re, h1] of [["Domains", /\/app\/estate/, /./], ["Shop", /\/app\/shop/, /Shop/], ["Connect", /\/app\/connect/, /Connectors/], ["Account", /\/app\/account/, /Account/]]) {
     await nav.getByRole("link", { name: label }).tap(); await pg.waitForURL(re); await pg.waitForTimeout(700);
     const cur = await nav.locator('a[aria-current="page"]').innerText();
     ok(cur.trim() === label, `tab ${label}: navigates and is marked current`);
