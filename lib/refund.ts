@@ -38,3 +38,15 @@ export async function submitRefund(send: () => Promise<any>, purchaseId: string)
     return { kind: "error", error: e };
   }
 }
+
+// Display only: the refund policy shown beside the request button. Mirrors app/terms "Refunds" and portal-api refundVerdict;
+// scripts/test_billing_manage.mjs pins the 14-day window to portal-api. The server decides every request, this text only explains it.
+export const REFUND_WINDOW_DAYS_SHOWN = 14;
+export const REFUND_POLICY: Record<"compliance" | "monitor" | "scoped", string> = {
+  compliance: "A full refund is available within 14 days of payment, as long as no deliverable has been issued. Inside that window it is approved straight away.",
+  monitor: "Monitor is not refunded for the current billing period. Cancel any time and no further charges are made.",
+  scoped: "Refund terms for this offer are in the written scope issued before payment. Your request goes to Kyle, who replies by email.",
+};
+export const refundPolicyKind = (productId: string): keyof typeof REFUND_POLICY =>
+  productId === "compliance_pack" ? "compliance" : productId.startsWith("monitor") ? "monitor" : "scoped";
+export const REFUND_POLICY_FALLBACK = "Anything outside these terms is reviewed by Kyle personally and answered by email.";

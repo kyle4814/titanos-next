@@ -1,0 +1,19 @@
+.sub { color: var(--pe-mute); font-size: 14px; line-height: 1.45; margin: 0 0 12px; overflow-wrap: anywhere; }
+.status { color: var(--pe-warn, #f87171); margin: 0 0 12px; }
+.skeleton { height: 120px; border-radius: 14px; background: var(--pe-card2, #0b0b0b); border: 1px solid var(--pe-line); }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.sel { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--pe-line, #222); background: var(--pe-card2, #0b0b0b); color: var(--pe-text, #fff); font: inherit; font-size: 16px; max-width: 100%; }
+.list { display: flex; flex-direction: column; gap: 12px; padding: 0; margin: 0 0 16px; list-style: none; }
+.item { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--pe-line-gold, var(--pe-line)); border-radius: var(--pe-r-card, 12px); background: var(--pe-card2, #0b0b0b); padding: 16px; min-width: 0; }
+.mark { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; border: 1px solid; font: 700 12px/1 var(--font-mono), monospace; }
+.body { min-width: 0; flex: 1 1 auto; }
+.head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin: 0 0 4px; }
+.kind { font-weight: 700; font-size: 0.95rem; }
+.check { font: 600 12px/1.2 var(--font-mono), monospace; letter-spacing: 0.08em; color: var(--pe-mute); }
+.detail { margin: 0 0 6px; color: var(--pe-text); font-size: 0.95rem; line-height: 1.45; overflow-wrap: anywhere; }
+.meta { margin: 0; color: var(--pe-faint, var(--pe-mute)); font: 12px/1.4 var(--font-mono), monospace; overflow-wrap: anywhere; }
+.t_good { color: var(--db-st-proven, #4ade80); border-color: rgba(74, 222, 128, 0.5); }
+.t_bad { color: var(--db-st-returned, #f87171); border-color: rgba(248, 113, 113, 0.5); }
+.t_watch { color: var(--pe-gold); border-color: rgba(212, 175, 55, 0.5); }
+.t_plain { color: var(--pe-mute); border-color: var(--pe-line); }
+.kind.t_good, .kind.t_bad, .kind.t_watch, .kind.t_plain { border: 0; }

@@ -5,7 +5,7 @@ import SectionReveal from "@/components/SectionReveal";
 import AnimatedButton from "@/components/AnimatedButton";
 
 export const metadata: Metadata = withSeo("/courses", {
-  title: "Courses · TITANOS",
+  title: "Courses: What Is on Sale Today | TITANOS",
   description: "Courses are not on sale yet. Here is what is true today and the free way to learn from us now.",
   alternates: { canonical: "https://titanos.tech/courses" },
   robots: { index: true, follow: true },

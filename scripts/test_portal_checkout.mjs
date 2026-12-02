@@ -72,8 +72,20 @@ t("CSP connect-src already allows the API origin the client calls", () => {
   // 2026-11-30: the portal API is mounted same-origin (titanos.tech/api/portal), so connect-src 'self' covers it.
   assert.match(read("lib/config.ts"), /PORTAL = \{\s*API_BASE: "https:\/\/titanos\.tech\/api\/portal"/);
 });
+t("checkout signs in with email + password (log in / create account), keeps the email link as secondary, skips auth when signed in", () => {
+  const c = read("components/PortalCheckout.tsx"), css = read("components/PortalCheckout.module.css");
+  assert.match(c, /loginPassword\(browserApi\(\)/); assert.match(c, /signup\(browserApi\(\)/);
+  assert.match(c, /current-password/); assert.match(c, /new-password/); assert.match(c, /MIN_PASSWORD/);
+  assert.match(c, /Create an account/); assert.match(c, /Email me a login link instead/); assert.match(c, /requestLogin\(/);
+  assert.doesNotMatch(c, /No password/);
+  assert.match(c, /if \(signedIn\(browserApi\(\)\)\) setStep\("buy"\)/);
+  assert.match(c, /PortalCheckout\.module\.css/); assert.ok(css.includes(".btn"));
+  assert.doesNotMatch(c + css, /[–—]/);
+  // signup never stores a session (email-verified), so it must not jump to the pay step
+  assert.doesNotMatch(c, /signup\(browserApi\(\)[^;]*;[^;]*setStep\("buy"\)/);
+});
 t("no em dashes or en dashes in the new client-facing files", () => {
-  for (const p of ["components/PortalCheckout.tsx", "lib/portal.ts", "app/app/login/client.tsx", "app/app/login/authkit.tsx", "app/app/signup/client.tsx", "app/app/forgot/client.tsx", "app/app/reset/client.tsx", "app/app/billing/client.tsx", ...PAGES.flatMap((x) => [`app/order/${x}/client.tsx`, `app/order/${x}/page.tsx`])])
+  for (const p of ["components/PortalCheckout.tsx", "components/PortalCheckout.module.css", "lib/portal.ts", "app/app/login/client.tsx", "app/app/login/authkit.tsx", "app/app/signup/client.tsx", "app/app/forgot/client.tsx", "app/app/reset/client.tsx", "app/app/billing/client.tsx", ...PAGES.flatMap((x) => [`app/order/${x}/client.tsx`, `app/order/${x}/page.tsx`])])
     assert.doesNotMatch(read(p), /[–—]/, p);
 });
 t("the Worker never calls a live Stripe key from a non-live mode (guard present)", () => {

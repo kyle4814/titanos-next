@@ -10,6 +10,7 @@ import { SyntheticScan } from "../src/enterprise/estate.ts";
 import { RATE_V1 } from "../src/enterprise/share.ts";
 import { MemoryZone } from "../src/owner/dnsw.ts";
 import { MemoryOwnerStore } from "../src/owner/engine.ts";
+import { MemoryHireStore } from "../src/owner/hire.ts";
 import { MemoryMarketStore } from "../src/market/store.ts";
 import { MockPayments } from "../src/market/payments.ts";
 import { D1Store } from "../src/d1store.ts";
@@ -46,6 +47,7 @@ async function buildRig() {
   h.deps.market = { store: marketStore, payments, doh: (d) => { if (d !== domain) throw new Error("no zone " + d); return zone.doh; }, internalSecret: MKT_INTERNAL };
   h.deps.subscribers = new MemorySubscriberStore();   // release 2026-11-13: /v1/subscribe returns 503 without its store, which the fuzz judge rightly flags
   h.deps.owner = { store: ownerStore, doh: () => zone.doh, zones: { zoneFor: (x) => (x === domain ? zone : undefined) } };
+  const hireStore = new MemoryHireStore(); h.deps.hire = { store: hireStore };   // w50 b-api: POST /app/hire returns 503 without its store, which the fuzz judge rightly flags
   h.deps.ent = { ...ed.ent, payoutLookup: { async lookup() { return { found: false as const }; } } };   // f367: sweep route needs the provider lookup, else 503
   const a = await h.login("fuzz.a@example.com"), b = await h.login("fuzz.b@example.com"), p = await h.login("fuzz.p@example.com");
   const { d } = await h.verifiedDomain(a.session, domain);
@@ -68,7 +70,7 @@ async function buildRig() {
   const mk = await h.j(await h.req("POST", "/keys", { token: a.session, body: { scopes: ["scan:read", "account:read", "credits:read", "catalogue:read"] } }));
   const tk: string = mk.key;
   ids.subscriptions = "sub_x"; ids.invoices = "inv_x";
-  return { h, a, b, p, tk, ids, domain, stores: [...(fakeD1 ? [] : [h.store]), entStore, marketStore, ownerStore, h.mailer, h.billing, payments, payouts, h.model] as unknown[] };
+  return { h, a, b, p, tk, ids, domain, stores: [...(fakeD1 ? [] : [h.store]), entStore, marketStore, ownerStore, hireStore, h.mailer, h.billing, payments, payouts, h.model] as unknown[] };
 }
 const rig = await buildRig();
 const { h } = rig;

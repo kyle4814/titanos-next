@@ -30,8 +30,8 @@ t("every proof state has a label and none of the labels claims a fix without pro
 t("auto-fix button says UNDOABLE and an undo control exists; guided quests never get a fix button", () => {
   assert.match(client, /UNDOABLE/); assert.match(client, /UNDO THE LAST CHANGE/); assert.match(client, /q\.kind === "auto"/);
 });
-t("hours given back are labelled MODELLED on the page", () => { assert.match(client, /MODELLED/); assert.match(lib, /hoursLine/); });
-t("signed-out visitors and accounts without a verified domain get a plain next step", () => { assert.match(client, /\/app\/login/); assert.match(client, /No verified domain yet/); });
+t("hours given back are labelled as an estimate on the page", () => { assert.match(client, /our estimate/); assert.match(lib, /hoursLine/); });
+t("signed-out visitors and accounts without a verified domain get a plain next step", () => { assert.match(client, /\/app\/login/); assert.match(client, /<Onboarding \/>/); assert.match(read("components/app/Onboarding.tsx"), /Add your domain/); });
 t("no em or en dashes and no AI-tell words in the owner copy", () => {
   for (const [n, s] of [["lib/owner.ts", lib], ["app/app/client.tsx", client]]) {
     assert.doesNotMatch(s, /[–—]/, n + " has a banned dash");

@@ -3,8 +3,8 @@
 import "@/app/app/portal.css";
 
 import { useEffect, useState } from "react";
-import { MIN_PASSWORD, browserApi, errorText, resetPassword, resetTokenFromHash } from "@/lib/portal";
-import { AuthCard, AuthLink, PasswordField } from "../login/authkit";
+import { browserApi, errorText, resetPassword, resetTokenFromHash } from "@/lib/portal";
+import { AuthCard, AuthLink, FormError, PasswordField, authStyles, passwordError } from "../login/authkit";
 
 // The emailed link is /app/reset#token=...: read once from the fragment, then stripped from the address bar.
 export default function ResetClient() {
@@ -12,6 +12,7 @@ export default function ResetClient() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const [pwErr, setPwErr] = useState("");
   useEffect(() => {
     setToken(resetTokenFromHash(window.location.hash));
     history.replaceState(null, "", window.location.pathname);
@@ -19,7 +20,9 @@ export default function ResetClient() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!token) return;
-    if (password.length < MIN_PASSWORD) { setMsg(`Choose a password of at least ${MIN_PASSWORD} characters.`); return; }
+    const fe = passwordError(password, true);
+    setPwErr(fe);
+    if (fe) { setMsg(""); return; }
     setBusy(true); setMsg("");
     resetPassword(browserApi(), token, password)
       .then(() => { window.location.href = "/app"; })
@@ -28,18 +31,18 @@ export default function ResetClient() {
   return (
     <main className="pp-main pp-main--narrow pp-main--center">
       <h1>Choose a new password</h1>
-      {token === undefined && <p role="status">Checking your link</p>}
+      {token === undefined && <p role="status" className={authStyles.status}>Checking your link</p>}
       {token === null && (
         <>
-          <p role="alert">This reset link is missing or incomplete. Request a new one.</p>
+          <p role="alert" className={authStyles.formErr}>This reset link is missing or incomplete. Request a new one.</p>
           <AuthLink href="/app/forgot">Request a new reset link</AuthLink>
         </>
       )}
       {token && (
         <AuthCard onSubmit={submit}>
-          <PasswordField label="New password" value={password} onChange={setPassword} autoComplete="new-password" hint={`At least ${MIN_PASSWORD} characters.`} />
-          <button type="submit" className="pe-btn pe-btn--gold" disabled={busy || !password} style={{ minHeight: 48 }}>{busy ? "Saving" : "Save password and log in"}</button>
-          {msg && <p role="alert">{msg}</p>}
+          <PasswordField label="New password" value={password} onChange={setPassword} autoComplete="new-password" showRules error={pwErr} />
+          <button type="submit" className={`pe-btn pe-btn--gold ${authStyles.primary}`} disabled={busy} aria-busy={busy}>{busy ? "Saving your password" : "Save password and log in"}</button>
+          <FormError text={msg} />
           {msg && <AuthLink href="/app/forgot">Request a new reset link</AuthLink>}
         </AuthCard>
       )}

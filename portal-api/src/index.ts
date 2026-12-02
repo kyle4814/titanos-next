@@ -5,6 +5,13 @@ import { HttpError, type Deps } from "./service.ts";
 import { verifyStripeSignature, RefusingBilling } from "./stripe.ts";
 import { PRODUCTS } from "./catalogue.ts";
 import * as own from "./owner/service.ts";
+import * as ownp from "./owner/pages.ts";
+import * as sched from "./schedule.ts";
+import { auditView } from "./auditview.ts";
+import { clientsRoute } from "./clients.ts";
+import { listActivity } from "./activity.ts";
+import { levelHistory } from "./levelhistory.ts";
+import { getHoursLedger } from "./hoursledger.ts";
 import * as mkt from "./market/service.ts";
 import { authenticateKey, handleMcp } from "./agent/mcp.ts";
 import { startTopup, handleCreditEvent, CREDIT_PACKS } from "./agent/credits.ts";
@@ -12,6 +19,7 @@ import { TOOLS, publicTool } from "./agent/tools.ts";
 import { verifyWithRing, ringOf } from "./agent/receipt.ts";
 import { traceKeyPrefix, isOperator } from "./agent/keytrace.ts";
 import { agentCard } from "./agent/files.ts";
+import { keyUsage } from "./keyusage.ts";
 import { json, text, empty } from "./http.ts";
 import { entRoute } from "./enterprise/routes.ts";
 import { workerScheduled } from "./owner/cron.ts";
@@ -20,6 +28,9 @@ import { Throttle, ThrottledError, throttleKey } from "./throttle.ts";
 import { buildDeps as defaultBuildDeps, BuildDepsError, billingStatus, throttleFor, THROTTLE_LIMITS as LIMITS } from "./build_deps.ts";
 import { bookingRoute, BOOKING_PATH } from "./booking/routes.ts";
 import * as pwd from "./password.ts";
+import { teamRoute } from "./team.ts";
+import * as prefs from "./prefs.ts";
+import * as sp from "./statuspage.ts";
 import { parseSubscribe, CONSENT_TEXT } from "./subscribe.ts";
 import { runPayoutTick, type TickResult } from "./enterprise/payout_tick.ts";
 
@@ -74,11 +85,11 @@ async function throttled<T>(d: Deps, req: Request, scope: string, who: string, f
   return out;
 }
 // Counts EVERY attempt against the caller's IP (no reset on success), for public routes that create rows. Same fail-closed rules as throttled().
-async function counted(d: Deps, req: Request, scope: string): Promise<void> {
+async function counted(d: Deps, req: Request, scope: string, who = ""): Promise<void> {
   const th = d.throttle;
   if (!th) return;
   try {
-    const r = await th.reserveAsync(await throttleKey(scope, "", clientIp(req)));
+    const r = await th.reserveAsync(await throttleKey(scope, who, clientIp(req)));
     if (!r.allowed) { th.note(`throttle block scope=${scope} retry_after=${r.retryAfterSec}`); throw new ThrottledError(r.retryAfterSec); }
   } catch (e) {
     if (e instanceof ThrottledError) throw e;
@@ -89,7 +100,7 @@ function cors(res: Response, env: Env): Response {
   const o = env.TITANOS_SITE_ORIGIN?.trim();
   // F363: a wildcard or "null" origin is a misconfiguration, never echoed (fail closed: no CORS header). The request Origin is never read.
   if (o && o !== "*" && o !== "null") {
-    res.headers.set("access-control-allow-origin", o); res.headers.set("access-control-allow-headers", "authorization, content-type"); res.headers.set("access-control-allow-methods", "GET, POST, PATCH, DELETE, OPTIONS");
+    res.headers.set("access-control-allow-origin", o); res.headers.set("access-control-allow-headers", "authorization, content-type"); res.headers.set("access-control-allow-methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
     const v = res.headers.get("vary");   // append, never overwrite (an invoice already says vary: accept)
     if (!v || !/(^|,)\s*(origin|\*)\s*(,|$)/i.test(v)) res.headers.set("vary", v ? `${v}, origin` : "origin");
   }
@@ -199,6 +210,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
     return bookingRoute(req, path, d, () => counted(d, req, "book"));
   }
   if (path === "/market/leaderboard" && m === "GET") return json(await mkt.leaderboard(d));   // public, pseudonymous, proven fixes only
+  if (seg[0] === "status" && seg.length === 2 && m === "GET") return json(await sp.publicStatus(d, seg[1]));   // public status page (0035): five fields, same 404 for off or unknown, never throttled (a shared link must not lock viewers out)
   if (seg[0] === "internal" && seg[1] === "keys" && seg[2] === "trace" && seg.length === 3 && m === "GET") { // operator abuse tracing: key prefix -> account -> recent calls
     if (!isOperator(d, req.headers.get("x-operator-secret"))) throw new HttpError(401, "unauthenticated");
     const u = new URL(req.url);
@@ -237,7 +249,23 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (path === "/domains" && m === "POST") return json(await svc.addDomain(d, a, (await body(req)).domain), 201);
   if (path === "/domains" && m === "GET") return json({ domains: (await d.store.domainsFor(a.id)).map((x) => ({ id: x.id, domain: x.domain, verified: !!x.verifiedAt })) });
   if (seg[0] === "domains" && seg[2] === "verify" && m === "POST") return json(await throttled(d, req, "dnsverify", a.id, () => svc.verifyDomain(d, a, seg[1])));
+  if (path === "/app/audit-log" && m === "GET") return json(await auditView(d, a, new URL(req.url).searchParams.get("limit")));
+  if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "findings") return json(await ownp.listFindings(d, a));
+  if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "activity") return json(await listActivity(d, a, new URL(req.url).searchParams.get("limit")));
+  if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "quests") return json(await ownp.listQuests(d, a));
+  if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "reports") return json(await ownp.listReports(d, a));
+  if (seg[0] === "app" && seg.length === 2 && seg[1] === "notify-prefs" && (m === "GET" || m === "PUT")) return json(m === "GET" ? await prefs.getPrefs(d, a) : await prefs.putPrefs(d, a, await body(req)));
+  if (seg[0] === "app" && seg.length === 2 && seg[1] === "status-page" && m === "GET") return json(await sp.listStatusPages(d, a));
+  if (seg[0] === "app" && seg.length === 2 && seg[1] === "status-page" && m === "PUT") return json(await sp.setStatusPage(d, a, await body(req)));
+  if (seg[0] === "app" && seg.length === 2 && m === "GET" && seg[1] === "hours-ledger") return json(await getHoursLedger(d, a));
+  if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "GET") return json(await ownp.listHires(d, a));
+  if (seg[0] === "app" && seg.length === 2 && seg[1] === "hire" && m === "POST") { const b = await body(req); await counted(d, req, "hire"); await counted(d, req, "hire_acct", a.id); const r = await ownp.requestHire(d, a, b); return json(r, r.duplicate ? 200 : 201); }
+  if (seg[0] === "app" && seg[1] === "team" && seg.length <= 3) return teamRoute(d, a, m, seg[2], () => body(req));
+  if (seg[0] === "app" && seg.length === 2 && seg[1] === "schedule") { if (m === "GET") return json(await sched.getSchedules(d, a)); if (m === "PUT") return json(await sched.putSchedule(d, a, await body(req))); }
+  if (seg[0] === "app" && seg[1] === "clients") { const r = await clientsRoute(d, a, m, seg, () => body(req)); if (r) return json(r); }
   if (seg[0] === "app" && seg[1] === "domains") {
+    if (seg.length === 4 && seg[3] === "scans" && m === "GET") return json(await ownp.scanHistory(d, a, seg[2]));
+    if (seg.length === 4 && seg[3] === "level-history" && m === "GET") return json(await levelHistory(d, a, seg[2]));
     if (seg.length === 2 && m === "GET") return json(await own.listDomains(d, a));
     const id = seg[2];
     if (seg.length === 3 && m === "GET") return json(await own.getOverview(d, a, id));
@@ -258,6 +286,7 @@ async function route(req: Request, path: string, d: Deps): Promise<Response> {
   if (path === "/refunds" && m === "POST") return json(await svc.requestRefund(d, a, String((await body(req)).purchaseId ?? "")));
   if (path === "/keys" && m === "POST") { const b = await body(req); return json(await svc.createKey(d, a, b.scopes, { capDaily: b.capDaily, capTotal: b.capTotal }), 201); }
   if (path === "/keys" && m === "GET") return json({ keys: await svc.listKeys(d, a) });
+  if (seg[0] === "keys" && seg[2] === "usage" && seg.length === 3 && m === "GET") return json(await keyUsage(d, a, seg[1]));
   if (seg[0] === "keys" && seg.length === 2 && m === "PATCH") { const b = await body(req); return json(await svc.setKeyCaps(d, a, seg[1], { capDaily: b.capDaily, capTotal: b.capTotal })); }
   if (seg[0] === "keys" && seg.length === 2 && m === "DELETE") { await svc.revokeKey(d, a, seg[1]); return json({ ok: true }); }
   if (path === "/agent/credits" && m === "GET") return json({ balance: await d.store.creditBalance(a.id), entries: (await d.store.creditEntries(a.id)).slice(-50) });

@@ -65,6 +65,13 @@ export function faqPage(items: { q: string; a: string }[]): Json | null {
   };
 }
 
+/** Google reads an Article headline up to 110 characters: cut on a word, not mid-word. */
+export function clipHeadline(h: string, max = 110): string {
+  if (h.length <= max) return h;
+  const cut = h.slice(0, max - 3);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:\s]+$/, "") + "...";
+}
+
 export function article(a: {
   path: string;
   headline: string;
@@ -78,7 +85,7 @@ export function article(a: {
   return {
     "@context": CTX,
     "@type": "Article",
-    headline: a.headline,
+    headline: clipHeadline(a.headline),
     description: a.description,
     url,
     image: `${SITE}${ogUrl(a.path)}`,

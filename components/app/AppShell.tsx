@@ -4,14 +4,15 @@ import "@/app/app/portal.css";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CreditCard, Globe, Home, LogOut, Plug, ShoppingBag, UserRound } from "lucide-react";
+import { ArrowLeft, CreditCard, FileText, Globe, Handshake, History, Home, LifeBuoy, ListChecks, LogOut, Plug, ScanSearch, ShoppingBag, UserRound, Wrench } from "lucide-react";
 import { browserApi, call, signOut } from "@/lib/portal";
 import { listOwnerDomains } from "@/lib/owner";
-import { TABS, activeTab, isAuthPath, welcomeName, type TabKey } from "./shellModel";
+import { MORE_LINKS, TABS, activeMore, activeTab, isAuthPath, welcomeName, type MoreKey, type TabKey } from "./shellModel";
 import ConciergeButton from "./ConciergeButton";
 import { announceSessionChange, useSignedIn } from "./useSession";
 
-const ICONS: Record<TabKey, typeof Home> = { home: Home, domains: Globe, shop: ShoppingBag, connect: Plug, billing: CreditCard, account: UserRound };
+const ICONS: Record<TabKey, typeof Home> = { home: Home, domains: Globe, shop: ShoppingBag, connect: Plug, account: UserRound };
+const MORE_ICONS: Partial<Record<MoreKey, typeof Home>> = { findings: ScanSearch, quests: ListChecks, reports: FileText, autofix: Wrench, scans: History, hire: LifeBuoy, billing: CreditCard, keys: Plug, partner: Handshake };
 
 function Brand() {
   return <Link href="/app" className="ap-brand" aria-label="TITANOS home"><span className="ap-brand__mark" aria-hidden="true">T</span><span className="ap-brand__word">TITANOS</span></Link>;
@@ -58,6 +59,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   const active = activeTab(pathname);
+  const more = activeMore(pathname);
+  const side = MORE_LINKS.filter((m) => m.side);
   return (
     <div className={`ap-shell${signedIn ? "" : " ap-shell--out"}`}>
       <header className="ap-top">
@@ -70,23 +73,44 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           : <Link href="/app/login" className="ap-top__out ap-top__out--gold">Log in</Link>}
       </header>
       {signedIn && (
-        <nav className="ap-nav" aria-label="Your account">
+        <nav className="ap-nav" aria-label="Your account" data-testid="ap-nav">
           <ul>
             {TABS.map((t) => {
               const Icon = ICONS[t.key];
-              const on = active === t.key;
+              const on = active === t.key && !(more && MORE_LINKS.find((m) => m.key === more)?.side);
               return (
                 <li key={t.key}>
-                  <Link href={t.href} className="ap-nav__link" aria-current={on ? "page" : undefined} data-active={on ? "true" : "false"}>
+                  <Link href={t.href} className="ap-nav__link" aria-current={active === t.key && !more ? "page" : undefined} data-active={on ? "true" : "false"}>
                     <Icon size={22} strokeWidth={on ? 2.4 : 1.8} aria-hidden="true" /><span>{t.label}</span>
                   </Link>
                 </li>
               );
             })}
+            {(["plan", "account"] as const).map((g) => (
+              <li key={g} className="ap-nav__side" role="presentation">
+                <p className="ap-nav__group">{g === "plan" ? "Your plan" : "Billing"}</p>
+                <ul>
+                  {side.filter((m) => m.group === g).map((m) => {
+                    const Icon = MORE_ICONS[m.key] ?? Home;
+                    const on = more === m.key;
+                    return (
+                      <li key={m.key}>
+                        <Link href={m.href} className="ap-nav__link" aria-current={on ? "page" : undefined} data-active={on ? "true" : "false"}>
+                          <Icon size={20} strokeWidth={on ? 2.4 : 1.8} aria-hidden="true" /><span>{m.label}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </li>
+            ))}
           </ul>
         </nav>
       )}
-      <div className="ap-body">{children}</div>
+      <div className="ap-body">
+        {signedIn && more && <Link href="/app/account" className="ap-back" data-testid="ap-back"><ArrowLeft size={18} aria-hidden="true" /><span>Back to Account</span></Link>}
+        {children}
+      </div>
       {signedIn && <ConciergeButton />}
     </div>
   );

@@ -14,9 +14,10 @@ eq("plain", normaliseDomain("titanos.tech"), "titanos.tech");
 for (const ok of ["titanos.tech", "https://www.plumber.com.au/", "a-b.co.nz"]) eq(`valid ${ok}`, isValidDomain(ok), true);
 for (const bad of ["", "   ", "localhost", "not a domain", "http://", "-bad-.com", "x.c"]) eq(`invalid ${JSON.stringify(bad)}`, isValidDomain(bad), false);
 
-// The button must send the domain with the plan.
+// Monitor has catalogue ids, so the buy buttons go through the portal checkout (domain proof happens there), not the old /checkout/monitor POST.
 const btn = readFileSync(new URL("../components/MonitorCheckoutButton.tsx", import.meta.url), "utf8");
-eq("button posts domain", /JSON\.stringify\(\{\s*plan,\s*domain:/.test(btn), true);
+eq("button links to the portal order page", btn.includes('MONITOR_ORDER_PATH = "/order/monitor"') && btn.includes("?plan=${plan}"), true);
+eq("button no longer POSTs to the legacy route", /fetch\(|API_BASE_URL|\/checkout\/monitor["'`]/.test(btn.replace(/\/\*[\s\S]*?\*\//, "")), false);
 
 // Parity with the deployed Worker bundle, when the backup is on this machine.
 const bundle = new URL("../../titanos-state/worker_deployed_backup/titanos-api.bundle.js", import.meta.url);

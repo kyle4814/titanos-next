@@ -10,6 +10,7 @@ import * as entSvc from "./enterprise/service.ts";
 import { SCOPES } from "./agent/tools.ts";
 import { isTier, periodFromStripe, initPlanFromStripe, observePeriod, type StripePeriod, type Tier } from "./plan_change.ts";
 import { changePlan } from "./plan_change_service.ts";
+import { receiptMail, welcomeMail } from "./mail_templates.ts";
 import { renderInvoiceDoc, type GstMode, type RenderedDoc } from "./invoice_render.ts";
 
 // ONE config constant for the GST mode. app/terms/page.tsx says the seller is NOT registered for GST; flip to "registered" only when that changes.
@@ -22,7 +23,7 @@ import type { OwnerStore, ZoneProvider } from "./owner/engine.ts";
 import type { DohFetch } from "../../lib/guestscan/scan.ts";
 export interface OwnerDeps { store: OwnerStore; doh: (domain: string) => DohFetch; zones: ZoneProvider }
 import { marketExport, hasActiveMarketJobs, type MarketDeps } from "./market/service.ts";
-export interface Deps { passwords?: import("./password_types.ts").PasswordStore; subscribers?: import("./subscribe.ts").SubscriberStore; owner?: OwnerDeps; market?: MarketDeps; store: Store; billing: BillingProvider; dns: TxtResolver; mailer: Mailer; now: () => number; siteOrigin: string; webhookSecret?: string; stripeMode?: "test" | "live"; receiptSecret?: string; receiptKeyring?: import("./agent/receipt.ts").ReceiptKeyring; operatorSecret?: string; log?: (line: string) => void; model?: import("./agent/tools.ts").ModelClient; ent?: EntContext; throttle?: import("./throttle.ts").Throttle; booking?: import("./booking/types.ts").BookingDeps }
+export interface Deps { passwords?: import("./password_types.ts").PasswordStore; subscribers?: import("./subscribe.ts").SubscriberStore; owner?: OwnerDeps; market?: MarketDeps; store: Store; billing: BillingProvider; dns: TxtResolver; mailer: Mailer; now: () => number; siteOrigin: string; webhookSecret?: string; stripeMode?: "test" | "live"; receiptSecret?: string; receiptKeyring?: import("./agent/receipt.ts").ReceiptKeyring; operatorSecret?: string; log?: (line: string) => void; model?: import("./agent/tools.ts").ModelClient; ent?: EntContext; throttle?: import("./throttle.ts").Throttle; booking?: import("./booking/types.ts").BookingDeps; hire?: import("./owner/hire.ts").HireDeps; team?: import("./team.ts").TeamDeps; prefs?: import("./prefs.ts").PrefsStore; schedule?: import("./schedule.ts").ScheduleDeps; clients?: import("./clients.ts").ClientsDeps; statusPages?: import("./statuspage.ts").StatusPageDeps; levels?: import("./levelhistory.ts").LevelDeps }
 // f181: HttpError lives in util.ts (service.ts <-> plan_change_service.ts was a runtime import cycle); re-exported so every caller keeps working.
 export { HttpError } from "./util.ts";
 import { HttpError } from "./util.ts";
@@ -47,7 +48,7 @@ export async function verifyLogin(d: Deps, tokenIn: unknown): Promise<{ session:
   if (!lt) throw new HttpError(401, "token_invalid_or_used");
   let acct = await d.store.accountByEmail(lt.email);
   if (acct?.deletedAt) acct = undefined;
-  if (!acct) { acct = { id: randomToken("acc", 12), email: lt.email, seat: "owner", createdAt: now }; await d.store.putAccount(acct); }
+  if (!acct) { acct = { id: randomToken("acc", 12), email: lt.email, seat: "owner", createdAt: now }; await d.store.putAccount(acct); await sendWelcome(d, acct.email); }
   const session = randomToken("ss");
   await d.store.putSession({ hash: await sha256Hex(session), accountId: acct.id, expiresAt: now + SESSION_TTL_MS });
   return { session, account: { id: acct.id, email: acct.email, seat: acct.seat } };
@@ -235,8 +236,22 @@ export async function markPaid(d: Deps, pur: Purchase, o: Record<string, any>, e
     Object.assign(pur, (await d.store.purchaseById(pur.id)) ?? {}); // bring the caller's object to the stored truth (a concurrent refund may have landed)
     if (o.customer) { const a = await d.store.accountById(pur.accountId); if (a) await d.store.putAccount({ ...a, stripeCustomerId: String(o.customer) }); }
     await issueInvoiceOnce(d, pur, PRODUCTS[pur.productId].amountCents, eventId);
+    await sendReceipt(d, pur);
     return { won: true, purchase: pur };
   } finally { await d.store.releaseLease(leaseKey(pur.id), owner); }
+}
+// Buyer mail is best effort: a mailer outage must never fail the webhook (the money is already booked) or block sign-in. Only the CAS winner calls these, so each goes once.
+export async function sendReceipt(d: Deps, pur: Purchase): Promise<void> {
+  try {
+    const a = await d.store.accountById(pur.accountId), product = PRODUCTS[pur.productId];
+    if (!a || a.deletedAt || !product) return;
+    const m = receiptMail({ product, amountCents: PRODUCTS[pur.productId].amountCents, paidAt: pur.paidAt ?? d.now(), origin: d.siteOrigin });
+    await d.mailer.send(a.email, m.subject, m.text);
+  } catch (e) { d.log?.(`receipt mail failed for purchase ${pur.id}: ${(e as Error)?.message ?? "error"}`); }
+}
+export async function sendWelcome(d: Deps, email: string): Promise<void> {
+  try { const m = welcomeMail({ origin: d.siteOrigin }); await d.mailer.send(email, m.subject, m.text); }
+  catch (e) { d.log?.(`welcome mail failed: ${(e as Error)?.message ?? "error"}`); }
 }
 // f245: the winner lost putSubscriptionOnce to a sweep that seeded after the TTL. The sweep's row stands; a cancel this winner took from the held facts (and the sweep never saw) is carried onto it.
 async function mergeLostSeed(d: Deps, mine: Subscription, p: SeedParts) {

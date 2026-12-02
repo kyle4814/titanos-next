@@ -92,6 +92,7 @@ for (const f of FAMILIES) for (const e of REGISTRY[f.key]) {
   ok(e.sources.length >= 3 && e.sources.every((s) => /^https:\/\/[^\s]+$/.test(s.url) && s.label), `${r} ${e.sources.length} https sources`);
   ok(e.sources.some((s) => /^https:\/\/([a-z0-9-]+\.)*gov\.au(\/|$)/.test(s.url)), `${r} cites at least one .gov.au primary source`);
   ok(new Set(e.sources.map((s) => s.url)).size === e.sources.length, `${r} sources unique`);
+  ok(!e.sources.some((s) => /\/essential-cyber-security\/small-and-medium-business$/.test(s.url) || /scamwatch\.gov\.au\/types-of-scams\/attempts-to-gain-your-personal-information\/business-email-compromise-scams/.test(s.url)), `${r} cites no known-dead or mistyped URL (cyber.gov.au small-and-medium-business 404; scamwatch BEC lives at /types-of-scams/business-email-compromise-scams)`);
   ok(e.related.length >= 3, `${r} ${e.related.length} related links (3 or more)`);
   ok(e.related.every((x) => /^\/[a-z0-9/-]*$/.test(x) && x !== r && known(x)), `${r} related routes exist${e.related.filter((x) => !known(x)).length ? " (missing: " + e.related.filter((x) => !known(x)).join(", ") + ")" : ""}`);
   const inline = [...text.matchAll(/\]\((\/[^)\s]*)\)/g)].map((m) => m[1].split("#")[0]);

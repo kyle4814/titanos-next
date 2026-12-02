@@ -4,7 +4,7 @@ import "@/app/app/portal.css";
 
 import { useEffect, useState } from "react";
 import { browserApi, completeLogin, confirmSignup, errorText, loginPassword, loginTokenFromHash, requestLogin, signupTokenFromHash } from "@/lib/portal";
-import { AuthCard, AuthLink, PasswordField, TextField } from "./authkit";
+import { AuthCard, AuthLink, FormError, PasswordField, TextField, authStyles, emailError, passwordError } from "./authkit";
 
 // Standard login: email + password. The emailed login link is kept as a secondary door. The link is /app/login#token=...:
 // the token sits in the URL fragment so it never reaches any server log.
@@ -15,6 +15,7 @@ export default function LoginClient() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [useLink, setUseLink] = useState(false);
+  const [errs, setErrs] = useState<{ email?: string; password?: string }>({});
   useEffect(() => {
     const h = window.location.hash;
     if (/reset=pr_/.test(h)) { window.location.replace("/app/reset" + h); return; } // reset link lands here; the reset page reads and strips it
@@ -26,6 +27,9 @@ export default function LoginClient() {
   }, []);
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    const fe = { email: emailError(email), password: useLink ? "" : passwordError(password, false) };
+    setErrs({ email: fe.email || undefined, password: fe.password || undefined });
+    if (fe.email || fe.password) { setMsg(""); return; }
     setState("sending"); setMsg("");
     if (useLink) {
       requestLogin(browserApi(), email.trim()).then(() => setState("sent")).catch((err) => { setState("form"); setMsg(errorText(err)); });
@@ -39,21 +43,21 @@ export default function LoginClient() {
       <h1>{state === "working" ? "Signing you in" : state === "done" ? "Signed in" : useLink ? "Email me a login link" : "Log in"}</h1>
       {formShown && (
         <AuthCard onSubmit={submit}>
-          <TextField label="Your email" type="email" name="email" autoComplete="email" value={email} onChange={setEmail} placeholder="you@yourbusiness.com.au" />
-          {!useLink && <PasswordField label="Password" value={password} onChange={setPassword} autoComplete="current-password" />}
-          <button type="submit" className="pe-btn pe-btn--gold" disabled={state === "sending" || !email.trim() || (!useLink && !password)} style={{ minHeight: 48 }}>
-            {state === "sending" ? "Please wait" : useLink ? "Send my login link" : "Log in"}
+          <TextField label="Your email" type="email" name="email" autoComplete="email" value={email} onChange={setEmail} placeholder="you@yourbusiness.com.au" error={errs.email} />
+          {!useLink && <PasswordField label="Password" value={password} onChange={setPassword} autoComplete="current-password" error={errs.password} />}
+          <button type="submit" className={`pe-btn pe-btn--gold ${authStyles.primary}`} disabled={state === "sending"} aria-busy={state === "sending"}>
+            {state === "sending" ? (useLink ? "Sending link" : "Logging in") : useLink ? "Send my login link" : "Log in"}
           </button>
-          {msg && <p role="alert">{msg}</p>}
+          <FormError text={msg} />
           {!useLink && <AuthLink href="/app/forgot">Forgot password?</AuthLink>}
-          <button type="button" className="pe-btn pe-btn--sm" onClick={() => { setUseLink(!useLink); setMsg(""); }} style={{ minHeight: 44 }}>
+          <button type="button" className={`pe-btn pe-btn--sm ${authStyles.alt}`} onClick={() => { setUseLink(!useLink); setMsg(""); setErrs({}); }}>
             {useLink ? "Use my password instead" : "Email me a login link instead"}
           </button>
-          <p style={{ margin: 0 }}>New here? <AuthLink href="/app/signup">Create an account</AuthLink></p>
+          <p className={authStyles.foot}>New here? <AuthLink href="/app/signup">Create an account</AuthLink></p>
         </AuthCard>
       )}
-      {state === "sent" && <p role="status">Check your inbox for your login link (valid 15 minutes). Open it in this browser.</p>}
-      {!formShown && msg && <p role="alert">{msg}</p>}
+      {state === "sent" && <p role="status" className={authStyles.status}>Check your inbox for your login link (valid 15 minutes). Open it in this browser.</p>}
+      {!formShown && <FormError text={msg} />}
     </main>
   );
 }

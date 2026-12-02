@@ -6,7 +6,7 @@ import type { SeatAnchor } from "@/lib/seatAnchors";
 
 export const ANCHORS: SeatAnchor[] = [
   {
-    id: "auto-fix", title: "Reversible auto-fix", status: "live", plan: "C3, plan line 1489",
+    id: "auto-fix", title: "One-tap fixes you can undo", status: "live", plan: "C3, plan line 1489",
     body: "Where a fault is a DNS record we can write safely, a quest has a one-tap fix. The exact previous records are stored first, a re-scan checks the result, and one tap puts the old records back. Faults only your provider can see are guided, never guessed.",
   },
 ];

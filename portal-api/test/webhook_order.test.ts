@@ -101,7 +101,7 @@ test("WEBHOOKORDER: 1,000 shuffled + duplicated sequences, every invariant", asy
     assert.equal(got.invoices.length, 1); COUNTS.no_double_fund++;                       // one funding, one invoice, despite duplicates and replays under fresh ids
     assert.equal(h.billing.calls.length, 0); COUNTS.no_double_refund++;                  // the webhook records Stripe's refunds, it never issues one
     assert.equal(got.purchase.refundedCents, sc.maxRefund);
-    assert.equal(h.mailer.outbox.length, 0); COUNTS.no_double_email++;                   // webhooks send no mail at all, so a duplicate cannot send twice
+    assert.equal(h.mailer.outbox.length, 1, `seq ${seq}: exactly one mail`); assert.match(h.mailer.outbox[0].subject, /receipt/i); COUNTS.no_double_email++;   // the only mail a webhook sends is the buyer receipt, once, so a duplicate or replay cannot send twice
     assert.equal(got.held, 0, `seq ${seq}: nothing left held once the payment arrived`);
     if (refundBeforePaid) { assert.equal(got.purchase.refundedCents, sc.maxRefund); COUNTS.refund_before_payment_held_then_reconciled++; }
     if (sc.hasCancel && sc.maxRefund > 0) {
