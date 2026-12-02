@@ -28,6 +28,12 @@ const { makeEnt, INTERNAL, SSO_CFG } = await imp("test/ent_harness.ts");
 const { MemoryZone } = await imp("src/owner/dnsw.ts");
 const { MemoryOwnerStore } = await imp("src/owner/engine.ts");
 const { MemoryMarketStore } = await imp("src/market/store.ts");
+const { MemoryPrefsStore } = await imp("src/prefs.ts");
+const { MemoryScheduleStore } = await imp("src/schedule.ts");
+const { MemoryStatusPageStore } = await imp("src/statuspage.ts");
+const { MemoryHireStore } = await imp("src/owner/hire.ts");
+const { D1LevelStore } = await imp("src/levelhistory.ts");
+const { FakeD1 } = await imp("test/fake_d1.ts");
 const { MockPayments } = await imp("src/market/payments.ts");
 const { healthy } = await imp("test/owner_harness.ts");
 const { faulty, INTERNAL: MARKET_INTERNAL } = await imp("test/market_harness.ts");
@@ -86,6 +92,17 @@ export const ROUTES = [
   R("POST", "/app/domains/:dom/fix", "scoped", 'seg[3] === "fix" &&', { b: { check: "SPF" } }),
   R("POST", "/app/domains/:dom/fixes/:fix/undo", "scoped", 'seg[3] === "fixes" && seg[5] === "undo"'),
   R("GET", "/app/domains/:dom/report", "scoped", 'seg[3] === "report"'),
+  // ---- w51 SaaS routes (2026-12-02): account-scoped by the session, domain ones scoped by :dom
+  R("GET", "/app/audit-log", "account", 'path === "/app/audit-log" && m === "GET"'),
+  R("GET", "/app/notify-prefs", "account", 'seg[1] === "notify-prefs" && (m === "GET"'),
+  R("PUT", "/app/notify-prefs", "account", 'seg[1] === "notify-prefs" && (m === "GET"', { b: { prefs: { fault: { email: false } } } }),
+  R("GET", "/app/status-page", "account", 'seg[1] === "status-page" && m === "GET"'),
+  R("PUT", "/app/status-page", "account", 'seg[1] === "status-page" && m === "PUT"', { b: {} }),
+  R("GET", "/app/hire", "account", 'seg[1] === "hire" && m === "GET"'),
+  R("POST", "/app/hire", "account", 'seg[1] === "hire" && m === "POST"', { b: {} }),
+  R("GET", "/app/schedule", "account", 'seg[1] === "schedule") { if (m === "GET")'),
+  R("GET", "/app/domains/:dom/scans", "scoped", 'seg[3] === "scans" && m === "GET"'),
+  R("GET", "/app/domains/:dom/level-history", "scoped", 'seg[3] === "level-history" && m === "GET"'),
   R("POST", "/checkout", "account", 'path === "/checkout"', { b: { product: "monitor_monthly" }, refs: { domain: "domainName" } }),
   R("GET", "/billing", "account", 'path === "/billing"'),
   R("GET", "/invoices", "account", 'path === "/invoices" && m === "GET"'),
@@ -180,6 +197,7 @@ export async function buildWorld({ handler = handle } = {}) {
   const mstore = new MemoryMarketStore(), payments = new MockPayments();
   h.deps.market = { store: mstore, payments, doh: (dom) => zones.get(dom).doh, internalSecret: MARKET_INTERNAL };
   h.deps.owner = { store: new MemoryOwnerStore(), doh: (dom) => zones.get(dom).doh, zones: { zoneFor: (dom) => zones.get(dom) } };
+  h.deps.prefs = new MemoryPrefsStore(); h.deps.schedule = { store: new MemoryScheduleStore() }; h.deps.statusPages = { store: new MemoryStatusPageStore() }; h.deps.hire = { store: new MemoryHireStore() }; h.deps.levels = { store: new D1LevelStore(new FakeD1()) };
   const TL = ["A", "B", "PA", "PB", "CA", "CB"];
   const T = {};
   const kindOf = { A: "enterprise", B: "enterprise", PA: "partner", PB: "partner" };

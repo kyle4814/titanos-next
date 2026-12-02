@@ -61,7 +61,7 @@ if (!existsSync(path.join(out, "app", "notifications.html")) && !existsSync(path
   const srv = http.createServer((q, s) => {
     let f = path.join(out, decodeURIComponent(q.url.split("?")[0]));
     if (!f.startsWith(out)) { s.writeHead(403).end(); return; }
-    if (existsSync(f) && statSync(f).isDirectory()) f = existsSync(path.join(f, "index.html")) ? path.join(f, "index.html") : f + ".html";
+    if (existsSync(f) && statSync(f).isDirectory()) f = existsSync(path.join(f, "index.html")) ? path.join(f, "index.html") : f.replace(/[\\/]+$/, "") + ".html";
     else if (!existsSync(f) && existsSync(f + ".html")) f += ".html";
     if (!existsSync(f)) { s.writeHead(404).end(); return; }
     s.writeHead(200, { "content-type": types[path.extname(f)] || "application/octet-stream" }); createReadStream(f).pipe(s);
@@ -79,6 +79,7 @@ if (!existsSync(path.join(out, "app", "notifications.html")) && !existsSync(path
       for (const [k, v] of Object.entries(state.puts.at(-1).prefs)) Object.assign(state.prefs[k], v);
       state.at = 1234; return send(200, { prefs: state.prefs, updatedAt: state.at, isDefault: false });
     }
+    if (p === "/app/domains" && m === "GET") return send(200, { domains: [] });   // the app shell lists domains for its badge
     if (p === "/me" && m === "GET") return send(200, { id: "acc1", email: "owner@smithplumbing.com.au", seat: "owner" });   // the app shell checks the session
     state.other.push(`${m} ${p}`); return send(404, { error: "not_found" });
   };
@@ -123,7 +124,7 @@ if (!existsSync(path.join(out, "app", "notifications.html")) && !existsSync(path
       const { ctx, pg } = await open(state);
       await pg.waitForSelector('main.pp-main [role="alert"]');
       assert.match(await pg.locator('main.pp-main [role="alert"]').innerText(), /We could not load this/);
-      state.failGet = false; await pg.click("text=Try again");
+      state.failGet = false; await pg.locator("main.pp-main button", { hasText: "Try again" }).first().click();
       await pg.waitForSelector("#np-fault-email");
       await ctx.close();
     });

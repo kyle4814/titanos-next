@@ -49,7 +49,7 @@ if (existsSync(new URL("../" + outDir + "/app/scans.html", import.meta.url)) || 
   const srv = http.createServer((q, r) => {
     let f = path.join(root, decodeURIComponent(q.url.split("?")[0]));
     if (!f.startsWith(root)) { r.writeHead(403).end(); return; }
-    if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = fs.existsSync(path.join(f, "index.html")) ? path.join(f, "index.html") : f + ".html";
+    if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = fs.existsSync(path.join(f, "index.html")) ? path.join(f, "index.html") : f.replace(/[\\/]+$/, "") + ".html";
     else if (!fs.existsSync(f) && fs.existsSync(f + ".html")) f += ".html";
     if (!fs.existsSync(f)) { r.writeHead(404).end(); return; }
     r.writeHead(200, { "content-type": types[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(r);
@@ -64,7 +64,7 @@ if (existsSync(new URL("../" + outDir + "/app/scans.html", import.meta.url)) || 
     if (p === "/app/hire") return { requests: [] };
     if (p === "/app/findings") return { findings: [] };
     if (p === "/app/quests") return { open: [], done: [] };
-    if (p === "/app/domains/d1") return null;
+    if (p === "/app/domains/d1") return { domain: "smithplumbing.com.au", level: 4, levelName: "Locked Down Basics", badge: null, findings: [], quests: { open: [], done: [] }, hours: { hours: 0, minutes: 0, label: "0 hours" }, xp: 0, monitor: { active: false }, lastScan: null, events: [] };
     return undefined;
   };
   const browser = await chromium.launch();

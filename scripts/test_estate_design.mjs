@@ -35,7 +35,7 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 const srv = http.createServer((q, r) => {
   let f = path.join(out, decodeURIComponent(q.url.split("?")[0]));
   if (!f.startsWith(out)) { r.writeHead(403).end(); return; }
-  if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = fs.existsSync(path.join(f, "index.html")) ? path.join(f, "index.html") : f + ".html";
+  if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = fs.existsSync(path.join(f, "index.html")) ? path.join(f, "index.html") : f.replace(/[\\/]+$/, "") + ".html";
   else if (!fs.existsSync(f) && fs.existsSync(f + ".html")) f += ".html";
   if (!fs.existsSync(f)) { r.writeHead(404).end(); return; }
   r.writeHead(200, { "content-type": types[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(r);
@@ -143,7 +143,7 @@ try {
   await pg.waitForSelector('main.pp-main [role="alert"]');
   ok(/We could not load this/.test(await pg.locator('main.pp-main [role="alert"]').innerText()), "error: plain error state");
   scenario.fail = false; scenario.tenants = [{ id: "t1", slug: "smith", name: "Smith Group", kind: "enterprise", role: "viewer" }]; scenario.estate = estateView; scenario.owner = ownerRows;
-  await pg.click("text=Try again"); await pg.waitForSelector('ul[aria-label="Domains"]');
+  await pg.locator("main.pp-main button", { hasText: "Try again" }).first().click(); await pg.waitForSelector('ul[aria-label="Domains"]');
   ok((await pg.locator('main.pp-main [role="alert"]').count()) === 0, "error: Try again recovers and the alert goes");
   ok(/Only an admin/.test(await pg.locator("main.pp-main").innerText()) && (await pg.locator("button", { hasText: /^Verify$/ }).count()) === 0, "viewer: no Verify buttons, add card explains");
   await ctx.close();

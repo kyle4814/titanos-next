@@ -58,7 +58,7 @@ else {
   const srv = http.createServer((q, r) => {
     let f = path.join(out, decodeURIComponent(q.url.split("?")[0]));
     if (!f.startsWith(out)) { r.writeHead(403).end(); return; }
-    if (existsSync(f) && statSync(f).isDirectory()) f = existsSync(path.join(f, "index.html")) ? path.join(f, "index.html") : f + ".html";
+    if (existsSync(f) && statSync(f).isDirectory()) f = existsSync(path.join(f, "index.html")) ? path.join(f, "index.html") : f.replace(/[\\/]+$/, "") + ".html";
     else if (!existsSync(f) && existsSync(f + ".html")) f += ".html";
     if (!existsSync(f)) { r.writeHead(404).end(); return; }
     r.writeHead(200, { "content-type": types[path.extname(f)] || "application/octet-stream" }); createReadStream(f).pipe(r);
@@ -130,10 +130,10 @@ else {
     await scenario("fail", true, async (pg) => {
       await pg.goto(base + "/app/hours-ledger");
       await pg.waitForSelector("[role=alert]", { timeout: 15000 });
-      ok(/We could not load this/.test(await pg.locator("[role=alert]").innerText()) && await pg.locator("[data-entry-id]").count() === 0, "browser: error state, no invented rows");
+      ok(/We could not load this/.test(await pg.locator("main.pp-main [role=alert]").innerText()) && await pg.locator("[data-entry-id]").count() === 0, "browser: error state, no invented rows");
       await pg.getByRole("button", { name: "Try again" }).click();
       await pg.waitForSelector("[data-entry-id]", { timeout: 15000 });
-      ok(await pg.locator("[role=alert]").count() === 0, "browser: retry recovers and clears the error");
+      ok(await pg.locator("main.pp-main [role=alert]").count() === 0, "browser: retry recovers and clears the error");
     });
     await scenario("full", false, async (pg) => {
       await pg.goto(base + "/app/hours-ledger");

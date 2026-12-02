@@ -38,7 +38,7 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 const srv = http.createServer((q, s) => {
   let f = path.join(out, decodeURIComponent(q.url.split("?")[0]));
   if (!f.startsWith(out)) { s.writeHead(403).end(); return; }
-  if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = fs.existsSync(path.join(f, "index.html")) ? path.join(f, "index.html") : f + ".html";
+  if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = fs.existsSync(path.join(f, "index.html")) ? path.join(f, "index.html") : f.replace(/[\\/]+$/, "") + ".html";
   else if (!fs.existsSync(f) && fs.existsSync(f + ".html")) f += ".html";
   if (!fs.existsSync(f)) { s.writeHead(404).end(); return; }
   s.writeHead(200, { "content-type": types[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(s);
@@ -99,19 +99,20 @@ try {
   await ctx.route("https://titanos.tech/api/portal/**", handle);
   const pg = await ctx.newPage();
   await pg.goto(base + "/app/key-usage", { waitUntil: "load" });
-  await pg.waitForSelector('main [role="alert"]');
-  const txt = await pg.locator('main [role="alert"]').innerText();
+  await pg.waitForSelector('main.pp-main [role="alert"]');
+  const txt = await pg.locator('main.pp-main [role="alert"]').innerText();
   ok(/We could not load this/.test(txt) && /not found/i.test(txt) && /Try again/.test(txt), "error: 404 shows the plain reason and Try again");
   ok((await pg.locator('[data-tile="calls"]').count()) === 0, "error: no usage numbers shown");
-  usageStatus = 200; await pg.click("text=Try again"); await pg.waitForSelector('[data-tile="calls"]');
+  usageStatus = 200; await pg.locator("main.pp-main button", { hasText: "Try again" }).first().click(); await pg.waitForSelector('[data-tile="calls"]');
   ok(true, "error: Try again recovers");
   await ctx.close();
   // signed out
+  const seenBefore = seen.length;
   const ctx2 = await b.newContext({ viewport: { width: 390, height: 844 } });
   await ctx2.route("https://titanos.tech/api/portal/**", handle);
   const p2 = await ctx2.newPage(); await p2.goto(base + "/app/key-usage", { waitUntil: "load" });
   await p2.waitForSelector("text=Sign in to see key usage");
-  ok(!seen.slice(-1).includes("/keys/tk_aaaa1111/usage") , "signed out: no usage call made");
+  ok(seen.length === seenBefore, "signed out: no usage call made");
   await ctx2.close();
 } finally { await b.close(); srv.close(); }
 console.log(`\ntest_key_usage_page: ${passes} passed, ${fails} failed`);
