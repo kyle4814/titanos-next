@@ -282,3 +282,8 @@ node --experimental-strip-types --no-warnings scripts/test_seo2_facts_w4_seo24.m
 node --experimental-strip-types --no-warnings scripts/test_shell_responsive.mjs
 node --experimental-strip-types --no-warnings scripts/test_states_pass.mjs
 node --experimental-strip-types --no-warnings scripts/test_status_page.mjs
+node --experimental-strip-types --no-warnings scripts/test_billing_manage.mjs
+node --experimental-strip-types --no-warnings scripts/test_owner_api.mjs
+node --experimental-strip-types --no-warnings scripts/test_owner_quests.mjs
+node --experimental-strip-types --no-warnings scripts/test_owner_reports.mjs
+bash scripts/test_seo2.sh
