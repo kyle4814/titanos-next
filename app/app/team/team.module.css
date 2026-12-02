@@ -27,4 +27,4 @@
 .copy { min-height: 44px; }
 .confirm { border: 1px solid var(--pe-warn); border-radius: var(--pe-r-md); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
 @media (min-width: 560px) { .btnRow, .rowActions { flex-direction: row; align-items: center; } .btnRow > * { width: auto; } }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { :global(*) { transition: none !important; } }
