@@ -29,7 +29,7 @@ const entry: Seo2Entry = {
       h2: "Where the 72 hours comes from",
       body: [
         "Article 33(1) of the European Union's General Data Protection Regulation requires a controller to notify the supervisory authority without undue delay and, where feasible, not later than 72 hours after becoming aware of a personal data breach, unless the breach is unlikely to result in a risk to people's rights and freedoms. That rule applies to organisations within the GDPR's reach, which can include an Australian business that offers goods or services to people in the EU.",
-        "Australia also uses 72 hours elsewhere. The Cyber Security Act 2024 requires a larger business to report a ransomware or extortion payment within 72 hours of making it, but that is a payment report to the Australian Signals Directorate, not a breach notice. Our page on [paying a ransomware demand](/questions/should-i-pay-a-ransomware-demand) covers it. Treating the Privacy Act as having a 72-hour deadline is a myth, though a prompt response is wise.",
+        "Australia also uses 72 hours elsewhere. The Cyber Security Act 2024 requires a larger business to report a ransomware or extortion payment within 72 hours of making it, but that is a payment report to the Australian Signals Directorate, not a breach notice. Our page on paying a ransomware demand covers it. Treating the Privacy Act as having a 72-hour deadline is a myth, though a prompt response is wise.",
       ],
       table: {
         caption: "Clocks that can run at the same time",

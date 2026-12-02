@@ -7,7 +7,7 @@ const FAQ = "https://www.cyber.gov.au/resources-business-and-government/essentia
 const entry: Seo2Entry = {
   slug: "maturity-level-one-checklist",
   label: "Maturity level one checklist",
-  title: "Essential Eight Maturity Level One Checklist, Control by Control",
+  title: "Essential Eight Level One Checklist, Control by Control",
   metaDescription: "A control-by-control checklist for Essential Eight maturity level one: patch timeframes, MFA, admin accounts, application control, macros, hardening, backups.",
   h1: "Essential Eight maturity level one: the checklist for a small business",
   intro: [

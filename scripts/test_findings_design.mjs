@@ -108,7 +108,7 @@ try {
     ok((await pg.locator('[aria-label="Counts by state"] dd').allInnerTexts()).join(",") === "1,1,1,1", `findings ${label}: counts row`);
     ok((await pg.locator('button[aria-pressed="true"]').count()) === 1 && /^All/.test(await pg.locator('button[aria-pressed="true"]').innerText()), `findings ${label}: All chip pressed by default`);
     await pg.locator("button", { hasText: /^Open \(1\)/ }).click();
-    ok((await pg.locator("li").count()) === 1, `findings ${label}: Open chip filters to one card`);
+    ok((await pg.locator("main.pp-main li").count()) === 1, `findings ${label}: Open chip filters to one card`);
     ok((await overflow(pg)) <= 1, `findings ${label}: no horizontal scroll`);
     await ctx.close();
     ({ pg, ctx } = await visit("/app/findings", vp, "empty"));
