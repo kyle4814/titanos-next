@@ -1,0 +1,19 @@
+/* /shop: sticky jump menu and collapsible sections. Mobile first; uses the site's existing tokens. */
+.shop-jump { position: sticky; top: 65px; z-index: 50; background: color-mix(in srgb, var(--bg, #0b0b0d) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid color-mix(in srgb, var(--gold, #c9a24b) 25%, transparent); padding: 8px 12px; }
+.shop-jump ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.shop-jump li { flex: 0 0 auto; }
+.shop-jump a { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--gold, #c9a24b) 35%, transparent); color: inherit; text-decoration: none; font-size: 0.9rem; white-space: nowrap; }
+.shop-jump a span { opacity: 0.7; font-size: 0.8rem; }
+.shop-jump__all { display: flex; gap: 8px; margin-top: 6px; justify-content: flex-end; }
+.shop-jump__all button { min-height: 36px; padding: 0 12px; background: none; color: inherit; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 8px; cursor: pointer; font-size: 0.8rem; }
+.shop-secs { max-width: 1100px; margin: 0 auto; padding: 16px 12px 40px; display: grid; gap: 12px; }
+.shop-sec { border: 1px solid color-mix(in srgb, var(--gold, #c9a24b) 25%, transparent); border-radius: 14px; scroll-margin-top: 150px; background: color-mix(in srgb, var(--card, #141418) 80%, transparent); }
+.shop-sec > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px; min-height: 56px; }
+.shop-sec > summary::-webkit-details-marker { display: none; }
+.shop-sec > summary::after { content: "+"; font-size: 1.4rem; line-height: 1; opacity: 0.8; }
+.shop-sec[open] > summary::after { content: "\2212"; }
+.shop-sec__title { margin: 0; font-size: 1.1rem; }
+.shop-sec__lead { margin: 2px 0 0; opacity: 0.75; font-size: 0.9rem; }
+.shop-sec__count { opacity: 0.7; font-size: 0.85rem; margin-left: auto; white-space: nowrap; }
+.shop-sec__body { padding: 0 12px 16px; }
+@media (min-width: 720px) { .shop-jump { top: 73px; } .shop-secs { padding: 24px 24px 56px; } .shop-sec > summary { padding: 18px 22px; } .shop-sec__body { padding: 0 22px 22px; } }

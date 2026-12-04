@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { join, dirname } from "node:path";
 import { buildShelves } from "../lib/shop/catalogue.ts";
-import { gradeAll, visibleShelves } from "../lib/shop/grader.ts";
+import { gradeAll, visibleShelves, enquireShelves } from "../lib/shop/grader.ts";
 import { loadConfigs } from "../lib/shop/loader.ts";
 import { entryFromProduct } from "../lib/shop/entries.ts";
 import { gradeEntry, verifyReady, REAL_CTX } from "../lib/shop/entry_grade.ts";
@@ -41,11 +41,13 @@ const productGate = (slug) => readyEntries.has(slug);
 
 const graded = gradeAll(buildShelves({ offers, products, configs, links, productGate }));
 const shown = visibleShelves(graded);
+const enquire = enquireShelves(graded);
 const out = {
   generated_by: "scripts/build_shop.mjs",
-  counts: { total: graded.length, graded_pass: shown.length, graded_fail: graded.length - shown.length, ungraded_shown: 0 },
+  counts: { total: graded.length, graded_pass: shown.length, graded_fail: graded.length - shown.length, enquire: enquire.length, ungraded_shown: 0 },
   products: { total: entries.length, ready: readyEntries.size, check: entries.length - readyEntries.size, passing_all_checks: entryGrades.filter((x) => x.g.pass).length },
   shelves: shown,
+  enquire,
 };
 const text = JSON.stringify(out, null, 1) + "\n";
 const target = join(root, "lib/shop/shelves.json");

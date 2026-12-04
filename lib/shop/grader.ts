@@ -80,3 +80,13 @@ export function gradeAll(shelves: Shelf[]): GradedShelf[] {
 export function visibleShelves(graded: GradedShelf[]): GradedShelf[] {
   return graded.filter((s) => s && s.grade && s.grade.pass === true && gradeShelf(s).pass);
 }
+
+// Enquire tier (Kyle 2026-12-04: the shop shows the whole catalogue, sectioned). A SOON shelf is not buyable, so it never joins visibleShelves.
+// It may be LISTED as "Enquire" only when it is real, honest copy and its single failing check is availability-true. Every other check must pass.
+export function enquireShelves(graded: GradedShelf[]): GradedShelf[] {
+  return graded.filter((s) => {
+    if (!s || !s.grade || s.availability !== "SOON" || s.buyUrl !== null) return false;
+    const g = gradeShelf(s);
+    return !g.pass && g.checks.filter((c) => !c.ok).every((c) => c.id === "availability-true") && g.checks.some((c) => c.id === "availability-true" && !c.ok);
+  });
+}

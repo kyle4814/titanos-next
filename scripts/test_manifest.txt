@@ -56,6 +56,7 @@ node scripts/test_onboarding.mjs
 node scripts/test_pro_seat.mjs
 node scripts/build_shop.mjs --check
 node scripts/test_shop.mjs
+node --experimental-strip-types --no-warnings scripts/test_shop_sections.mjs
 node scripts/test_shelf_types.mjs
 bash scripts/test_shelf_types_mutants.sh
 node --experimental-strip-types scripts/test_concierge.mjs
