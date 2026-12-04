@@ -695,7 +695,7 @@ https://titanos.tech/essential-eight/controls
 
 ## Complete route index (every page in the sitemap)
 
-635 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
+655 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
 
 ### Home
 
@@ -773,11 +773,31 @@ https://titanos.tech/essential-eight/controls
 ### /case-studies
 
 - https://titanos.tech/case-studies
+- https://titanos.tech/case-studies/ai-app-production-readiness-review
+- https://titanos.tech/case-studies/ai-course-or-training-app-with-coach
+- https://titanos.tech/case-studies/ai-email-triage-assistant
+- https://titanos.tech/case-studies/ai-lead-capture-booking-assistant
+- https://titanos.tech/case-studies/ai-mvp-web-app-build
+- https://titanos.tech/case-studies/ai-receptionist-missed-call-follow-up
+- https://titanos.tech/case-studies/crm-quote-follow-up-automation
+- https://titanos.tech/case-studies/custom-mcp-server-for-claude
 - https://titanos.tech/case-studies/dealer-command-centre
+- https://titanos.tech/case-studies/dealership-command-centre-dashboard
+- https://titanos.tech/case-studies/email-authentication-spf-dkim-dmarc-setup
+- https://titanos.tech/case-studies/multi-agent-ai-command-centre
+- https://titanos.tech/case-studies/n8n-ai-automation-workflow-monitored
+- https://titanos.tech/case-studies/product-assistant-for-manufacturer
+- https://titanos.tech/case-studies/python-stock-scanner
+- https://titanos.tech/case-studies/rag-chatbot-over-documents
 - https://titanos.tech/case-studies/sales-coaching-course
+- https://titanos.tech/case-studies/short-form-video-editing-captions
 - https://titanos.tech/case-studies/sika-product-assistant
+- https://titanos.tech/case-studies/software-qa-test-automation
 - https://titanos.tech/case-studies/titanos-engine
 - https://titanos.tech/case-studies/trading-app
+- https://titanos.tech/case-studies/web-scraping-lead-generation
+- https://titanos.tech/case-studies/whatsapp-ai-chat-automation
+- https://titanos.tech/case-studies/zendesk-support-agent-slack-escalation
 
 ### /compare
 

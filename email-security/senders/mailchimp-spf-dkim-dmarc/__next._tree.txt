@@ -7,4 +7,4 @@
 :HL["/_next/static/chunks/3a3_wr7q7px8e.css","style"]
 :HL["/_next/static/chunks/0oks5ylfcxy7f.css","style"]
 :HL["/_next/static/chunks/0r2u8r696t1-d.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"email-security","param":null,"prefetchHints":0,"slots":{"children":{"name":"senders","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"mailchimp-spf-dkim-dmarc","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}}}},"staleTime":300,"buildId":"zpp5X4vk5oWTPGHu7dT4a"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"email-security","param":null,"prefetchHints":0,"slots":{"children":{"name":"senders","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"mailchimp-spf-dkim-dmarc","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}}}},"staleTime":300,"buildId":"3hXGQ2ntBsA5vesBxmwyk"}
