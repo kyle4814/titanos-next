@@ -84,7 +84,7 @@ export default function CaseStudies() {
         <h2 style={{ color: "var(--pe-text)", fontWeight: 700, fontSize: 26, textAlign: "center", margin: "72px 0 10px" }}>Demo projects</h2>
         <p className="pe-muted" style={{ textAlign: "center", maxWidth: "60ch", margin: "0 auto 28px", fontSize: "var(--pe-fs-body)", lineHeight: 1.7 }}>
           Sample work I built to show how I deliver the jobs I offer. There is no client behind any of these, the data is invented, and every number is
-          from the demo&apos;s own test run on 4 December 2026. They are not business results.
+          from the demo&apos;s own test run. They are not business results.
         </p>
         <div className={`${s.bento} ${s.wide}`}>
           {DEMOS.map((c) => (
