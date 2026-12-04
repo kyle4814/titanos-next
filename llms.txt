@@ -72,7 +72,7 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 
 ## Complete route index (every page in the sitemap)
 
-336 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
+635 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
 
 ### Home
 
@@ -159,12 +159,28 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 ### /compare
 
 - https://titanos.tech/compare
+- https://titanos.tech/compare/authenticator-app-vs-sms-vs-hardware-key-mfa
+- https://titanos.tech/compare/backup-vs-disaster-recovery-for-small-business
+- https://titanos.tech/compare/cyber-insurance-vs-self-insuring-small-business
+- https://titanos.tech/compare/cyber-security-audit-vs-essential-eight-assessment
 - https://titanos.tech/compare/diy-privacy-policy-vs-professional-review
+- https://titanos.tech/compare/dmarc-none-vs-quarantine-vs-reject
+- https://titanos.tech/compare/email-security-gateway-vs-built-in-protection
 - https://titanos.tech/compare/essential-eight-self-assessment-vs-independent-assessment
+- https://titanos.tech/compare/essential-eight-vs-cis-controls-vs-nist-csf
+- https://titanos.tech/compare/essential-eight-vs-iso-27001-vs-soc-2
+- https://titanos.tech/compare/free-vs-paid-dmarc-monitoring-tools
+- https://titanos.tech/compare/in-house-it-vs-outsourced-it-security
 - https://titanos.tech/compare/managed-service-provider-vs-compliance-specialist
+- https://titanos.tech/compare/marketing-subdomain-vs-main-domain-for-bulk-email
+- https://titanos.tech/compare/microsoft-365-vs-google-workspace-email-security
 - https://titanos.tech/compare/one-off-audit-vs-monthly-monitoring
+- https://titanos.tech/compare/password-manager-vs-browser-saved-passwords-for-business
+- https://titanos.tech/compare/penetration-test-vs-vulnerability-scan
 - https://titanos.tech/compare/privacy-policy-generator-vs-tailored-policy
 - https://titanos.tech/compare/small-business-exemption-vs-app-entity
+- https://titanos.tech/compare/spam-act-consent-vs-privacy-act-consent-for-email
+- https://titanos.tech/compare/spf-vs-dkim-vs-dmarc
 
 ### /compliance
 
@@ -186,6 +202,72 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 
 - https://titanos.tech/credits
 
+### /cyber-insurance
+
+- https://titanos.tech/cyber-insurance
+- https://titanos.tech/cyber-insurance/backups-requirement-for-cyber-insurance
+- https://titanos.tech/cyber-insurance/cyber-insurance-and-essential-eight-alignment
+- https://titanos.tech/cyber-insurance/cyber-insurance-and-external-domain-scans
+- https://titanos.tech/cyber-insurance/cyber-insurance-application-declined-reasons
+- https://titanos.tech/cyber-insurance/cyber-insurance-broker-vs-direct-comparison
+- https://titanos.tech/cyber-insurance/cyber-insurance-business-interruption-cover-explained
+- https://titanos.tech/cyber-insurance/cyber-insurance-claim-denied-common-reasons
+- https://titanos.tech/cyber-insurance/cyber-insurance-cost-for-small-business-australia
+- https://titanos.tech/cyber-insurance/cyber-insurance-excess-and-limits-how-to-choose
+- https://titanos.tech/cyber-insurance/cyber-insurance-for-it-providers-and-msps
+- https://titanos.tech/cyber-insurance/cyber-insurance-for-medical-and-allied-health-practices
+- https://titanos.tech/cyber-insurance/cyber-insurance-for-sole-traders-and-contractors
+- https://titanos.tech/cyber-insurance/cyber-insurance-notification-and-forensic-costs-cover
+- https://titanos.tech/cyber-insurance/cyber-insurance-regulatory-fines-cover-australia
+- https://titanos.tech/cyber-insurance/cyber-insurance-renewal-questions-and-preparation
+- https://titanos.tech/cyber-insurance/cyber-insurance-vs-professional-indemnity
+- https://titanos.tech/cyber-insurance/cyber-insurance-waiting-periods-and-retroactive-dates
+- https://titanos.tech/cyber-insurance/do-i-need-cyber-insurance-small-business
+- https://titanos.tech/cyber-insurance/endpoint-detection-and-response-requirement
+- https://titanos.tech/cyber-insurance/first-24-hours-of-a-cyber-claim
+- https://titanos.tech/cyber-insurance/how-to-read-a-cyber-insurance-proposal-form
+- https://titanos.tech/cyber-insurance/incident-response-plan-requirement
+- https://titanos.tech/cyber-insurance/multi-factor-authentication-requirement
+- https://titanos.tech/cyber-insurance/patching-requirement-for-cyber-insurance
+- https://titanos.tech/cyber-insurance/ransomware-cover-and-sublimits
+- https://titanos.tech/cyber-insurance/social-engineering-and-invoice-fraud-cover
+- https://titanos.tech/cyber-insurance/staff-security-awareness-training-requirement
+- https://titanos.tech/cyber-insurance/what-cyber-insurance-covers-and-excludes
+- https://titanos.tech/cyber-insurance/what-drives-cyber-insurance-premiums
+
+### /data-breach
+
+- https://titanos.tech/data-breach
+- https://titanos.tech/data-breach/breach-by-staff-snooping-on-records
+- https://titanos.tech/data-breach/breach-involving-driver-licence-or-passport-details
+- https://titanos.tech/data-breach/breach-involving-health-records-at-a-small-clinic
+- https://titanos.tech/data-breach/breach-involving-tax-file-numbers
+- https://titanos.tech/data-breach/business-email-compromise-invoice-redirect-breach
+- https://titanos.tech/data-breach/compromised-microsoft-365-account-inbox-rules
+- https://titanos.tech/data-breach/credential-stuffing-cloud-account-breach
+- https://titanos.tech/data-breach/data-breach-involving-children-or-students
+- https://titanos.tech/data-breach/data-breach-register-and-assessment-record
+- https://titanos.tech/data-breach/data-breach-when-the-oaic-contacts-you
+- https://titanos.tech/data-breach/email-sent-to-the-wrong-person
+- https://titanos.tech/data-breach/ex-employee-takes-client-data
+- https://titanos.tech/data-breach/lost-or-stolen-phone-with-business-email
+- https://titanos.tech/data-breach/misconfigured-cloud-storage-exposed-files
+- https://titanos.tech/data-breach/notifying-affected-individuals-sample-wording
+- https://titanos.tech/data-breach/notifying-the-oaic-step-by-step
+- https://titanos.tech/data-breach/payroll-or-employee-records-breach
+- https://titanos.tech/data-breach/phishing-mailbox-takeover-breach
+- https://titanos.tech/data-breach/printed-records-lost-or-left-in-public
+- https://titanos.tech/data-breach/ransomware-attack-notifiable-data-breach
+- https://titanos.tech/data-breach/ransomware-attack-recovery-timeline
+- https://titanos.tech/data-breach/serious-harm-assessment-worked-examples
+- https://titanos.tech/data-breach/stolen-or-lost-laptop-data-breach
+- https://titanos.tech/data-breach/supplier-or-cloud-provider-breach
+- https://titanos.tech/data-breach/thirty-day-assessment-period-for-a-suspected-breach
+- https://titanos.tech/data-breach/usb-or-external-drive-lost-with-client-data
+- https://titanos.tech/data-breach/website-form-or-checkout-skimming-breach
+- https://titanos.tech/data-breach/website-hacked-customer-data-exposed
+- https://titanos.tech/data-breach/wrong-patient-or-wrong-client-document-sent-by-post-or-portal
+
 ### /declaration
 
 - https://titanos.tech/declaration
@@ -205,6 +287,74 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 ### /email-security
 
 - https://titanos.tech/email-security/compare
+- https://titanos.tech/email-security/errors
+- https://titanos.tech/email-security/errors/arc-authenticated-received-chain-explained
+- https://titanos.tech/email-security/errors/bimi-requirements-for-small-business
+- https://titanos.tech/email-security/errors/bounce-550-5-7-1-dmarc-rejection
+- https://titanos.tech/email-security/errors/dkim-2048-bit-vs-1024-bit-keys
+- https://titanos.tech/email-security/errors/dkim-body-hash-did-not-verify
+- https://titanos.tech/email-security/errors/dkim-fails-after-forwarding-and-mailing-lists
+- https://titanos.tech/email-security/errors/dkim-key-too-long-for-dns-txt
+- https://titanos.tech/email-security/errors/dkim-rotating-keys-and-selectors
+- https://titanos.tech/email-security/errors/dkim-selector-not-found
+- https://titanos.tech/email-security/errors/dmarc-alignment-failure-spf-vs-dkim
+- https://titanos.tech/email-security/errors/dmarc-aspf-adkim-strict-vs-relaxed
+- https://titanos.tech/email-security/errors/dmarc-multiple-records-error
+- https://titanos.tech/email-security/errors/dmarc-p-none-to-quarantine-to-reject
+- https://titanos.tech/email-security/errors/dmarc-pct-tag-gradual-rollout
+- https://titanos.tech/email-security/errors/dmarc-record-not-found-or-invalid
+- https://titanos.tech/email-security/errors/dmarc-record-published-on-wrong-hostname
+- https://titanos.tech/email-security/errors/dmarc-reports-from-unknown-senders-what-to-do
+- https://titanos.tech/email-security/errors/dmarc-rua-report-address-not-authorised
+- https://titanos.tech/email-security/errors/dmarc-ruf-forensic-reports-explained
+- https://titanos.tech/email-security/errors/dmarc-subdomain-policy-sp-tag
+- https://titanos.tech/email-security/errors/dmarc-txt-record-too-long-or-split-quotes
+- https://titanos.tech/email-security/errors/email-forwarding-breaks-spf
+- https://titanos.tech/email-security/errors/email-header-analysis-spf-dkim-dmarc-pass-fail
+- https://titanos.tech/email-security/errors/emails-going-to-spam-after-dmarc-reject
+- https://titanos.tech/email-security/errors/gmail-yahoo-bulk-sender-rules-rejections
+- https://titanos.tech/email-security/errors/how-to-check-if-your-domain-can-be-spoofed
+- https://titanos.tech/email-security/errors/mta-sts-and-tls-rpt-for-small-business
+- https://titanos.tech/email-security/errors/multiple-spf-records-permerror
+- https://titanos.tech/email-security/errors/null-spf-and-dmarc-for-parked-domains
+- https://titanos.tech/email-security/errors/reading-dmarc-aggregate-reports
+- https://titanos.tech/email-security/errors/someone-is-sending-emails-pretending-to-be-my-domain
+- https://titanos.tech/email-security/errors/spf-flattening-pros-and-cons
+- https://titanos.tech/email-security/errors/spf-ip4-vs-include-vs-a-mx-mechanisms
+- https://titanos.tech/email-security/errors/spf-record-syntax-errors-and-typos
+- https://titanos.tech/email-security/errors/spf-softfail-vs-hardfail
+- https://titanos.tech/email-security/errors/spf-too-many-dns-lookups
+- https://titanos.tech/email-security/errors/spf-void-lookup-limit-permerror
+- https://titanos.tech/email-security/senders
+- https://titanos.tech/email-security/senders/activecampaign-domain-authentication
+- https://titanos.tech/email-security/senders/amazon-ses-spf-dkim-dmarc
+- https://titanos.tech/email-security/senders/brevo-spf-dkim-dmarc
+- https://titanos.tech/email-security/senders/campaign-monitor-domain-authentication
+- https://titanos.tech/email-security/senders/cloudflare-dns-email-security-records
+- https://titanos.tech/email-security/senders/constant-contact-domain-authentication
+- https://titanos.tech/email-security/senders/crazy-domain-dns-email-security-records
+- https://titanos.tech/email-security/senders/godaddy-dns-email-security-records
+- https://titanos.tech/email-security/senders/google-workspace-third-party-senders
+- https://titanos.tech/email-security/senders/hubspot-marketing-email-authentication
+- https://titanos.tech/email-security/senders/klaviyo-sending-domain-setup
+- https://titanos.tech/email-security/senders/mailchimp-spf-dkim-dmarc
+- https://titanos.tech/email-security/senders/mailerlite-domain-authentication
+- https://titanos.tech/email-security/senders/mailgun-domain-authentication
+- https://titanos.tech/email-security/senders/microsoft-365-third-party-senders
+- https://titanos.tech/email-security/senders/myob-and-servicem8-emails-from-your-domain
+- https://titanos.tech/email-security/senders/namecheap-dns-email-security-records
+- https://titanos.tech/email-security/senders/netregistry-dns-email-security-records
+- https://titanos.tech/email-security/senders/postmark-dkim-and-return-path
+- https://titanos.tech/email-security/senders/salesforce-email-authentication
+- https://titanos.tech/email-security/senders/sendgrid-domain-authentication
+- https://titanos.tech/email-security/senders/shopify-email-domain-authentication
+- https://titanos.tech/email-security/senders/squarespace-domain-email-authentication
+- https://titanos.tech/email-security/senders/ventraip-dns-email-security-records
+- https://titanos.tech/email-security/senders/wix-domain-email-authentication
+- https://titanos.tech/email-security/senders/wordpress-woocommerce-smtp-authentication
+- https://titanos.tech/email-security/senders/xero-invoice-emails-spf-dkim
+- https://titanos.tech/email-security/senders/zendesk-support-email-authentication
+- https://titanos.tech/email-security/senders/zoho-mail-spf-dkim-dmarc
 - https://titanos.tech/email-security/setup
 - https://titanos.tech/email-security/setup/cloudflare
 - https://titanos.tech/email-security/setup/crazy-domains
@@ -222,23 +372,61 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 
 ### /essential-eight
 
+- https://titanos.tech/essential-eight/controls
+- https://titanos.tech/essential-eight/controls/application-control
+- https://titanos.tech/essential-eight/controls/configuring-microsoft-office-macro-settings
+- https://titanos.tech/essential-eight/controls/essential-eight-and-cloud-saas-apps
+- https://titanos.tech/essential-eight/controls/essential-eight-and-the-ism-how-they-relate
+- https://titanos.tech/essential-eight/controls/essential-eight-cost-for-small-business
+- https://titanos.tech/essential-eight/controls/essential-eight-first-90-days-roadmap
+- https://titanos.tech/essential-eight/controls/essential-eight-for-google-workspace-businesses
+- https://titanos.tech/essential-eight/controls/essential-eight-for-macs-and-mixed-fleets
+- https://titanos.tech/essential-eight/controls/essential-eight-for-microsoft-365-businesses
+- https://titanos.tech/essential-eight/controls/essential-eight-for-remote-and-hybrid-staff
+- https://titanos.tech/essential-eight/controls/essential-eight-scoping-your-environment
+- https://titanos.tech/essential-eight/controls/essential-eight-with-microsoft-intune
+- https://titanos.tech/essential-eight/controls/essential-eight-with-no-it-staff
+- https://titanos.tech/essential-eight/controls/how-asd-assesses-essential-eight-evidence
+- https://titanos.tech/essential-eight/controls/immutable-and-offline-backups-for-ransomware
+- https://titanos.tech/essential-eight/controls/maturity-level-one-checklist
+- https://titanos.tech/essential-eight/controls/maturity-level-three-overview
+- https://titanos.tech/essential-eight/controls/maturity-level-two-checklist
+- https://titanos.tech/essential-eight/controls/moving-from-maturity-level-one-to-two
+- https://titanos.tech/essential-eight/controls/multi-factor-authentication
+- https://titanos.tech/essential-eight/controls/patching-applications
+- https://titanos.tech/essential-eight/controls/patching-operating-systems
+- https://titanos.tech/essential-eight/controls/patching-timeframes-for-internet-facing-services
+- https://titanos.tech/essential-eight/controls/phishing-resistant-mfa-and-passkeys
+- https://titanos.tech/essential-eight/controls/regular-backups-essential-eight
+- https://titanos.tech/essential-eight/controls/restricting-administrative-privileges
+- https://titanos.tech/essential-eight/controls/separate-admin-accounts-setup
+- https://titanos.tech/essential-eight/controls/user-application-hardening
+- https://titanos.tech/essential-eight/controls/vulnerability-scanning-for-essential-eight
 - https://titanos.tech/essential-eight/for
 - https://titanos.tech/essential-eight/for/accounting-firms
 - https://titanos.tech/essential-eight/for/accounting-practices
 - https://titanos.tech/essential-eight/for/aged-care-providers
+- https://titanos.tech/essential-eight/for/architecture-practices
 - https://titanos.tech/essential-eight/for/builders-and-construction
+- https://titanos.tech/essential-eight/for/charities-and-not-for-profits
+- https://titanos.tech/essential-eight/for/childcare-centres
 - https://titanos.tech/essential-eight/for/commonwealth-government-suppliers
 - https://titanos.tech/essential-eight/for/dental-practices
+- https://titanos.tech/essential-eight/for/engineering-consultancies
 - https://titanos.tech/essential-eight/for/financial-advice-firms
+- https://titanos.tech/essential-eight/for/it-managed-service-providers
 - https://titanos.tech/essential-eight/for/law-firms
 - https://titanos.tech/essential-eight/for/logistics-and-transport
 - https://titanos.tech/essential-eight/for/manufacturers
+- https://titanos.tech/essential-eight/for/marketing-agencies
 - https://titanos.tech/essential-eight/for/medical-practices
 - https://titanos.tech/essential-eight/for/mortgage-brokers
 - https://titanos.tech/essential-eight/for/ndis-providers
 - https://titanos.tech/essential-eight/for/online-retailers
 - https://titanos.tech/essential-eight/for/real-estate-agencies
+- https://titanos.tech/essential-eight/for/recruitment-agencies
 - https://titanos.tech/essential-eight/for/schools-and-rtos
+- https://titanos.tech/essential-eight/for/veterinary-clinics
 
 ### /faq
 
@@ -447,11 +635,14 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 - https://titanos.tech/privacy-act/for/allied-health-practices
 - https://titanos.tech/privacy-act/for/bookkeepers
 - https://titanos.tech/privacy-act/for/builders
+- https://titanos.tech/privacy-act/for/car-dealerships
 - https://titanos.tech/privacy-act/for/charities-and-not-for-profits
 - https://titanos.tech/privacy-act/for/childcare-centres
+- https://titanos.tech/privacy-act/for/chiropractors-and-osteopaths
 - https://titanos.tech/privacy-act/for/conveyancers
 - https://titanos.tech/privacy-act/for/dental-practices
 - https://titanos.tech/privacy-act/for/financial-advisers
+- https://titanos.tech/privacy-act/for/funeral-directors
 - https://titanos.tech/privacy-act/for/general-practices
 - https://titanos.tech/privacy-act/for/gyms-and-fitness-studios
 - https://titanos.tech/privacy-act/for/hospitality-venues
@@ -459,9 +650,11 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 - https://titanos.tech/privacy-act/for/it-managed-service-providers
 - https://titanos.tech/privacy-act/for/law-firms
 - https://titanos.tech/privacy-act/for/marketing-agencies
+- https://titanos.tech/privacy-act/for/migration-agents
 - https://titanos.tech/privacy-act/for/mortgage-brokers
 - https://titanos.tech/privacy-act/for/ndis-providers
 - https://titanos.tech/privacy-act/for/online-stores
+- https://titanos.tech/privacy-act/for/optometrists
 - https://titanos.tech/privacy-act/for/pharmacies
 - https://titanos.tech/privacy-act/for/physiotherapy-clinics
 - https://titanos.tech/privacy-act/for/property-managers
@@ -469,9 +662,12 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 - https://titanos.tech/privacy-act/for/real-estate-agencies
 - https://titanos.tech/privacy-act/for/recruitment-agencies
 - https://titanos.tech/privacy-act/for/retail-shops
+- https://titanos.tech/privacy-act/for/security-and-investigation-firms
+- https://titanos.tech/privacy-act/for/self-storage-operators
 - https://titanos.tech/privacy-act/for/strata-managers
 - https://titanos.tech/privacy-act/for/tradies-home-services
 - https://titanos.tech/privacy-act/for/training-organisations-rtos
+- https://titanos.tech/privacy-act/for/travel-agencies
 - https://titanos.tech/privacy-act/for/veterinary-clinics
 - https://titanos.tech/privacy-act/notifiable-data-breaches
 - https://titanos.tech/privacy-act/serious-invasion-of-privacy-tort
@@ -484,25 +680,49 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 ### /privacy-law
 
 - https://titanos.tech/privacy-law
+- https://titanos.tech/privacy-law/act-health-records-privacy-and-access-act
 - https://titanos.tech/privacy-law/australian-capital-territory
 - https://titanos.tech/privacy-law/health-records-laws-by-state
 - https://titanos.tech/privacy-law/new-south-wales
 - https://titanos.tech/privacy-law/northern-territory
+- https://titanos.tech/privacy-law/northern-territory-information-act-contractors
+- https://titanos.tech/privacy-law/nsw-workplace-surveillance-act
 - https://titanos.tech/privacy-law/queensland
+- https://titanos.tech/privacy-law/queensland-information-privacy-act-contracted-service-providers
 - https://titanos.tech/privacy-law/south-australia
+- https://titanos.tech/privacy-law/south-australia-information-privacy-principles-contractors
 - https://titanos.tech/privacy-law/state-vs-federal-privacy-law
 - https://titanos.tech/privacy-law/tasmania
+- https://titanos.tech/privacy-law/tasmania-personal-information-protection-act-contractors
 - https://titanos.tech/privacy-law/victoria
+- https://titanos.tech/privacy-law/victoria-surveillance-devices-act
 - https://titanos.tech/privacy-law/western-australia
+- https://titanos.tech/privacy-law/western-australia-privacy-and-responsible-information-sharing-act
 
 ### /privacy-reform
 
 - https://titanos.tech/privacy-reform
+- https://titanos.tech/privacy-reform/app-11-reasonable-steps-technical-and-organisational-measures
 - https://titanos.tech/privacy-reform/automated-decision-making-transparency
 - https://titanos.tech/privacy-reform/automated-decision-tool-register
 - https://titanos.tech/privacy-reform/childrens-online-privacy-code
+- https://titanos.tech/privacy-reform/direct-marketing-opt-out-and-targeting-reforms
+- https://titanos.tech/privacy-reform/employee-records-exemption-reform
+- https://titanos.tech/privacy-reform/fair-and-reasonable-test-proposal
+- https://titanos.tech/privacy-reform/oaic-compliance-notices-explained
+- https://titanos.tech/privacy-reform/oaic-monitoring-and-investigation-powers-after-reform
 - https://titanos.tech/privacy-reform/oaic-penalty-tiers-and-infringement-notices
+- https://titanos.tech/privacy-reform/overseas-disclosure-prescribed-countries-reform
 - https://titanos.tech/privacy-reform/privacy-amendment-act-2024-overview
+- https://titanos.tech/privacy-reform/privacy-reform-and-ai-tools-in-small-business
+- https://titanos.tech/privacy-reform/privacy-reform-and-data-destruction-duty
+- https://titanos.tech/privacy-reform/privacy-reform-and-eligible-data-breach-declarations
+- https://titanos.tech/privacy-reform/privacy-reform-and-ransomware-payment-reporting
+- https://titanos.tech/privacy-reform/privacy-reform-checklist-for-small-business
+- https://titanos.tech/privacy-reform/privacy-reform-for-it-service-providers
+- https://titanos.tech/privacy-reform/privacy-reform-timeline-2026-2027
+- https://titanos.tech/privacy-reform/right-to-erasure-and-deletion-proposal
+- https://titanos.tech/privacy-reform/small-business-exemption-removal-tranche-two
 - https://titanos.tech/privacy-reform/statutory-tort-serious-invasions-of-privacy
 
 ### /products
@@ -530,12 +750,46 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 ### /questions
 
 - https://titanos.tech/questions
+- https://titanos.tech/questions/can-i-be-fined-for-poor-cyber-security-in-australia
+- https://titanos.tech/questions/can-i-keep-copies-of-staff-id-documents
+- https://titanos.tech/questions/can-i-put-client-data-into-chatgpt-or-ai-tools
+- https://titanos.tech/questions/can-i-record-phone-calls-with-customers
+- https://titanos.tech/questions/can-i-use-cctv-in-my-business
 - https://titanos.tech/questions/can-i-use-customer-emails-for-marketing
+- https://titanos.tech/questions/do-i-have-to-tell-customers-if-their-data-is-leaked
+- https://titanos.tech/questions/do-i-need-a-data-breach-register
+- https://titanos.tech/questions/do-i-need-a-privacy-officer-in-australia
 - https://titanos.tech/questions/do-i-need-a-privacy-policy
+- https://titanos.tech/questions/do-i-need-an-it-security-policy
 - https://titanos.tech/questions/do-i-need-consent-to-collect-health-information
+- https://titanos.tech/questions/do-i-need-consent-to-photograph-customers-or-staff
+- https://titanos.tech/questions/do-small-businesses-have-to-report-a-data-breach
+- https://titanos.tech/questions/does-the-privacy-act-apply-to-my-sole-trader-business
 - https://titanos.tech/questions/does-the-privacy-act-apply-under-3-million-turnover
+- https://titanos.tech/questions/how-do-i-know-if-my-email-account-has-been-hacked
+- https://titanos.tech/questions/how-do-i-know-if-my-email-has-been-hacked
+- https://titanos.tech/questions/how-do-i-stop-someone-spoofing-my-email-address
+- https://titanos.tech/questions/how-long-do-i-have-to-notify-a-data-breach
+- https://titanos.tech/questions/how-long-do-i-have-to-report-a-data-breach
+- https://titanos.tech/questions/how-long-does-essential-eight-take-to-implement
 - https://titanos.tech/questions/how-long-to-keep-customer-records-australia
+- https://titanos.tech/questions/how-often-should-staff-do-cyber-security-training
+- https://titanos.tech/questions/how-to-check-my-dmarc-record
+- https://titanos.tech/questions/how-to-set-up-dmarc-for-my-domain
+- https://titanos.tech/questions/is-a-tax-file-number-different-from-other-personal-information
+- https://titanos.tech/questions/is-dmarc-mandatory-in-australia
+- https://titanos.tech/questions/is-essential-eight-mandatory-for-private-business
+- https://titanos.tech/questions/what-are-the-australian-privacy-principles
+- https://titanos.tech/questions/what-does-spf-fail-mean
+- https://titanos.tech/questions/what-is-a-cyber-security-audit-for-small-business
 - https://titanos.tech/questions/what-is-a-notifiable-data-breach
+- https://titanos.tech/questions/what-is-business-email-compromise
+- https://titanos.tech/questions/what-is-dmarc-and-do-i-need-it
+- https://titanos.tech/questions/what-is-essential-eight-maturity-level-one
+- https://titanos.tech/questions/what-is-personal-information-under-the-privacy-act
+- https://titanos.tech/questions/what-is-sensitive-information-under-the-privacy-act
+- https://titanos.tech/questions/what-is-the-cyber-security-act-2024-for-small-business
+- https://titanos.tech/questions/what-is-the-penalty-for-a-data-breach-in-australia
 
 ### /refer
 
@@ -561,6 +815,38 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 
 - https://titanos.tech/shop
 
+### /spam-act
+
+- https://titanos.tech/spam-act
+- https://titanos.tech/spam-act/acma-formal-warnings-and-infringement-notices
+- https://titanos.tech/spam-act/acma-spam-complaint-what-happens-next
+- https://titanos.tech/spam-act/business-cards-and-trade-show-leads
+- https://titanos.tech/spam-act/business-to-business-email-and-the-spam-act
+- https://titanos.tech/spam-act/conspicuous-publication-of-work-email-addresses
+- https://titanos.tech/spam-act/do-not-call-register-for-small-business
+- https://titanos.tech/spam-act/express-vs-inferred-consent
+- https://titanos.tech/spam-act/purchased-lists-and-address-harvesting
+- https://titanos.tech/spam-act/referral-and-forward-to-a-friend-emails
+- https://titanos.tech/spam-act/sender-identification-requirements
+- https://titanos.tech/spam-act/sms-marketing-and-the-spam-act
+- https://titanos.tech/spam-act/spam-act-and-abandoned-cart-emails
+- https://titanos.tech/spam-act/spam-act-and-automated-sales-outreach-tools
+- https://titanos.tech/spam-act/spam-act-and-broken-or-ignored-unsubscribe-links
+- https://titanos.tech/spam-act/spam-act-and-charity-and-political-emails
+- https://titanos.tech/spam-act/spam-act-and-competition-entries-and-prize-draws
+- https://titanos.tech/spam-act/spam-act-and-customer-review-request-emails
+- https://titanos.tech/spam-act/spam-act-and-event-registration-emails
+- https://titanos.tech/spam-act/spam-act-and-franchise-or-group-company-sending
+- https://titanos.tech/spam-act/spam-act-and-linkedin-or-social-direct-messages
+- https://titanos.tech/spam-act/spam-act-and-pre-ticked-newsletter-sign-up-boxes
+- https://titanos.tech/spam-act/spam-act-and-sharing-lists-with-partners
+- https://titanos.tech/spam-act/spam-act-consent-records-what-to-keep
+- https://titanos.tech/spam-act/spam-act-for-recruitment-and-hr-emails
+- https://titanos.tech/spam-act/spam-act-penalties-and-acma-enforcement
+- https://titanos.tech/spam-act/spam-act-vs-privacy-act-direct-marketing
+- https://titanos.tech/spam-act/transactional-vs-marketing-messages
+- https://titanos.tech/spam-act/unsubscribe-requirements-five-working-days
+
 ### /speed
 
 - https://titanos.tech/speed
@@ -568,15 +854,37 @@ Evidence labels used on this site: MEASURED (read from a real record), REPRODUCE
 ### /templates
 
 - https://titanos.tech/templates
+- https://titanos.tech/templates/acceptable-use-policy-template
+- https://titanos.tech/templates/access-and-correction-request-procedure-template
+- https://titanos.tech/templates/backup-and-restore-test-log-template
+- https://titanos.tech/templates/business-email-compromise-response-checklist
+- https://titanos.tech/templates/byod-policy-template
 - https://titanos.tech/templates/collection-notice-template
+- https://titanos.tech/templates/cyber-insurance-evidence-pack-checklist
+- https://titanos.tech/templates/cyber-security-policy-for-small-business-template
+- https://titanos.tech/templates/data-breach-customer-notification-letter-template
 - https://titanos.tech/templates/data-breach-response-plan-template
+- https://titanos.tech/templates/data-retention-and-destruction-schedule-template
+- https://titanos.tech/templates/dmarc-monitoring-review-log-template
+- https://titanos.tech/templates/domain-and-dns-ownership-register-template
+- https://titanos.tech/templates/email-authentication-rollout-plan-template
+- https://titanos.tech/templates/email-sending-sources-inventory-template
+- https://titanos.tech/templates/essential-eight-evidence-register-template
 - https://titanos.tech/templates/essential-eight-self-assessment-checklist
 - https://titanos.tech/templates/incident-response-plan-template
 - https://titanos.tech/templates/ndb-notification-checklist
+- https://titanos.tech/templates/new-starter-and-leaver-access-checklist
+- https://titanos.tech/templates/password-and-mfa-policy-template
+- https://titanos.tech/templates/phishing-report-and-triage-procedure-template
+- https://titanos.tech/templates/privacy-complaint-handling-procedure-template
 - https://titanos.tech/templates/privacy-impact-assessment-template
 - https://titanos.tech/templates/privacy-policy-checklist
+- https://titanos.tech/templates/remote-work-security-policy-template
+- https://titanos.tech/templates/spoofed-domain-notification-checklist
 - https://titanos.tech/templates/staff-cyber-security-training-checklist
+- https://titanos.tech/templates/supplier-payment-change-verification-procedure-template
 - https://titanos.tech/templates/supplier-security-questionnaire
+- https://titanos.tech/templates/vendor-data-processing-agreement-checklist
 
 ### /terms
 

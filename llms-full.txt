@@ -212,11 +212,14 @@ https://titanos.tech/privacy-act/for
 - [The Privacy Act for allied health practices](https://titanos.tech/privacy-act/for/allied-health-practices) (last reviewed 2026-11-29): Occupational therapists, podiatrists, dietitians, speech pathologists and others hold health records. See which privacy rules apply and what NDIS work adds.
 - [The Privacy Act for bookkeepers and BAS agents](https://titanos.tech/privacy-act/for/bookkeepers) (last reviewed 2026-11-29): Bookkeepers hold bank feeds, payroll and TFN data for many clients. Learn when the Privacy Act applies, what BAS agents owe under the Code and what to do.
 - [The Privacy Act for builders and construction firms](https://titanos.tech/privacy-act/for/builders) (last reviewed 2026-11-29): Builders pass AU$3m turnover faster than most trades, and one year over the line ends the small business exemption. What it means for plans, finance and sites.
+- [The Privacy Act for car dealerships](https://titanos.tech/privacy-act/for/car-dealerships) (last reviewed 2026-12-01): Car dealers collect licences, finance applications and trade-in data. Learn whether the Privacy Act covers your dealership, the credit rules and a checklist.
 - [The Privacy Act for charities and not-for-profits](https://titanos.tech/privacy-act/for/charities-and-not-for-profits) (last reviewed 2026-11-29): Charities and not-for-profits are not exempt from the Privacy Act. See when it applies, how donor and client data is treated, and what to put in place.
 - [The Privacy Act for childcare centres](https://titanos.tech/privacy-act/for/childcare-centres) (last reviewed 2026-11-29): Childcare centres collect health, family and image data about children. See when the Privacy Act applies, what the National Regulations require and what to do.
+- [The Privacy Act for chiropractors and osteopaths](https://titanos.tech/privacy-act/for/chiropractors-and-osteopaths) (last reviewed 2026-12-01): Chiropractors and osteopaths are bound by the Privacy Act at any turnover. See what records you hold, what AHPRA boards expect and a checklist to work through.
 - [The Privacy Act for conveyancers](https://titanos.tech/privacy-act/for/conveyancers) (last reviewed 2026-11-29): Conveyancers hold identity documents, bank details and finance records. How the Privacy Act, identity checks, settlement fraud and AML/CTF duties fit together.
 - [The Privacy Act for dental practices](https://titanos.tech/privacy-act/for/dental-practices) (last reviewed 2026-11-29): A dental practice is covered by the Privacy Act whatever its turnover. See what x-rays, photos, labs and recalls mean for consent, records and breaches.
 - [The Privacy Act for financial advisers](https://titanos.tech/privacy-act/for/financial-advisers) (last reviewed 2026-11-29): Financial advisers hold health, super, TFN and family data. See how the Privacy Act, Corporations Act duties, ASIC reporting and AUSTRAC fit.
+- [Does the Privacy Act apply to funeral directors?](https://titanos.tech/privacy-act/for/funeral-directors) (last reviewed 2026-12-01): Many funeral directors sit under the AU$3 million small business line, but not all do. See when the Privacy Act applies, what you hold and a checklist.
 - [The Privacy Act for general practices](https://titanos.tech/privacy-act/for/general-practices) (last reviewed 2026-11-29): GP clinics hold the most sensitive records in the country. See how the Privacy Act, My Health Record, RACGP standards and AI scribes shape what you must do.
 - [The Privacy Act for gyms and fitness studios](https://titanos.tech/privacy-act/for/gyms-and-fitness-studios) (last reviewed 2026-11-29): Gyms hold injury histories, face or fingerprint access data and direct debits. Learn when the Privacy Act applies to a gym or studio and what to put in place.
 - [The Privacy Act for hospitality venues](https://titanos.tech/privacy-act/for/hospitality-venues) (last reviewed 2026-11-29): Booking lists, allergy notes, ID scanners and venue cameras mix personal and sensitive data. What the Privacy Act asks of cafes, restaurants, pubs and bars.
@@ -224,9 +227,11 @@ https://titanos.tech/privacy-act/for
 - [The Privacy Act for IT managed service providers](https://titanos.tech/privacy-act/for/it-managed-service-providers) (last reviewed 2026-11-29): An MSP holds the keys to its clients' data. See how the Privacy Act, breach notification and ASD guidance apply to your own business and to your customers.
 - [The Privacy Act for law firms](https://titanos.tech/privacy-act/for/law-firms) (last reviewed 2026-11-29): Whether the Privacy Act binds your law firm depends on turnover and what you do. Client confidentiality, breach duties and AML/CTF changes for firms, explained.
 - [The Privacy Act for marketing agencies](https://titanos.tech/privacy-act/for/marketing-agencies) (last reviewed 2026-11-29): Marketing agencies handle other people's customer lists. See how the Privacy Act, Spam Act and Do Not Call rules apply to list buying, email and tracking.
+- [The Privacy Act for migration agents](https://titanos.tech/privacy-act/for/migration-agents) (last reviewed 2026-12-01): Migration agents hold passports, police checks and family histories. See how the Privacy Act and OMARA's Code of Conduct apply to you, plus a checklist.
 - [The Privacy Act for mortgage brokers](https://titanos.tech/privacy-act/for/mortgage-brokers) (last reviewed 2026-11-29): A mortgage broker's files hold payslips, bank statements and credit reports. See how the Privacy Act, credit reporting rules and best interests duty fit.
 - [The Privacy Act for NDIS providers](https://titanos.tech/privacy-act/for/ndis-providers) (last reviewed 2026-11-29): NDIS providers hold health and disability records, so the Privacy Act applies whatever your turnover. Here is how it sits beside the NDIS Commission rules.
 - [The Privacy Act for Australian online stores](https://titanos.tech/privacy-act/for/online-stores) (last reviewed 2026-11-29): An online shop holds names, addresses, order history and tracking data. See when the Privacy Act applies, what pixels and email lists change, and what to fix.
+- [The Privacy Act for optometrists](https://titanos.tech/privacy-act/for/optometrists) (last reviewed 2026-12-01): Optometrists hold health information, so the Privacy Act applies whatever your turnover. See your duties, the Optometry Board's role and a practical checklist.
 - [The Privacy Act for pharmacies](https://titanos.tech/privacy-act/for/pharmacies) (last reviewed 2026-11-29): Dispensing is named as a health service in the Privacy Act. See how scripts, e-prescriptions, loyalty marketing, vaccines and delivery are affected.
 - [The Privacy Act for physiotherapy clinics](https://titanos.tech/privacy-act/for/physiotherapy-clinics) (last reviewed 2026-11-29): Physiotherapists are covered by the Privacy Act whatever their turnover, because they hold health information. What that means for records, breaches and staff.
 - [The Privacy Act for property managers](https://titanos.tech/privacy-act/for/property-managers) (last reviewed 2026-11-29): Rental applications, tenancy databases and utility connection referrals carry privacy duties. What managers must handle, with Queensland as the example.
@@ -234,9 +239,12 @@ https://titanos.tech/privacy-act/for
 - [The Privacy Act for real estate agencies](https://titanos.tech/privacy-act/for/real-estate-agencies) (last reviewed 2026-11-29): Sales agencies collect vendor, buyer and finance details and now carry AML/CTF duties. What the Privacy Act, marketing rules and settlement fraud mean for you.
 - [The Privacy Act for recruitment agencies](https://titanos.tech/privacy-act/for/recruitment-agencies) (last reviewed 2026-11-29): A recruitment agency often loses the small business exemption because it passes candidate details to clients. See what that means for CVs, checks and screening.
 - [The Privacy Act for retail shops](https://titanos.tech/privacy-act/for/retail-shops) (last reviewed 2026-11-29): Shop cameras, loyalty clubs, emailed receipts and store credit all raise privacy questions. A plain Australian guide for a bricks and mortar retailer.
+- [The Privacy Act for security and investigation firms](https://titanos.tech/privacy-act/for/security-and-investigation-firms) (last reviewed 2026-12-01): Security and investigation firms collect footage, incident reports and background checks. See how the Privacy Act and state licensing apply, plus a checklist.
+- [The Privacy Act for self-storage operators](https://titanos.tech/privacy-act/for/self-storage-operators) (last reviewed 2026-12-01): Self-storage operators keep ID, payment details, gate logs and CCTV. See whether the Privacy Act covers your facility, which other laws apply and a checklist.
 - [The Privacy Act for strata managers](https://titanos.tech/privacy-act/for/strata-managers) (last reviewed 2026-11-29): Strata managers hold owner rolls, levy arrears, complaints and CCTV. How the Privacy Act meets each state's record access rights, with a practical checklist.
 - [The Privacy Act for tradies and home service businesses](https://titanos.tech/privacy-act/for/tradies-home-services) (last reviewed 2026-11-29): Does the Privacy Act cover a plumber, electrician or other tradie? A plain guide to the AU$3m exemption, its exceptions, job photos, door codes and fraud.
 - [The Privacy Act for registered training organisations](https://titanos.tech/privacy-act/for/training-organisations-rtos) (last reviewed 2026-11-29): A registered training organisation holds student identifiers, health details and reporting data. See how the Privacy Act and the USI rules apply to small RTOs.
+- [The Privacy Act for travel agencies](https://titanos.tech/privacy-act/for/travel-agencies) (last reviewed 2026-12-01): Travel agents hold passports, itineraries and health needs. Find out when the Privacy Act applies to your agency, overseas disclosure rules and a checklist.
 - [The Privacy Act for veterinary clinics](https://titanos.tech/privacy-act/for/veterinary-clinics) (last reviewed 2026-11-29): Animal records are not personal information, but your clients' details are. See when a vet clinic is covered by the Privacy Act and what the boards expect.
 
 ## The Essential Eight, industry by industry
@@ -246,81 +254,396 @@ https://titanos.tech/essential-eight/for
 - [Essential Eight level two for accounting firms](https://titanos.tech/essential-eight/for/accounting-firms) (last reviewed 2026-11-29): When a growing accounting firm should move from Essential Eight level one to level two, what changes at each strategy, and the tax agent and Privacy Act duties.
 - [The Essential Eight for accounting and bookkeeping practices](https://titanos.tech/essential-eight/for/accounting-practices) (last reviewed 2026-11-29): What the ASD Essential Eight asks of an accounting or bookkeeping practice at maturity level one, with the real timeframes, a sector checklist and sources.
 - [The Essential Eight for aged care providers](https://titanos.tech/essential-eight/for/aged-care-providers) (last reviewed 2026-11-29): How aged care providers can use Essential Eight maturity level one to protect resident records under the Aged Care Act 2024 and the Privacy Act.
+- [The Essential Eight for architecture practices](https://titanos.tech/essential-eight/for/architecture-practices) (last reviewed 2026-12-01): A plain guide to the ASD Essential Eight for an architecture practice: BIM and drawing files, client portals, likely expectations, threats and a checklist.
 - [The Essential Eight for builders and construction firms](https://titanos.tech/essential-eight/for/builders-and-construction) (last reviewed 2026-11-29): What ASD's Essential Eight maturity level one means for a builder: site devices, progress claim fraud, shared project tools, a checklist and sources.
+- [The Essential Eight for charities and not-for-profits](https://titanos.tech/essential-eight/for/charities-and-not-for-profits) (last reviewed 2026-12-01): Essential Eight guidance for charities and not-for-profits: donor records, volunteers, grant expectations, shared devices, threats and a numbered checklist.
+- [The Essential Eight for childcare centres](https://titanos.tech/essential-eight/for/childcare-centres) (last reviewed 2026-12-01): What the ASD Essential Eight means for a childcare centre: enrolment and parent apps, photos, staff records, likely expectations and a numbered checklist.
 - [The Essential Eight for suppliers to the Commonwealth Government](https://titanos.tech/essential-eight/for/commonwealth-government-suppliers) (last reviewed 2026-11-29): What a supplier to the Australian Government should know about the Essential Eight, contract security terms, the Privacy Act and DISP, plus a checklist.
 - [The Essential Eight for dental practices](https://titanos.tech/essential-eight/for/dental-practices) (last reviewed 2026-11-29): A practical guide to the ASD Essential Eight for dental practices: imaging computers, practice software, patient records, Privacy Act duties and a checklist.
+- [The Essential Eight for engineering consultancies](https://titanos.tech/essential-eight/for/engineering-consultancies) (last reviewed 2026-12-01): What the ASD Essential Eight means for an engineering consultancy: CAD and model files, client portals, likely maturity level, threats and a numbered checklist.
 - [The Essential Eight for financial advice firms](https://titanos.tech/essential-eight/for/financial-advice-firms) (last reviewed 2026-11-29): How the ASD Essential Eight supports an AFS licensee's duty to keep adequate risk management systems, with advice firm risks, breach reporting and a checklist.
+- [The Essential Eight for IT managed service providers](https://titanos.tech/essential-eight/for/it-managed-service-providers) (last reviewed 2026-12-01): What the ASD Essential Eight means for an IT managed service provider: RMM tools, privileged client access, expected maturity, threats and a checklist.
 - [The Essential Eight for law firms and legal practices](https://titanos.tech/essential-eight/for/law-firms) (last reviewed 2026-11-29): How a law firm can reach ASD Essential Eight maturity level one, and how that supports solicitor confidentiality, trust money and the new AUSTRAC duties.
 - [The Essential Eight for logistics and transport businesses](https://titanos.tech/essential-eight/for/logistics-and-transport) (last reviewed 2026-11-29): ASD's Essential Eight maturity level one for freight, courier and transport operators: dispatch systems, drivers, customers, ransomware and sources.
 - [The Essential Eight for small and mid-sized manufacturers](https://titanos.tech/essential-eight/for/manufacturers) (last reviewed 2026-11-29): How ASD's Essential Eight maturity level one applies to a small manufacturer: office and plant systems, ransomware, old machine PCs, a checklist and sources.
+- [The Essential Eight for marketing agencies](https://titanos.tech/essential-eight/for/marketing-agencies) (last reviewed 2026-12-01): What the ASD Essential Eight means for a marketing agency: client ad accounts, shared logins, CRM exports, expectations, threats and a numbered checklist.
 - [The Essential Eight for medical and general practices](https://titanos.tech/essential-eight/for/medical-practices) (last reviewed 2026-11-29): How the ASD Essential Eight applies to a medical or GP practice, tied to the Privacy Act, the My Health Records Rules 2026, a clinic checklist and sources.
 - [The Essential Eight for mortgage brokers](https://titanos.tech/essential-eight/for/mortgage-brokers) (last reviewed 2026-11-29): What the ASD Essential Eight means for a mortgage broker or credit representative, with credit licence duties, loan file risks, a checklist and primary sources.
 - [The Essential Eight for NDIS providers](https://titanos.tech/essential-eight/for/ndis-providers) (last reviewed 2026-11-29): What NDIS providers should do about the Essential Eight: participant information, the Practice Standards, shift notes on phones and a level one checklist.
 - [The Essential Eight for online retailers](https://titanos.tech/essential-eight/for/online-retailers) (last reviewed 2026-11-29): How ASD's Essential Eight maturity level one applies to an Australian online store: platform updates, plugins, staff roles, customer logins and backups.
 - [The Essential Eight for real estate agencies and property managers](https://titanos.tech/essential-eight/for/real-estate-agencies) (last reviewed 2026-11-29): A practical Essential Eight maturity level one plan for sales and property management agencies, covering tenant data, trust payments and AUSTRAC.
+- [The Essential Eight for recruitment agencies](https://titanos.tech/essential-eight/for/recruitment-agencies) (last reviewed 2026-12-01): What the ASD Essential Eight means for a recruitment agency: candidate databases, ID documents, payroll, client expectations, threats and a numbered checklist.
 - [The Essential Eight for schools and registered training organisations](https://titanos.tech/essential-eight/for/schools-and-rtos) (last reviewed 2026-11-29): Essential Eight maturity level one for independent schools and registered training organisations, with student identifier rules and VET data duties.
+- [The Essential Eight for veterinary clinics](https://titanos.tech/essential-eight/for/veterinary-clinics) (last reviewed 2026-12-01): How the ASD Essential Eight applies to a veterinary clinic: practice software, imaging, payments, owner records, likely expectations and a numbered checklist.
 
 ## Privacy law by state and territory
 
 https://titanos.tech/privacy-law
 
+- [ACT Health Records (Privacy and Access) Act 1997: duties for private health providers](https://titanos.tech/privacy-law/act-health-records-privacy-and-access-act) (last reviewed 2026-12-01): The ACT Health Records (Privacy and Access) Act 1997 and private health providers: who keeps records, patient access, the regulator and a checklist.
 - [Privacy law in the ACT for small business](https://titanos.tech/privacy-law/australian-capital-territory) (last reviewed 2026-11-29): ACT privacy law for small business: health records principles with the force of law, Territory privacy principles for contractors, and workplace rules.
 - [Health records laws by state and territory](https://titanos.tech/privacy-law/health-records-laws-by-state) (last reviewed 2026-11-29): Which Australian states have a health records Act for private providers (NSW, Victoria, ACT), who is covered, who regulates it, and what the others rely on.
 - [Privacy law in New South Wales for small business](https://titanos.tech/privacy-law/new-south-wales) (last reviewed 2026-11-29): NSW privacy law for small business: health records rules that reach private clinics, workplace surveillance notice, and recording consent under state law.
 - [Privacy law in the Northern Territory for small business](https://titanos.tech/privacy-law/northern-territory) (last reviewed 2026-11-29): Which privacy laws bind a Northern Territory business: the federal Privacy Act, the Information Act 2002 for Territory contractors and the NT recording offence.
+- [Northern Territory Information Act 2002: what a government contractor must do](https://titanos.tech/privacy-law/northern-territory-information-act-contractors) (last reviewed 2026-12-01): Working for Northern Territory government? How the Information Act 2002 binds a contract service provider, what the clause says and a plain checklist.
+- [The NSW Workplace Surveillance Act 2005: what a private employer must do](https://titanos.tech/privacy-law/nsw-workplace-surveillance-act) (last reviewed 2026-12-01): What the NSW Workplace Surveillance Act 2005 requires of a private employer: written notice, visible cameras, covert limits, banned areas and a checklist.
 - [Privacy law in Queensland for small business](https://titanos.tech/privacy-law/queensland) (last reviewed 2026-11-29): Which privacy laws apply to a small Queensland business: the federal Privacy Act, the Information Privacy Act 2009 for government work, and recording rules.
+- [Queensland Information Privacy Act 2009: duties of a contracted service provider](https://titanos.tech/privacy-law/queensland-information-privacy-act-contracted-service-providers) (last reviewed 2026-12-01): When a private business working for a Queensland agency is bound by the Information Privacy Act 2009: the contract rule, duties, complaints, checklist.
 - [Privacy law in South Australia for small business](https://titanos.tech/privacy-law/south-australia) (last reviewed 2026-11-29): South Australia has no state privacy Act. See how the federal Privacy Act, the PC012 instruction for contractors and the SA recording offence affect you.
+- [South Australia's Information Privacy Principles: what contractors must follow](https://titanos.tech/privacy-law/south-australia-information-privacy-principles-contractors) (last reviewed 2026-12-01): Supplying a South Australian government agency? How the Information Privacy Principles Instruction (PC012) reaches contractors, and what to put in place.
 - [State vs federal privacy law in Australia: which one applies to you](https://titanos.tech/privacy-law/state-vs-federal-privacy-law) (last reviewed 2026-11-29): How federal and state privacy laws divide in Australia: who each covers, where a small business meets the state rules, and which one to check first.
 - [Privacy law in Tasmania for small business](https://titanos.tech/privacy-law/tasmania) (last reviewed 2026-11-29): Tasmanian privacy law for small business: how the Personal Information Protection Act 2004 reaches contractors, its principles, the Ombudsman, recording rules.
+- [Tasmania's Personal Information Protection Act 2004: when a contractor is bound](https://titanos.tech/privacy-law/tasmania-personal-information-protection-act-contractors) (last reviewed 2026-12-01): How the Tasmanian Personal Information Protection Act 2004 reaches a private business through a personal information contract: principles, Ombudsman, checklist.
 - [Privacy law in Victoria for small business](https://titanos.tech/privacy-law/victoria) (last reviewed 2026-11-29): Victorian privacy law for small business: the Health Records Act 2001 and its 11 principles, the Privacy and Data Protection Act for government contractors.
+- [The Victorian Surveillance Devices Act 1999: recording rules for a private business](https://titanos.tech/privacy-law/victoria-surveillance-devices-act) (last reviewed 2026-12-01): How the Surveillance Devices Act 1999 (Vic) affects a private business: recording conversations, cameras, tracking devices, workplace toilets and a checklist.
 - [Privacy law in Western Australia for small business](https://titanos.tech/privacy-law/western-australia) (last reviewed 2026-11-29): Privacy law for a Western Australian business: the federal Privacy Act, the new state PRIS Act for government contractors, and the WA recording offence.
+- [Western Australia's PRIS Act 2024: what a private contractor needs to know](https://titanos.tech/privacy-law/western-australia-privacy-and-responsible-information-sharing-act) (last reviewed 2026-12-01): What the Western Australian PRIS Act 2024 means for a private contractor to a State agency: when it applies, the principles, the regulator, and what to do now.
 
 ## Privacy and security templates
 
 https://titanos.tech/templates
 
+- [An acceptable use policy template for Australian small business](https://titanos.tech/templates/acceptable-use-policy-template) (last reviewed 2026-12-01): A plain acceptable use policy template for Australian small business: devices, accounts, personal use, AI tools and how to disclose monitoring to staff.
+- [An access and correction request procedure template for Australian small business](https://titanos.tech/templates/access-and-correction-request-procedure-template) (last reviewed 2026-12-01): A procedure template for handling access and correction requests under APP 12 and 13, with the 30 day timeframe, refusal notices and common copying mistakes.
+- [A backup and restore test log template for Australian small business](https://titanos.tech/templates/backup-and-restore-test-log-template) (last reviewed 2026-12-01): A backup and restore test log template for Australian small business: the fields to record, how often to test and what an insurer or assessor wants to see.
+- [A business email compromise response checklist for the first day](https://titanos.tech/templates/business-email-compromise-response-checklist) (last reviewed 2026-12-01): A business email compromise response checklist for Australian small business: contain the account, protect payments, report to ReportCyber, check breach duties.
+- [A bring your own device (BYOD) policy template for Australian small business](https://titanos.tech/templates/byod-policy-template) (last reviewed 2026-12-01): A bring your own device policy template for Australian small business: which devices qualify, encryption, separating work data, lost phones and leavers.
 - [A privacy collection notice template for Australian small business](https://titanos.tech/templates/collection-notice-template) (last reviewed 2026-11-29): A plain-language collection notice template built on the ten matters in Australian Privacy Principle 5, with sample wording, timing and common mistakes.
+- [A cyber insurance evidence pack checklist for Australian small business](https://titanos.tech/templates/cyber-insurance-evidence-pack-checklist) (last reviewed 2026-12-01): The documents a cyber insurer may ask you to produce at proposal or claim time, and how to keep one evidence pack current. A checklist for small business.
+- [A one page cyber security policy template for Australian small business](https://titanos.tech/templates/cyber-security-policy-for-small-business-template) (last reviewed 2026-12-01): A one page cyber security policy structure for Australian small business: what to cover, who owns it, how staff acknowledge it and mistakes that make it fail.
+- [A data breach customer notification letter template for Australian businesses](https://titanos.tech/templates/data-breach-customer-notification-letter-template) (last reviewed 2026-12-01): The structure of a data breach notice to affected customers under section 26WK and 26WL of the Privacy Act, with what to include and what never to invent.
 - [A data breach response plan template for Australian small and mid-sized business](https://titanos.tech/templates/data-breach-response-plan-template) (last reviewed 2026-11-29): A fill-in data breach response plan template with roles, a first-hour runbook, an evidence log and a decision table, tied to Australian Privacy Act duties.
+- [A data retention and destruction schedule template for Australian small business](https://titanos.tech/templates/data-retention-and-destruction-schedule-template) (last reviewed 2026-12-01): A data retention and destruction schedule template for Australian small business: APP 11.2, how to set periods, who deletes what and how to prove it happened.
+- [A DMARC monitoring review log template for a monthly check](https://titanos.tech/templates/dmarc-monitoring-review-log-template) (last reviewed 2026-12-01): A monthly DMARC review log template for Australian small business: what to record from aggregate reports, who signs it off and how to act on what you find.
+- [A domain and DNS ownership register template for small business](https://titanos.tech/templates/domain-and-dns-ownership-register-template) (last reviewed 2026-12-01): A register template recording who holds your domain registrar and DNS logins, renewal dates and recovery contacts, so one lost login never locks you out.
+- [An email authentication rollout plan template for SPF, DKIM and DMARC](https://titanos.tech/templates/email-authentication-rollout-plan-template) (last reviewed 2026-12-01): A staged SPF, DKIM and DMARC rollout plan template for Australian small business, with named owners, dates and the mistakes that stall a copied plan.
+- [An email sending sources inventory template for your domain](https://titanos.tech/templates/email-sending-sources-inventory-template) (last reviewed 2026-12-01): A register template listing every system that sends email as your domain: columns, owners, SPF and DKIM status, and how to keep the register current.
+- [An Essential Eight evidence register template for Australian organisations](https://titanos.tech/templates/essential-eight-evidence-register-template) (last reviewed 2026-12-01): A register template for recording evidence against each Essential Eight control, so an assessor sees what is in place, where it is shown and when it was checked
 - [An Essential Eight self-assessment checklist for Australian small business](https://titanos.tech/templates/essential-eight-self-assessment-checklist) (last reviewed 2026-11-29): A working checklist to self-assess your business against the ASD Essential Eight at Maturity Level One, with the test for each strategy and evidence to keep.
 - [A cyber incident response plan template for Australian small business](https://titanos.tech/templates/incident-response-plan-template) (last reviewed 2026-11-29): A cyber incident response plan template for Australian small business: roles, first-hour steps, the 30 day breach assessment, notices and contacts.
 - [A notifiable data breach checklist and statement template for Australian entities](https://titanos.tech/templates/ndb-notification-checklist) (last reviewed 2026-11-29): Work through the Notifiable Data Breaches test in Part IIIC of the Privacy Act: eligible breach, 30-day assessment, statement contents and who to tell.
+- [A new starter and leaver access checklist for Australian small business](https://titanos.tech/templates/new-starter-and-leaver-access-checklist) (last reviewed 2026-12-01): A new starter and leaver access checklist for Australian small business: accounts, MFA enrolment, device return, access removal and the evidence to keep.
+- [A password and MFA policy template for Australian small business](https://titanos.tech/templates/password-and-mfa-policy-template) (last reviewed 2026-12-01): A password and multi-factor authentication policy template for Australian small business, built on ASD and NIST guidance: length, managers, MFA and exceptions.
+- [A phishing report and triage procedure template for staff and owners](https://titanos.tech/templates/phishing-report-and-triage-procedure-template) (last reviewed 2026-12-01): A phishing report and triage procedure template for Australian small business: how staff report, how you sort real threats from noise, and who acts.
+- [A privacy complaint handling procedure template for Australian small business](https://titanos.tech/templates/privacy-complaint-handling-procedure-template) (last reviewed 2026-12-01): A privacy complaint handling procedure template for Australian small business: what APP 1 requires, the sections to write and the mistakes that make it fail.
 - [A privacy impact assessment template for Australian organisations](https://titanos.tech/templates/privacy-impact-assessment-template) (last reviewed 2026-11-29): A fill-in privacy impact assessment template for Australian organisations: threshold questions, data flow map, APP risk table and a recommendations log.
 - [A privacy policy checklist for Australian businesses, built on APP 1](https://titanos.tech/templates/privacy-policy-checklist) (last reviewed 2026-11-29): A line-by-line privacy policy checklist built on APP 1.3 to 1.6 and the new automated decision rules, with a pre-publish review you can run in an afternoon.
+- [A remote work security policy template for Australian small business](https://titanos.tech/templates/remote-work-security-policy-template) (last reviewed 2026-12-01): A remote work security policy template for Australian small business: home router and wifi rules, shared devices, printing, public wifi and video meetings.
+- [A spoofed domain notification checklist for customers and regulators](https://titanos.tech/templates/spoofed-domain-notification-checklist) (last reviewed 2026-12-01): A checklist for when someone spoofs or lookalikes your domain: what to tell customers, who to report to (Scamwatch, ReportCyber) and how to harden DNS.
 - [A staff cyber security training checklist for Australian small business](https://titanos.tech/templates/staff-cyber-security-training-checklist) (last reviewed 2026-11-29): A practical staff cyber security training checklist for Australian small business: what to teach, when, how to prove it happened and the Privacy Act link.
+- [A supplier payment change verification procedure template](https://titanos.tech/templates/supplier-payment-change-verification-procedure-template) (last reviewed 2026-12-01): A call-back verification procedure template for supplier bank detail changes: who checks, how, what to record and the mistakes that defeat a copied rule.
 - [A supplier security questionnaire for Australian small business](https://titanos.tech/templates/supplier-security-questionnaire) (last reviewed 2026-11-29): A supplier security questionnaire for Australian small business: questions on data, access, breaches and overseas storage, with what a good answer looks like.
+- [A vendor data processing agreement checklist for Australian small business](https://titanos.tech/templates/vendor-data-processing-agreement-checklist) (last reviewed 2026-12-01): Clauses to ask IT, software and cloud suppliers for when they handle personal information, linked to APP 8 and APP 11, and the gaps in standard terms.
 
 ## Compliance comparisons
 
 https://titanos.tech/compare
 
+- [Authenticator app, SMS code or hardware key: which MFA should you use?](https://titanos.tech/compare/authenticator-app-vs-sms-vs-hardware-key-mfa) (last reviewed 2026-12-01): Hardware keys resist phishing best, authenticator apps beat SMS codes, and any MFA beats none. See how the three compare and which suits your business.
+- [Backup or disaster recovery: recovery time and recovery point explained](https://titanos.tech/compare/backup-vs-disaster-recovery-for-small-business) (last reviewed 2026-12-01): A backup is a copy of your data, disaster recovery is the plan and tools to run again. Compare them using recovery time and recovery point objectives.
+- [Cyber insurance or self-insuring: which suits a small business?](https://titanos.tech/compare/cyber-insurance-vs-self-insuring-small-business) (last reviewed 2026-12-01): Cyber insurance moves part of a loss to an insurer, self-insuring means you carry it. See when each fits a small Australian business, with the rules behind it.
+- [Cyber security audit or Essential Eight assessment: how the scope differs](https://titanos.tech/compare/cyber-security-audit-vs-essential-eight-assessment) (last reviewed 2026-12-01): A cyber security audit is broad and set by its scope, an Essential Eight assessment tests eight named strategies against a maturity level. See each scope.
 - [DIY privacy policy or professional review: which fits your business?](https://titanos.tech/compare/diy-privacy-policy-vs-professional-review) (last reviewed 2026-11-29): A privacy policy you write yourself compared with one a specialist reviews: what APP 1 requires, where DIY drafts go wrong, and when a review pays off.
+- [DMARC none, quarantine or reject: which policy should you publish?](https://titanos.tech/compare/dmarc-none-vs-quarantine-vs-reject) (last reviewed 2026-12-01): DMARC p=none only watches, quarantine sends failing mail to spam and reject blocks it. See what each policy does and which fits your business right now.
+- [Email security gateway or built-in protection: when is an add-on worth it?](https://titanos.tech/compare/email-security-gateway-vs-built-in-protection) (last reviewed 2026-12-01): A third-party gateway filters mail before it reaches your platform, while built-in protection is already in your mailbox plan. See when an add-on is worth it.
 - [Essential Eight self-assessment or independent assessment: which do you need?](https://titanos.tech/compare/essential-eight-self-assessment-vs-independent-assessment) (last reviewed 2026-11-29): ASD does not require independent certification of the Essential Eight, but contracts and regulators may. Compare self-assessment with an independent assessor.
+- [Essential Eight, CIS Controls or NIST CSF: choose by buyer requirement](https://titanos.tech/compare/essential-eight-vs-cis-controls-vs-nist-csf) (last reviewed 2026-12-01): Choose a cyber framework by what your buyer requires. Compare the Essential Eight, CIS Controls and NIST CSF on scope, size and who in Australia asks for each.
+- [Essential Eight, ISO 27001 or SOC 2: which does a small supplier need?](https://titanos.tech/compare/essential-eight-vs-iso-27001-vs-soc-2) (last reviewed 2026-12-01): Which framework does a small supplier need? Compare the Essential Eight, ISO 27001 and SOC 2 on scope, who checks you and which buyer asks for each.
+- [Free or paid DMARC monitoring tools: criteria for choosing](https://titanos.tech/compare/free-vs-paid-dmarc-monitoring-tools) (last reviewed 2026-12-01): DMARC reports arrive as unreadable XML, so a report processor helps. Compare free and paid tools by the criteria that matter, with no vendor ranking.
+- [In-house IT or outsourced IT security: staffing a 20 to 100 person firm](https://titanos.tech/compare/in-house-it-vs-outsourced-it-security) (last reviewed 2026-12-01): Should a 20 to 100 person firm hire security staff or outsource it? Compare coverage, accountability and fit, with the duties that stay with you either way.
 - [Managed IT provider or compliance specialist: who is responsible for what?](https://titanos.tech/compare/managed-service-provider-vs-compliance-specialist) (last reviewed 2026-11-29): A managed IT provider runs your systems, a compliance specialist checks what the law expects. See who owns which Privacy Act duty and what to ask each one.
+- [Marketing subdomain or main domain: where should bulk email come from?](https://titanos.tech/compare/marketing-subdomain-vs-main-domain-for-bulk-email) (last reviewed 2026-12-01): Sending newsletters from a subdomain keeps their reputation apart from your everyday mail. See how DMARC treats each choice and which one suits your business.
+- [Microsoft 365 or Google Workspace: which has better built-in email security?](https://titanos.tech/compare/microsoft-365-vs-google-workspace-email-security) (last reviewed 2026-12-01): Both platforms filter spam and phishing and support SPF, DKIM and DMARC, but plan tiers and admin work differ. Compare the built-in controls and what you set.
 - [One-off audit or monthly monitoring: which does your business need?](https://titanos.tech/compare/one-off-audit-vs-monthly-monitoring) (last reviewed 2026-11-29): A one-off privacy and security audit gives you a dated baseline, monthly monitoring catches what changes after it. See what each covers, misses and costs.
+- [Password manager or browser-saved passwords: what suits staff accounts?](https://titanos.tech/compare/password-manager-vs-browser-saved-passwords-for-business) (last reviewed 2026-12-01): Should staff save passwords in the browser or use a business password manager? Compare control, sharing, offboarding and recovery, and pick by team size.
+- [Penetration test or vulnerability scan: what each one delivers](https://titanos.tech/compare/penetration-test-vs-vulnerability-scan) (last reviewed 2026-12-01): A vulnerability scan lists known weaknesses, a penetration test shows what a skilled attacker could do with them. Compare output, effort and when to use each.
 - [Privacy policy generator or tailored policy: what is the difference?](https://titanos.tech/compare/privacy-policy-generator-vs-tailored-policy) (last reviewed 2026-11-29): An online privacy policy generator compared with a policy built from your own data map: what each produces, the APP 1.4 gaps to check, and who should use which.
 - [Small business exemption or APP entity: which are you?](https://titanos.tech/compare/small-business-exemption-vs-app-entity) (last reviewed 2026-11-29): Side by side: what a Privacy Act exempt small business must do compared with an APP entity, the exceptions that remove the exemption, and the option to opt in.
+- [Spam Act consent or Privacy Act consent: which applies to your email?](https://titanos.tech/compare/spam-act-consent-vs-privacy-act-consent-for-email) (last reviewed 2026-12-01): The Spam Act sets consent rules for sending commercial email and the Privacy Act for how you use the personal information behind it. See which applies to what.
+- [SPF, DKIM and DMARC: what each one does and why you need all three](https://titanos.tech/compare/spf-vs-dkim-vs-dmarc) (last reviewed 2026-12-01): SPF lists who may send for your domain, DKIM signs each message and DMARC decides what happens when checks fail. See how the three work as one set.
 
 ## Privacy and security questions, answered
 
 https://titanos.tech/questions
 
+- [Can I be fined for poor cyber security in Australia?](https://titanos.tech/questions/can-i-be-fined-for-poor-cyber-security-in-australia) (last reviewed 2026-12-01): Yes, if the Privacy Act covers you. APP 11 requires reasonable steps to protect personal information, and serious failures can bring civil penalties.
+- [Can I keep copies of my staff's identity documents?](https://titanos.tech/questions/can-i-keep-copies-of-staff-id-documents) (last reviewed 2026-12-01): You can check ID but should keep copies only if you can justify them. Work rights checks, APP 3, APP 9 and APP 11, and why 100 points is not an employer rule.
+- [Can I put client data into ChatGPT or other AI tools?](https://titanos.tech/questions/can-i-put-client-data-into-chatgpt-or-ai-tools) (last reviewed 2026-12-01): What the OAIC says about entering personal information into AI chatbots, how APP 6, 8 and 11 apply, and practical rules for a small Australian business.
+- [Can I record phone calls with my customers?](https://titanos.tech/questions/can-i-record-phone-calls-with-customers) (last reviewed 2026-12-01): Yes, if the caller knows and agrees. Federal interception law, state listening device Acts and APP 5 all point to one habit: tell them before you record.
+- [Can I use CCTV cameras in my Australian business?](https://titanos.tech/questions/can-i-use-cctv-in-my-business) (last reviewed 2026-12-01): Yes for security, with limits: signs, notice to staff, no cameras in toilets or change rooms, and no audio. What the Privacy Act and state laws require.
 - [Can I use customer email addresses for marketing under the Spam Act?](https://titanos.tech/questions/can-i-use-customer-emails-for-marketing) (last reviewed 2026-11-29): Yes if you have consent, which can be express or reasonably inferred from the relationship. The Spam Act rules on consent, sender details and unsubscribe.
+- [Do I have to tell customers if their data is leaked?](https://titanos.tech/questions/do-i-have-to-tell-customers-if-their-data-is-leaked) (last reviewed 2026-12-01): If a leak is likely to cause serious harm and the Privacy Act covers you, you must tell those affected. What the notice says, who gets it and how to send it.
+- [Do I need a data breach register?](https://titanos.tech/questions/do-i-need-a-data-breach-register) (last reviewed 2026-12-01): Australian law does not name a breach register, but the OAIC expects you to record incidents. Why a simple log protects you, and the minimum fields to keep.
+- [Do I need a privacy officer in my Australian business?](https://titanos.tech/questions/do-i-need-a-privacy-officer-in-australia) (last reviewed 2026-12-01): No law makes a private business appoint a privacy officer, but APP 1.2 expects someone to own privacy and handle complaints. Who to pick and what to give them.
 - [Do I need a privacy policy for my small business?](https://titanos.tech/questions/do-i-need-a-privacy-policy) (last reviewed 2026-11-29): Yes if the Privacy Act covers you, and often even if it does not. How to tell, what the policy must contain under APP 1.4, and where to publish it.
+- [Do I need an IT security policy for my small business?](https://titanos.tech/questions/do-i-need-an-it-security-policy) (last reviewed 2026-12-01): No law names an IT security policy for most small businesses, but you need written rules to show reasonable steps. Here is the short list to put on paper.
 - [Do I need consent to collect health information from clients?](https://titanos.tech/questions/do-i-need-consent-to-collect-health-information) (last reviewed 2026-11-29): Usually yes. Health information is sensitive, so APP 3.3 asks for consent and necessity, with a narrow permitted health situation. What a form should say.
+- [Do I need consent to photograph customers or staff?](https://titanos.tech/questions/do-i-need-consent-to-photograph-customers-or-staff) (last reviewed 2026-12-01): Taking a photo is not the problem, using it is. When a photo is personal information, when marketing use needs consent, and how to handle children.
+- [Do small businesses have to report a data breach in Australia?](https://titanos.tech/questions/do-small-businesses-have-to-report-a-data-breach) (last reviewed 2026-12-01): Many small businesses are outside the breach reporting scheme, but not all. Who is covered, which exceptions pull a small firm in, and what to do if unsure.
+- [Does the Privacy Act apply to my sole trader business?](https://titanos.tech/questions/does-the-privacy-act-apply-to-my-sole-trader-business) (last reviewed 2026-12-01): A sole trader is an organisation under the Privacy Act, usually exempt under AU$3 million turnover. The exceptions that switch it on, and what still applies.
 - [Does the Privacy Act apply to my business if turnover is under AU$3 million?](https://titanos.tech/questions/does-the-privacy-act-apply-under-3-million-turnover) (last reviewed 2026-11-29): Under AU$3 million turnover you are usually outside the Privacy Act, but five things can switch it back on. How turnover is counted and how to check yours.
+- [How do I know if my email account has been hacked?](https://titanos.tech/questions/how-do-i-know-if-my-email-account-has-been-hacked) (last reviewed 2026-12-01): Signs of a hacked email account include unknown sent mail, hidden forwarding rules and sign-ins from places you have not been. What to check and do first.
+- [How do I know if my business email has been hacked?](https://titanos.tech/questions/how-do-i-know-if-my-email-has-been-hacked) (last reviewed 2026-12-01): Signs a business mailbox has been taken over, how to check forwarding rules and sign-in logs in Microsoft 365 and Gmail, and the first steps to take today.
+- [How do I stop someone spoofing my email address?](https://titanos.tech/questions/how-do-i-stop-someone-spoofing-my-email-address) (last reviewed 2026-12-01): You cannot stop anyone typing your address, but SPF, DKIM and a DMARC reject policy make forged mail much harder to deliver. Steps for small businesses.
+- [How long do I have to notify a data breach in Australia?](https://titanos.tech/questions/how-long-do-i-have-to-notify-a-data-breach) (last reviewed 2026-12-01): Australia has a 30 day assessment limit and an as soon as practicable duty to notify, not a 72 hour deadline. How the clocks run and where 72 hours comes from.
+- [How long do I have to report a data breach?](https://titanos.tech/questions/how-long-do-i-have-to-report-a-data-breach) (last reviewed 2026-12-01): You get 30 days to assess a suspected breach, then must report as soon as practicable. How the two stages run, with day by day examples and common mistakes.
+- [How long does the Essential Eight take to implement?](https://titanos.tech/questions/how-long-does-essential-eight-take-to-implement) (last reviewed 2026-12-01): The time depends on size, devices, cloud tools and starting point, not a fixed number. See the factors that drive effort and how to plan a realistic path.
 - [How long should I keep customer records in Australia?](https://titanos.tech/questions/how-long-to-keep-customer-records-australia) (last reviewed 2026-11-29): There is no single period. Tax and company records run 5 to 7 years, employee records 7, and privacy law says delete the rest once you no longer need it.
+- [How often should staff do cyber security training?](https://titanos.tech/questions/how-often-should-staff-do-cyber-security-training) (last reviewed 2026-12-01): Do it when staff start, then on a regular cycle with short reminders between. What ASD and the OAIC say, and how to pick a rhythm you will keep.
+- [How do I check my DMARC record?](https://titanos.tech/questions/how-to-check-my-dmarc-record) (last reviewed 2026-12-01): Look up your DMARC record with a DNS tool, a command line query or an online checker, then read the policy tag. What each part of the record means.
+- [How do I set up DMARC for my domain?](https://titanos.tech/questions/how-to-set-up-dmarc-for-my-domain) (last reviewed 2026-12-01): A first-time DMARC setup path for a small business: check SPF and DKIM, publish a monitoring record, read reports, then tighten to quarantine and reject.
+- [Is a tax file number different from other personal information?](https://titanos.tech/questions/is-a-tax-file-number-different-from-other-personal-information) (last reviewed 2026-12-01): Yes. A TFN has its own binding rule that applies even to small businesses exempt from the APPs. What you may ask for, use, store and when to destroy it.
+- [Is DMARC mandatory in Australia?](https://titanos.tech/questions/is-dmarc-mandatory-in-australia) (last reviewed 2026-12-01): DMARC is expected of Australian Government systems under ASD guidance, but we found no law requiring it of private businesses. What applies and what to do.
+- [Is the Essential Eight mandatory for a private business?](https://titanos.tech/questions/is-essential-eight-mandatory-for-private-business) (last reviewed 2026-12-01): No law makes the Essential Eight mandatory for most private businesses. See who is required to use it, who is asked to, and when a contract makes it a must.
+- [What are the Australian Privacy Principles?](https://titanos.tech/questions/what-are-the-australian-privacy-principles) (last reviewed 2026-12-01): The 13 Australian Privacy Principles in plain language: what each one asks of a business, who must follow them, and a simple way to check your own practice.
+- [What does an SPF fail mean?](https://titanos.tech/questions/what-does-spf-fail-mean) (last reviewed 2026-12-01): An SPF fail means the server that sent a message is not on the sender domain's approved list. What fail, softfail and neutral mean, and how to fix it.
+- [What is a cyber security audit for a small business?](https://titanos.tech/questions/what-is-a-cyber-security-audit-for-small-business) (last reviewed 2026-12-01): A cyber security audit checks your systems and practices against a stated standard and reports the gaps. Scope, evidence and deliverables explained simply.
 - [What is a notifiable data breach, and when must I report it?](https://titanos.tech/questions/what-is-a-notifiable-data-breach) (last reviewed 2026-11-29): A notifiable data breach is unauthorised access, disclosure or loss of personal information likely to cause serious harm. The test, the 30 days and the steps.
+- [What is business email compromise?](https://titanos.tech/questions/what-is-business-email-compromise) (last reviewed 2026-12-01): Business email compromise is fraud where a criminal uses a real or faked business email to redirect payments or steal data. Examples and practical defences.
+- [What is DMARC, and does my business need it?](https://titanos.tech/questions/what-is-dmarc-and-do-i-need-it) (last reviewed 2026-12-01): DMARC is a DNS record that tells inboxes what to do with mail that fails checks on your domain. Most businesses with a domain benefit. Plain-language guide.
+- [What is Essential Eight maturity level one?](https://titanos.tech/questions/what-is-essential-eight-maturity-level-one) (last reviewed 2026-12-01): Maturity level one is the entry level of the ASD Essential Eight: all eight strategies in place at a basic standard. Plain definition and what it involves.
+- [What is personal information under the Privacy Act?](https://titanos.tech/questions/what-is-personal-information-under-the-privacy-act) (last reviewed 2026-12-01): Personal information is anything about an identified or reasonably identifiable person, true or not. The definition, everyday examples and the grey areas.
+- [What is sensitive information under the Privacy Act?](https://titanos.tech/questions/what-is-sensitive-information-under-the-privacy-act) (last reviewed 2026-12-01): Sensitive information is a defined subset of personal information with a higher bar for collection. The categories, the consent rule and what small firms miss.
+- [What is the Cyber Security Act 2024 for a small business?](https://titanos.tech/questions/what-is-the-cyber-security-act-2024-for-small-business) (last reviewed 2026-12-01): The Cyber Security Act 2024 sets ransomware payment reporting and smart device standards. Most small businesses are outside both. Who is caught and why.
+- [What is the penalty for a data breach in Australia?](https://titanos.tech/questions/what-is-the-penalty-for-a-data-breach-in-australia) (last reviewed 2026-12-01): A data breach itself is not fined. Penalties follow a failure to protect, assess or report. The three Privacy Act tiers, up to AU$50 million, explained.
 
 ## Australian privacy reform: what changes and when
 
 https://titanos.tech/privacy-reform
 
+- [APP 11 reasonable steps: what the 2024 clarification says and what to put in place](https://titanos.tech/privacy-reform/app-11-reasonable-steps-technical-and-organisational-measures) (last reviewed 2026-12-01): The 2024 Act clarified that reasonable steps under APP 11 include technical and organisational measures. See the wording, start date and what to put in place.
 - [Automated decisions and your privacy policy: the 10 December 2026 rule](https://titanos.tech/privacy-reform/automated-decision-making-transparency) (last reviewed 2026-11-29): From 10 December 2026 an APP entity's privacy policy must describe certain computer-made decisions. Who is caught, what the clause requires and how to prepare.
 - [Building a register of automated decision tools before 10 December 2026](https://titanos.tech/privacy-reform/automated-decision-tool-register) (last reviewed 2026-11-29): Find and record the software that makes or drives decisions about people, ready for the 10 December 2026 privacy policy rule. Includes vendor questions.
 - [The Children's Online Privacy Code: who it binds and how to prepare](https://titanos.tech/privacy-reform/childrens-online-privacy-code) (last reviewed 2026-11-29): The Privacy Act requires an OAIC code on children's online privacy by 10 December 2026. See who it binds, the timeline and how an online business can prepare.
+- [Direct marketing and targeting reforms: what is proposed and what applies now](https://titanos.tech/privacy-reform/direct-marketing-opt-out-and-targeting-reforms) (last reviewed 2026-12-01): Proposed Privacy Act changes to direct marketing and targeted advertising, what is law now under APP 7 and the Spam Act, and what to check in your own lists.
+- [The employee records exemption: status of the reform and what small employers can do now](https://titanos.tech/privacy-reform/employee-records-exemption-reform) (last reviewed 2026-12-01): The employee records exemption in the Privacy Act is still in force. See the proposed reform, its status and what small employers can do now with staff records.
+- [The proposed fair and reasonable test: status and what applies today](https://titanos.tech/privacy-reform/fair-and-reasonable-test-proposal) (last reviewed 2026-12-01): The proposed fair and reasonable test for personal information is not law yet. See its status, the Government's wording and how APP 3 and APP 6 work today.
+- [OAIC compliance notices explained: what one is and how to respond](https://titanos.tech/privacy-reform/oaic-compliance-notices-explained) (last reviewed 2026-12-01): A compliance notice is a written order from the Privacy Commissioner. See who can issue one, what it must say, how to respond and your review rights.
+- [OAIC monitoring and investigation powers after reform: what the Act provides](https://titanos.tech/privacy-reform/oaic-monitoring-and-investigation-powers-after-reform) (last reviewed 2026-12-01): The Privacy Act gives the Commissioner monitoring and investigation powers under the Regulatory Powers Act. See what sections 80TB and 80TD provide.
 - [OAIC penalty tiers and infringement notices: what each one means for a business](https://titanos.tech/privacy-reform/oaic-penalty-tiers-and-infringement-notices) (last reviewed 2026-11-29): Privacy Act penalties now have three tiers plus infringement and compliance notices. See what triggers each, the maximums in the Act and how to reduce exposure.
+- [APP 8 and prescribed countries: what the 2024 Act changed and what has not happened](https://titanos.tech/privacy-reform/overseas-disclosure-prescribed-countries-reform) (last reviewed 2026-12-01): The 2024 Act added a way to prescribe countries and schemes under APP 8. See what commenced, what has not been prescribed, and what cloud users should check.
 - [The 2024 Privacy Act amendments: what changed, when it started and what to do](https://titanos.tech/privacy-reform/privacy-amendment-act-2024-overview) (last reviewed 2026-11-29): The 2024 amending Act changed Australian privacy law in stages. See each change, its start date and what a small business should do about it.
+- [Privacy reform and AI tools: what small businesses need to know when staff use them](https://titanos.tech/privacy-reform/privacy-reform-and-ai-tools-in-small-business) (last reviewed 2026-12-01): Staff pasting client details into AI tools engage APP 6, 8 and 11. See the duties in force now, what starts on 10 December 2026 and where OAIC guidance sits.
+- [Privacy reform and the data destruction duty: retention and destruction in practice](https://titanos.tech/privacy-reform/privacy-reform-and-data-destruction-duty) (last reviewed 2026-12-01): APP 11.2 requires reasonable steps to destroy or de-identify personal information you no longer need. See when it applies and how to keep a defensible schedule.
+- [Eligible data breach declarations: sharing information after a major breach](https://titanos.tech/privacy-reform/privacy-reform-and-eligible-data-breach-declarations) (last reviewed 2026-12-01): After a major breach the Minister can make a declaration allowing limited information sharing to reduce harm. See what Division 5 of Part IIIC permits.
+- [Ransomware payment reporting and the Privacy Act: two separate duties](https://titanos.tech/privacy-reform/privacy-reform-and-ransomware-payment-reporting) (last reviewed 2026-12-01): Some businesses must report a ransomware payment within 72 hours under the Cyber Security Act 2024. See who is covered and how it fits with the Privacy Act.
+- [Privacy reform checklist for small business, sorted by legal status](https://titanos.tech/privacy-reform/privacy-reform-checklist-for-small-business) (last reviewed 2026-12-01): A privacy reform action list sorted by legal status: commenced, passed but not commenced, and proposed. Each item is checked against the Act on 1 December 2026.
+- [Privacy reform for IT service providers: what to change when you hold client data](https://titanos.tech/privacy-reform/privacy-reform-for-it-service-providers) (last reviewed 2026-12-01): IT providers that hold client personal information face duties on security, overseas tools and shared breaches. See what to check in contracts and access.
+- [Australian privacy reform timeline: in force, passed but not commenced, and proposed](https://titanos.tech/privacy-reform/privacy-reform-timeline-2026-2027) (last reviewed 2026-12-01): A dated table of Australian privacy reform: what is in force, what has passed but not commenced, and what is only proposed, checked on 1 December 2026.
+- [Right to erasure in Australia: the proposal and the duty that applies today](https://titanos.tech/privacy-reform/right-to-erasure-and-deletion-proposal) (last reviewed 2026-12-01): A general right to erasure is proposed for Australia, not law. See its status, the Government's wording and the destruction duty in APP 11.2 that applies now.
+- [Small business exemption removal: what is law, what is proposed, and what to do now](https://titanos.tech/privacy-reform/small-business-exemption-removal-tranche-two) (last reviewed 2026-12-01): Has Australia removed the small business exemption from the Privacy Act? See what is law, what is only agreed in principle, and what to do in the meantime.
 - [The statutory tort for serious invasions of privacy: what a business needs to know](https://titanos.tech/privacy-reform/statutory-tort-serious-invasions-of-privacy) (last reviewed 2026-11-29): Since 10 June 2025 a person can sue over a serious, intentional or reckless invasion of privacy. See the elements, defences, damages cap and business steps.
+
+## Email authentication, sender by sender
+
+https://titanos.tech/email-security/senders
+
+- [Sending ActiveCampaign email as your own domain](https://titanos.tech/email-security/senders/activecampaign-domain-authentication) (last reviewed 2026-12-01): What to publish in DNS when ActiveCampaign sends email as your own domain, how SPF, DKIM and DMARC fit together, and what goes wrong when a step is skipped.
+- [Amazon SES for your domain: Easy DKIM, custom MAIL FROM and DMARC](https://titanos.tech/email-security/senders/amazon-ses-spf-dkim-dmarc) (last reviewed 2026-12-01): What Amazon SES needs in DNS for your domain: Easy DKIM CNAMEs, a custom MAIL FROM subdomain with MX and SPF records, and why both matter for DMARC alignment.
+- [Brevo: SPF, DKIM and DMARC for the domain you send from](https://titanos.tech/email-security/senders/brevo-spf-dkim-dmarc) (last reviewed 2026-12-01): How to authenticate your domain in Brevo (formerly Sendinblue), which DNS records to copy from the dashboard, and how to check DMARC alignment afterwards.
+- [Campaign Monitor: authenticating your sending domain with DKIM and DMARC](https://titanos.tech/email-security/senders/campaign-monitor-domain-authentication) (last reviewed 2026-12-01): Authenticate a sending domain in Campaign Monitor with a cm._domainkey TXT record and a DMARC record, and understand why its default SPF does not align.
+- [Adding SPF, DKIM and DMARC records in Cloudflare DNS](https://titanos.tech/email-security/senders/cloudflare-dns-email-security-records) (last reviewed 2026-12-01): Adding SPF, DKIM and DMARC records in Cloudflare DNS: which record types to use, why DKIM CNAMEs must be DNS only, and how to confirm the result.
+- [Constant Contact and your domain: getting authentication right](https://titanos.tech/email-security/senders/constant-contact-domain-authentication) (last reviewed 2026-12-01): Authenticate your domain in Constant Contact so campaigns pass DKIM and DMARC as you, with a plain guide to the DNS steps and the mistakes that cause failures.
+- [Adding SPF, DKIM and DMARC records for a Crazy Domains domain](https://titanos.tech/email-security/senders/crazy-domain-dns-email-security-records) (last reviewed 2026-12-01): Where to add SPF, DKIM and DMARC records for a Crazy Domains domain, why nameservers decide which panel counts, and how to check the records worked.
+- [Publishing SPF, DKIM and DMARC records in GoDaddy DNS](https://titanos.tech/email-security/senders/godaddy-dns-email-security-records) (last reviewed 2026-12-01): How to publish SPF, DKIM and DMARC records in GoDaddy DNS: the Name and Value fields, the @ shortcut, TTL, propagation and how to test the result.
+- [Adding other senders to a Google Workspace domain: SPF and DKIM](https://titanos.tech/email-security/senders/google-workspace-third-party-senders) (last reviewed 2026-12-01): How to add other services to a Google Workspace domain's SPF record, turn on Workspace DKIM with the google selector, and run several DKIM selectors together.
+- [HubSpot marketing email: connecting your sending domain](https://titanos.tech/email-security/senders/hubspot-marketing-email-authentication) (last reviewed 2026-12-01): Connect an email sending domain in HubSpot: two DKIM CNAME records, an SPF include added to your existing record, DMARC, and which domain to choose.
+- [Klaviyo branded sending domain: dynamic NS or static CNAME setup](https://titanos.tech/email-security/senders/klaviyo-sending-domain-setup) (last reviewed 2026-12-01): Set up a branded sending domain in Klaviyo: dynamic routing with NS records or static routing with CNAMEs, DKIM selectors, a TXT proof and a DMARC record.
+- [Authenticating Mailchimp with your domain: DKIM, SPF and DMARC](https://titanos.tech/email-security/senders/mailchimp-spf-dkim-dmarc) (last reviewed 2026-12-01): How to authenticate your domain in Mailchimp with the two CNAME records and one TXT record it gives you, and how that fits your SPF and DMARC records.
+- [MailerLite: authenticating the domain your newsletters come from](https://titanos.tech/email-security/senders/mailerlite-domain-authentication) (last reviewed 2026-12-01): Authenticate a sending domain in MailerLite, publish the DKIM and SPF records it gives you, and add DMARC so your newsletters are verified as your own.
+- [Mailgun sending domains: SPF, DKIM and DMARC explained](https://titanos.tech/email-security/senders/mailgun-domain-authentication) (last reviewed 2026-12-01): Set up a Mailgun sending domain properly: why a subdomain is usual, the SPF and DKIM records to copy from the dashboard, and how to confirm DMARC passes.
+- [Microsoft 365 and third-party senders: shared SPF, DKIM CNAMEs and subdomains](https://titanos.tech/email-security/senders/microsoft-365-third-party-senders) (last reviewed 2026-12-01): How a Microsoft 365 business keeps one SPF record, publishes the selector1 and selector2 DKIM CNAMEs, and gives outside services a subdomain for DMARC.
+- [MYOB and ServiceM8: when emails really come from your domain](https://titanos.tech/email-security/senders/myob-and-servicem8-emails-from-your-domain) (last reviewed 2026-12-01): What MYOB AccountRight and ServiceM8 actually send from, which of their options use your own domain, and what their help pages do and do not say about signing.
+- [Adding SPF, DKIM and DMARC TXT records in Namecheap](https://titanos.tech/email-security/senders/namecheap-dns-email-security-records) (last reviewed 2026-12-01): Add SPF, DKIM and DMARC records in Namecheap's Advanced DNS tab: the Host field rule, the @ symbol, save behaviour and the roughly 30 minute wait.
+- [Adding SPF, DKIM and DMARC records at Netregistry](https://titanos.tech/email-security/senders/netregistry-dns-email-security-records) (last reviewed 2026-12-01): Publishing SPF, DKIM and DMARC records at Netregistry: using the Zone Manager, what to match against your own panel, and how to test the records publicly.
+- [Postmark: DKIM and the custom Return-Path, explained](https://titanos.tech/email-security/senders/postmark-dkim-and-return-path) (last reviewed 2026-12-01): What Postmark's DKIM and custom Return-Path records do, why the Return-Path matters for DMARC alignment, and how to verify them for your own domain.
+- [Salesforce email and your domain: getting SPF, DKIM and DMARC to align](https://titanos.tech/email-security/senders/salesforce-email-authentication) (last reviewed 2026-12-01): Make Salesforce emails pass SPF, DKIM and DMARC for your domain: why default sending fails alignment, the DKIM keys to create, and how to test the outcome.
+- [SendGrid domain authentication: the CNAME records and link branding](https://titanos.tech/email-security/senders/sendgrid-domain-authentication) (last reviewed 2026-12-01): What SendGrid's domain authentication adds to your DNS: the em and DKIM CNAMEs, automated security, optional link branding and the doubled domain mistake.
+- [Shopify email domain authentication: CNAME records and DMARC](https://titanos.tech/email-security/senders/shopify-email-domain-authentication) (last reviewed 2026-12-01): Authenticate your Shopify sender email with the CNAME records Shopify gives you, add DMARC yourself, and avoid the rewrite to a shopifyemail.com address.
+- [SPF, DKIM and DMARC for a Squarespace managed domain](https://titanos.tech/email-security/senders/squarespace-domain-email-authentication) (last reviewed 2026-12-01): Add SPF, DKIM and DMARC records to a Squarespace managed domain: the DNS panel fields, shared TTLs, the 24 to 48 hour wait and what support will not do.
+- [SPF, DKIM and DMARC records for a VentraIP domain](https://titanos.tech/email-security/senders/ventraip-dns-email-security-records) (last reviewed 2026-12-01): Add SPF, DKIM and DMARC records to a VentraIP domain: reaching the DNS table in VIPcontrol, the Hostname field, the nameserver condition and propagation.
+- [Email authentication for a domain managed in Wix](https://titanos.tech/email-security/senders/wix-domain-email-authentication) (last reviewed 2026-12-01): How to add SPF, DKIM and DMARC TXT records to a domain managed in Wix, what changes when the domain is only pointed to Wix, and how to check the result.
+- [Why WordPress and WooCommerce emails land in spam, and the SMTP fix](https://titanos.tech/email-security/senders/wordpress-woocommerce-smtp-authentication) (last reviewed 2026-12-01): Why WordPress and WooCommerce emails land in spam, what core does by default, and how an SMTP plugin plus an authenticated provider fixes order and form mail.
+- [Xero invoice emails: whose domain they come from and what to do](https://titanos.tech/email-security/senders/xero-invoice-emails-spf-dkim) (last reviewed 2026-12-01): Xero invoice emails do not come from your domain, so your SPF and DKIM do not cover them. What that means for DMARC, reply-to, and spotting fake invoices.
+- [Zendesk support replies sent as your domain](https://titanos.tech/email-security/senders/zendesk-support-email-authentication) (last reviewed 2026-12-01): When Zendesk replies to customers from support@yourbusiness.com.au, receivers check SPF, DKIM and DMARC. Here is what to publish and how to confirm it works.
+- [Zoho Mail: SPF, DKIM and DMARC for your own domain](https://titanos.tech/email-security/senders/zoho-mail-spf-dkim-dmarc) (last reviewed 2026-12-01): Set up SPF, DKIM and DMARC for a domain on Zoho Mail: the SPF include, a DKIM selector in the Admin Console, why MX differs by data centre, and how to test it.
+
+## Fixing email authentication errors
+
+https://titanos.tech/email-security/errors
+
+- [ARC, the Authenticated Received Chain, explained for small business](https://titanos.tech/email-security/errors/arc-authenticated-received-chain-explained) (last reviewed 2026-12-01): What ARC under RFC 8617 does for forwarded mail and mailing lists, the three headers it adds, and what a small business can and cannot do about it.
+- [BIMI requirements for small business, and whether it is worth doing](https://titanos.tech/email-security/errors/bimi-requirements-for-small-business) (last reviewed 2026-12-01): What BIMI needs to show your logo beside email: DMARC enforcement, an SVG logo and for some providers a certificate, plus an honest view on the value.
+- [Bounce 550 5.7.1 DMARC rejection: how to read it and fix the sender](https://titanos.tech/email-security/errors/bounce-550-5-7-1-dmarc-rejection) (last reviewed 2026-12-01): How to read a 550 5.7.1 bounce that mentions DMARC, what the receiving server is telling you, and how to fix the sender so your mail is accepted again.
+- [DKIM 2048 bit vs 1024 bit keys: which should you use?](https://titanos.tech/email-security/errors/dkim-2048-bit-vs-1024-bit-keys) (last reviewed 2026-12-01): Choosing between 1024 and 2048 bit DKIM keys: what the standard requires, why longer keys need split DNS records and how to switch without losing mail.
+- [DKIM body hash did not verify: what changed the message](https://titanos.tech/email-security/errors/dkim-body-hash-did-not-verify) (last reviewed 2026-12-01): A DKIM body hash failure means the message changed after signing. Find the footer, disclaimer or gateway that edits mail and fix the order of steps.
+- [DKIM fails after forwarding or a mailing list: what changed and what to do](https://titanos.tech/email-security/errors/dkim-fails-after-forwarding-and-mailing-lists) (last reviewed 2026-12-01): Why a valid DKIM signature breaks when mail passes through a mailing list or an editing forwarder, what ARC can and cannot do, and what to expect and change.
+- [DKIM key too long for DNS TXT: splitting a 2048 bit key correctly](https://titanos.tech/email-security/errors/dkim-key-too-long-for-dns-txt) (last reviewed 2026-12-01): A 2048 bit DKIM key does not fit in one 255 character DNS string. How to split it correctly, what registrars get wrong and how to check the published key.
+- [Rotating DKIM keys and selectors without breaking your mail](https://titanos.tech/email-security/errors/dkim-rotating-keys-and-selectors) (last reviewed 2026-12-01): How and when to rotate DKIM keys using a new selector, with the overlap period that keeps mail signing and passing while the old key is retired.
+- [DKIM selector not found: why the key lookup fails and how to fix it](https://titanos.tech/email-security/errors/dkim-selector-not-found) (last reviewed 2026-12-01): A DKIM selector not found error means the receiver could not find your public key in DNS. See the common causes and how to match selector and record.
+- [DMARC alignment failure: why SPF and DKIM can pass and DMARC still fails](https://titanos.tech/email-security/errors/dmarc-alignment-failure-spf-vs-dkim) (last reviewed 2026-12-01): Why mail can pass SPF or DKIM and still fail DMARC. Learn which domain each check compares, relaxed versus strict alignment and how to read a failing header.
+- [DMARC aspf and adkim: strict versus relaxed alignment](https://titanos.tech/email-security/errors/dmarc-aspf-adkim-strict-vs-relaxed) (last reviewed 2026-12-01): What the aspf and adkim tags do in a DMARC record, how strict and relaxed alignment differ with examples, and which mode suits most Australian businesses.
+- [Multiple DMARC records error: why it happens and how to merge them](https://titanos.tech/email-security/errors/dmarc-multiple-records-error) (last reviewed 2026-12-01): Why two DMARC TXT records on one domain make DMARC stop working, how they get there and a safe way to merge them into a single record without losing reports.
+- [Moving DMARC from p=none to quarantine to reject, step by step](https://titanos.tech/email-security/errors/dmarc-p-none-to-quarantine-to-reject) (last reviewed 2026-12-01): How to move a DMARC policy from p=none to quarantine and then reject using the pct tag, and what to read in your aggregate reports before each step.
+- [The DMARC pct tag: phasing in quarantine and reject safely](https://titanos.tech/email-security/errors/dmarc-pct-tag-gradual-rollout) (last reviewed 2026-12-01): How the DMARC pct tag lets you apply quarantine or reject to part of your mail first, a sensible staging plan and the limits of pct that catch people out.
+- [DMARC record not found or invalid: the common causes and how to fix them](https://titanos.tech/email-security/errors/dmarc-record-not-found-or-invalid) (last reviewed 2026-12-01): Why a checker says your DMARC record is missing or invalid: wrong host name, typos, tag order, bad p values and quoting. Learn how receivers treat each fault.
+- [DMARC record published on the wrong hostname: how to fix it](https://titanos.tech/email-security/errors/dmarc-record-published-on-wrong-hostname) (last reviewed 2026-12-01): Why a DMARC record that looks right is not found, how the _dmarc host name works and the common DNS panel mistake that adds your domain to the name twice.
+- [Unknown senders in DMARC reports: what to do about them](https://titanos.tech/email-security/errors/dmarc-reports-from-unknown-senders-what-to-do) (last reviewed 2026-12-01): What to do when a DMARC aggregate report lists sending sources you do not recognise, how to tell a forgotten tool from a spoofer and what to do first.
+- [DMARC reports not arriving: the rua address is not authorised](https://titanos.tech/email-security/errors/dmarc-rua-report-address-not-authorised) (last reviewed 2026-12-01): Why DMARC aggregate reports never reach a rua address on another domain, how the external destination check in RFC 7489 works and the record that fixes it.
+- [DMARC ruf forensic reports explained, with the privacy angle](https://titanos.tech/email-security/errors/dmarc-ruf-forensic-reports-explained) (last reviewed 2026-12-01): What the DMARC ruf tag asks for, how failure reports differ from aggregate reports, why many receivers do not send them and the privacy points to weigh.
+- [DMARC subdomain policy: how the sp tag protects (or exposes) your subdomains](https://titanos.tech/email-security/errors/dmarc-subdomain-policy-sp-tag) (last reviewed 2026-12-01): How the DMARC sp tag sets policy for subdomains, what happens when it is missing, how receivers find a subdomain's record and a safe order to roll it out.
+- [DMARC TXT record too long: the 255 character limit and quotes](https://titanos.tech/email-security/errors/dmarc-txt-record-too-long-or-split-quotes) (last reviewed 2026-12-01): How the 255 character limit on a DNS TXT string affects long DMARC records, how to split a value into quoted strings and the quoting mistakes DNS panels cause.
+- [Why forwarding breaks SPF, and what that means for DMARC](https://titanos.tech/email-security/errors/email-forwarding-breaks-spf) (last reviewed 2026-12-01): Why an auto forwarded email fails SPF even when the sender did everything right, how sender rewriting helps, and what it means for your DMARC results.
+- [Email header analysis: reading SPF, DKIM and DMARC pass and fail](https://titanos.tech/email-security/errors/email-header-analysis-spf-dkim-dmarc-pass-fail) (last reviewed 2026-12-01): How to open a message's full headers and read the Authentication-Results line, so you can tell what SPF, DKIM and DMARC pass or fail actually mean.
+- [Emails going to spam after a DMARC reject: how to recover](https://titanos.tech/email-security/errors/emails-going-to-spam-after-dmarc-reject) (last reviewed 2026-12-01): Real mail blocked or filtered after moving DMARC to quarantine or reject: how to find the unauthenticated sender, fix it and step the policy back safely.
+- [Gmail and Yahoo bulk sender rules: what they require and how to read the rejections](https://titanos.tech/email-security/errors/gmail-yahoo-bulk-sender-rules-rejections) (last reviewed 2026-12-01): What Gmail and Yahoo require of bulk senders: the 5,000 per day threshold, one click unsubscribe, the 0.30 percent spam rate, and how to read the bounce codes.
+- [How to check if your domain can be spoofed](https://titanos.tech/email-security/errors/how-to-check-if-your-domain-can-be-spoofed) (last reviewed 2026-12-01): A ten minute self-test of the SPF, DKIM and DMARC records in your public DNS, what each result means and which findings leave your domain open to spoofing.
+- [MTA-STS and TLS-RPT for small business: what they protect](https://titanos.tech/email-security/errors/mta-sts-and-tls-rpt-for-small-business) (last reviewed 2026-12-01): What MTA-STS (RFC 8461) and TLS-RPT (RFC 8460) protect, how they differ from SPF and DMARC, and whether a small business should publish them.
+- [Multiple SPF records: why two records break SPF and how to merge them](https://titanos.tech/email-security/errors/multiple-spf-records-permerror) (last reviewed 2026-12-01): Why publishing two SPF records on one domain makes SPF fail with a permerror under RFC 7208 section 4.5, how to find the duplicate and how to merge them.
+- [Null SPF and DMARC for parked domains that never send email](https://titanos.tech/email-security/errors/null-spf-and-dmarc-for-parked-domains) (last reviewed 2026-12-01): Lock down domains you own but never send from, with a null SPF record, DMARC p=reject and a null MX. The exact records, why each helps and what to check first.
+- [How to read DMARC aggregate reports and find senders you did not know about](https://titanos.tech/email-security/errors/reading-dmarc-aggregate-reports) (last reviewed 2026-12-01): A plain guide to the XML in DMARC aggregate reports: the key fields, how to spot unknown senders, what the override reasons mean and where free viewers help.
+- [Someone is sending emails pretending to be my domain: what to do today](https://titanos.tech/email-security/errors/someone-is-sending-emails-pretending-to-be-my-domain) (last reviewed 2026-12-01): What to do today if someone sends email that looks like it comes from your domain: confirm it, report it, tighten SPF, DKIM and DMARC, and tell clients.
+- [SPF flattening: pros, cons and the risk of stale IP addresses](https://titanos.tech/email-security/errors/spf-flattening-pros-and-cons) (last reviewed 2026-12-01): SPF flattening swaps includes for IP addresses to beat the 10 lookup limit. Learn what it fixes, how stale addresses cause failures and safer options.
+- [SPF ip4 vs include vs a and mx: which mechanism to use](https://titanos.tech/email-security/errors/spf-ip4-vs-include-vs-a-mx-mechanisms) (last reviewed 2026-12-01): Compare the SPF ip4, include, a and mx mechanisms: what each one authorises, which cost DNS lookups and which to choose for each kind of sender.
+- [SPF syntax errors and typos: how to read a failing record](https://titanos.tech/email-security/errors/spf-record-syntax-errors-and-typos) (last reviewed 2026-12-01): A single typo can turn your SPF record into a permerror. See the common syntax mistakes, how to read a failing record and how to fix it safely.
+- [SPF ~all or -all: what softfail and hardfail mean in practice](https://titanos.tech/email-security/errors/spf-softfail-vs-hardfail) (last reviewed 2026-12-01): What the ~all and -all endings of an SPF record tell receiving servers, how receivers actually treat softfail and fail, and when to switch to -all.
+- [SPF too many DNS lookups: why it breaks and how to fix it](https://titanos.tech/email-security/errors/spf-too-many-dns-lookups) (last reviewed 2026-12-01): Why an SPF record fails with a permerror once it needs more than 10 DNS lookups, how to count yours and four ways to bring it back under the limit.
+- [SPF void lookup limit: why two empty answers cause a permerror](https://titanos.tech/email-security/errors/spf-void-lookup-limit-permerror) (last reviewed 2026-12-01): RFC 7208 stops SPF checks after two void DNS lookups. Learn what a void lookup is, why old includes trigger it and how to find and remove them.
+
+## The Spam Act, applied to real business messages
+
+https://titanos.tech/spam-act
+
+- [ACMA formal warnings and infringement notices: the tools short of court](https://titanos.tech/spam-act/acma-formal-warnings-and-infringement-notices) (last reviewed 2026-12-01): Before any court case, ACMA can use formal warnings, infringement notices and enforceable undertakings under the Spam Act. What each is and how to respond.
+- [You have heard from ACMA about a spam complaint: what happens next](https://titanos.tech/spam-act/acma-spam-complaint-what-happens-next) (last reviewed 2026-12-01): A business that hears from ACMA about a spam complaint should act at once. How an enquiry usually runs, what to gather and how to respond under the Spam Act.
+- [Business cards and trade show leads: what you can email after the event](https://titanos.tech/spam-act/business-cards-and-trade-show-leads) (last reviewed 2026-12-01): Can you add someone to your email list after a business card or a badge scan? What the Spam Act 2003 and ACMA say about consent from event leads.
+- [Business to business email and the Spam Act: when a published work address is enough](https://titanos.tech/spam-act/business-to-business-email-and-the-spam-act) (last reviewed 2026-12-01): Business emails are not exempt from the Spam Act 2003. When a conspicuously published work address supports consent, and why relevance to the role decides it.
+- [Emailing a work address you found on a website: the conspicuous publication test](https://titanos.tech/spam-act/conspicuous-publication-of-work-email-addresses) (last reviewed 2026-12-01): Can you email a work address you found on a website? The Spam Act conspicuous publication test, the relevance condition and when you still need to ask first.
+- [Do Not Call Register: the rules if your small business makes sales calls](https://titanos.tech/spam-act/do-not-call-register-for-small-business) (last reviewed 2026-12-01): What the Do Not Call Register Act 2006 and the telemarketing standard require of small businesses that phone prospects: numbers covered, hours and ID.
+- [Spam Act consent: when you have it and when you only think you do](https://titanos.tech/spam-act/express-vs-inferred-consent) (last reviewed 2026-12-01): Under the Spam Act 2003 you need consent before sending marketing email or SMS. What express and inferred consent mean, and the records ACMA expects.
+- [Purchased email lists and address harvesting: what Part 3 of the Spam Act bans](https://titanos.tech/spam-act/purchased-lists-and-address-harvesting) (last reviewed 2026-12-01): Part 3 of the Spam Act 2003 bans supplying, acquiring or using address-harvesting software and harvested lists. What it means if you buy a list.
+- [Refer-a-friend emails: whose consent counts when a customer does the sending?](https://titanos.tech/spam-act/referral-and-forward-to-a-friend-emails) (last reviewed 2026-12-01): Refer-a-friend campaigns under the Spam Act 2003: who counts as the sender, why a customer's say-so is not the friend's consent, and safer designs.
+- [Spam Act sender identification: who must be named and how long it must stay valid](https://titanos.tech/spam-act/sender-identification-requirements) (last reviewed 2026-12-01): Section 17 of the Spam Act 2003 says each commercial message must name who authorised it and give contact details valid for 30 days. Agencies covered.
+- [SMS marketing under the Spam Act: consent, sender IDs and how people opt out](https://titanos.tech/spam-act/sms-marketing-and-the-spam-act) (last reviewed 2026-12-01): Marketing texts are covered by the Spam Act 2003. How consent, reply STOP, alphanumeric sender IDs and the SMS Sender ID Register work for Australian firms.
+- [Abandoned cart emails and the Spam Act: what online stores should check](https://titanos.tech/spam-act/spam-act-and-abandoned-cart-emails) (last reviewed 2026-12-01): Do abandoned cart reminders need consent under the Spam Act 2003? How online stores should think about checkout consent, content, sender details and opt-out.
+- [Cold email tools and automated sequences: who is responsible under the Spam Act](https://titanos.tech/spam-act/spam-act-and-automated-sales-outreach-tools) (last reviewed 2026-12-01): Cold email tools and sequences do not move responsibility under the Spam Act 2003. Who is liable, what consent you need and how to run sequences lawfully.
+- [Broken or ignored unsubscribe links: fixing the failure quickly](https://titanos.tech/spam-act/spam-act-and-broken-or-ignored-unsubscribe-links) (last reviewed 2026-12-01): An unsubscribe link that fails, or a request that is ignored, breaches the Spam Act 2003. How to find the fault, fix it quickly and record what you did.
+- [Charity and political emails: the designated message exemptions in Schedule 1](https://titanos.tech/spam-act/spam-act-and-charity-and-political-emails) (last reviewed 2026-12-01): Schedule 1 of the Spam Act 2003 exempts designated commercial electronic messages. Who qualifies, what they must still do and where charities get caught out.
+- [Competition entries and prize draws: can you market to entrants?](https://titanos.tech/spam-act/spam-act-and-competition-entries-and-prize-draws) (last reviewed 2026-12-01): Can you market to people who enter your competition? Bundled consent, entry forms and prize draw lists explained under the Spam Act 2003 and ACMA guidance.
+- [Review request emails after a sale: marketing or service message?](https://titanos.tech/spam-act/spam-act-and-customer-review-request-emails) (last reviewed 2026-12-01): Is an email asking for a review after a sale marketing under the Spam Act 2003? How to judge your review request, when consent applies and what to include.
+- [Emailing webinar and event registrants: what the Spam Act allows](https://titanos.tech/spam-act/spam-act-and-event-registration-emails) (last reviewed 2026-12-01): Registrants give you an email address to attend. What you may send next under the Spam Act 2003, and when a follow up becomes marketing that needs consent.
+- [Spam Act for franchises and group companies: who is the sender?](https://titanos.tech/spam-act/spam-act-and-franchise-or-group-company-sending) (last reviewed 2026-12-01): When a franchisor, franchisee or group company sends marketing, who is the sender under the Spam Act 2003, who needs consent and who handles unsubscribes.
+- [Do LinkedIn and social media direct messages fall under the Spam Act?](https://titanos.tech/spam-act/spam-act-and-linkedin-or-social-direct-messages) (last reviewed 2026-12-01): Do LinkedIn and social media direct messages count as electronic messages under the Spam Act? What the definition covers and how to message people lawfully.
+- [Pre-ticked newsletter boxes: does default opt-in count as consent?](https://titanos.tech/spam-act/spam-act-and-pre-ticked-newsletter-sign-up-boxes) (last reviewed 2026-12-01): Are pre-ticked newsletter boxes valid consent under the Spam Act 2003? Why default opt-in is weak evidence, and how to design a sign-up form that stands up.
+- [Sending for a partner and sharing email lists: what the Spam Act says](https://titanos.tech/spam-act/spam-act-and-sharing-lists-with-partners) (last reviewed 2026-12-01): Can you email your list on behalf of a partner, or hand it over? Third party consent, who must be named and who is responsible under the Spam Act 2003.
+- [Spam Act consent records: what to keep, and who has to prove it](https://titanos.tech/spam-act/spam-act-consent-records-what-to-keep) (last reviewed 2026-12-01): If ACMA asks how you got an email address, you must show consent. Which consent records to keep under the Spam Act 2003, for how long and who bears the burden.
+- [Recruitment and HR emails under the Spam Act: candidates and employers](https://titanos.tech/spam-act/spam-act-for-recruitment-and-hr-emails) (last reviewed 2026-12-01): Recruiters email candidates and employers every day. Which messages are commercial under the Spam Act 2003, what consent you need and what to keep on file.
+- [Spam Act penalties: the four tools ACMA uses and what recent cases show](https://titanos.tech/spam-act/spam-act-penalties-and-acma-enforcement) (last reviewed 2026-12-01): How ACMA enforces the Spam Act 2003: formal warnings, infringement notices, enforceable undertakings and Federal Court penalties, with recent outcomes.
+- [Spam Act or Privacy Act: which one governs your direct marketing?](https://titanos.tech/spam-act/spam-act-vs-privacy-act-direct-marketing) (last reviewed 2026-12-01): How the Spam Act 2003, the Do Not Call Register Act and APP 7 of the Privacy Act 1988 fit together for direct marketing, and which regulator applies.
+- [Service email or marketing email? Where the Spam Act draws the line](https://titanos.tech/spam-act/transactional-vs-marketing-messages) (last reviewed 2026-12-01): When an invoice, receipt or service email counts as marketing under the Spam Act 2003, how mixed messages are treated, and how to keep the two streams apart.
+- [Spam Act unsubscribe rules: what the facility must do and how fast](https://titanos.tech/spam-act/unsubscribe-requirements-five-working-days) (last reviewed 2026-12-01): What the unsubscribe facility in a marketing email or SMS must do under the Spam Act 2003: no login, no fee, 5 business days to act, and working for 30 days.
+
+## Cyber insurance requirements, explained
+
+https://titanos.tech/cyber-insurance
+
+- [Backups and cyber insurance: offline, immutable and tested](https://titanos.tech/cyber-insurance/backups-requirement-for-cyber-insurance) (last reviewed 2026-12-01): Cyber insurance forms ask about offline or immutable backups and tested restores. What each term means, what ASD expects and how to answer truthfully.
+- [How cyber insurance questions map to the Essential Eight](https://titanos.tech/cyber-insurance/cyber-insurance-and-essential-eight-alignment) (last reviewed 2026-12-01): How common cyber insurance proposal questions line up with the ASD Essential Eight, so one body of evidence can answer both the insurer and your own review.
+- [Insurer domain scans: what they see and how to fix email findings first](https://titanos.tech/cyber-insurance/cyber-insurance-and-external-domain-scans) (last reviewed 2026-12-01): Why some insurers check your public domain and email DNS before quoting, which SPF, DKIM and DMARC findings matter, and how to fix them before you apply.
+- [Why a cyber insurance application is declined, and how to fix it](https://titanos.tech/cyber-insurance/cyber-insurance-application-declined-reasons) (last reviewed 2026-12-01): Common reasons a cyber insurance application is declined or restricted in Australia, what the insurer is reacting to, and how to fix it before you reapply.
+- [Buying cyber insurance through a broker or direct: how to choose](https://titanos.tech/cyber-insurance/cyber-insurance-broker-vs-direct-comparison) (last reviewed 2026-12-01): A plain comparison of buying cyber insurance through a broker or directly from an insurer in Australia, and when each suits a small business.
+- [Business interruption cover in a cyber policy, explained](https://titanos.tech/cyber-insurance/cyber-insurance-business-interruption-cover-explained) (last reviewed 2026-12-01): How business interruption cover in a cyber policy pays lost income after an outage, what the waiting and indemnity periods mean, and what proof you need.
+- [Why cyber insurance claims are denied or reduced, and what to do about it](https://titanos.tech/cyber-insurance/cyber-insurance-claim-denied-common-reasons) (last reviewed 2026-12-01): The common reasons a cyber claim is reduced or refused in Australia, from misstatement on the application to missing MFA, and how to reduce the risk.
+- [What cyber insurance costs a small business in Australia](https://titanos.tech/cyber-insurance/cyber-insurance-cost-for-small-business-australia) (last reviewed 2026-12-01): What a small Australian business can expect to pay for cyber insurance, what moves the price, and how to get comparable quotes without guessing a figure.
+- [Choosing the excess and limits on a cyber policy](https://titanos.tech/cyber-insurance/cyber-insurance-excess-and-limits-how-to-choose) (last reviewed 2026-12-01): How to choose the excess, policy limit and sublimits on a cyber insurance policy in Australia, using your own costs and cash rather than a rule of thumb.
+- [Cyber insurance for IT providers and managed service providers](https://titanos.tech/cyber-insurance/cyber-insurance-for-it-providers-and-msps) (last reviewed 2026-12-01): What managed service providers should expect when buying cyber cover, why insurers read their controls closely, and what clients now ask to see.
+- [Cyber insurance for medical and allied health practices](https://titanos.tech/cyber-insurance/cyber-insurance-for-medical-and-allied-health-practices) (last reviewed 2026-12-01): Why health information raises cyber risk for GP, dental and allied health practices, what cover to ask about, and how Privacy Act duties sit alongside it.
+- [Cyber insurance for sole traders and contractors](https://titanos.tech/cyber-insurance/cyber-insurance-for-sole-traders-and-contractors) (last reviewed 2026-12-01): How cyber insurance works for a sole trader or contractor in Australia: personal liability, client contract needs, home office risks and what to ask a broker.
+- [Notification and forensic costs in a cyber policy: what is usually covered](https://titanos.tech/cyber-insurance/cyber-insurance-notification-and-forensic-costs-cover) (last reviewed 2026-12-01): What breach response cover usually pays for, including forensic investigation and notifying people and the OAIC, and what to check in your own wording.
+- [Regulatory fines and cyber insurance in Australia: what is and is not covered](https://titanos.tech/cyber-insurance/cyber-insurance-regulatory-fines-cover-australia) (last reviewed 2026-12-01): Whether privacy penalties can be insured in Australia, what regulatory cover usually pays for, and the wording to check before you rely on it.
+- [Cyber insurance renewal: the questions and how to prepare](https://titanos.tech/cyber-insurance/cyber-insurance-renewal-questions-and-preparation) (last reviewed 2026-12-01): What a cyber insurance renewal form asks, which evidence to gather before it arrives, and how to keep your answers accurate year on year as things change.
+- [Cyber insurance vs professional indemnity: which policy pays for what](https://titanos.tech/cyber-insurance/cyber-insurance-vs-professional-indemnity) (last reviewed 2026-12-01): Where cyber insurance and professional indemnity overlap, where each leaves a gap, and which policy responds to a data breach, an outage or a client claim.
+- [Cyber insurance waiting periods, retroactive dates and claims made cover](https://titanos.tech/cyber-insurance/cyber-insurance-waiting-periods-and-retroactive-dates) (last reviewed 2026-12-01): What a cyber insurance waiting period, retroactive date and claims made basis mean in Australia, and the mistakes that can leave a loss uncovered.
+- [Do I need cyber insurance as a small business?](https://titanos.tech/cyber-insurance/do-i-need-cyber-insurance-small-business) (last reviewed 2026-12-01): A plain way for an Australian small business to decide whether cyber insurance is worth having, tied to Privacy Act duties and the real costs of a breach.
+- [Endpoint detection and response: what the cyber insurance form is asking](https://titanos.tech/cyber-insurance/endpoint-detection-and-response-requirement) (last reviewed 2026-12-01): Insurers now ask for endpoint detection and response, not just antivirus. What EDR is, how to word the answer, and managed options for small teams.
+- [The first 24 hours of a cyber insurance claim, in order](https://titanos.tech/cyber-insurance/first-24-hours-of-a-cyber-claim) (last reviewed 2026-12-01): A sequenced plan for the first day of a cyber incident: call the insurer before hiring vendors, preserve evidence, start the NDB clock and keep claim records.
+- [How to read a cyber insurance proposal form before you sign it](https://titanos.tech/cyber-insurance/how-to-read-a-cyber-insurance-proposal-form) (last reviewed 2026-12-01): What the duty of disclosure under the Insurance Contracts Act 1984 asks of a business, how ambiguous questions are treated, and traps to check before you sign.
+- [The incident response plan question on a cyber insurance form](https://titanos.tech/cyber-insurance/incident-response-plan-requirement) (last reviewed 2026-12-01): What to write in an incident response plan that satisfies a cyber insurance form, who to call, and how it fits the 30 day notifiable data breach assessment.
+- [The cyber insurance MFA question: what insurers mean and how to answer](https://titanos.tech/cyber-insurance/multi-factor-authentication-requirement) (last reviewed 2026-12-01): Why cyber insurance proposal forms ask about multi-factor authentication, which accounts they mean, and how to answer honestly without risking a claim.
+- [Patching and cyber insurance: timeframes insurers ask about](https://titanos.tech/cyber-insurance/patching-requirement-for-cyber-insurance) (last reviewed 2026-12-01): How cyber insurance forms ask about patching, what ASD's Essential Eight says about timeframes for critical fixes, and the evidence to keep for a claim.
+- [Ransomware cover and sublimits: reading the part of the policy that gets used](https://titanos.tech/cyber-insurance/ransomware-cover-and-sublimits) (last reviewed 2026-12-01): How ransomware cover is usually split into extortion, restoration and business interruption, why sublimits and waiting periods matter, and what to ask a broker.
+- [Social engineering and invoice fraud cover: the verification condition decides the claim](https://titanos.tech/cyber-insurance/social-engineering-and-invoice-fraud-cover) (last reviewed 2026-12-01): Why funds transfer fraud is often a separate, lower sublimit in cyber policies, what a call-back verification condition means, and how to keep proof of it.
+- [Staff security awareness training and cyber insurance](https://titanos.tech/cyber-insurance/staff-security-awareness-training-requirement) (last reviewed 2026-12-01): What staff security awareness training cyber insurers expect, what counts as training, how to run phishing simulations and the records worth keeping.
+- [What cyber insurance covers, and what it commonly excludes](https://titanos.tech/cyber-insurance/what-cyber-insurance-covers-and-excludes) (last reviewed 2026-12-01): First party and third party cyber insurance cover, common exclusions such as war, infrastructure and prior acts, and how to check a policy before you need it.
+- [What drives cyber insurance premiums, and which factors you can change](https://titanos.tech/cyber-insurance/what-drives-cyber-insurance-premiums) (last reviewed 2026-12-01): What insurers weigh when pricing cyber cover for an Australian small business: revenue, sector, records held, controls, claims history and the limit you pick.
+
+## Data breach scenarios, worked through
+
+https://titanos.tech/data-breach
+
+- [A staff member has been looking at records they had no reason to open](https://titanos.tech/data-breach/breach-by-staff-snooping-on-records) (last reviewed 2026-12-01): An employee opened client, patient or financial records with no work reason. When snooping is a notifiable breach, and how discipline and notice fit together.
+- [When driver licence or passport details are exposed in a breach](https://titanos.tech/data-breach/breach-involving-driver-licence-or-passport-details) (last reviewed 2026-12-01): Identity documents raise the risk of fraud. What a business should assess after a licence or passport breach, and what affected people can do, including IDCARE.
+- [A health records breach at a small clinic: assessment and notification](https://titanos.tech/data-breach/breach-involving-health-records-at-a-small-clinic) (last reviewed 2026-12-01): Health information is sensitive information under the Privacy Act. How a small clinic assesses a records breach, who it must notify and what to document.
+- [A data breach involving tax file numbers: what to do](https://titanos.tech/data-breach/breach-involving-tax-file-numbers) (last reviewed 2026-12-01): A breach that exposes tax file numbers is covered by the Privacy Act and the TFN Rule. What to assess, who to tell, and what the affected people can do.
+- [A supplier's bank details were changed by a fraudster: what to do](https://titanos.tech/data-breach/business-email-compromise-invoice-redirect-breach) (last reviewed 2026-12-01): A fraudster changed a supplier's bank details and a payment went to the wrong account. What to do in the first day and when the Privacy Act requires a notice.
+- [You found a malicious inbox rule in Microsoft 365: containment and scoping](https://titanos.tech/data-breach/compromised-microsoft-365-account-inbox-rules) (last reviewed 2026-12-01): You found an unknown forwarding or delete rule in a Microsoft 365 mailbox. How to contain it, scope what was read and decide whether you must notify.
+- [Attackers used reused passwords to get into your cloud accounts](https://titanos.tech/data-breach/credential-stuffing-cloud-account-breach) (last reviewed 2026-12-01): Attackers logged into your cloud accounts with passwords stolen elsewhere. Which logs to check, how to scope the access and when it is a notifiable breach.
+- [A data breach involving children or students: how to assess it and who to tell](https://titanos.tech/data-breach/data-breach-involving-children-or-students) (last reviewed 2026-12-01): A school, childcare centre or tutoring business lost student records. How serious harm applies to children, which regulator covers you and who to tell.
+- [What to put in a data breach register and assessment record](https://titanos.tech/data-breach/data-breach-register-and-assessment-record) (last reviewed 2026-12-01): The Privacy Act does not require a data breach register, but a record of every incident and assessment protects you. What to log, including minor events.
+- [What to do when the OAIC contacts you about a data breach](https://titanos.tech/data-breach/data-breach-when-the-oaic-contacts-you) (last reviewed 2026-12-01): What to expect if the OAIC makes preliminary inquiries after a data breach, what to supply, how to reply and how a good record makes the process shorter.
+- [You emailed personal information to the wrong person: what to do](https://titanos.tech/data-breach/email-sent-to-the-wrong-person) (last reviewed 2026-12-01): A misdirected email with personal information can be a notifiable data breach. How to apply the serious harm test and recall steps, and when you must notify.
+- [An ex-employee has taken client data: breach, contract claim or both?](https://titanos.tech/data-breach/ex-employee-takes-client-data) (last reviewed 2026-12-01): A departing employee copies your client list or files. Whether it is a notifiable data breach, what contract law adds and how to keep the evidence.
+- [A staff phone with business email has been lost or stolen](https://titanos.tech/data-breach/lost-or-stolen-phone-with-business-email) (last reviewed 2026-12-01): A lost phone signed in to business email is an account risk as much as a device risk. Revoke sessions, remove it as a sign-in method and decide on notice.
+- [Customer files were exposed by a public link or open cloud storage](https://titanos.tech/data-breach/misconfigured-cloud-storage-exposed-files) (last reviewed 2026-12-01): A storage bucket or public link exposed customer files. How to close it, remove search results, read access logs and decide whether the breach is notifiable.
+- [What your data breach notice to affected people must say](https://titanos.tech/data-breach/notifying-affected-individuals-sample-wording) (last reviewed 2026-12-01): What a data breach notice to affected people must contain under the Privacy Act, how to structure it and plain wording principles. Structure only.
+- [How to notify the OAIC of an eligible data breach, step by step](https://titanos.tech/data-breach/notifying-the-oaic-step-by-step) (last reviewed 2026-12-01): How to lodge a notifiable data breach statement with the OAIC: what the law says it must contain, what the online form asks and what to do afterwards.
+- [Staff payroll or employee records were exposed: what to do](https://titanos.tech/data-breach/payroll-or-employee-records-breach) (last reviewed 2026-12-01): Staff tax file numbers, bank details or HR files were exposed. Why this is treated seriously, what the Privacy Act requires and how to tell your employees.
+- [Someone's email account was taken over after a phishing email: the breach steps](https://titanos.tech/data-breach/phishing-mailbox-takeover-breach) (last reviewed 2026-12-01): A staff email account taken over by phishing can be a notifiable data breach. Remove forwarding rules, read sign-in logs and work out which mail was exposed.
+- [Paper records were lost or left somewhere public: what to do](https://titanos.tech/data-breach/printed-records-lost-or-left-in-public) (last reviewed 2026-12-01): Client files left on a train, in a bin or in an unlocked car. How the Privacy Act treats paper records, how to retrieve them and when to notify.
+- [Ransomware has hit your business: what you must report and to whom](https://titanos.tech/data-breach/ransomware-attack-notifiable-data-breach) (last reviewed 2026-12-01): Ransomware locks your files, but is it a notifiable data breach? Access versus exfiltration, why paying does not end your duties and how to report.
+- [Ransomware recovery: the first hour to the first week](https://titanos.tech/data-breach/ransomware-attack-recovery-timeline) (last reviewed 2026-12-01): A calm hour-by-hour plan for the first week after ransomware: who to call, what to preserve, ReportCyber, the ASD hotline and ransomware payment reporting.
+- [The serious harm test applied to three worked examples](https://titanos.tech/data-breach/serious-harm-assessment-worked-examples) (last reviewed 2026-12-01): See the likely to result in serious harm test applied to three neutral data breach examples, with the Privacy Act factors and how to record each decision.
+- [A laptop with client data has been lost or stolen: do you have to notify?](https://titanos.tech/data-breach/stolen-or-lost-laptop-data-breach) (last reviewed 2026-12-01): A lost or stolen laptop raises a data breach question before anyone opens a file. How encryption, remote wipe and the serious harm test decide if you notify.
+- [Your supplier or cloud provider had a data breach: who has to notify?](https://titanos.tech/data-breach/supplier-or-cloud-provider-breach) (last reviewed 2026-12-01): Your supplier or cloud provider was breached and your customers' data was in it. Who assesses and notifies, how APP 8 and section 26WC apply, and terms.
+- [The 30 day assessment period for a suspected data breach](https://titanos.tech/data-breach/thirty-day-assessment-period-for-a-suspected-breach) (last reviewed 2026-12-01): Section 26WH requires a reasonable and expeditious assessment of a suspected breach, finished within 30 days. When the clock starts and how to document it.
+- [A USB stick or external drive with client data has gone missing](https://titanos.tech/data-breach/usb-or-external-drive-lost-with-client-data) (last reviewed 2026-12-01): A USB stick or external drive with client files is missing. How encryption changes the Privacy Act assessment and when a loss becomes a notifiable breach.
+- [Malicious code on your checkout or form is copying customer details](https://titanos.tech/data-breach/website-form-or-checkout-skimming-breach) (last reviewed 2026-12-01): Malicious script on your checkout or web form can copy card details. How to confirm it, what PCI DSS expects, who to call first and how the Privacy Act applies.
+- [Your website was hacked: working out whether customer data was exposed](https://titanos.tech/data-breach/website-hacked-customer-data-exposed) (last reviewed 2026-12-01): Your website was defaced or had malicious code injected. How to contain it, check whether customer data was reached and decide on a Privacy Act notice.
+- [A document went to the wrong patient or client by post or portal](https://titanos.tech/data-breach/wrong-patient-or-wrong-client-document-sent-by-post-or-portal) (last reviewed 2026-12-01): A letter, report or portal upload went to the wrong patient or client. How to treat a post or portal mix-up under the Privacy Act, with health data examples.
+
+## The Essential Eight, control by control
+
+https://titanos.tech/essential-eight/controls
+
+- [Essential Eight application control: allowlisting on a small Windows fleet](https://titanos.tech/essential-eight/controls/application-control) (last reviewed 2026-12-01): What Essential Eight application control asks at each maturity level, how App Control for Business and AppLocker fit a small Windows fleet, and common blockers.
+- [Configuring Microsoft Office macro settings for the Essential Eight](https://titanos.tech/essential-eight/controls/configuring-microsoft-office-macro-settings) (last reviewed 2026-12-01): How to meet the Essential Eight Office macro control: block macros from the internet, use trusted locations or signing, and Intune or Group Policy settings.
+- [Essential Eight and cloud SaaS apps: where each control applies](https://titanos.tech/essential-eight/controls/essential-eight-and-cloud-saas-apps) (last reviewed 2026-12-01): Which Essential Eight controls still apply when your software is rented from a cloud supplier, what the supplier handles and what stays with your business.
+- [Essential Eight and the ISM: how the two documents relate](https://titanos.tech/essential-eight/controls/essential-eight-and-the-ism-how-they-relate) (last reviewed 2026-12-01): How the Essential Eight differs from the Australian Government Information Security Manual, how they connect, and which one a small business should read first.
+- [What drives the cost of the Essential Eight for a small business](https://titanos.tech/essential-eight/controls/essential-eight-cost-for-small-business) (last reviewed 2026-12-01): What drives the cost and effort of implementing the Essential Eight in a small business, where money and time usually go and how to plan without guessing.
+- [A first 90 days roadmap for the Essential Eight](https://titanos.tech/essential-eight/controls/essential-eight-first-90-days-roadmap) (last reviewed 2026-12-01): A sequenced 90 day plan for a business of 5 to 50 staff starting the Essential Eight: what to do in which order, and how to keep evidence as you go.
+- [Essential Eight for Google Workspace businesses: what the Admin console covers](https://titanos.tech/essential-eight/controls/essential-eight-for-google-workspace-businesses) (last reviewed 2026-12-01): Which Essential Eight controls Google Workspace can support, from 2-Step Verification and Context-Aware Access to Chrome policies, and the gaps it leaves open.
+- [Essential Eight for Macs, iPhones and mixed device fleets](https://titanos.tech/essential-eight/controls/essential-eight-for-macs-and-mixed-fleets) (last reviewed 2026-12-01): How the Essential Eight applies to macOS, iOS and Linux devices in a mixed fleet, which controls need different tools and how to keep one clear register.
+- [Essential Eight for Microsoft 365 businesses: what your licence does and does not cover](https://titanos.tech/essential-eight/controls/essential-eight-for-microsoft-365-businesses) (last reviewed 2026-12-01): Which Essential Eight controls Microsoft 365 licences help with, from security defaults to Conditional Access, Intune and Defender, and the gaps left open.
+- [Essential Eight for remote and hybrid staff and personal devices](https://titanos.tech/essential-eight/controls/essential-eight-for-remote-and-hybrid-staff) (last reviewed 2026-12-01): How to apply the Essential Eight when staff work from home or use their own devices, including BYOD, home networks and personal phones, in plain terms.
+- [Scoping your environment for the Essential Eight](https://titanos.tech/essential-eight/controls/essential-eight-scoping-your-environment) (last reviewed 2026-12-01): How to decide what is in scope for an Essential Eight assessment, what to list, how to write a scope statement and what evidence supports your boundary.
+- [Essential Eight with Microsoft Intune: what it covers on managed devices](https://titanos.tech/essential-eight/controls/essential-eight-with-microsoft-intune) (last reviewed 2026-12-01): Where Microsoft Intune helps a small business meet the Essential Eight on managed devices, which controls it cannot meet alone and how to show the evidence.
+- [Essential Eight with no IT staff: what the provider does and what the owner keeps](https://titanos.tech/essential-eight/controls/essential-eight-with-no-it-staff) (last reviewed 2026-12-01): How an owner-run Australian business with no IT staff can work through the Essential Eight, what an IT provider should do, and what stays with the owner.
+- [How ASD says Essential Eight evidence is assessed](https://titanos.tech/essential-eight/controls/how-asd-assesses-essential-eight-evidence) (last reviewed 2026-12-01): How ASD's assessment guide expects Essential Eight evidence to be rated: four quality grades, sampling, outcomes, exceptions and an evidence register.
+- [Immutable and offline backups: protecting backups from deletion by ransomware](https://titanos.tech/essential-eight/controls/immutable-and-offline-backups-for-ransomware) (last reviewed 2026-12-01): How to keep backups out of a ransomware attacker's reach with offline copies, locked storage and tight accounts, and how this lines up with the Essential Eight.
+- [Essential Eight maturity level one: the checklist for a small business](https://titanos.tech/essential-eight/controls/maturity-level-one-checklist) (last reviewed 2026-12-01): A control-by-control checklist for Essential Eight maturity level one: patch timeframes, MFA, admin accounts, application control, macros, hardening, backups.
+- [Essential Eight Maturity Level Three: what it adds and who needs it](https://titanos.tech/essential-eight/controls/maturity-level-three-overview) (last reviewed 2026-12-01): What Essential Eight Maturity Level Three adds over level two, which organisations are likely to need it and how a small business should think about it.
+- [Essential Eight Maturity Level Two: a checklist across the eight controls](https://titanos.tech/essential-eight/controls/maturity-level-two-checklist) (last reviewed 2026-12-01): A plain checklist of what Essential Eight Maturity Level Two asks across all eight controls, written for small Australian businesses working from ASD's model.
+- [Moving from Essential Eight maturity level one to level two](https://titanos.tech/essential-eight/controls/moving-from-maturity-level-one-to-two) (last reviewed 2026-12-01): What changes control by control when moving from Essential Eight maturity level one to level two, which steps are small, which are projects, and the best order.
+- [Essential Eight multi-factor authentication: what each maturity level asks](https://titanos.tech/essential-eight/controls/multi-factor-authentication) (last reviewed 2026-12-01): What the Essential Eight multi-factor authentication control asks at each maturity level, where small businesses fall short and how to check your own accounts.
+- [Essential Eight patching applications: the timeframes and how to meet them](https://titanos.tech/essential-eight/controls/patching-applications) (last reviewed 2026-12-01): The Essential Eight patching applications timeframes by maturity level, which apps need the two week rule, and how a small business can scan and prove it.
+- [Essential Eight patching operating systems: timeframes and Windows 10 end of support](https://titanos.tech/essential-eight/controls/patching-operating-systems) (last reviewed 2026-12-01): Essential Eight operating system patching: the one month and two week timeframes, the 48 hour rule, supported versions and Windows 10 end of support.
+- [Essential Eight patching timeframes for internet-facing services: 48 hours and two weeks](https://titanos.tech/essential-eight/controls/patching-timeframes-for-internet-facing-services) (last reviewed 2026-12-01): The 48 hour and two week patching clocks the Essential Eight sets for online services and internet-facing servers, what triggers each and how to meet them.
+- [Phishing-resistant MFA and passkeys: what ASD counts and how a small firm rolls it out](https://titanos.tech/essential-eight/controls/phishing-resistant-mfa-and-passkeys) (last reviewed 2026-12-01): What ASD counts as phishing-resistant multi-factor authentication, where passkeys fit, and a staged rollout a small Australian business can finish in weeks.
+- [Essential Eight regular backups: what each maturity level asks](https://titanos.tech/essential-eight/controls/regular-backups-essential-eight) (last reviewed 2026-12-01): What the Essential Eight regular backups control requires at each maturity level, who may touch your backups, and how ASD expects restore testing to be proven.
+- [Restricting administrative privileges: separate accounts, fewer admins, managed passwords](https://titanos.tech/essential-eight/controls/restricting-administrative-privileges) (last reviewed 2026-12-01): What the Essential Eight administrative privileges control asks at each maturity level, why shared admin accounts fail it, and how Windows LAPS helps.
+- [Setting up separate admin accounts that are not used every day](https://titanos.tech/essential-eight/controls/separate-admin-accounts-setup) (last reviewed 2026-12-01): Step by step setup of separate administrator accounts that are not used every day, for Microsoft 365, Google Workspace and Windows, matched to ASD guidance.
+- [Essential Eight user application hardening: browsers, Office and PDF readers](https://titanos.tech/essential-eight/controls/user-application-hardening) (last reviewed 2026-12-01): What Essential Eight user application hardening asks of browsers, Office and PDF software at each maturity level, and the Microsoft rules that help meet it.
+- [Vulnerability scanning for the Essential Eight: how to find missing patches](https://titanos.tech/essential-eight/controls/vulnerability-scanning-for-essential-eight) (last reviewed 2026-12-01): How vulnerability scanning finds missing patches, how often the Essential Eight expects it at each maturity level, and what a small business can run and keep.
 
 ## Articles by Kyle Deligny
 
@@ -372,7 +695,7 @@ https://titanos.tech/privacy-reform
 
 ## Complete route index (every page in the sitemap)
 
-336 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
+635 indexable pages, the same list as https://titanos.tech/sitemap.xml, grouped by section.
 
 ### Home
 
@@ -459,12 +782,28 @@ https://titanos.tech/privacy-reform
 ### /compare
 
 - https://titanos.tech/compare
+- https://titanos.tech/compare/authenticator-app-vs-sms-vs-hardware-key-mfa
+- https://titanos.tech/compare/backup-vs-disaster-recovery-for-small-business
+- https://titanos.tech/compare/cyber-insurance-vs-self-insuring-small-business
+- https://titanos.tech/compare/cyber-security-audit-vs-essential-eight-assessment
 - https://titanos.tech/compare/diy-privacy-policy-vs-professional-review
+- https://titanos.tech/compare/dmarc-none-vs-quarantine-vs-reject
+- https://titanos.tech/compare/email-security-gateway-vs-built-in-protection
 - https://titanos.tech/compare/essential-eight-self-assessment-vs-independent-assessment
+- https://titanos.tech/compare/essential-eight-vs-cis-controls-vs-nist-csf
+- https://titanos.tech/compare/essential-eight-vs-iso-27001-vs-soc-2
+- https://titanos.tech/compare/free-vs-paid-dmarc-monitoring-tools
+- https://titanos.tech/compare/in-house-it-vs-outsourced-it-security
 - https://titanos.tech/compare/managed-service-provider-vs-compliance-specialist
+- https://titanos.tech/compare/marketing-subdomain-vs-main-domain-for-bulk-email
+- https://titanos.tech/compare/microsoft-365-vs-google-workspace-email-security
 - https://titanos.tech/compare/one-off-audit-vs-monthly-monitoring
+- https://titanos.tech/compare/password-manager-vs-browser-saved-passwords-for-business
+- https://titanos.tech/compare/penetration-test-vs-vulnerability-scan
 - https://titanos.tech/compare/privacy-policy-generator-vs-tailored-policy
 - https://titanos.tech/compare/small-business-exemption-vs-app-entity
+- https://titanos.tech/compare/spam-act-consent-vs-privacy-act-consent-for-email
+- https://titanos.tech/compare/spf-vs-dkim-vs-dmarc
 
 ### /compliance
 
@@ -486,6 +825,72 @@ https://titanos.tech/privacy-reform
 
 - https://titanos.tech/credits
 
+### /cyber-insurance
+
+- https://titanos.tech/cyber-insurance
+- https://titanos.tech/cyber-insurance/backups-requirement-for-cyber-insurance
+- https://titanos.tech/cyber-insurance/cyber-insurance-and-essential-eight-alignment
+- https://titanos.tech/cyber-insurance/cyber-insurance-and-external-domain-scans
+- https://titanos.tech/cyber-insurance/cyber-insurance-application-declined-reasons
+- https://titanos.tech/cyber-insurance/cyber-insurance-broker-vs-direct-comparison
+- https://titanos.tech/cyber-insurance/cyber-insurance-business-interruption-cover-explained
+- https://titanos.tech/cyber-insurance/cyber-insurance-claim-denied-common-reasons
+- https://titanos.tech/cyber-insurance/cyber-insurance-cost-for-small-business-australia
+- https://titanos.tech/cyber-insurance/cyber-insurance-excess-and-limits-how-to-choose
+- https://titanos.tech/cyber-insurance/cyber-insurance-for-it-providers-and-msps
+- https://titanos.tech/cyber-insurance/cyber-insurance-for-medical-and-allied-health-practices
+- https://titanos.tech/cyber-insurance/cyber-insurance-for-sole-traders-and-contractors
+- https://titanos.tech/cyber-insurance/cyber-insurance-notification-and-forensic-costs-cover
+- https://titanos.tech/cyber-insurance/cyber-insurance-regulatory-fines-cover-australia
+- https://titanos.tech/cyber-insurance/cyber-insurance-renewal-questions-and-preparation
+- https://titanos.tech/cyber-insurance/cyber-insurance-vs-professional-indemnity
+- https://titanos.tech/cyber-insurance/cyber-insurance-waiting-periods-and-retroactive-dates
+- https://titanos.tech/cyber-insurance/do-i-need-cyber-insurance-small-business
+- https://titanos.tech/cyber-insurance/endpoint-detection-and-response-requirement
+- https://titanos.tech/cyber-insurance/first-24-hours-of-a-cyber-claim
+- https://titanos.tech/cyber-insurance/how-to-read-a-cyber-insurance-proposal-form
+- https://titanos.tech/cyber-insurance/incident-response-plan-requirement
+- https://titanos.tech/cyber-insurance/multi-factor-authentication-requirement
+- https://titanos.tech/cyber-insurance/patching-requirement-for-cyber-insurance
+- https://titanos.tech/cyber-insurance/ransomware-cover-and-sublimits
+- https://titanos.tech/cyber-insurance/social-engineering-and-invoice-fraud-cover
+- https://titanos.tech/cyber-insurance/staff-security-awareness-training-requirement
+- https://titanos.tech/cyber-insurance/what-cyber-insurance-covers-and-excludes
+- https://titanos.tech/cyber-insurance/what-drives-cyber-insurance-premiums
+
+### /data-breach
+
+- https://titanos.tech/data-breach
+- https://titanos.tech/data-breach/breach-by-staff-snooping-on-records
+- https://titanos.tech/data-breach/breach-involving-driver-licence-or-passport-details
+- https://titanos.tech/data-breach/breach-involving-health-records-at-a-small-clinic
+- https://titanos.tech/data-breach/breach-involving-tax-file-numbers
+- https://titanos.tech/data-breach/business-email-compromise-invoice-redirect-breach
+- https://titanos.tech/data-breach/compromised-microsoft-365-account-inbox-rules
+- https://titanos.tech/data-breach/credential-stuffing-cloud-account-breach
+- https://titanos.tech/data-breach/data-breach-involving-children-or-students
+- https://titanos.tech/data-breach/data-breach-register-and-assessment-record
+- https://titanos.tech/data-breach/data-breach-when-the-oaic-contacts-you
+- https://titanos.tech/data-breach/email-sent-to-the-wrong-person
+- https://titanos.tech/data-breach/ex-employee-takes-client-data
+- https://titanos.tech/data-breach/lost-or-stolen-phone-with-business-email
+- https://titanos.tech/data-breach/misconfigured-cloud-storage-exposed-files
+- https://titanos.tech/data-breach/notifying-affected-individuals-sample-wording
+- https://titanos.tech/data-breach/notifying-the-oaic-step-by-step
+- https://titanos.tech/data-breach/payroll-or-employee-records-breach
+- https://titanos.tech/data-breach/phishing-mailbox-takeover-breach
+- https://titanos.tech/data-breach/printed-records-lost-or-left-in-public
+- https://titanos.tech/data-breach/ransomware-attack-notifiable-data-breach
+- https://titanos.tech/data-breach/ransomware-attack-recovery-timeline
+- https://titanos.tech/data-breach/serious-harm-assessment-worked-examples
+- https://titanos.tech/data-breach/stolen-or-lost-laptop-data-breach
+- https://titanos.tech/data-breach/supplier-or-cloud-provider-breach
+- https://titanos.tech/data-breach/thirty-day-assessment-period-for-a-suspected-breach
+- https://titanos.tech/data-breach/usb-or-external-drive-lost-with-client-data
+- https://titanos.tech/data-breach/website-form-or-checkout-skimming-breach
+- https://titanos.tech/data-breach/website-hacked-customer-data-exposed
+- https://titanos.tech/data-breach/wrong-patient-or-wrong-client-document-sent-by-post-or-portal
+
 ### /declaration
 
 - https://titanos.tech/declaration
@@ -505,6 +910,74 @@ https://titanos.tech/privacy-reform
 ### /email-security
 
 - https://titanos.tech/email-security/compare
+- https://titanos.tech/email-security/errors
+- https://titanos.tech/email-security/errors/arc-authenticated-received-chain-explained
+- https://titanos.tech/email-security/errors/bimi-requirements-for-small-business
+- https://titanos.tech/email-security/errors/bounce-550-5-7-1-dmarc-rejection
+- https://titanos.tech/email-security/errors/dkim-2048-bit-vs-1024-bit-keys
+- https://titanos.tech/email-security/errors/dkim-body-hash-did-not-verify
+- https://titanos.tech/email-security/errors/dkim-fails-after-forwarding-and-mailing-lists
+- https://titanos.tech/email-security/errors/dkim-key-too-long-for-dns-txt
+- https://titanos.tech/email-security/errors/dkim-rotating-keys-and-selectors
+- https://titanos.tech/email-security/errors/dkim-selector-not-found
+- https://titanos.tech/email-security/errors/dmarc-alignment-failure-spf-vs-dkim
+- https://titanos.tech/email-security/errors/dmarc-aspf-adkim-strict-vs-relaxed
+- https://titanos.tech/email-security/errors/dmarc-multiple-records-error
+- https://titanos.tech/email-security/errors/dmarc-p-none-to-quarantine-to-reject
+- https://titanos.tech/email-security/errors/dmarc-pct-tag-gradual-rollout
+- https://titanos.tech/email-security/errors/dmarc-record-not-found-or-invalid
+- https://titanos.tech/email-security/errors/dmarc-record-published-on-wrong-hostname
+- https://titanos.tech/email-security/errors/dmarc-reports-from-unknown-senders-what-to-do
+- https://titanos.tech/email-security/errors/dmarc-rua-report-address-not-authorised
+- https://titanos.tech/email-security/errors/dmarc-ruf-forensic-reports-explained
+- https://titanos.tech/email-security/errors/dmarc-subdomain-policy-sp-tag
+- https://titanos.tech/email-security/errors/dmarc-txt-record-too-long-or-split-quotes
+- https://titanos.tech/email-security/errors/email-forwarding-breaks-spf
+- https://titanos.tech/email-security/errors/email-header-analysis-spf-dkim-dmarc-pass-fail
+- https://titanos.tech/email-security/errors/emails-going-to-spam-after-dmarc-reject
+- https://titanos.tech/email-security/errors/gmail-yahoo-bulk-sender-rules-rejections
+- https://titanos.tech/email-security/errors/how-to-check-if-your-domain-can-be-spoofed
+- https://titanos.tech/email-security/errors/mta-sts-and-tls-rpt-for-small-business
+- https://titanos.tech/email-security/errors/multiple-spf-records-permerror
+- https://titanos.tech/email-security/errors/null-spf-and-dmarc-for-parked-domains
+- https://titanos.tech/email-security/errors/reading-dmarc-aggregate-reports
+- https://titanos.tech/email-security/errors/someone-is-sending-emails-pretending-to-be-my-domain
+- https://titanos.tech/email-security/errors/spf-flattening-pros-and-cons
+- https://titanos.tech/email-security/errors/spf-ip4-vs-include-vs-a-mx-mechanisms
+- https://titanos.tech/email-security/errors/spf-record-syntax-errors-and-typos
+- https://titanos.tech/email-security/errors/spf-softfail-vs-hardfail
+- https://titanos.tech/email-security/errors/spf-too-many-dns-lookups
+- https://titanos.tech/email-security/errors/spf-void-lookup-limit-permerror
+- https://titanos.tech/email-security/senders
+- https://titanos.tech/email-security/senders/activecampaign-domain-authentication
+- https://titanos.tech/email-security/senders/amazon-ses-spf-dkim-dmarc
+- https://titanos.tech/email-security/senders/brevo-spf-dkim-dmarc
+- https://titanos.tech/email-security/senders/campaign-monitor-domain-authentication
+- https://titanos.tech/email-security/senders/cloudflare-dns-email-security-records
+- https://titanos.tech/email-security/senders/constant-contact-domain-authentication
+- https://titanos.tech/email-security/senders/crazy-domain-dns-email-security-records
+- https://titanos.tech/email-security/senders/godaddy-dns-email-security-records
+- https://titanos.tech/email-security/senders/google-workspace-third-party-senders
+- https://titanos.tech/email-security/senders/hubspot-marketing-email-authentication
+- https://titanos.tech/email-security/senders/klaviyo-sending-domain-setup
+- https://titanos.tech/email-security/senders/mailchimp-spf-dkim-dmarc
+- https://titanos.tech/email-security/senders/mailerlite-domain-authentication
+- https://titanos.tech/email-security/senders/mailgun-domain-authentication
+- https://titanos.tech/email-security/senders/microsoft-365-third-party-senders
+- https://titanos.tech/email-security/senders/myob-and-servicem8-emails-from-your-domain
+- https://titanos.tech/email-security/senders/namecheap-dns-email-security-records
+- https://titanos.tech/email-security/senders/netregistry-dns-email-security-records
+- https://titanos.tech/email-security/senders/postmark-dkim-and-return-path
+- https://titanos.tech/email-security/senders/salesforce-email-authentication
+- https://titanos.tech/email-security/senders/sendgrid-domain-authentication
+- https://titanos.tech/email-security/senders/shopify-email-domain-authentication
+- https://titanos.tech/email-security/senders/squarespace-domain-email-authentication
+- https://titanos.tech/email-security/senders/ventraip-dns-email-security-records
+- https://titanos.tech/email-security/senders/wix-domain-email-authentication
+- https://titanos.tech/email-security/senders/wordpress-woocommerce-smtp-authentication
+- https://titanos.tech/email-security/senders/xero-invoice-emails-spf-dkim
+- https://titanos.tech/email-security/senders/zendesk-support-email-authentication
+- https://titanos.tech/email-security/senders/zoho-mail-spf-dkim-dmarc
 - https://titanos.tech/email-security/setup
 - https://titanos.tech/email-security/setup/cloudflare
 - https://titanos.tech/email-security/setup/crazy-domains
@@ -522,23 +995,61 @@ https://titanos.tech/privacy-reform
 
 ### /essential-eight
 
+- https://titanos.tech/essential-eight/controls
+- https://titanos.tech/essential-eight/controls/application-control
+- https://titanos.tech/essential-eight/controls/configuring-microsoft-office-macro-settings
+- https://titanos.tech/essential-eight/controls/essential-eight-and-cloud-saas-apps
+- https://titanos.tech/essential-eight/controls/essential-eight-and-the-ism-how-they-relate
+- https://titanos.tech/essential-eight/controls/essential-eight-cost-for-small-business
+- https://titanos.tech/essential-eight/controls/essential-eight-first-90-days-roadmap
+- https://titanos.tech/essential-eight/controls/essential-eight-for-google-workspace-businesses
+- https://titanos.tech/essential-eight/controls/essential-eight-for-macs-and-mixed-fleets
+- https://titanos.tech/essential-eight/controls/essential-eight-for-microsoft-365-businesses
+- https://titanos.tech/essential-eight/controls/essential-eight-for-remote-and-hybrid-staff
+- https://titanos.tech/essential-eight/controls/essential-eight-scoping-your-environment
+- https://titanos.tech/essential-eight/controls/essential-eight-with-microsoft-intune
+- https://titanos.tech/essential-eight/controls/essential-eight-with-no-it-staff
+- https://titanos.tech/essential-eight/controls/how-asd-assesses-essential-eight-evidence
+- https://titanos.tech/essential-eight/controls/immutable-and-offline-backups-for-ransomware
+- https://titanos.tech/essential-eight/controls/maturity-level-one-checklist
+- https://titanos.tech/essential-eight/controls/maturity-level-three-overview
+- https://titanos.tech/essential-eight/controls/maturity-level-two-checklist
+- https://titanos.tech/essential-eight/controls/moving-from-maturity-level-one-to-two
+- https://titanos.tech/essential-eight/controls/multi-factor-authentication
+- https://titanos.tech/essential-eight/controls/patching-applications
+- https://titanos.tech/essential-eight/controls/patching-operating-systems
+- https://titanos.tech/essential-eight/controls/patching-timeframes-for-internet-facing-services
+- https://titanos.tech/essential-eight/controls/phishing-resistant-mfa-and-passkeys
+- https://titanos.tech/essential-eight/controls/regular-backups-essential-eight
+- https://titanos.tech/essential-eight/controls/restricting-administrative-privileges
+- https://titanos.tech/essential-eight/controls/separate-admin-accounts-setup
+- https://titanos.tech/essential-eight/controls/user-application-hardening
+- https://titanos.tech/essential-eight/controls/vulnerability-scanning-for-essential-eight
 - https://titanos.tech/essential-eight/for
 - https://titanos.tech/essential-eight/for/accounting-firms
 - https://titanos.tech/essential-eight/for/accounting-practices
 - https://titanos.tech/essential-eight/for/aged-care-providers
+- https://titanos.tech/essential-eight/for/architecture-practices
 - https://titanos.tech/essential-eight/for/builders-and-construction
+- https://titanos.tech/essential-eight/for/charities-and-not-for-profits
+- https://titanos.tech/essential-eight/for/childcare-centres
 - https://titanos.tech/essential-eight/for/commonwealth-government-suppliers
 - https://titanos.tech/essential-eight/for/dental-practices
+- https://titanos.tech/essential-eight/for/engineering-consultancies
 - https://titanos.tech/essential-eight/for/financial-advice-firms
+- https://titanos.tech/essential-eight/for/it-managed-service-providers
 - https://titanos.tech/essential-eight/for/law-firms
 - https://titanos.tech/essential-eight/for/logistics-and-transport
 - https://titanos.tech/essential-eight/for/manufacturers
+- https://titanos.tech/essential-eight/for/marketing-agencies
 - https://titanos.tech/essential-eight/for/medical-practices
 - https://titanos.tech/essential-eight/for/mortgage-brokers
 - https://titanos.tech/essential-eight/for/ndis-providers
 - https://titanos.tech/essential-eight/for/online-retailers
 - https://titanos.tech/essential-eight/for/real-estate-agencies
+- https://titanos.tech/essential-eight/for/recruitment-agencies
 - https://titanos.tech/essential-eight/for/schools-and-rtos
+- https://titanos.tech/essential-eight/for/veterinary-clinics
 
 ### /faq
 
@@ -747,11 +1258,14 @@ https://titanos.tech/privacy-reform
 - https://titanos.tech/privacy-act/for/allied-health-practices
 - https://titanos.tech/privacy-act/for/bookkeepers
 - https://titanos.tech/privacy-act/for/builders
+- https://titanos.tech/privacy-act/for/car-dealerships
 - https://titanos.tech/privacy-act/for/charities-and-not-for-profits
 - https://titanos.tech/privacy-act/for/childcare-centres
+- https://titanos.tech/privacy-act/for/chiropractors-and-osteopaths
 - https://titanos.tech/privacy-act/for/conveyancers
 - https://titanos.tech/privacy-act/for/dental-practices
 - https://titanos.tech/privacy-act/for/financial-advisers
+- https://titanos.tech/privacy-act/for/funeral-directors
 - https://titanos.tech/privacy-act/for/general-practices
 - https://titanos.tech/privacy-act/for/gyms-and-fitness-studios
 - https://titanos.tech/privacy-act/for/hospitality-venues
@@ -759,9 +1273,11 @@ https://titanos.tech/privacy-reform
 - https://titanos.tech/privacy-act/for/it-managed-service-providers
 - https://titanos.tech/privacy-act/for/law-firms
 - https://titanos.tech/privacy-act/for/marketing-agencies
+- https://titanos.tech/privacy-act/for/migration-agents
 - https://titanos.tech/privacy-act/for/mortgage-brokers
 - https://titanos.tech/privacy-act/for/ndis-providers
 - https://titanos.tech/privacy-act/for/online-stores
+- https://titanos.tech/privacy-act/for/optometrists
 - https://titanos.tech/privacy-act/for/pharmacies
 - https://titanos.tech/privacy-act/for/physiotherapy-clinics
 - https://titanos.tech/privacy-act/for/property-managers
@@ -769,9 +1285,12 @@ https://titanos.tech/privacy-reform
 - https://titanos.tech/privacy-act/for/real-estate-agencies
 - https://titanos.tech/privacy-act/for/recruitment-agencies
 - https://titanos.tech/privacy-act/for/retail-shops
+- https://titanos.tech/privacy-act/for/security-and-investigation-firms
+- https://titanos.tech/privacy-act/for/self-storage-operators
 - https://titanos.tech/privacy-act/for/strata-managers
 - https://titanos.tech/privacy-act/for/tradies-home-services
 - https://titanos.tech/privacy-act/for/training-organisations-rtos
+- https://titanos.tech/privacy-act/for/travel-agencies
 - https://titanos.tech/privacy-act/for/veterinary-clinics
 - https://titanos.tech/privacy-act/notifiable-data-breaches
 - https://titanos.tech/privacy-act/serious-invasion-of-privacy-tort
@@ -784,25 +1303,49 @@ https://titanos.tech/privacy-reform
 ### /privacy-law
 
 - https://titanos.tech/privacy-law
+- https://titanos.tech/privacy-law/act-health-records-privacy-and-access-act
 - https://titanos.tech/privacy-law/australian-capital-territory
 - https://titanos.tech/privacy-law/health-records-laws-by-state
 - https://titanos.tech/privacy-law/new-south-wales
 - https://titanos.tech/privacy-law/northern-territory
+- https://titanos.tech/privacy-law/northern-territory-information-act-contractors
+- https://titanos.tech/privacy-law/nsw-workplace-surveillance-act
 - https://titanos.tech/privacy-law/queensland
+- https://titanos.tech/privacy-law/queensland-information-privacy-act-contracted-service-providers
 - https://titanos.tech/privacy-law/south-australia
+- https://titanos.tech/privacy-law/south-australia-information-privacy-principles-contractors
 - https://titanos.tech/privacy-law/state-vs-federal-privacy-law
 - https://titanos.tech/privacy-law/tasmania
+- https://titanos.tech/privacy-law/tasmania-personal-information-protection-act-contractors
 - https://titanos.tech/privacy-law/victoria
+- https://titanos.tech/privacy-law/victoria-surveillance-devices-act
 - https://titanos.tech/privacy-law/western-australia
+- https://titanos.tech/privacy-law/western-australia-privacy-and-responsible-information-sharing-act
 
 ### /privacy-reform
 
 - https://titanos.tech/privacy-reform
+- https://titanos.tech/privacy-reform/app-11-reasonable-steps-technical-and-organisational-measures
 - https://titanos.tech/privacy-reform/automated-decision-making-transparency
 - https://titanos.tech/privacy-reform/automated-decision-tool-register
 - https://titanos.tech/privacy-reform/childrens-online-privacy-code
+- https://titanos.tech/privacy-reform/direct-marketing-opt-out-and-targeting-reforms
+- https://titanos.tech/privacy-reform/employee-records-exemption-reform
+- https://titanos.tech/privacy-reform/fair-and-reasonable-test-proposal
+- https://titanos.tech/privacy-reform/oaic-compliance-notices-explained
+- https://titanos.tech/privacy-reform/oaic-monitoring-and-investigation-powers-after-reform
 - https://titanos.tech/privacy-reform/oaic-penalty-tiers-and-infringement-notices
+- https://titanos.tech/privacy-reform/overseas-disclosure-prescribed-countries-reform
 - https://titanos.tech/privacy-reform/privacy-amendment-act-2024-overview
+- https://titanos.tech/privacy-reform/privacy-reform-and-ai-tools-in-small-business
+- https://titanos.tech/privacy-reform/privacy-reform-and-data-destruction-duty
+- https://titanos.tech/privacy-reform/privacy-reform-and-eligible-data-breach-declarations
+- https://titanos.tech/privacy-reform/privacy-reform-and-ransomware-payment-reporting
+- https://titanos.tech/privacy-reform/privacy-reform-checklist-for-small-business
+- https://titanos.tech/privacy-reform/privacy-reform-for-it-service-providers
+- https://titanos.tech/privacy-reform/privacy-reform-timeline-2026-2027
+- https://titanos.tech/privacy-reform/right-to-erasure-and-deletion-proposal
+- https://titanos.tech/privacy-reform/small-business-exemption-removal-tranche-two
 - https://titanos.tech/privacy-reform/statutory-tort-serious-invasions-of-privacy
 
 ### /products
@@ -830,12 +1373,46 @@ https://titanos.tech/privacy-reform
 ### /questions
 
 - https://titanos.tech/questions
+- https://titanos.tech/questions/can-i-be-fined-for-poor-cyber-security-in-australia
+- https://titanos.tech/questions/can-i-keep-copies-of-staff-id-documents
+- https://titanos.tech/questions/can-i-put-client-data-into-chatgpt-or-ai-tools
+- https://titanos.tech/questions/can-i-record-phone-calls-with-customers
+- https://titanos.tech/questions/can-i-use-cctv-in-my-business
 - https://titanos.tech/questions/can-i-use-customer-emails-for-marketing
+- https://titanos.tech/questions/do-i-have-to-tell-customers-if-their-data-is-leaked
+- https://titanos.tech/questions/do-i-need-a-data-breach-register
+- https://titanos.tech/questions/do-i-need-a-privacy-officer-in-australia
 - https://titanos.tech/questions/do-i-need-a-privacy-policy
+- https://titanos.tech/questions/do-i-need-an-it-security-policy
 - https://titanos.tech/questions/do-i-need-consent-to-collect-health-information
+- https://titanos.tech/questions/do-i-need-consent-to-photograph-customers-or-staff
+- https://titanos.tech/questions/do-small-businesses-have-to-report-a-data-breach
+- https://titanos.tech/questions/does-the-privacy-act-apply-to-my-sole-trader-business
 - https://titanos.tech/questions/does-the-privacy-act-apply-under-3-million-turnover
+- https://titanos.tech/questions/how-do-i-know-if-my-email-account-has-been-hacked
+- https://titanos.tech/questions/how-do-i-know-if-my-email-has-been-hacked
+- https://titanos.tech/questions/how-do-i-stop-someone-spoofing-my-email-address
+- https://titanos.tech/questions/how-long-do-i-have-to-notify-a-data-breach
+- https://titanos.tech/questions/how-long-do-i-have-to-report-a-data-breach
+- https://titanos.tech/questions/how-long-does-essential-eight-take-to-implement
 - https://titanos.tech/questions/how-long-to-keep-customer-records-australia
+- https://titanos.tech/questions/how-often-should-staff-do-cyber-security-training
+- https://titanos.tech/questions/how-to-check-my-dmarc-record
+- https://titanos.tech/questions/how-to-set-up-dmarc-for-my-domain
+- https://titanos.tech/questions/is-a-tax-file-number-different-from-other-personal-information
+- https://titanos.tech/questions/is-dmarc-mandatory-in-australia
+- https://titanos.tech/questions/is-essential-eight-mandatory-for-private-business
+- https://titanos.tech/questions/what-are-the-australian-privacy-principles
+- https://titanos.tech/questions/what-does-spf-fail-mean
+- https://titanos.tech/questions/what-is-a-cyber-security-audit-for-small-business
 - https://titanos.tech/questions/what-is-a-notifiable-data-breach
+- https://titanos.tech/questions/what-is-business-email-compromise
+- https://titanos.tech/questions/what-is-dmarc-and-do-i-need-it
+- https://titanos.tech/questions/what-is-essential-eight-maturity-level-one
+- https://titanos.tech/questions/what-is-personal-information-under-the-privacy-act
+- https://titanos.tech/questions/what-is-sensitive-information-under-the-privacy-act
+- https://titanos.tech/questions/what-is-the-cyber-security-act-2024-for-small-business
+- https://titanos.tech/questions/what-is-the-penalty-for-a-data-breach-in-australia
 
 ### /refer
 
@@ -861,6 +1438,38 @@ https://titanos.tech/privacy-reform
 
 - https://titanos.tech/shop
 
+### /spam-act
+
+- https://titanos.tech/spam-act
+- https://titanos.tech/spam-act/acma-formal-warnings-and-infringement-notices
+- https://titanos.tech/spam-act/acma-spam-complaint-what-happens-next
+- https://titanos.tech/spam-act/business-cards-and-trade-show-leads
+- https://titanos.tech/spam-act/business-to-business-email-and-the-spam-act
+- https://titanos.tech/spam-act/conspicuous-publication-of-work-email-addresses
+- https://titanos.tech/spam-act/do-not-call-register-for-small-business
+- https://titanos.tech/spam-act/express-vs-inferred-consent
+- https://titanos.tech/spam-act/purchased-lists-and-address-harvesting
+- https://titanos.tech/spam-act/referral-and-forward-to-a-friend-emails
+- https://titanos.tech/spam-act/sender-identification-requirements
+- https://titanos.tech/spam-act/sms-marketing-and-the-spam-act
+- https://titanos.tech/spam-act/spam-act-and-abandoned-cart-emails
+- https://titanos.tech/spam-act/spam-act-and-automated-sales-outreach-tools
+- https://titanos.tech/spam-act/spam-act-and-broken-or-ignored-unsubscribe-links
+- https://titanos.tech/spam-act/spam-act-and-charity-and-political-emails
+- https://titanos.tech/spam-act/spam-act-and-competition-entries-and-prize-draws
+- https://titanos.tech/spam-act/spam-act-and-customer-review-request-emails
+- https://titanos.tech/spam-act/spam-act-and-event-registration-emails
+- https://titanos.tech/spam-act/spam-act-and-franchise-or-group-company-sending
+- https://titanos.tech/spam-act/spam-act-and-linkedin-or-social-direct-messages
+- https://titanos.tech/spam-act/spam-act-and-pre-ticked-newsletter-sign-up-boxes
+- https://titanos.tech/spam-act/spam-act-and-sharing-lists-with-partners
+- https://titanos.tech/spam-act/spam-act-consent-records-what-to-keep
+- https://titanos.tech/spam-act/spam-act-for-recruitment-and-hr-emails
+- https://titanos.tech/spam-act/spam-act-penalties-and-acma-enforcement
+- https://titanos.tech/spam-act/spam-act-vs-privacy-act-direct-marketing
+- https://titanos.tech/spam-act/transactional-vs-marketing-messages
+- https://titanos.tech/spam-act/unsubscribe-requirements-five-working-days
+
 ### /speed
 
 - https://titanos.tech/speed
@@ -868,15 +1477,37 @@ https://titanos.tech/privacy-reform
 ### /templates
 
 - https://titanos.tech/templates
+- https://titanos.tech/templates/acceptable-use-policy-template
+- https://titanos.tech/templates/access-and-correction-request-procedure-template
+- https://titanos.tech/templates/backup-and-restore-test-log-template
+- https://titanos.tech/templates/business-email-compromise-response-checklist
+- https://titanos.tech/templates/byod-policy-template
 - https://titanos.tech/templates/collection-notice-template
+- https://titanos.tech/templates/cyber-insurance-evidence-pack-checklist
+- https://titanos.tech/templates/cyber-security-policy-for-small-business-template
+- https://titanos.tech/templates/data-breach-customer-notification-letter-template
 - https://titanos.tech/templates/data-breach-response-plan-template
+- https://titanos.tech/templates/data-retention-and-destruction-schedule-template
+- https://titanos.tech/templates/dmarc-monitoring-review-log-template
+- https://titanos.tech/templates/domain-and-dns-ownership-register-template
+- https://titanos.tech/templates/email-authentication-rollout-plan-template
+- https://titanos.tech/templates/email-sending-sources-inventory-template
+- https://titanos.tech/templates/essential-eight-evidence-register-template
 - https://titanos.tech/templates/essential-eight-self-assessment-checklist
 - https://titanos.tech/templates/incident-response-plan-template
 - https://titanos.tech/templates/ndb-notification-checklist
+- https://titanos.tech/templates/new-starter-and-leaver-access-checklist
+- https://titanos.tech/templates/password-and-mfa-policy-template
+- https://titanos.tech/templates/phishing-report-and-triage-procedure-template
+- https://titanos.tech/templates/privacy-complaint-handling-procedure-template
 - https://titanos.tech/templates/privacy-impact-assessment-template
 - https://titanos.tech/templates/privacy-policy-checklist
+- https://titanos.tech/templates/remote-work-security-policy-template
+- https://titanos.tech/templates/spoofed-domain-notification-checklist
 - https://titanos.tech/templates/staff-cyber-security-training-checklist
+- https://titanos.tech/templates/supplier-payment-change-verification-procedure-template
 - https://titanos.tech/templates/supplier-security-questionnaire
+- https://titanos.tech/templates/vendor-data-processing-agreement-checklist
 
 ### /terms
 
