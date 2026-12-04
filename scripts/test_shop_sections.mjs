@@ -69,4 +69,31 @@ const built = root + "out/shop/index.html";
 if (fs.existsSync(built) && process.env.SHOP_CHECK_BUILT) {
   t("built /shop renders every item", () => { const h = fs.readFileSync(built, "utf8"); assert.equal((h.match(/class="ox-tile"/g) || []).length, file.counts.total); assert.equal((h.match(/class="shop-sec"/g) || []).length, sections.length); });
 }
+// Enquire shelves: every one is listed on /shop as an Enquire tile linking to its own page, and that page carries an enquiry (mailto) link, never a buy link.
+t("enquire shelves: every one is an Enquire tile whose page route exists and has a source enquiry link", () => {
+  assert.equal(file.enquire.length, 85);
+  for (const s of file.enquire) {
+    assert.equal(s.availability, "SOON", s.id); assert.equal(s.buyUrl, null, s.id);
+    assert.match(s.href, /^\/(offers|products)\/[a-z0-9-]+$/, s.id);
+  }
+  assert.match(fs.readFileSync(root + "app/offers/[slug]/page.tsx", "utf8"), /REGISTER INTEREST/);
+  assert.match(fs.readFileSync(root + "app/products/[slug]/page.tsx", "utf8"), /TELL ME WHEN IT OPENS/);
+});
+if (fs.existsSync(built)) {
+  t("built /shop: 115 tiles, 9 sections, every Enquire shelf has an Enquire tile link and a page with an enquiry link", () => {
+    const h = fs.readFileSync(built, "utf8");
+    assert.equal((h.match(/class="ox-tile"/g) || []).length, 115);
+    assert.equal((h.match(/class="shop-sec"/g) || []).length, 9);
+    for (const s of file.enquire) {
+      const tile = new RegExp('<a href="' + s.href + '"[^>]*class="ox-tile"[^>]*>(?:(?!</a>).)*Enquire', "s");
+      assert.match(h, tile, "tile " + s.id);
+      const page = root + "out" + s.href + ".html", dir = root + "out" + s.href + "/index.html";
+      const pf = fs.existsSync(dir) ? dir : page;
+      assert.ok(fs.existsSync(pf), "page " + s.href);
+      const ph = fs.readFileSync(pf, "utf8");
+      assert.match(ph, /href="mailto:kyle@titanos\.tech|REGISTER INTEREST|TELL ME WHEN IT OPENS/, "enquiry " + s.id);
+      assert.doesNotMatch(ph, /BUY NOW/, "no buy " + s.id);
+    }
+  });
+}
 console.log(`${passed} passed`);
