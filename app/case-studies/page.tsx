@@ -12,7 +12,7 @@ import s from "@/components/cases/cases.module.css";
 
 const META_TITLE = "Case studies | TITANOS";
 const META_DESC =
-  "A library of real builds: what was made, how fast, what it cost, and how it was tested. Counts come from the git log, screenshots from the working product.";
+  "Real builds and labelled demo projects: what was made, how fast, what it cost, and how it was tested. Counts come from the git log or the demo's own test run.";
 
 const baseMetadata: Metadata = {
   title: META_TITLE,
@@ -26,13 +26,16 @@ export const metadata: Metadata = withSeo("/case-studies", baseMetadata);
 
 const SECTION: CSSProperties = { padding: "var(--pe-sp-7) var(--pe-gutter, 20px)", position: "relative", zIndex: 2 };
 
+const REAL = CASES.filter((c) => c.label !== "SYNTHETIC");
+const DEMOS = CASES.filter((c) => c.label === "SYNTHETIC");
+
 export default function CaseStudies() {
   return (
     <div>
       <PageHero
         badge="Case studies"
         title="The receipts library."
-        sub="Each case study is a real build, with its speed, its cost and how it was tested. Names stay private."
+        sub="Real builds first, then demo projects: sample work on invented data. Each shows its speed, its cost and how it was tested. Names stay private."
       />
       <section style={{ ...SECTION, paddingBottom: 0 }}>
         <div style={{ maxWidth: 860, margin: "0 auto" }}>
@@ -45,7 +48,7 @@ export default function CaseStudies() {
       </section>
       <OpenLoop>That is the volume. What does one finished build look like up close?</OpenLoop>
       <section style={{ ...SECTION, paddingBottom: 0 }}>
-        <SpeedStrip cases={CASES} />
+        <SpeedStrip cases={REAL} />
       </section>
       <section style={SECTION}>
         <div className={`${s.bento} ${s.wide}`}>
@@ -62,11 +65,31 @@ export default function CaseStudies() {
               label={ARIANCE.label}
             />
           )}
-          {CASES.map((c, i) => (
+          {REAL.map((c, i) => (
             <CaseCard
               key={c.slug}
               feature={!arianceVisible && i === 0}
               kicker={!arianceVisible && i === 0 ? "Hero case study" : undefined}
+              href={`/case-studies/${c.slug}`}
+              cover={c.cover}
+              coverAlt={c.coverAlt}
+              sector={c.sector}
+              title={c.title}
+              teaser={c.teaser}
+              label={c.label}
+              big={c.facts[0]}
+            />
+          ))}
+        </div>
+        <h2 style={{ color: "var(--pe-text)", fontWeight: 700, fontSize: 26, textAlign: "center", margin: "72px 0 10px" }}>Demo projects</h2>
+        <p className="pe-muted" style={{ textAlign: "center", maxWidth: "60ch", margin: "0 auto 28px", fontSize: "var(--pe-fs-body)", lineHeight: 1.7 }}>
+          Sample work I built to show how I deliver the jobs I offer. There is no client behind any of these, the data is invented, and every number is
+          from the demo&apos;s own test run on 4 December 2026. They are not business results.
+        </p>
+        <div className={`${s.bento} ${s.wide}`}>
+          {DEMOS.map((c) => (
+            <CaseCard
+              key={c.slug}
               href={`/case-studies/${c.slug}`}
               cover={c.cover}
               coverAlt={c.coverAlt}

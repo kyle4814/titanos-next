@@ -1,5 +1,7 @@
-// The case studies library: one entry per real build. Every figure here must be traceable to the
-// build's git log or a dated usage reading, and client names stay out (screenshots are redacted).
+// The case studies library: one entry per build. Real builds: every figure is traceable to the build's git log or a dated usage reading.
+// Demo entries (label SYNTHETIC, lib/case-studies/demo.ts) are sample work on invented data, figures from the demo's own dated test run. Client names stay out.
+import { DEMO_CASES } from "./case-studies/demo.ts";
+
 export type CaseShot = { src: string; alt: string };
 export type CaseStudy = {
   slug: string;
@@ -19,6 +21,8 @@ export type CaseStudy = {
   shots: CaseShot[];
   /** Optional plain-words note shown above the sections in place of the standard git-log line (used where the sources are not a git log). */
   note?: string;
+  /** Screenshots are landscape or mixed (desktop pages, terminals), so the gallery shows them at their natural shape instead of a phone frame. */
+  wide?: boolean;
 };
 
 export const CASES: CaseStudy[] = [
@@ -212,6 +216,8 @@ export const CASES: CaseStudy[] = [
       "This is a working prototype built from Sika Australia's public data sheets and shown to Sika. Sika is not a client and this is not in production. Sika and the Sika name are trademarks of their owner; this prototype was built independently from public information. The figures are counts from our index of those public sheets.",
   },
 ];
+
+CASES.push(...DEMO_CASES);
 
 export function getCase(slug: string): CaseStudy | undefined {
   return CASES.find((c) => c.slug === slug);

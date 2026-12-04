@@ -81,7 +81,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           {c.shots.length > 0 && (
             <>
               <h2 style={{ ...H, textAlign: "center", marginTop: 56 }}>Screens from the working app</h2>
-              <PhoneGallery shots={c.shots} />
+              <PhoneGallery shots={c.shots} wide={c.wide} />
             </>
           )}
 
