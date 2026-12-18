@@ -38,6 +38,9 @@ await ctx.route("**/*", async (route) => {
 });
 
 await pg.goto(base + "/scan", { waitUntil: "load" });
+ok(await pg.evaluate(() => !!document.querySelector("#instant") && !!document.querySelector("#request") && !!(document.querySelector("#instant").compareDocumentPosition(document.querySelector("#request")) & Node.DOCUMENT_POSITION_FOLLOWING)), "instant email check appears before the full report request");
+ok(await pg.locator("#instant").count() === 1, "instant check anchor is unique");
+ok(await pg.locator('main a[href="#instant"]').count() > 0, "scan hero links directly to the instant check");
 await pg.fill('input[aria-label="Your domain"]', "https://www.bare.example/");
 const t0 = Date.now();
 await pg.click('button:has-text("Check now")');
@@ -60,7 +63,7 @@ ok(![...external].some((h) => /anthropic|openai|googleapis/.test(h)), `no model 
 
 await pg.goto(base + "/", { waitUntil: "load" });
 const home = await pg.textContent("body");
-ok(/hours/i.test(home) && /to fix by hand/.test(home) && /PENDING LIVE/.test(home), "home shows the hours counter with its labels");
+ok(/hours/i.test(home) && /fixes take about/.test(home) && /by hand/.test(home) && /PENDING LIVE/.test(home), "home shows the hours counter with its labels");
 const real = errs.filter((e) => !/Failed to load resource|ERR_FAILED|net::/.test(e));
 ok(real.length === 0, `no page errors (${real.join(" | ")})`);
 await b.close(); srv.close();

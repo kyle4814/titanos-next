@@ -22,10 +22,14 @@ import { isAppPath } from "@/components/app/shellModel";
 
 export default function StickyMobileCta() {
   // The customer app has its own bottom tab bar; the sales bar would sit on top of it.
-  if (isAppPath(usePathname())) return null;
+  const path = usePathname();
+  if (isAppPath(path)) return null;
+  const cta = path === "/" ? { href: "/scan#instant", label: "Run the free email check" }
+    : path === "/scan" || path === "/scan/" ? { href: "#request", label: "Request a free full report" }
+    : { href: BOOK_HREF, label: "Book a free call" };
   return (
     <div className="sticky-mobile-cta">
-      <Link href={BOOK_HREF}>Book a free call</Link>
+      <Link href={cta.href} data-analytics="mobile-primary-cta">{cta.label}</Link>
       <style>{`
         .sticky-mobile-cta {
           display: none;

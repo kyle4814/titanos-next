@@ -48,9 +48,10 @@ export default function Proof() {
         sub="Every claim on this site rests on a base you can check: public code, timestamped test logs, and a build you can replay commit by commit. The bigger numbers elsewhere are maths on top of this, and each says so."
       />
       <Provenance route="/proof" />
-      <ProofWall />
       <section className="pe-proof__sec" style={{ paddingBottom: 0 }}>
         <div className="pe-page pe-page--narrow">
+          <h2 className="pe-proof__h">Recorded build evidence</h2>
+          <p className="pe-proof__p">These are dated historical build results, not current operational readings or customer outcomes. The raw logs are linked below.</p>
           <Tiles label="Recorded build figures" items={RECEIPTS} />
           <FlexNumber f={REPLAY} />
           <p className="pe-proof__p">
@@ -136,6 +137,7 @@ done`}</code>
           </div>
         </div>
       </section>
+      <ProofWall />
       <ProofCharts />
     </div>
   );

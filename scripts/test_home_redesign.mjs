@@ -14,14 +14,15 @@ const aboutText = strip(aboutHtml);
 const body = html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ");
 const text = body.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
 ok((html.match(/<h1[ >]/g) || []).length === 1, "exactly one h1");
-ok(/Economy is <em>Live<\/em>/i.test(html), "h1 carries the gold LIVE");
+ok(/Protect your business\.<br\s*\/?><em>Get hours back\.<\/em>/i.test(html), "h1 leads with customer benefits and retains gold emphasis");
+ok(/href="\/scan#instant"/.test(body) && /href="\/book"/.test(body), "home links directly to the instant check and consultation");
 for (const bad of ["1,240,000", "98.7%", "36,000+", "72%", "4.8x", "-86%", "Trusted by", "4.2 MB", "2.9 MB", "7.6 MB", "72% Higher Margin"]) ok(!text.includes(bad), `no unsourced placeholder "${bad}"`);
 for (const bad of ["1,240,000", "98.7%", "36,000+", "72%", "4.8x", "-86%", "Trusted by", "4.2 MB", "2.9 MB", "7.6 MB", "72% Higher Margin"]) ok(!aboutText.includes(bad), `about page: no unsourced placeholder "${bad}"`);
 for (const good of ["3,543", "652 / 666", "256,217", "8.4x", "Illustrative render", "not a real TITANOS office", "Built for operators who want receipts"]) ok(aboutText.includes(good), `about page carries "${good}"`);
 ok(text.includes("© 2026 TITANOS"), "homepage carries the 2026 footer");
 for (const good of ["What we do for you", "Email domain protection", "Privacy Care for online stores", "Automation that gives you hours back", "About Titanos"]) ok(text.includes(good), `homepage leads with "${good}"`);
 ok(text.indexOf("What we do for you") > 0 && text.indexOf("What we do for you") < text.indexOf("Find the right offer"), "what we do for you sits right under the hero");
-ok(!/[–—]/.test(text.slice(text.indexOf("The Proof"), text.indexOf("Everything else is one tap away"))), "no em or en dash in the homepage sections");
+ok(!/[–—]/.test(text.slice(text.indexOf("Protect your business."), text.indexOf("Everything else is one tap away"))), "no em or en dash in the homepage sections");
 ok(!/[–—]/.test((aboutText.match(/Work commits[\s\S]*?Receipts, Not Claims[\s\S]*?Built for operators who want receipts/) || [""])[0]), "no em or en dash in the relocated company sections");
 // real proof files and real sizes
 for (const [f, label] of [["declaration/TITANOS_Declaration_2026-11.pdf", "Declaration"], ["sample-evidence-pack-excerpt.pdf", "evidence pack"], ["proof/trading-app-build-replay.log", "replay log"]]) {

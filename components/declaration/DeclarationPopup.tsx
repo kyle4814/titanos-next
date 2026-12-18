@@ -1,8 +1,8 @@
 "use client";
 
-// The first thing a visitor sees: a dismissable summary of the Final Business Declaration.
+// Opt-in preview of the Final Business Declaration. Never interrupts ordinary visits.
 // - Closes with the X button or Esc; dismissal is remembered in localStorage (try/catch: private modes can throw,
-//   then it simply shows once per page load and never errors).
+//   then an explicit preview can still open without error).
 // - role="dialog" aria-modal, focus moves in, Tab is trapped, focus returns to the opener on close.
 // - Not shown on /declaration itself. The same content is a normal crawlable page at /declaration.
 // - Motion is a short CSS entrance and is switched off under prefers-reduced-motion.
@@ -16,10 +16,9 @@ import s from "./declaration.module.css";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
-/** Browsers driven by automation (navigator.webdriver) are not visitors: skip the popup so site probes and browser tests are not blocked by it.
- *  ?declaration=show forces it on, which is how the popup's own browser test sees it. Real visitors and crawlers are unaffected. */
-function suppressedForAutomation(): boolean {
-  try { return navigator.webdriver === true && new URLSearchParams(window.location.search).get("declaration") !== "show"; } catch { return false; }
+/** The preview is only opened via an explicit URL opt-in, for visitors and tests alike. */
+function previewRequested(): boolean {
+  return new URLSearchParams(window.location.search).get("declaration") === "show";
 }
 function wasDismissed(): boolean {
   try { return window.localStorage.getItem(DISMISS_KEY) === "1"; } catch { return false; }
@@ -36,9 +35,10 @@ export default function DeclarationPopup() {
   const opener = useRef<Element | null>(null);
 
   useEffect(() => {
-    if (onDeclaration) { setOpen(false); return; }
-    if (!suppressedForAutomation() && !wasDismissed()) { opener.current = document.activeElement; setOpen(true); }
-  }, [onDeclaration]);
+    if (onDeclaration || !previewRequested() || wasDismissed()) { setOpen(false); return; }
+    opener.current = document.activeElement;
+    setOpen(true);
+  }, [path, onDeclaration]);
 
   const close = useCallback(() => {
     rememberDismissed();
