@@ -40,6 +40,7 @@ const AUDIT_STEPS: ThreadStep[] = [
 
 // The homepage stays short: each long section lives on the page that owns its topic (components/home/moved/).
 const GO_DEEPER = [
+  { href: "/case-studies", title: "Case studies and demonstrations", body: "Explore dated builds, test evidence and clearly labelled demo projects." },
   { href: "/pricing", title: "Partnerships and prices", body: "Pick a partnership, see every door from free to enterprise, and test the cost of manual work with your own figures." },
   { href: "/how-it-works", title: "How it works", body: "Where the manual work quietly costs you, and the one path from first message to a running system." },
   { href: "/ai-delivery", title: "What we automate", body: "Leads, support, bookings, content, follow-up, reporting and admin." },
@@ -52,8 +53,8 @@ export default function Home() {
     <>
       <Hero />
       <WhatWeDo />
-      <Film />
       <FindOffer />
+      <Film />
       <HoursCounter />
 
       <section style={{ padding: "0 20px 28px", position: "relative", zIndex: 2 }}>

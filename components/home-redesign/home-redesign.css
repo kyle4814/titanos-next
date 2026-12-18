@@ -337,7 +337,10 @@ main:has(.pe-hero) section[data-reveal] [data-phi-reveal] > div[aria-hidden="tru
 /* floating site features kept (find-my-offer chip, music toggle, phone book bar): lift the chip clear of content */
 body:has(.pe-hero) .finder-fab { z-index: 40; }
 @media (max-width: 760px) {
-  .pe-hero__media { height: min(86vw, 380px); }
+  .pe-hero__media { height: min(60vw, 290px); }
+  .pe-hero h1 { font-size: clamp(2rem, 9vw, 3rem); }
+  .pe-hero__copy { padding-bottom: 28px; }
+  .pe-hero .pe-cta-row { margin-top: 20px; gap: 10px; }
   main:has(.pe-hero) section.pe-wrap, .pe-company section.pe-wrap { padding-block: 22px; }
 }
 
@@ -376,3 +379,7 @@ body:has(.pe-hero) .finder-fab { z-index: 40; }
 @media (max-width: 1000px) { .pe-wwd__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) { .pe-wwd__grid { grid-template-columns: 1fr; gap: 12px; } .pe-wwd__card .pe-btn { align-self: stretch; } }
 .pe-company { overflow-x: clip; }
+
+/* First-fold conversion: keep artwork secondary to the customer benefit and the two clear next steps. */
+main:has(.pe-hero) .pe-hero__trust { margin-top: 14px; color: var(--pe-mute); font-size: 13px; line-height: 1.55; }
+.pe-hero__trust a { color: var(--pe-gold-hi); text-decoration: underline !important; text-underline-offset: 3px; }

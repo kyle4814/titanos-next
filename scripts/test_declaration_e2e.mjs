@@ -19,7 +19,7 @@ const base = `http://127.0.0.1:${PORT}`;
 const KEY = "titanos.declaration.dismissed.2026-11";
 const DLG = "[data-declaration-popup] [role=dialog]";
 try {
-  // 1 first visit: popup renders as a modal dialog with the content
+  // 1 explicit preview: popup renders as a modal dialog with the content
   const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
   const page = await ctx.newPage();
   await page.goto(base + "/?declaration=show", { waitUntil: "load" });
@@ -34,10 +34,13 @@ try {
   let inside = true;
   for (let i = 0; i < 40; i++) { await page.keyboard.press("Tab"); inside = inside && (await page.evaluate(() => !!document.activeElement?.closest("[role=dialog]"))); }
   ok(inside, "Tab stays inside the dialog (focus trap)");
-  // 2b an automated browser without the show flag gets no popup (so other browser tests are not blocked)
-  const pa = await (await browser.newContext()).newPage();
+  // 2b ordinary first visits never get the declaration modal, even outside automation.
+  const ordinary = await browser.newContext();
+  await ordinary.addInitScript(() => Object.defineProperty(navigator, "webdriver", { get: () => false }));
+  const pa = await ordinary.newPage();
   await pa.goto(base + "/", { waitUntil: "load" }); await pa.waitForTimeout(1500);
-  ok(await pa.locator(DLG).count() === 0, "automation (navigator.webdriver) without ?declaration=show sees no popup");
+  ok(await pa.locator(DLG).count() === 0, "ordinary first visit without ?declaration=show sees no popup");
+  ok(await pa.locator('main a[href="/declaration"]').count() > 0, "declaration is available as a normal homepage link");
   // 3 X dismisses and is remembered across a reload
   await page.locator("[data-close]").click();
   ok(await page.locator(DLG).count() === 0, "X closes the popup");

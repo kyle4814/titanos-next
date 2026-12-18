@@ -18,7 +18,7 @@ const CARDS: Card[] = [
     title: "Email domain protection",
     outcome: "Find out in about a minute whether someone can send email that looks like it came from your business, and get the plain-English fix.",
     price: `SpoofGuard scan: free, no card. Ongoing monitoring ${formatAUD(PRICING.MONITOR_MONTHLY)} a month.`,
-    href: "/scan",
+    href: "/scan#instant",
     cta: "Run the free scan",
     aria: "Email domain protection: run the free SpoofGuard scan",
   },

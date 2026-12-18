@@ -32,15 +32,16 @@ export function Hero() {
         </picture>
       </div>
       <div className="pe-hero__copy pe-wrap">
-        <p className="pe-eyebrow pe-rise" style={{ ["--d" as string]: "0ms" }}>AI <i>×</i> Automation <i>×</i> Proof <i>×</i> Enterprise</p>
-        <h1 id="pe-h1" className="pe-rise" style={{ ["--d" as string]: "90ms" }}>The Proof<br />Economy is <em>Live</em></h1>
+        <p className="pe-eyebrow pe-rise" style={{ ["--d" as string]: "0ms" }}>Brisbane <i>·</i> AI automation <i>·</i> Business security</p>
+        <h1 id="pe-h1" className="pe-rise" style={{ ["--d" as string]: "90ms" }}>Protect your business.<br /><em>Get hours back.</em></h1>
         <p className="pe-sub pe-rise" style={{ ["--d" as string]: "160ms" }}>
-          Protect your email domain, keep your online store's privacy policy accurate, and get hours back from the work that eats your week. Start with a free scan, no card needed.
+          Check whether your email domain is protected, keep your privacy policy up to date and automate repetitive work. Built for Australian businesses, with Kyle personally reviewing every deliverable.
         </p>
         <div className="pe-cta-row pe-rise" style={{ ["--d" as string]: "230ms" }}>
-          <Link href="/scan" className="pe-btn pe-btn--gold pe-btn--lg">Run the free scan <Icon name="arrow" size={18} stroke={2} /></Link>
-          <Link href="#what-we-do" className="pe-btn pe-btn--dark pe-btn--lg">See what we do for you</Link>
+          <Link href="/scan#instant" data-analytics="home-email-check-cta" className="pe-btn pe-btn--gold pe-btn--lg">Run the free email check <Icon name="arrow" size={18} stroke={2} /></Link>
+          <Link href="/book" data-analytics="home-consultation-cta" className="pe-btn pe-btn--dark pe-btn--lg">Book a free consultation</Link>
         </div>
+        <p className="pe-hero__trust">No login or card for the email check. <Link href="/proof">See the evidence</Link> · <Link href="/declaration">Read the declaration</Link></p>
       </div>
     </section>
   );

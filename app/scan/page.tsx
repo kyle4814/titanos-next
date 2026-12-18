@@ -151,7 +151,7 @@ const WHAT_IT_IS = [
 
 const WHO_ITS_FOR = [
   "Any AU/NZ/SG business with a website that wants to know what a hacker can see",
-  "Business owners who have heard about the December 2026 privacy deadline and want to understand their gaps",
+  "Business owners who want to understand their privacy and security gaps",
   "IT leads or founders about to roll out new software and want an outside check first",
   "Businesses about to renew a managed IT contract, checking what they're actually getting",
   "Anyone who wants a plain-English report, not a sales pitch",
@@ -227,8 +227,8 @@ export default function ScanPage() {
       <PageHero
         badge="FREE · NO LOGIN · NO CARD"
         title="Free Security Check for Your Business"
-        tagline="See what the public internet can already see about your business. No login. Your report lands in your inbox within 2 business days."
-        sub="A plain-English report on what your domain already shows the world: open ports, expired certificates, email spoofing gaps, known software weaknesses. It is a light, standard check using a port and service scan plus public records, and it touches nothing of yours. I only scan a domain someone has asked me to look at, and only one you own or are allowed to have checked. No card, no drip campaign: at most 3 relevant emails over 6 months, and STOP ends it forever."
+        tagline="Check your email security in seconds. Or request a personally reviewed, wider security report within 2 business days."
+        sub="The instant check reads public DNS records only, with no login or card. For a wider review of public-facing services, certificates and known software weaknesses, request the full report for a domain you own or are authorised to have checked."
         trustLine={
           <>
             Personally reviewed · Australian-owned ·{" "}
@@ -236,13 +236,27 @@ export default function ScanPage() {
           </>
         }
       >
-        <AnimatedButton href={REQUEST_ANCHOR} variant="primary" ariaLabel="Request your free scan">
-          REQUEST YOUR FREE SCAN
+        <AnimatedButton href="#instant" variant="primary" ariaLabel="Check email security now">
+          CHECK EMAIL SECURITY NOW
         </AnimatedButton>
-        <AnimatedButton href={CONTACT_HREF} variant="secondary" ariaLabel="Message Kyle">
-          MESSAGE OR CALL KYLE
+        <AnimatedButton href={REQUEST_ANCHOR} variant="secondary" ariaLabel="Request your free scan">
+          REQUEST THE FULL REPORT
         </AnimatedButton>
       </PageHero>
+
+      {/* C1: instant guest scan, zero model calls. Keep this above the long report explanation. */}
+      <section className="pe-page pe-section" aria-label="Free instant email security check">
+        <div>
+          <SectionHeading
+            title="Check your domain now"
+            lead="Get an instant email security grade and a fix plan. For a full, personally reviewed security report, use the request form below."
+          />
+          <GuestScan />
+          <p style={{ textAlign: "center", marginTop: 14 }}>
+            <a href={REQUEST_ANCHOR}>Request a personally reviewed full report instead</a>
+          </p>
+        </div>
+      </section>
       <Bluf>
         A free security check of your business, based on what the public internet can already see. Your report lands in your inbox within 2 business days.
       </Bluf>
@@ -417,19 +431,6 @@ export default function ScanPage() {
         </div>
       </SectionReveal>
 
-      <OpenLoop>Ready to see yours? It takes under a minute, and there is no card.</OpenLoop>
-
-            {/* C1: instant guest scan, zero model calls */}
-      <SectionReveal className="pe-page pe-section">
-        <div>
-          <SectionHeading
-            title="Check your domain now"
-            lead="The email side takes seconds and needs no login. The full scan above is still personally reviewed."
-          />
-          <GuestScan />
-        </div>
-      </SectionReveal>
-
             {/* REQUEST YOUR FREE SCAN — Fix 1: real form replaces mailto card */}
       <SectionReveal id="request" className="pe-page pe-section">
         <div>
@@ -479,7 +480,7 @@ export default function ScanPage() {
             />
             <BridgeCard
               title="Privacy Act Compliance"
-              body="If the check finds gaps and the 10 December 2026 privacy law deadline matters to you, the compliance engagement is the next step. One done-with-you call where I apply every change with you: privacy policy, email security, login security, the works."
+              body="If the check finds gaps and privacy obligations apply to your business, the compliance engagement may be the next step. One done-with-you call where I apply every change with you: privacy policy, email security, login security, the works."
               href="/compliance"
               cta="See the compliance pack"
             />
